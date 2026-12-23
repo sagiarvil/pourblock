@@ -46,28 +46,60 @@ html{scroll-padding:24px}body{margin:0;background:#fff;color:var(--ink);font:14p
 .wordmark{display:inline-flex;align-items:center;gap:.46em;white-space:nowrap;width:max-content}
 .wordmark svg{width:1.22em;height:1.22em;flex:none}
 @keyframes pbFinishCycle{
- 0%,100%{fill:#c2aa95}
- 12.5%{fill:#7a4e35}
- 25%{fill:#3b3836}
- 37.5%{fill:#5e3722}
- 50%{fill:#cfc3b3}
- 62.5%{fill:#c89d70}
- 75%{fill:#b5987b}
- 87.5%{fill:#493930}
+ 0%,100%{fill:#7a4b31}
+ 4.17%{fill:#c8965a}
+ 8.33%{fill:#c9a23f}
+ 12.5%{fill:#d49b2a}
+ 16.67%{fill:#b85d28}
+ 20.83%{fill:#c4533a}
+ 25%{fill:#7d2638}
+ 29.17%{fill:#c47d87}
+ 33.33%{fill:#8f3529}
+ 37.5%{fill:#b89e82}
+ 41.67%{fill:#6d9475}
+ 45.83%{fill:#6a7b3f}
+ 50%{fill:#1f6e58}
+ 54.17%{fill:#1e6b7b}
+ 58.33%{fill:#4e829e}
+ 62.5%{fill:#274472}
+ 66.67%{fill:#3b5ba5}
+ 70.83%{fill:#6b3fa0}
+ 75%{fill:#938274}
+ 79.17%{fill:#b36748}
+ 83.33%{fill:#b9a387}
+ 87.5%{fill:#5f6872}
+ 91.67%{fill:#35383d}
+ 95.83%{fill:#4b382e}
 }
 @keyframes pbFinishCycleHero{
- 0%,100%{fill:#dfd0c0}
- 12.5%{fill:#b37a56}
- 25%{fill:#85807b}
- 37.5%{fill:#9c6344}
- 50%{fill:#f3ede4}
- 62.5%{fill:#ddb68b}
- 75%{fill:#d4baa0}
- 87.5%{fill:#8d7262}
+ 0%,100%{fill:#b37450}
+ 4.17%{fill:#e0ae72}
+ 8.33%{fill:#e5be58}
+ 12.5%{fill:#eeb540}
+ 16.67%{fill:#dc7940}
+ 20.83%{fill:#e26c52}
+ 25%{fill:#c44d64}
+ 29.17%{fill:#e59ca6}
+ 33.33%{fill:#cc5b4c}
+ 37.5%{fill:#e2ccb4}
+ 41.67%{fill:#9abaa0}
+ 45.83%{fill:#9ab064}
+ 50%{fill:#37ab8b}
+ 54.17%{fill:#3da2b8}
+ 58.33%{fill:#7eb0cb}
+ 62.5%{fill:#5682c4}
+ 66.67%{fill:#698ce0}
+ 70.83%{fill:#9e70d6}
+ 75%{fill:#c2b4a7}
+ 79.17%{fill:#d88968}
+ 83.33%{fill:#efe2ce}
+ 87.5%{fill:#95a1ae}
+ 91.67%{fill:#787f8a}
+ 95.83%{fill:#967767}
 }
 @media screen and (prefers-reduced-motion:no-preference){
- .wordmark svg path,.logo svg path{animation:pbFinishCycle 14s ease-in-out infinite}
- body.landing #head:not(.pinned):not(.open) .top .wordmark svg{filter:drop-shadow(0 1px 5px rgba(0,0,0,.36))}
+ .wordmark svg path,.logo svg path{animation:pbFinishCycle 26s linear infinite}
+ body.landing #head:not(.pinned):not(.open) .top .wordmark svg{filter:drop-shadow(0 1px 5px rgba(0,0,0,.38))}
  body.landing #head:not(.pinned):not(.open) .top .wordmark svg path{animation-name:pbFinishCycleHero}
 }
 @media screen and (max-width:480px){
