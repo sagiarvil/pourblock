@@ -161,75 +161,110 @@ html{scroll-padding:24px}body{margin:0;background:#fff;color:var(--ink);font:14p
 }
 
 /* Corporate Architectural WhatsApp & Direct Project Desk System (POURBLOCK Angular Monolith DNA) */
-.waMark{flex:none;width:24px;height:24px;display:block;border-radius:0}
-.waMark .waPortal{fill:#d5ab6b;transition:fill .24s,transform .24s}
-.waMark .waMonolith{fill:#f6f5f1;transition:fill .24s}
-.waMark .waHandset{fill:#52b788;transition:fill .24s}
+.waMark{flex:none;width:24px;height:24px;display:block;border-radius:0;overflow:visible}
+.waMark .waPortal{fill:#e5b45b;transform-box:fill-box;transform-origin:left top}
+.waMark .waMonolith{fill:#f6f5f1;transform-box:fill-box;transform-origin:right bottom}
+.waMark .waHandset{fill:#2ce682}
 
 .corpWaDock{
  position:fixed;z-index:12;
  right:max(22px,env(safe-area-inset-right,0px));
  bottom:max(22px,env(safe-area-inset-bottom,0px));
  display:inline-flex;align-items:stretch;gap:0;
- min-height:52px;border-radius:0;
- background:#161614;color:#f6f5f1;
- border:1px solid rgba(213,171,107,.48);
- box-shadow:0 14px 36px rgba(10,9,8,.34),inset 0 0 0 1px rgba(255,255,255,.04);
+ min-height:52px;border-radius:0;overflow:hidden;
+ background:#151513;color:#f6f5f1;
+ border:1px solid rgba(255,255,255,.16);
+ box-shadow:0 14px 36px rgba(10,9,8,.38);
  transition:transform .26s cubic-bezier(.22,.7,.26,1),border-color .22s,background-color .22s,box-shadow .26s,bottom .24s ease,opacity .2s
 }
-/* Stepped cantilevered top-left L-portal & bottom-right joinery return echoing POURBLOCK logo.svg */
+/* Two animated sliding illuminated slats (top left->right, bottom right->left) — zero protruding corner cuts */
 .corpWaDock::before,.corpWaDock::after{
- content:'';position:absolute;pointer-events:none;border-radius:0;
- transition:width .26s cubic-bezier(.22,.7,.26,1),height .26s cubic-bezier(.22,.7,.26,1),border-color .22s,transform .26s cubic-bezier(.22,.7,.26,1)
+ content:'';position:absolute;pointer-events:none;z-index:2;
+ width:58%;height:2.5px;border-radius:0;will-change:transform
 }
 .corpWaDock::before{
- top:-5px;left:-5px;width:30px;height:26px;
- border-top:2.5px solid #c89a5b;border-left:2.5px solid #c89a5b
+ top:0;left:0;
+ background:linear-gradient(90deg,transparent,#25d366 28%,#f5be4f 62%,#38bdf8 86%,transparent);
+ animation:pbWaSlatTop 3.2s cubic-bezier(.4,0,.2,1) infinite
 }
 .corpWaDock::after{
- right:-4px;bottom:-4px;width:16px;height:16px;
- border-right:1.5px solid rgba(213,171,107,.7);border-bottom:1.5px solid rgba(213,171,107,.7)
+ bottom:0;left:0;
+ background:linear-gradient(90deg,transparent,#f07c49 20%,#f5be4f 52%,#25d366 82%,transparent);
+ animation:pbWaSlatBot 3.2s cubic-bezier(.4,0,.2,1) infinite
+}
+@keyframes pbWaSlatTop{
+ 0%{transform:translateX(-115%)}
+ 100%{transform:translateX(215%)}
+}
+@keyframes pbWaSlatBot{
+ 0%{transform:translateX(215%)}
+ 100%{transform:translateX(-115%)}
+}
+@keyframes pbWaPortalColors{
+ 0%,100%{fill:#f5be4f;transform:translate(0,0)}
+ 20%{fill:#25d366;transform:translate(.6px,.4px)}
+ 40%{fill:#38bdf8;transform:translate(0,0)}
+ 60%{fill:#f07c49;transform:translate(-.4px,-.4px)}
+ 80%{fill:#a78bfa;transform:translate(.4px,0)}
+}
+@keyframes pbWaHandsetColors{
+ 0%,100%{fill:#25d366}
+ 25%{fill:#ffd166}
+ 50%{fill:#2ce6c8}
+ 75%{fill:#ff7b54}
+}
+@keyframes pbWaMonolithColors{
+ 0%,100%{fill:#ffffff}
+ 33%{fill:#ffe8b3}
+ 66%{fill:#c9ffdf}
+}
+@keyframes pbWaSubBarSlide{
+ 0%,100%{background-position:0 50%;background-size:1.35em 2px}
+ 50%{background-position:.38em 50%;background-size:1.65em 2px}
+}
+@keyframes pbWaDotColors{
+ 0%,100%{background-color:#25d366;box-shadow:0 0 7px rgba(37,211,102,.8)}
+ 25%{background-color:#ffd166;box-shadow:0 0 7px rgba(255,209,102,.8)}
+ 50%{background-color:#2ce6c8;box-shadow:0 0 7px rgba(44,230,200,.8)}
+ 75%{background-color:#ff7b54;box-shadow:0 0 7px rgba(255,123,84,.8)}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+ .corpWaDock .waMark .waPortal{animation:pbWaPortalColors 5.4s ease-in-out infinite}
+ .corpWaDock .waMark .waHandset{animation:pbWaHandsetColors 4.2s ease-in-out infinite}
+ .corpWaDock .waMark .waMonolith{animation:pbWaMonolithColors 6s ease-in-out infinite}
+ .corpWaDock .corpWaDot{animation:pbWaDotColors 4.2s ease-in-out infinite}
+ .corpWaDock .corpWaSub{animation:pbWaSubBarSlide 2.6s ease-in-out infinite}
 }
 .corpWaDock:hover,.corpWaDock:focus-visible{
- color:#fff;background:#1e1c18;border-color:#e0b777;
+ color:#fff;background:#1d1b18;border-color:#f5be4f;
  transform:translateY(-2px);
- box-shadow:0 18px 42px rgba(10,9,8,.46),0 2px 0 0 rgba(213,171,107,.5)
+ box-shadow:0 18px 44px rgba(10,9,8,.48),0 0 22px rgba(37,211,102,.18)
 }
-.corpWaDock:hover::before,.corpWaDock:focus-visible::before{
- width:44px;height:36px;border-color:#e8c488
-}
-.corpWaDock:hover::after,.corpWaDock:focus-visible::after{
- width:24px;height:22px;border-color:#e8c488
-}
-.corpWaDock:hover .waMark .waPortal{fill:#efd09a}
-.corpWaDock:hover .waMark .waHandset{fill:#69d19f}
-.corpWaDock:focus-visible{outline:2px solid #d5ab6b;outline-offset:6px}
+.corpWaDock:focus-visible{outline:2px solid #f5be4f;outline-offset:4px}
 
 .corpWaEmblem{
  position:relative;display:grid;place-items:center;width:52px;min-height:50px;flex:none;
- background:
-  linear-gradient(135deg,rgba(200,154,91,.2) 0%,rgba(25,25,23,0) 62%),
-  repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 1px,transparent 1px 6px);
- border-right:1px solid rgba(213,171,107,.28)
+ background:radial-gradient(circle at 38% 38%,rgba(37,211,102,.18),rgba(245,190,79,.1) 52%,transparent 78%);
+ border-right:1px solid rgba(255,255,255,.12)
 }
-.corpWaEmblem .waMark{width:26px;height:26px}
+.corpWaEmblem .waMark{width:26px;height:26px;filter:drop-shadow(0 0 6px rgba(37,211,102,.28))}
 .corpWaDot{
  position:absolute;top:7px;right:7px;width:5px;height:5px;border-radius:0;
- background:#52b788;box-shadow:0 0 0 1.5px #161614
+ background:#25d366;box-shadow:0 0 6px rgba(37,211,102,.65)
 }
-/* Two-tier POURBLOCK wordmark lockup architecture: WHATSAPP + brass bar + PROJE MASASI */
+/* Two-tier POURBLOCK wordmark lockup architecture: WHATSAPP + sliding colored bar + PROJE MASASI */
 .corpWaCopy{
  display:flex;flex-direction:column;justify-content:center;gap:5px;
  padding:8px 17px 8px 14px;white-space:nowrap
 }
 .corpWaTitle{
- font:600 12.5px/1 Inter,Arial,sans-serif;letter-spacing:.18em;color:#f6f5f1
+ font:600 12.5px/1 Inter,Arial,sans-serif;letter-spacing:.18em;color:#ffffff
 }
 .corpWaSub{
  display:block;
- font:500 8.5px/1 var(--mono);letter-spacing:.2em;color:rgba(246,245,241,.78);
- padding-left:1.85em;
- background:linear-gradient(#c89a5b 0 0) 0 50%/1.3em 1.6px no-repeat
+ font:500 8.5px/1 var(--mono);letter-spacing:.2em;color:rgba(246,245,241,.86);
+ padding-left:2.1em;
+ background:linear-gradient(90deg,#25d366,#f5be4f) 0 50%/1.35em 2px no-repeat
 }
 html.locked .corpWaDock{opacity:0;pointer-events:none}
 body:has(.orderDock:not([hidden])) .corpWaDock{
