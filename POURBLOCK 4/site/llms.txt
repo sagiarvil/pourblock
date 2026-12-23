@@ -8,8 +8,15 @@
 
 ## Language-Separated XML Sitemaps
 - [Master Sitemap Index](https://pourblock.com/sitemap.xml)
-- [English Sitemap (15 Canonical URLs + Raster Images)](https://pourblock.com/sitemap-en.xml)
-- [Turkish Sitemap (15 Canonical URLs + Raster Images)](https://pourblock.com/sitemap-tr.xml)
+- [English Sitemap (20 Canonical URLs + 80 Raster Images)](https://pourblock.com/sitemap-en.xml)
+- [Turkish Sitemap (20 Canonical URLs + 80 Raster Images)](https://pourblock.com/sitemap-tr.xml)
+
+## Commercial Category & Specification Hubs
+- Coffee Stations: https://pourblock.com/coffee-stations.html | TR: https://pourblock.com/tr/kahve-koseleri.html
+- Reception Desks: https://pourblock.com/reception-desks.html | TR: https://pourblock.com/tr/karsilama-bankolari.html
+- Architectural Finishes: https://pourblock.com/finishes.html | TR: https://pourblock.com/tr/yuzeyler.html
+- Turnkey Project Suites: https://pourblock.com/project-suites.html | TR: https://pourblock.com/tr/proje-paketleri.html
+- Architect & Trade CAD Library: https://pourblock.com/trade-library.html | TR: https://pourblock.com/tr/mimar-ve-bayi.html
 
 ## Specification Matrix & Canonical Entrypoints
 - Global English Catalogue: https://pourblock.com/

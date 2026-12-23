@@ -243,7 +243,23 @@ function fields(partner){return [t('Firma','Company'),t('Ad soyad','Full name'),
 function form(partner){
  let name=partner?'partner':'rfq';
  return `<form id="details" onsubmit="event.preventDefault();sendDoc(${partner},false)"><h3>${partner?t('İş birliği talebi','Trade enquiry'):t('Proje bilgileri','Project details')}</h3>${each(fields(partner),(label,j)=>`<label>${label}${j<3?' *':''}${j===4?`<textarea maxlength="1500" oninput="fieldsData.${name}[${j}]=this.value">${esc(fieldsData[name][j]||'')}</textarea>`:`<input maxlength="150" ${j<2?'pattern=".*\\S.*"':''} type="${j===2?'email':'text'}" ${j<3?'required':''} value="${esc(fieldsData[name][j]||'')}" oninput="fieldsData.${name}[${j}]=this.value">`}</label>`)}
- <button class="primary">${t('Talebi indir','Download request')} ↓</button>${button('sendDoc('+partner+',true)',t('Metni kopyala','Copy text'),'light')}<p class="fine">${t('Talep cihazınızda hazırlanır. Otomatik gönderim yapılmaz.','Your request is prepared locally. Nothing is sent automatically.')}</p></form>`
+ <button class="primary">${t('Talebi gönder ve indir','Submit & download request')} ↓</button>${button('sendDoc('+partner+',true)',t('Metni kopyala','Copy text'),'light')}<p class="fine">${t('Talebiniz POURBLOCK proje ekibine iletilir ve A4 teklif dosyanız cihazınıza indirilir.','Your request is transmitted to the POURBLOCK project team and a printable copy is downloaded.')}</p></form>`
+}
+function postLiveLead(partner,values){
+ if(!location.protocol.startsWith('http')||/^(127\.0\.0\.1|localhost)$/.test(location.hostname))return;
+ const payload={
+  kind:partner?'trade':'rfq',
+  lang:en?'en':'tr',
+  company:values[0]||'',
+  name:values[1]||'',
+  email:values[2]||'',
+  city:values[3]||'',
+  notes:values[4]||'',
+  items:partner?[]:cart.map(o=>({sku:sku(o.i),model:title(o.i),size:'SML'[o.s],widthCm:width(o.i,o),depthCm:P[o.i].d,heightCm:P[o.i].h,finish:F[o.f].code,finishLabel:finish(o),qty:o.q,branding:brandLine(o)||''})),
+  pageUrl:location.href,
+  referrer:document.referrer||''
+ };
+ fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),keepalive:true}).then(r=>{if(r.ok)toast(t('Talebiniz POURBLOCK proje masasına kaydedildi.','Your request has been logged with the POURBLOCK project desk.'))}).catch(()=>{})
 }
 async function sendDoc(partner,copyOnly){
  const form=$('#details');
@@ -251,6 +267,7 @@ async function sendDoc(partner,copyOnly){
  inputs.forEach((el,k)=>{if(el.tagName==='INPUT')el.value=el.value.trim();fieldsData[partner?'partner':'rfq'][k]=el.value});
  if(!form.reportValidity())return;
  let values=fieldsData[partner?'partner':'rfq'],subject=partner?t('İş birliği talebi','Trade enquiry'):t('Teklif talebi','Request for quotation'),lines=fields(partner).map((l,i)=>values[i]?l+' — '+values[i]:'').filter(Boolean);
+ postLiveLead(partner,values);
  if(copyOnly){
  let raw=['POURBLOCK / '+subject,...lines,...(partner?[]:cats.flatMap(c=>cart.filter(o=>P[o.i].category===c).map(o=>[cat(c),o.q+' × '+title(o.i),id(o.i,o),dim(o.i,o),finish(o),brandLine(o)].filter(Boolean).join(' · '))))].join('\n');
  try{await navigator.clipboard.writeText(raw)}catch{let a=document.createElement('textarea');a.value=raw;document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch{}finally{a.remove()}
@@ -264,12 +281,14 @@ function rfq(){
 }
 function summary(){saveFile('POURBLOCK-Catalogue.html',printable('POURBLOCK',`<div class="document">${mark()}<h2>${t('Koleksiyon','Collection')}</h2>${grouped(cfg.map(({f,s},i)=>({f,s,i,q:1})))}</div>`))}
 function trade(){return `<section class="start"><div class="titlebar"><h2>${t('Mimar & bayi','Trade library')}</h2><a class="light" href="#/arsiv">${t('Teknik arşivi aç','Open technical library')} ↗</a>${button('summary()',t('Katalog özeti','Catalogue summary')+' ↓','dark')}</div><div class="columns"><div><p class="fine">${note()}</p>${each(cats,c=>groupTitle(c,P.filter(p=>p.category===c).length)+each(P,(p,i)=>p.category!==c?'':`<div class="tradeitem">${productLink(i,img(src(i),title(i))+'<span>'+title(i)+'<small>'+dim(i)+'</small></span>','mini')}${link('sartname/'+sku(i),'A4 <svg class="ne" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M3 3h10v10" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>')}${button('downloadCAD('+i+')','DXF ↓')}</div>`))}</div>${form(true)}</div></section>`}
+const HUB_PATHS={kahve:['/tr/kahve-koseleri.html','/coffee-stations.html'],bankolar:['/tr/karsilama-bankolari.html','/reception-desks.html'],malzemeler:['/tr/yuzeyler.html','/finishes.html'],paketler:['/tr/proje-paketleri.html','/project-suites.html'],'bayi-portali':['/tr/mimar-ve-bayi.html','/trade-library.html']};
 function switchLocale(nextEn){
  try{document.cookie='pb_lang='+(nextEn?'en':'tr')+'; path=/; max-age=31536000; SameSite=Lax'}catch{}
  if(location.protocol.startsWith('http')&&!/^(127\.0\.0\.1|localhost)$/.test(location.hostname)){
   const prefix=nextEn?'/':'/tr/';
   let dest=prefix;
   if(page==='urun'&&P[idx])dest=prefix+sku(idx).toLowerCase()+'.html'+(location.hash.startsWith('#/urun/')?location.hash:'');
+  else if(HUB_PATHS[page]&&(page!=='paketler'||group==='all'))dest=HUB_PATHS[page][+!!nextEn];
   else if(page)dest=prefix+'#/'+page+(page==='paketler'&&group!=='all'?'/'+group:'')+(page==='sartname'&&P[idx]?'/'+sku(idx):'');
   location.href=dest;return;
  }
@@ -281,7 +300,7 @@ function refresh(){
 }
 function draw(){
  clearTimeout(timer);$('#head').classList.remove('open');topbar();const label=parts().find(([r])=>r===page)?.[1];
- document.title=(['urun','sartname'].includes(page)?title(idx)+' · '+txt(idx,1):label||({arsiv:t('Teknik arşiv','Technical archive'),'teklif-sepeti':t('Teklif listesi','Quote list')})[page]||t('Mimari mobilya','Architectural furniture'))+' | POURBLOCK';
+ if(location.hash||en!==(document.body?.dataset?.lang==='en'))document.title=(['urun','sartname'].includes(page)?title(idx)+' · '+txt(idx,1):label||({arsiv:t('Teknik arşiv','Technical archive'),'teklif-sepeti':t('Teklif listesi','Quote list')})[page]||t('Mimari Kahve Köşeleri ve Karşılama Bankoları','Architectural Coffee Stations & Reception Desks'))+' | POURBLOCK';
  $('#app').innerHTML=page==='arsiv'?archive():page==='urun'?detail(idx):page==='sartname'?sheetPage(idx):page==='teklif-sepeti'?rfq():page==='bayi-portali'?trade():page==='paketler'?suites():page==='malzemeler'?materials():page?catalog():landing();
  if(!page)runFilm();
  if($('#grids'))grids(true);

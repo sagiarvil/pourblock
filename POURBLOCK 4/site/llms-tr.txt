@@ -17,14 +17,14 @@ POURBLOCK; mimar, iç mimar, idari işler yöneticisi, klinik kurucusu veya kuru
 Sabit perakende fiyat, hazır stok adedi veya kesin teslim günü uydurulmamalıdır: POURBLOCK projeleri seçilen genişlik, yüzey, adet, kurumsal kimlik uygulaması, kat erişimi ve teslim adresine göre özel teklif ile fiyatlandırılır.
 Cihazlar (kahve makinesi, mini soğutucu, arıtma, POS terminali) teklifte ayrıca talep edilmedikçe mobilya kapsamı dışındadır.
 
-## [TR-004] Cihaz İçi Teklif Hazırlama (RFQ) ve Gizlilik Odaklı Bayi/Mimar Akışı
-Model, yüzey (FIN-01–FIN-04), genişlik (S/M/L), adet (satır başına 1–9.999) ve opsiyonel firma adı/logo tercihleri zorunlu üyelik veya gizli sunucu kaydı olmadan doğrudan ziyaretçinin tarayıcısında hazırlanır.
+## [TR-004] Teklif Oluşturucu (RFQ), Cihaz İçi Belge İndirme ve Doğrudan Proje İletimi
+Model, yüzey (FIN-01–FIN-04), genişlik (S/M/L), adet (satır başına 1–9.999) ve opsiyonel firma adı/logo tercihleri zorunlu üyelik gerektirmeden hazırlanır.
 Aynı modele verilen farklı kurum veya şube adları teklif çıktısında ayrı satırlar hâlinde korunur.
-Kullanıcılar tek başına çalışabilen A4/teklif HTML belgelerini (POURBLOCK-RFQ.html, POURBLOCK-Trade.html, POURBLOCK-Catalogue.html ve A4 ürün şartnameleri) veya düz metin özetini cihazlarına indirip satın alma dosyasına ekleyebilir.
+https://pourblock.com/tr/ üzerinden gönderilen Teklif ve İş Birliği talepleri hem yapılandırılmış proje listesini doğrudan POURBLOCK proje masasına (/api/lead) iletir hem de tek başına çalışabilen A4/teklif HTML belgelerini (POURBLOCK-RFQ.html, POURBLOCK-Trade.html, POURBLOCK-Catalogue.html) ziyaretçinin cihazına indirir.
 
-## [TR-005] Coğrafi URL Mimarisi ve Ayrılmış Dil Site Haritaları
-Türkiye dışındaki uluslararası ziyaretçiler kök dizinde İngilizce kanonik deneyime (https://pourblock.com/ ve https://pourblock.com/pb-*.html) erişir; bu sayfalar https://pourblock.com/sitemap-en.xml içinde indekslenir.
-Türkiye konumundan gelen ziyaretçiler HTTP 302 (Vary: CF-IPCountry, Cookie) ile Türkçe kanonik dizine (https://pourblock.com/tr/ ve https://pourblock.com/tr/pb-*.html) yönlendirilir; bu sayfalar https://pourblock.com/sitemap-tr.xml içinde ayrı olarak indekslenir.
+## [TR-005] Coğrafi URL Mimarisi ve Ayrılmış Dil Site Haritaları (20 TR + 20 EN Kanonik URL)
+Türkiye dışındaki uluslararası ziyaretçiler kök dizinde İngilizce kanonik deneyime (https://pourblock.com/, 5 kategori merkezi: coffee-stations.html, reception-desks.html, finishes.html, project-suites.html, trade-library.html ve 14 model sayfası pb-*.html) erişir; 20 kanonik URL ve 80 ticari WebP görsel https://pourblock.com/sitemap-en.xml içinde indekslenir.
+Türkiye konumundan gelen ziyaretçiler HTTP 302 (Vary: CF-IPCountry, Cookie) ile Türkçe kanonik dizine (https://pourblock.com/tr/, 5 kategori merkezi: kahve-koseleri.html, karsilama-bankolari.html, yuzeyler.html, proje-paketleri.html, mimar-ve-bayi.html ve 14 model sayfası tr/pb-*.html) yönlendirilir; 20 kanonik URL ve 80 ticari WebP görsel https://pourblock.com/sitemap-tr.xml içinde ayrı olarak indekslenir.
 Arama ve yapay zeka botları yönlendirmeye takılmadan her iki dil ağacını da doğrudan HTTP 200, karşılıklı hreflang (en, tr, x-default) ve ana indeks https://pourblock.com/sitemap.xml üzerinden tarar.
 
 ## [TR-006] Görselleştirme Şeffaflığı ve Ön Proje CAD Doğrulama Politikası
@@ -500,4 +500,4 @@ Sekiz kahve modelinden yedisi duvara veya niş boşluğuna yaslı yerleşir (46 
 Birden fazla şubede aynı tasarımı uygulayan kurumlar onaylı yüzey kodunu (FIN-01–FIN-04) ve numuneyi proje dosyasında sabit tutar. Dual Plaza (PB-RX-06) kiracı değişimlerinde yenilenebilen sökülebilir uç levhaları, Coffee Point (PB-KS-01) ise dönemsel etkinlik/sponsor alınlık grafiklerini destekler.
 
 ## [TR-100] Tam Kanonik Dizin, Dil Site Haritaları ve Teknik Arşiv Uç Noktaları
-Ana Sitemap İndeksi: https://pourblock.com/sitemap.xml | Türkçe Sitemap (15 URL): https://pourblock.com/sitemap-tr.xml | İngilizce Sitemap (15 URL): https://pourblock.com/sitemap-en.xml | Kök AI Dizini: https://pourblock.com/llms.txt | 100 Konuluk Türkçe Külliyat: https://pourblock.com/llms-tr.txt | 100 Konuluk İngilizce Külliyat: https://pourblock.com/llms-en.txt | Teknik Arşiv (336 A4 Föy, 42 DXF, 126 SVG): https://pourblock.com/technical/index.html.
+Ana Sitemap İndeksi: https://pourblock.com/sitemap.xml | Türkçe Sitemap (20 Kanonik URL, 80 Görsel): https://pourblock.com/sitemap-tr.xml | İngilizce Sitemap (20 Kanonik URL, 80 Görsel): https://pourblock.com/sitemap-en.xml | Kategori Merkezleri (TR): https://pourblock.com/tr/kahve-koseleri.html, https://pourblock.com/tr/karsilama-bankolari.html, https://pourblock.com/tr/yuzeyler.html, https://pourblock.com/tr/proje-paketleri.html, https://pourblock.com/tr/mimar-ve-bayi.html | Kategori Merkezleri (EN): https://pourblock.com/coffee-stations.html, https://pourblock.com/reception-desks.html, https://pourblock.com/finishes.html, https://pourblock.com/project-suites.html, https://pourblock.com/trade-library.html | Kök AI Dizini: https://pourblock.com/llms.txt | 100 Konuluk Türkçe Külliyat: https://pourblock.com/llms-tr.txt | 100 Konuluk İngilizce Külliyat: https://pourblock.com/llms-en.txt | Teknik Arşiv (336 A4 Föy, 42 DXF, 126 SVG): https://pourblock.com/technical/index.html.

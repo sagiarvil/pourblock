@@ -71,27 +71,27 @@ module.exports = function buildAllLlms({ DATA, STUDIO, names, modelName, display
     );
 
     topic(
-      en ? 'Client-Side RFQ Builder and Privacy-Preserving Trade Workflow' : 'Cihaz İçi Teklif Hazırlama (RFQ) ve Gizlilik Odaklı Bayi/Mimar Akışı',
+      en ? 'RFQ Builder, Local Export and Direct Project Submission Workflow' : 'Teklif Oluşturucu (RFQ), Cihaz İçi Belge İndirme ve Doğrudan Proje İletimi',
       en ? [
-        'Selections of model, finish (FIN-01 to FIN-04), width (S/M/L), quantity (1 to 9,999 per line), and optional company name/logo branding are assembled locally in the visitor browser without mandatory account registration or hidden server tracking.',
+        'Selections of model, finish (FIN-01 to FIN-04), width (S/M/L), quantity (1 to 9,999 per line), and optional company name/logo branding are assembled without mandatory account registration.',
         'Same model configurations carrying different corporate branch names are preserved as separate line items in the quote export.',
-        'Users export self-contained printable HTML documents (POURBLOCK-RFQ.html, POURBLOCK-Trade.html, POURBLOCK-Catalogue.html, and A4 model data sheets) or plain-text summaries directly on their device.'
+        'When submitted on https://pourblock.com, RFQ and Trade Enquiry requests simultaneously transmit the structured specification schedule to the POURBLOCK project desk (/api/lead) and download self-contained printable HTML documents (POURBLOCK-RFQ.html, POURBLOCK-Trade.html, POURBLOCK-Catalogue.html, and A4 model data sheets).'
       ] : [
-        'Model, yüzey (FIN-01–FIN-04), genişlik (S/M/L), adet (satır başına 1–9.999) ve opsiyonel firma adı/logo tercihleri zorunlu üyelik veya gizli sunucu kaydı olmadan doğrudan ziyaretçinin tarayıcısında hazırlanır.',
+        'Model, yüzey (FIN-01–FIN-04), genişlik (S/M/L), adet (satır başına 1–9.999) ve opsiyonel firma adı/logo tercihleri zorunlu üyelik gerektirmeden hazırlanır.',
         'Aynı modele verilen farklı kurum veya şube adları teklif çıktısında ayrı satırlar hâlinde korunur.',
-        'Kullanıcılar tek başına çalışabilen A4/teklif HTML belgelerini (POURBLOCK-RFQ.html, POURBLOCK-Trade.html, POURBLOCK-Catalogue.html ve A4 ürün şartnameleri) veya düz metin özetini cihazlarına indirip satın alma dosyasına ekleyebilir.'
+        'https://pourblock.com/tr/ üzerinden gönderilen Teklif ve İş Birliği talepleri hem yapılandırılmış proje listesini doğrudan POURBLOCK proje masasına (/api/lead) iletir hem de tek başına çalışabilen A4/teklif HTML belgelerini (POURBLOCK-RFQ.html, POURBLOCK-Trade.html, POURBLOCK-Catalogue.html) ziyaretçinin cihazına indirir.'
       ]
     );
 
     topic(
-      en ? 'Geographic URL Architecture and Split Language Sitemaps' : 'Coğrafi URL Mimarisi ve Ayrılmış Dil Site Haritaları',
+      en ? 'Geographic URL Architecture and Split Language Sitemaps (20 EN + 20 TR Canonical URLs)' : 'Coğrafi URL Mimarisi ve Ayrılmış Dil Site Haritaları (20 TR + 20 EN Kanonik URL)',
       en ? [
-        'International visitors outside Turkey access the English canonical experience at root (https://pourblock.com/ and https://pourblock.com/pb-*.html), indexed in https://pourblock.com/sitemap-en.xml.',
-        'Visitors located in Turkey are routed via HTTP 302 (Vary: CF-IPCountry, Cookie) to the Turkish canonical directory (https://pourblock.com/tr/ and https://pourblock.com/tr/pb-*.html), indexed in https://pourblock.com/sitemap-tr.xml.',
+        'International visitors outside Turkey access the English canonical experience at root (https://pourblock.com/, 5 commercial hubs: coffee-stations.html, reception-desks.html, finishes.html, project-suites.html, trade-library.html, and 14 product pages pb-*.html), indexed across 20 URLs and 80 commercial WebP images in https://pourblock.com/sitemap-en.xml.',
+        'Visitors located in Turkey are routed via HTTP 302 (Vary: CF-IPCountry, Cookie) to the Turkish canonical directory (https://pourblock.com/tr/, 5 commercial hubs: kahve-koseleri.html, karsilama-bankolari.html, yuzeyler.html, proje-paketleri.html, mimar-ve-bayi.html, and 14 product pages tr/pb-*.html), indexed across 20 URLs and 80 commercial WebP images in https://pourblock.com/sitemap-tr.xml.',
         'Search and AI crawlers bypass geo-redirection to index both language trees with HTTP 200, reciprocal hreflang (en, tr, x-default), and master sitemap index https://pourblock.com/sitemap.xml.'
       ] : [
-        'Türkiye dışındaki uluslararası ziyaretçiler kök dizinde İngilizce kanonik deneyime (https://pourblock.com/ ve https://pourblock.com/pb-*.html) erişir; bu sayfalar https://pourblock.com/sitemap-en.xml içinde indekslenir.',
-        'Türkiye konumundan gelen ziyaretçiler HTTP 302 (Vary: CF-IPCountry, Cookie) ile Türkçe kanonik dizine (https://pourblock.com/tr/ ve https://pourblock.com/tr/pb-*.html) yönlendirilir; bu sayfalar https://pourblock.com/sitemap-tr.xml içinde ayrı olarak indekslenir.',
+        'Türkiye dışındaki uluslararası ziyaretçiler kök dizinde İngilizce kanonik deneyime (https://pourblock.com/, 5 kategori merkezi: coffee-stations.html, reception-desks.html, finishes.html, project-suites.html, trade-library.html ve 14 model sayfası pb-*.html) erişir; 20 kanonik URL ve 80 ticari WebP görsel https://pourblock.com/sitemap-en.xml içinde indekslenir.',
+        'Türkiye konumundan gelen ziyaretçiler HTTP 302 (Vary: CF-IPCountry, Cookie) ile Türkçe kanonik dizine (https://pourblock.com/tr/, 5 kategori merkezi: kahve-koseleri.html, karsilama-bankolari.html, yuzeyler.html, proje-paketleri.html, mimar-ve-bayi.html ve 14 model sayfası tr/pb-*.html) yönlendirilir; 20 kanonik URL ve 80 ticari WebP görsel https://pourblock.com/sitemap-tr.xml içinde ayrı olarak indekslenir.',
         'Arama ve yapay zeka botları yönlendirmeye takılmadan her iki dil ağacını da doğrudan HTTP 200, karşılıklı hreflang (en, tr, x-default) ve ana indeks https://pourblock.com/sitemap.xml üzerinden tarar.'
       ]
     );
@@ -337,8 +337,8 @@ module.exports = function buildAllLlms({ DATA, STUDIO, names, modelName, display
         'Organisations rolling out identical stations across branches retain the approved finish code (FIN-01 to FIN-04) and physical sample in the procurement file. Dual Plaza (PB-RX-06) supports removable end-panel tenant plates alongside a central building emblem, and Coffee Point (PB-KS-01) supports replaceable seasonal or sponsor fascia graphics.',
         'Birden fazla şubede aynı tasarımı uygulayan kurumlar onaylı yüzey kodunu (FIN-01–FIN-04) ve numuneyi proje dosyasında sabit tutar. Dual Plaza (PB-RX-06) kiracı değişimlerinde yenilenebilen sökülebilir uç levhaları, Coffee Point (PB-KS-01) ise dönemsel etkinlik/sponsor alınlık grafiklerini destekler.'],
       ['Complete Canonical Index, Language Sitemaps and Technical Archive Endpoints', 'Tam Kanonik Dizin, Dil Site Haritaları ve Teknik Arşiv Uç Noktaları',
-        `Master Sitemap Index: ${domain}sitemap.xml | English Sitemap (15 URLs): ${domain}sitemap-en.xml | Turkish Sitemap (15 URLs): ${domain}sitemap-tr.xml | Root AI Manifest: ${domain}llms.txt | 100-Topic English Corpus: ${domain}llms-en.txt | 100-Topic Turkish Corpus: ${domain}llms-tr.txt | Technical Archive (336 A4 Sheets, 42 DXF, 126 SVG): ${domain}technical/index.html.`,
-        `Ana Sitemap İndeksi: ${domain}sitemap.xml | Türkçe Sitemap (15 URL): ${domain}sitemap-tr.xml | İngilizce Sitemap (15 URL): ${domain}sitemap-en.xml | Kök AI Dizini: ${domain}llms.txt | 100 Konuluk Türkçe Külliyat: ${domain}llms-tr.txt | 100 Konuluk İngilizce Külliyat: ${domain}llms-en.txt | Teknik Arşiv (336 A4 Föy, 42 DXF, 126 SVG): ${domain}technical/index.html.`]
+        `Master Sitemap Index: ${domain}sitemap.xml | English Sitemap (20 Canonical URLs, 80 Images): ${domain}sitemap-en.xml | Turkish Sitemap (20 Canonical URLs, 80 Images): ${domain}sitemap-tr.xml | Commercial Hubs (EN): ${domain}coffee-stations.html, ${domain}reception-desks.html, ${domain}finishes.html, ${domain}project-suites.html, ${domain}trade-library.html | Commercial Hubs (TR): ${domain}tr/kahve-koseleri.html, ${domain}tr/karsilama-bankolari.html, ${domain}tr/yuzeyler.html, ${domain}tr/proje-paketleri.html, ${domain}tr/mimar-ve-bayi.html | Root AI Manifest: ${domain}llms.txt | 100-Topic English Corpus: ${domain}llms-en.txt | 100-Topic Turkish Corpus: ${domain}llms-tr.txt | Technical Archive (336 A4 Sheets, 42 DXF, 126 SVG): ${domain}technical/index.html.`,
+        `Ana Sitemap İndeksi: ${domain}sitemap.xml | Türkçe Sitemap (20 Kanonik URL, 80 Görsel): ${domain}sitemap-tr.xml | İngilizce Sitemap (20 Kanonik URL, 80 Görsel): ${domain}sitemap-en.xml | Kategori Merkezleri (TR): ${domain}tr/kahve-koseleri.html, ${domain}tr/karsilama-bankolari.html, ${domain}tr/yuzeyler.html, ${domain}tr/proje-paketleri.html, ${domain}tr/mimar-ve-bayi.html | Kategori Merkezleri (EN): ${domain}coffee-stations.html, ${domain}reception-desks.html, ${domain}finishes.html, ${domain}project-suites.html, ${domain}trade-library.html | Kök AI Dizini: ${domain}llms.txt | 100 Konuluk Türkçe Külliyat: ${domain}llms-tr.txt | 100 Konuluk İngilizce Külliyat: ${domain}llms-en.txt | Teknik Arşiv (336 A4 Föy, 42 DXF, 126 SVG): ${domain}technical/index.html.`]
     ];
     decisionTopics.forEach(([enT, trT, enB, trB]) => topic(en ? enT : trT, [en ? enB : trB]));
 
@@ -360,8 +360,15 @@ module.exports = function buildAllLlms({ DATA, STUDIO, names, modelName, display
       '',
       '## Language-Separated XML Sitemaps',
       `- [Master Sitemap Index](${domain}sitemap.xml)`,
-      `- [English Sitemap (15 Canonical URLs + Raster Images)](${domain}sitemap-en.xml)`,
-      `- [Turkish Sitemap (15 Canonical URLs + Raster Images)](${domain}sitemap-tr.xml)`,
+      `- [English Sitemap (20 Canonical URLs + 80 Raster Images)](${domain}sitemap-en.xml)`,
+      `- [Turkish Sitemap (20 Canonical URLs + 80 Raster Images)](${domain}sitemap-tr.xml)`,
+      '',
+      '## Commercial Category & Specification Hubs',
+      `- Coffee Stations: ${domain}coffee-stations.html | TR: ${domain}tr/kahve-koseleri.html`,
+      `- Reception Desks: ${domain}reception-desks.html | TR: ${domain}tr/karsilama-bankolari.html`,
+      `- Architectural Finishes: ${domain}finishes.html | TR: ${domain}tr/yuzeyler.html`,
+      `- Turnkey Project Suites: ${domain}project-suites.html | TR: ${domain}tr/proje-paketleri.html`,
+      `- Architect & Trade CAD Library: ${domain}trade-library.html | TR: ${domain}tr/mimar-ve-bayi.html`,
       '',
       '## Specification Matrix & Canonical Entrypoints',
       `- Global English Catalogue: ${domain}`,

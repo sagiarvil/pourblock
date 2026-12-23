@@ -5,104 +5,199 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/"/>
-    <image:image><image:loc>https://pourblock.com/media/film/nova.webp</image:loc><image:title>Mimari Kahve Köşeleri ve Karşılama Bankoları — POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/film/nova.webp</image:loc><image:title>Nova Portal — Ofis kahve köşesi — POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/film/monolith.webp</image:loc><image:title>Monolith — Mimari karşılama bankosu — POURBLOCK</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://pourblock.com/tr/kahve-koseleri.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/coffee-stations.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/kahve-koseleri.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/coffee-stations.html"/>
+    <image:image><image:loc>https://pourblock.com/media/rooms/PB-IS-01_2.webp</image:loc><image:title>Ofis Kahve Köşeleri ve Kurumsal Kahve İstasyonları — POURBLOCK</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://pourblock.com/tr/karsilama-bankolari.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/reception-desks.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/karsilama-bankolari.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/reception-desks.html"/>
+    <image:image><image:loc>https://pourblock.com/media/film/monolith.webp</image:loc><image:title>Karşılama Bankoları, Ofis ve Klinik Danışma Modelleri — POURBLOCK</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://pourblock.com/tr/yuzeyler.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/finishes.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/yuzeyler.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/finishes.html"/>
+    <image:image><image:loc>https://pourblock.com/media/finishes/FIN-01.webp</image:loc><image:title>FIN-01 — Kum Beji Mat &amp; Doğal Ceviz | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/finishes/FIN-02.webp</image:loc><image:title>FIN-02 — Mat Antrasit &amp; Amerikan Ceviz | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/finishes/FIN-03.webp</image:loc><image:title>FIN-03 — Alabaster Beyaz &amp; İskandinav Meşe | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/finishes/FIN-04.webp</image:loc><image:title>FIN-04 — Traverten Dokulu &amp; Füme Meşe | POURBLOCK</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://pourblock.com/tr/proje-paketleri.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/project-suites.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/proje-paketleri.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/project-suites.html"/>
+    <image:image><image:loc>https://pourblock.com/media/rooms/PB-RX-01_2.webp</image:loc><image:title>Ofis, Klinik ve Lobi Kurumsal Mobilya Proje Paketleri — POURBLOCK</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://pourblock.com/tr/mimar-ve-bayi.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/trade-library.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/mimar-ve-bayi.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/trade-library.html"/>
+    <image:image><image:loc>https://pourblock.com/media/rooms/PB-TP-01_2.webp</image:loc><image:title>Mimar ve Bayi Kütüphanesi — 1:1 CAD DXF ve Şartname — POURBLOCK</image:title></image:image>
   </url>
   <url>
     <loc>https://pourblock.com/tr/pb-tp-01.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/pb-tp-01.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/pb-tp-01.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/pb-tp-01.html"/>
-    <image:image><image:loc>https://pourblock.com/media/studio/PB-TP-01-FIN-01-M.webp</image:loc><image:title>Nova Portal — Soğutucu yuvalı ofis kahve ünitesi — POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-TP-01-FIN-01-M.webp</image:loc><image:title>Nova Portal (PB-TP-01) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — Soğutucu yuvalı ofis kahve ünitesi | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-TP-01-FIN-02-M.webp</image:loc><image:title>Nova Portal (PB-TP-01) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — Soğutucu yuvalı ofis kahve ünitesi | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-TP-01-FIN-03-M.webp</image:loc><image:title>Nova Portal (PB-TP-01) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — Soğutucu yuvalı ofis kahve ünitesi | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-TP-01-FIN-04-M.webp</image:loc><image:title>Nova Portal (PB-TP-01) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — Soğutucu yuvalı ofis kahve ünitesi | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/rooms/PB-TP-01_2.webp</image:loc><image:title>Nova Portal (PB-TP-01) — Mimari mekân uygulaması | POURBLOCK</image:title></image:image>
   </url>
   <url>
     <loc>https://pourblock.com/tr/pb-tp-02.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/pb-tp-02.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/pb-tp-02.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/pb-tp-02.html"/>
-    <image:image><image:loc>https://pourblock.com/media/studio/PB-TP-02-FIN-02-M.webp</image:loc><image:title>Monte Linea — Çıtalı yan panelli kahve ünitesi — POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-TP-02-FIN-02-M.webp</image:loc><image:title>Monte Linea (PB-TP-02) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — Çıtalı yan panelli kahve ünitesi | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-TP-02-FIN-01-M.webp</image:loc><image:title>Monte Linea (PB-TP-02) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — Çıtalı yan panelli kahve ünitesi | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-TP-02-FIN-03-M.webp</image:loc><image:title>Monte Linea (PB-TP-02) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — Çıtalı yan panelli kahve ünitesi | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-TP-02-FIN-04-M.webp</image:loc><image:title>Monte Linea (PB-TP-02) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — Çıtalı yan panelli kahve ünitesi | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/rooms/PB-TP-02_2.webp</image:loc><image:title>Monte Linea (PB-TP-02) — Mimari mekân uygulaması | POURBLOCK</image:title></image:image>
   </url>
   <url>
     <loc>https://pourblock.com/tr/pb-tp-03.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/pb-tp-03.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/pb-tp-03.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/pb-tp-03.html"/>
-    <image:image><image:loc>https://pourblock.com/media/studio/PB-TP-03-FIN-03-M.webp</image:loc><image:title>Zenith — Kapalı depolamalı klinik ünitesi — POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-TP-03-FIN-03-M.webp</image:loc><image:title>Zenith (PB-TP-03) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — Kapalı depolamalı klinik ünitesi | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-TP-03-FIN-01-M.webp</image:loc><image:title>Zenith (PB-TP-03) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — Kapalı depolamalı klinik ünitesi | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-TP-03-FIN-02-M.webp</image:loc><image:title>Zenith (PB-TP-03) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — Kapalı depolamalı klinik ünitesi | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-TP-03-FIN-04-M.webp</image:loc><image:title>Zenith (PB-TP-03) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — Kapalı depolamalı klinik ünitesi | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/rooms/PB-TP-03_2.webp</image:loc><image:title>Zenith (PB-TP-03) — Mimari mekân uygulaması | POURBLOCK</image:title></image:image>
   </url>
   <url>
     <loc>https://pourblock.com/tr/pb-ks-01.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/pb-ks-01.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/pb-ks-01.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/pb-ks-01.html"/>
-    <image:image><image:loc>https://pourblock.com/media/studio/PB-KS-01-FIN-02-M.webp</image:loc><image:title>Coffee Point — Self servis kahve kiosku — POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-KS-01-FIN-02-M.webp</image:loc><image:title>Coffee Point (PB-KS-01) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — Self servis kahve kiosku | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-KS-01-FIN-01-M.webp</image:loc><image:title>Coffee Point (PB-KS-01) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — Self servis kahve kiosku | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-KS-01-FIN-03-M.webp</image:loc><image:title>Coffee Point (PB-KS-01) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — Self servis kahve kiosku | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-KS-01-FIN-04-M.webp</image:loc><image:title>Coffee Point (PB-KS-01) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — Self servis kahve kiosku | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/rooms/PB-KS-01_2.webp</image:loc><image:title>Coffee Point (PB-KS-01) — Mimari mekân uygulaması | POURBLOCK</image:title></image:image>
   </url>
   <url>
     <loc>https://pourblock.com/tr/pb-ks-02.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/pb-ks-02.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/pb-ks-02.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/pb-ks-02.html"/>
-    <image:image><image:loc>https://pourblock.com/media/studio/PB-KS-02-FIN-01-M.webp</image:loc><image:title>Vitrina Gola — Cam vitrinli kahve dolabı — POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-KS-02-FIN-01-M.webp</image:loc><image:title>Vitrina Gola (PB-KS-02) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — Cam vitrinli kahve dolabı | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-KS-02-FIN-02-M.webp</image:loc><image:title>Vitrina Gola (PB-KS-02) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — Cam vitrinli kahve dolabı | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-KS-02-FIN-03-M.webp</image:loc><image:title>Vitrina Gola (PB-KS-02) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — Cam vitrinli kahve dolabı | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-KS-02-FIN-04-M.webp</image:loc><image:title>Vitrina Gola (PB-KS-02) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — Cam vitrinli kahve dolabı | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/rooms/PB-KS-02_2.webp</image:loc><image:title>Vitrina Gola (PB-KS-02) — Mimari mekân uygulaması | POURBLOCK</image:title></image:image>
   </url>
   <url>
     <loc>https://pourblock.com/tr/pb-is-01.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/pb-is-01.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/pb-is-01.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/pb-is-01.html"/>
-    <image:image><image:loc>https://pourblock.com/media/studio/PB-IS-01-FIN-04-M.webp</image:loc><image:title>Atrium — Işık köprülü kahve adası — POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-IS-01-FIN-04-M.webp</image:loc><image:title>Atrium (PB-IS-01) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — Işık köprülü kahve adası | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-IS-01-FIN-01-M.webp</image:loc><image:title>Atrium (PB-IS-01) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — Işık köprülü kahve adası | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-IS-01-FIN-02-M.webp</image:loc><image:title>Atrium (PB-IS-01) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — Işık köprülü kahve adası | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-IS-01-FIN-03-M.webp</image:loc><image:title>Atrium (PB-IS-01) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — Işık köprülü kahve adası | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/rooms/PB-IS-01_2.webp</image:loc><image:title>Atrium (PB-IS-01) — Mimari mekân uygulaması | POURBLOCK</image:title></image:image>
   </url>
   <url>
     <loc>https://pourblock.com/tr/pb-cr-01.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/pb-cr-01.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/pb-cr-01.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/pb-cr-01.html"/>
-    <image:image><image:loc>https://pourblock.com/media/studio/PB-CR-01-FIN-02-M.webp</image:loc><image:title>Credenza — Kitaplıklı ikram konsolu — POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-CR-01-FIN-02-M.webp</image:loc><image:title>Credenza (PB-CR-01) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — Kitaplıklı ikram konsolu | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-CR-01-FIN-01-M.webp</image:loc><image:title>Credenza (PB-CR-01) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — Kitaplıklı ikram konsolu | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-CR-01-FIN-03-M.webp</image:loc><image:title>Credenza (PB-CR-01) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — Kitaplıklı ikram konsolu | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-CR-01-FIN-04-M.webp</image:loc><image:title>Credenza (PB-CR-01) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — Kitaplıklı ikram konsolu | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/rooms/PB-CR-01_2.webp</image:loc><image:title>Credenza (PB-CR-01) — Mimari mekân uygulaması | POURBLOCK</image:title></image:image>
   </url>
   <url>
     <loc>https://pourblock.com/tr/pb-ht-01.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/pb-ht-01.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/pb-ht-01.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/pb-ht-01.html"/>
-    <image:image><image:loc>https://pourblock.com/media/studio/PB-HT-01-FIN-02-M.webp</image:loc><image:title>Endüstri — Toplu kullanıma uygun servis bankosu — POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-HT-01-FIN-02-M.webp</image:loc><image:title>Endüstri (PB-HT-01) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — Toplu kullanıma uygun servis bankosu | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-HT-01-FIN-01-M.webp</image:loc><image:title>Endüstri (PB-HT-01) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — Toplu kullanıma uygun servis bankosu | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-HT-01-FIN-03-M.webp</image:loc><image:title>Endüstri (PB-HT-01) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — Toplu kullanıma uygun servis bankosu | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-HT-01-FIN-04-M.webp</image:loc><image:title>Endüstri (PB-HT-01) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — Toplu kullanıma uygun servis bankosu | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/rooms/PB-HT-01_2.webp</image:loc><image:title>Endüstri (PB-HT-01) — Mimari mekân uygulaması | POURBLOCK</image:title></image:image>
   </url>
   <url>
     <loc>https://pourblock.com/tr/pb-rx-01.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/pb-rx-01.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/pb-rx-01.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/pb-rx-01.html"/>
-    <image:image><image:loc>https://pourblock.com/media/studio/PB-RX-01-FIN-02-M.webp</image:loc><image:title>Cantilever — Konsollu karşılama bankosu — POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-RX-01-FIN-02-M.webp</image:loc><image:title>Cantilever (PB-RX-01) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — Konsollu karşılama bankosu | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-RX-01-FIN-01-M.webp</image:loc><image:title>Cantilever (PB-RX-01) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — Konsollu karşılama bankosu | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-RX-01-FIN-03-M.webp</image:loc><image:title>Cantilever (PB-RX-01) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — Konsollu karşılama bankosu | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-RX-01-FIN-04-M.webp</image:loc><image:title>Cantilever (PB-RX-01) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — Konsollu karşılama bankosu | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/rooms/PB-RX-01_2.webp</image:loc><image:title>Cantilever (PB-RX-01) — Mimari mekân uygulaması | POURBLOCK</image:title></image:image>
   </url>
   <url>
     <loc>https://pourblock.com/tr/pb-rx-02.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/pb-rx-02.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/pb-rx-02.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/pb-rx-02.html"/>
-    <image:image><image:loc>https://pourblock.com/media/studio/PB-RX-02-FIN-03-M.webp</image:loc><image:title>Clinica Pure — Çift seviyeli hasta kabul bankosu — POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-RX-02-FIN-03-M.webp</image:loc><image:title>Clinica Pure (PB-RX-02) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — Çift seviyeli hasta kabul bankosu | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-RX-02-FIN-01-M.webp</image:loc><image:title>Clinica Pure (PB-RX-02) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — Çift seviyeli hasta kabul bankosu | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-RX-02-FIN-02-M.webp</image:loc><image:title>Clinica Pure (PB-RX-02) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — Çift seviyeli hasta kabul bankosu | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-RX-02-FIN-04-M.webp</image:loc><image:title>Clinica Pure (PB-RX-02) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — Çift seviyeli hasta kabul bankosu | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/rooms/PB-RX-02_2.webp</image:loc><image:title>Clinica Pure (PB-RX-02) — Mimari mekân uygulaması | POURBLOCK</image:title></image:image>
   </url>
   <url>
     <loc>https://pourblock.com/tr/pb-rx-03.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/pb-rx-03.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/pb-rx-03.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/pb-rx-03.html"/>
-    <image:image><image:loc>https://pourblock.com/media/studio/PB-RX-03-FIN-01-M.webp</image:loc><image:title>Kinetic L — L dönüşlü danışma bankosu — POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-RX-03-FIN-01-M.webp</image:loc><image:title>Kinetic L (PB-RX-03) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — L dönüşlü danışma bankosu | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-RX-03-FIN-02-M.webp</image:loc><image:title>Kinetic L (PB-RX-03) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — L dönüşlü danışma bankosu | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-RX-03-FIN-03-M.webp</image:loc><image:title>Kinetic L (PB-RX-03) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — L dönüşlü danışma bankosu | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-RX-03-FIN-04-M.webp</image:loc><image:title>Kinetic L (PB-RX-03) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — L dönüşlü danışma bankosu | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/rooms/PB-RX-03_2.webp</image:loc><image:title>Kinetic L (PB-RX-03) — Mimari mekân uygulaması | POURBLOCK</image:title></image:image>
   </url>
   <url>
     <loc>https://pourblock.com/tr/pb-rx-04.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/pb-rx-04.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/pb-rx-04.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/pb-rx-04.html"/>
-    <image:image><image:loc>https://pourblock.com/media/studio/PB-RX-04-FIN-01-M.webp</image:loc><image:title>Strata — Dikey derzli ofis bankosu — POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-RX-04-FIN-01-M.webp</image:loc><image:title>Strata (PB-RX-04) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — Dikey derzli ofis bankosu | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-RX-04-FIN-02-M.webp</image:loc><image:title>Strata (PB-RX-04) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — Dikey derzli ofis bankosu | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-RX-04-FIN-03-M.webp</image:loc><image:title>Strata (PB-RX-04) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — Dikey derzli ofis bankosu | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-RX-04-FIN-04-M.webp</image:loc><image:title>Strata (PB-RX-04) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — Dikey derzli ofis bankosu | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/rooms/PB-RX-04_2.webp</image:loc><image:title>Strata (PB-RX-04) — Mimari mekân uygulaması | POURBLOCK</image:title></image:image>
   </url>
   <url>
     <loc>https://pourblock.com/tr/pb-rx-05.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/pb-rx-05.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/pb-rx-05.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/pb-rx-05.html"/>
-    <image:image><image:loc>https://pourblock.com/media/studio/PB-RX-05-FIN-04-M.webp</image:loc><image:title>Monolith — İçerlek panelli lobi bankosu — POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-RX-05-FIN-04-M.webp</image:loc><image:title>Monolith (PB-RX-05) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — İçerlek panelli lobi bankosu | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-RX-05-FIN-01-M.webp</image:loc><image:title>Monolith (PB-RX-05) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — İçerlek panelli lobi bankosu | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-RX-05-FIN-02-M.webp</image:loc><image:title>Monolith (PB-RX-05) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — İçerlek panelli lobi bankosu | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-RX-05-FIN-03-M.webp</image:loc><image:title>Monolith (PB-RX-05) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — İçerlek panelli lobi bankosu | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/rooms/PB-RX-05_2.webp</image:loc><image:title>Monolith (PB-RX-05) — Mimari mekân uygulaması | POURBLOCK</image:title></image:image>
   </url>
   <url>
     <loc>https://pourblock.com/tr/pb-rx-06.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/pb-rx-06.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/pb-rx-06.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/pb-rx-06.html"/>
-    <image:image><image:loc>https://pourblock.com/media/studio/PB-RX-06-FIN-02-M.webp</image:loc><image:title>Dual Plaza — Cam etejerli çift çalışma bankosu — POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-RX-06-FIN-02-M.webp</image:loc><image:title>Dual Plaza (PB-RX-06) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — Cam etejerli çift çalışma bankosu | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-RX-06-FIN-01-M.webp</image:loc><image:title>Dual Plaza (PB-RX-06) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — Cam etejerli çift çalışma bankosu | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-RX-06-FIN-03-M.webp</image:loc><image:title>Dual Plaza (PB-RX-06) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — Cam etejerli çift çalışma bankosu | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-RX-06-FIN-04-M.webp</image:loc><image:title>Dual Plaza (PB-RX-06) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — Cam etejerli çift çalışma bankosu | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/rooms/PB-RX-06_2.webp</image:loc><image:title>Dual Plaza (PB-RX-06) — Mimari mekân uygulaması | POURBLOCK</image:title></image:image>
   </url>
 </urlset>

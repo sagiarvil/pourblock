@@ -45,9 +45,9 @@ child_sitemaps=[el.text for el in sm_index.findall('.//sm:sitemap/sm:loc',NS)]
 assert child_sitemaps==['https://pourblock.com/sitemap-en.xml','https://pourblock.com/sitemap-tr.xml'],child_sitemaps
 en_urls=[el.text for el in XML.parse(root/'sitemap-en.xml').findall('.//sm:url/sm:loc',NS)]
 tr_urls=[el.text for el in XML.parse(root/'sitemap-tr.xml').findall('.//sm:url/sm:loc',NS)]
-assert len(en_urls)==15 and len(tr_urls)==15
+assert len(en_urls)==20 and len(tr_urls)==20
 urls=en_urls+tr_urls
-assert len(set(urls))==len(urls)==30
+assert len(set(urls))==len(urls)==40
 for url in urls:
     check(urlsplit(url).path)
 
@@ -89,5 +89,5 @@ for file in ['js/print-assets.js','robots.txt','sitemap.xml','sitemap-en.xml','s
     check(file)
 missing=[f for f in root.rglob('*') if f.is_file() and f not in refs]
 assert not missing,missing
-assert len(pages)==367 and svg==126
-print('Static audit:',len(pages),'HTML documents,',len(urls),'sitemap entries (15 EN + 15 TR),',svg,'SVG sizes,',links,'references,',len(refs),'distinct files. No missing files.')
+assert len(pages)==377 and svg==126
+print('Static audit:',len(pages),'HTML documents,',len(urls),'sitemap entries (20 EN + 20 TR),',svg,'SVG sizes,',links,'references,',len(refs),'distinct files. No missing files.')

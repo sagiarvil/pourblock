@@ -3,3 +3,4 @@
 **/.audit-reports/
 POURBLOCK 4/tests/qa/
 POURBLOCK 4/tests/*.jpg
+__pycache__/

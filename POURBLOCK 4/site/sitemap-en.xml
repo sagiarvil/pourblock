@@ -5,104 +5,199 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/"/>
-    <image:image><image:loc>https://pourblock.com/media/film/nova.webp</image:loc><image:title>Architectural Coffee Stations &amp; Reception Desks — POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/film/nova.webp</image:loc><image:title>Nova Portal — Office coffee station — POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/film/monolith.webp</image:loc><image:title>Monolith — Architectural reception desk — POURBLOCK</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://pourblock.com/coffee-stations.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/coffee-stations.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/kahve-koseleri.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/coffee-stations.html"/>
+    <image:image><image:loc>https://pourblock.com/media/rooms/PB-IS-01_2.webp</image:loc><image:title>Office Coffee Stations &amp; Commercial Coffee Bars — POURBLOCK</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://pourblock.com/reception-desks.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/reception-desks.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/karsilama-bankolari.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/reception-desks.html"/>
+    <image:image><image:loc>https://pourblock.com/media/film/monolith.webp</image:loc><image:title>Architectural Reception Desks &amp; Clinic Counters — POURBLOCK</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://pourblock.com/finishes.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/finishes.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/yuzeyler.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/finishes.html"/>
+    <image:image><image:loc>https://pourblock.com/media/finishes/FIN-01.webp</image:loc><image:title>FIN-01 — Sand Matte &amp; Natural Walnut | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/finishes/FIN-02.webp</image:loc><image:title>FIN-02 — Matte Anthracite &amp; American Walnut | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/finishes/FIN-03.webp</image:loc><image:title>FIN-03 — Alabaster White &amp; Nordic Oak | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/finishes/FIN-04.webp</image:loc><image:title>FIN-04 — Roman Travertine &amp; Smoked Oak | POURBLOCK</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://pourblock.com/project-suites.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/project-suites.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/proje-paketleri.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/project-suites.html"/>
+    <image:image><image:loc>https://pourblock.com/media/rooms/PB-RX-01_2.webp</image:loc><image:title>Turnkey Office &amp; Clinic Furniture Project Suites — POURBLOCK</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://pourblock.com/trade-library.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/trade-library.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/mimar-ve-bayi.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/trade-library.html"/>
+    <image:image><image:loc>https://pourblock.com/media/rooms/PB-TP-01_2.webp</image:loc><image:title>Architect &amp; Specifier CAD Library — 1:1 DXF &amp; Specs — POURBLOCK</image:title></image:image>
   </url>
   <url>
     <loc>https://pourblock.com/pb-tp-01.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/pb-tp-01.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/pb-tp-01.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/pb-tp-01.html"/>
-    <image:image><image:loc>https://pourblock.com/media/studio/PB-TP-01-FIN-01-M.webp</image:loc><image:title>Nova Portal — Office coffee station with cooler bay — POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-TP-01-FIN-01-M.webp</image:loc><image:title>Nova Portal (PB-TP-01) — Sand Matte &amp; Natural Walnut (FIN-01) — Office coffee station with cooler bay | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-TP-01-FIN-02-M.webp</image:loc><image:title>Nova Portal (PB-TP-01) — Matte Anthracite &amp; American Walnut (FIN-02) — Office coffee station with cooler bay | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-TP-01-FIN-03-M.webp</image:loc><image:title>Nova Portal (PB-TP-01) — Alabaster White &amp; Nordic Oak (FIN-03) — Office coffee station with cooler bay | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-TP-01-FIN-04-M.webp</image:loc><image:title>Nova Portal (PB-TP-01) — Roman Travertine &amp; Smoked Oak (FIN-04) — Office coffee station with cooler bay | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/rooms/PB-TP-01_2.webp</image:loc><image:title>Nova Portal (PB-TP-01) — Architectural interior reference | POURBLOCK</image:title></image:image>
   </url>
   <url>
     <loc>https://pourblock.com/pb-tp-02.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/pb-tp-02.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/pb-tp-02.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/pb-tp-02.html"/>
-    <image:image><image:loc>https://pourblock.com/media/studio/PB-TP-02-FIN-02-M.webp</image:loc><image:title>Monte Linea — Coffee station with fluted ends — POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-TP-02-FIN-02-M.webp</image:loc><image:title>Monte Linea (PB-TP-02) — Matte Anthracite &amp; American Walnut (FIN-02) — Coffee station with fluted ends | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-TP-02-FIN-01-M.webp</image:loc><image:title>Monte Linea (PB-TP-02) — Sand Matte &amp; Natural Walnut (FIN-01) — Coffee station with fluted ends | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-TP-02-FIN-03-M.webp</image:loc><image:title>Monte Linea (PB-TP-02) — Alabaster White &amp; Nordic Oak (FIN-03) — Coffee station with fluted ends | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-TP-02-FIN-04-M.webp</image:loc><image:title>Monte Linea (PB-TP-02) — Roman Travertine &amp; Smoked Oak (FIN-04) — Coffee station with fluted ends | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/rooms/PB-TP-02_2.webp</image:loc><image:title>Monte Linea (PB-TP-02) — Architectural interior reference | POURBLOCK</image:title></image:image>
   </url>
   <url>
     <loc>https://pourblock.com/pb-tp-03.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/pb-tp-03.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/pb-tp-03.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/pb-tp-03.html"/>
-    <image:image><image:loc>https://pourblock.com/media/studio/PB-TP-03-FIN-03-M.webp</image:loc><image:title>Zenith — Enclosed clinical refreshment unit — POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-TP-03-FIN-03-M.webp</image:loc><image:title>Zenith (PB-TP-03) — Alabaster White &amp; Nordic Oak (FIN-03) — Enclosed clinical refreshment unit | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-TP-03-FIN-01-M.webp</image:loc><image:title>Zenith (PB-TP-03) — Sand Matte &amp; Natural Walnut (FIN-01) — Enclosed clinical refreshment unit | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-TP-03-FIN-02-M.webp</image:loc><image:title>Zenith (PB-TP-03) — Matte Anthracite &amp; American Walnut (FIN-02) — Enclosed clinical refreshment unit | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-TP-03-FIN-04-M.webp</image:loc><image:title>Zenith (PB-TP-03) — Roman Travertine &amp; Smoked Oak (FIN-04) — Enclosed clinical refreshment unit | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/rooms/PB-TP-03_2.webp</image:loc><image:title>Zenith (PB-TP-03) — Architectural interior reference | POURBLOCK</image:title></image:image>
   </url>
   <url>
     <loc>https://pourblock.com/pb-ks-01.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/pb-ks-01.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/pb-ks-01.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/pb-ks-01.html"/>
-    <image:image><image:loc>https://pourblock.com/media/studio/PB-KS-01-FIN-02-M.webp</image:loc><image:title>Coffee Point — Self-service coffee kiosk — POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-KS-01-FIN-02-M.webp</image:loc><image:title>Coffee Point (PB-KS-01) — Matte Anthracite &amp; American Walnut (FIN-02) — Self-service coffee kiosk | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-KS-01-FIN-01-M.webp</image:loc><image:title>Coffee Point (PB-KS-01) — Sand Matte &amp; Natural Walnut (FIN-01) — Self-service coffee kiosk | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-KS-01-FIN-03-M.webp</image:loc><image:title>Coffee Point (PB-KS-01) — Alabaster White &amp; Nordic Oak (FIN-03) — Self-service coffee kiosk | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-KS-01-FIN-04-M.webp</image:loc><image:title>Coffee Point (PB-KS-01) — Roman Travertine &amp; Smoked Oak (FIN-04) — Self-service coffee kiosk | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/rooms/PB-KS-01_2.webp</image:loc><image:title>Coffee Point (PB-KS-01) — Architectural interior reference | POURBLOCK</image:title></image:image>
   </url>
   <url>
     <loc>https://pourblock.com/pb-ks-02.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/pb-ks-02.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/pb-ks-02.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/pb-ks-02.html"/>
-    <image:image><image:loc>https://pourblock.com/media/studio/PB-KS-02-FIN-01-M.webp</image:loc><image:title>Vitrina Gola — Glazed coffee cabinet — POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-KS-02-FIN-01-M.webp</image:loc><image:title>Vitrina Gola (PB-KS-02) — Sand Matte &amp; Natural Walnut (FIN-01) — Glazed coffee cabinet | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-KS-02-FIN-02-M.webp</image:loc><image:title>Vitrina Gola (PB-KS-02) — Matte Anthracite &amp; American Walnut (FIN-02) — Glazed coffee cabinet | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-KS-02-FIN-03-M.webp</image:loc><image:title>Vitrina Gola (PB-KS-02) — Alabaster White &amp; Nordic Oak (FIN-03) — Glazed coffee cabinet | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-KS-02-FIN-04-M.webp</image:loc><image:title>Vitrina Gola (PB-KS-02) — Roman Travertine &amp; Smoked Oak (FIN-04) — Glazed coffee cabinet | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/rooms/PB-KS-02_2.webp</image:loc><image:title>Vitrina Gola (PB-KS-02) — Architectural interior reference | POURBLOCK</image:title></image:image>
   </url>
   <url>
     <loc>https://pourblock.com/pb-is-01.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/pb-is-01.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/pb-is-01.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/pb-is-01.html"/>
-    <image:image><image:loc>https://pourblock.com/media/studio/PB-IS-01-FIN-04-M.webp</image:loc><image:title>Atrium — Coffee island with lighting frame — POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-IS-01-FIN-04-M.webp</image:loc><image:title>Atrium (PB-IS-01) — Roman Travertine &amp; Smoked Oak (FIN-04) — Coffee island with lighting frame | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-IS-01-FIN-01-M.webp</image:loc><image:title>Atrium (PB-IS-01) — Sand Matte &amp; Natural Walnut (FIN-01) — Coffee island with lighting frame | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-IS-01-FIN-02-M.webp</image:loc><image:title>Atrium (PB-IS-01) — Matte Anthracite &amp; American Walnut (FIN-02) — Coffee island with lighting frame | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-IS-01-FIN-03-M.webp</image:loc><image:title>Atrium (PB-IS-01) — Alabaster White &amp; Nordic Oak (FIN-03) — Coffee island with lighting frame | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/rooms/PB-IS-01_2.webp</image:loc><image:title>Atrium (PB-IS-01) — Architectural interior reference | POURBLOCK</image:title></image:image>
   </url>
   <url>
     <loc>https://pourblock.com/pb-cr-01.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/pb-cr-01.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/pb-cr-01.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/pb-cr-01.html"/>
-    <image:image><image:loc>https://pourblock.com/media/studio/PB-CR-01-FIN-02-M.webp</image:loc><image:title>Credenza — Refreshment console with shelving — POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-CR-01-FIN-02-M.webp</image:loc><image:title>Credenza (PB-CR-01) — Matte Anthracite &amp; American Walnut (FIN-02) — Refreshment console with shelving | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-CR-01-FIN-01-M.webp</image:loc><image:title>Credenza (PB-CR-01) — Sand Matte &amp; Natural Walnut (FIN-01) — Refreshment console with shelving | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-CR-01-FIN-03-M.webp</image:loc><image:title>Credenza (PB-CR-01) — Alabaster White &amp; Nordic Oak (FIN-03) — Refreshment console with shelving | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-CR-01-FIN-04-M.webp</image:loc><image:title>Credenza (PB-CR-01) — Roman Travertine &amp; Smoked Oak (FIN-04) — Refreshment console with shelving | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/rooms/PB-CR-01_2.webp</image:loc><image:title>Credenza (PB-CR-01) — Architectural interior reference | POURBLOCK</image:title></image:image>
   </url>
   <url>
     <loc>https://pourblock.com/pb-ht-01.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/pb-ht-01.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/pb-ht-01.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/pb-ht-01.html"/>
-    <image:image><image:loc>https://pourblock.com/media/studio/PB-HT-01-FIN-02-M.webp</image:loc><image:title>Industry — High-volume refreshment counter — POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-HT-01-FIN-02-M.webp</image:loc><image:title>Industry (PB-HT-01) — Matte Anthracite &amp; American Walnut (FIN-02) — High-volume refreshment counter | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-HT-01-FIN-01-M.webp</image:loc><image:title>Industry (PB-HT-01) — Sand Matte &amp; Natural Walnut (FIN-01) — High-volume refreshment counter | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-HT-01-FIN-03-M.webp</image:loc><image:title>Industry (PB-HT-01) — Alabaster White &amp; Nordic Oak (FIN-03) — High-volume refreshment counter | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-HT-01-FIN-04-M.webp</image:loc><image:title>Industry (PB-HT-01) — Roman Travertine &amp; Smoked Oak (FIN-04) — High-volume refreshment counter | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/rooms/PB-HT-01_2.webp</image:loc><image:title>Industry (PB-HT-01) — Architectural interior reference | POURBLOCK</image:title></image:image>
   </url>
   <url>
     <loc>https://pourblock.com/pb-rx-01.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/pb-rx-01.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/pb-rx-01.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/pb-rx-01.html"/>
-    <image:image><image:loc>https://pourblock.com/media/studio/PB-RX-01-FIN-02-M.webp</image:loc><image:title>Cantilever — Cantilever reception desk — POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-RX-01-FIN-02-M.webp</image:loc><image:title>Cantilever (PB-RX-01) — Matte Anthracite &amp; American Walnut (FIN-02) — Cantilever reception desk | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-RX-01-FIN-01-M.webp</image:loc><image:title>Cantilever (PB-RX-01) — Sand Matte &amp; Natural Walnut (FIN-01) — Cantilever reception desk | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-RX-01-FIN-03-M.webp</image:loc><image:title>Cantilever (PB-RX-01) — Alabaster White &amp; Nordic Oak (FIN-03) — Cantilever reception desk | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-RX-01-FIN-04-M.webp</image:loc><image:title>Cantilever (PB-RX-01) — Roman Travertine &amp; Smoked Oak (FIN-04) — Cantilever reception desk | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/rooms/PB-RX-01_2.webp</image:loc><image:title>Cantilever (PB-RX-01) — Architectural interior reference | POURBLOCK</image:title></image:image>
   </url>
   <url>
     <loc>https://pourblock.com/pb-rx-02.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/pb-rx-02.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/pb-rx-02.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/pb-rx-02.html"/>
-    <image:image><image:loc>https://pourblock.com/media/studio/PB-RX-02-FIN-03-M.webp</image:loc><image:title>Clinica Pure — Two-level patient reception — POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-RX-02-FIN-03-M.webp</image:loc><image:title>Clinica Pure (PB-RX-02) — Alabaster White &amp; Nordic Oak (FIN-03) — Two-level patient reception | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-RX-02-FIN-01-M.webp</image:loc><image:title>Clinica Pure (PB-RX-02) — Sand Matte &amp; Natural Walnut (FIN-01) — Two-level patient reception | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-RX-02-FIN-02-M.webp</image:loc><image:title>Clinica Pure (PB-RX-02) — Matte Anthracite &amp; American Walnut (FIN-02) — Two-level patient reception | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-RX-02-FIN-04-M.webp</image:loc><image:title>Clinica Pure (PB-RX-02) — Roman Travertine &amp; Smoked Oak (FIN-04) — Two-level patient reception | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/rooms/PB-RX-02_2.webp</image:loc><image:title>Clinica Pure (PB-RX-02) — Architectural interior reference | POURBLOCK</image:title></image:image>
   </url>
   <url>
     <loc>https://pourblock.com/pb-rx-03.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/pb-rx-03.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/pb-rx-03.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/pb-rx-03.html"/>
-    <image:image><image:loc>https://pourblock.com/media/studio/PB-RX-03-FIN-01-M.webp</image:loc><image:title>Kinetic L — L-shaped reception desk — POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-RX-03-FIN-01-M.webp</image:loc><image:title>Kinetic L (PB-RX-03) — Sand Matte &amp; Natural Walnut (FIN-01) — L-shaped reception desk | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-RX-03-FIN-02-M.webp</image:loc><image:title>Kinetic L (PB-RX-03) — Matte Anthracite &amp; American Walnut (FIN-02) — L-shaped reception desk | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-RX-03-FIN-03-M.webp</image:loc><image:title>Kinetic L (PB-RX-03) — Alabaster White &amp; Nordic Oak (FIN-03) — L-shaped reception desk | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-RX-03-FIN-04-M.webp</image:loc><image:title>Kinetic L (PB-RX-03) — Roman Travertine &amp; Smoked Oak (FIN-04) — L-shaped reception desk | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/rooms/PB-RX-03_2.webp</image:loc><image:title>Kinetic L (PB-RX-03) — Architectural interior reference | POURBLOCK</image:title></image:image>
   </url>
   <url>
     <loc>https://pourblock.com/pb-rx-04.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/pb-rx-04.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/pb-rx-04.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/pb-rx-04.html"/>
-    <image:image><image:loc>https://pourblock.com/media/studio/PB-RX-04-FIN-01-M.webp</image:loc><image:title>Strata — Fluted office reception desk — POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-RX-04-FIN-01-M.webp</image:loc><image:title>Strata (PB-RX-04) — Sand Matte &amp; Natural Walnut (FIN-01) — Fluted office reception desk | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-RX-04-FIN-02-M.webp</image:loc><image:title>Strata (PB-RX-04) — Matte Anthracite &amp; American Walnut (FIN-02) — Fluted office reception desk | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-RX-04-FIN-03-M.webp</image:loc><image:title>Strata (PB-RX-04) — Alabaster White &amp; Nordic Oak (FIN-03) — Fluted office reception desk | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-RX-04-FIN-04-M.webp</image:loc><image:title>Strata (PB-RX-04) — Roman Travertine &amp; Smoked Oak (FIN-04) — Fluted office reception desk | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/rooms/PB-RX-04_2.webp</image:loc><image:title>Strata (PB-RX-04) — Architectural interior reference | POURBLOCK</image:title></image:image>
   </url>
   <url>
     <loc>https://pourblock.com/pb-rx-05.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/pb-rx-05.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/pb-rx-05.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/pb-rx-05.html"/>
-    <image:image><image:loc>https://pourblock.com/media/studio/PB-RX-05-FIN-04-M.webp</image:loc><image:title>Monolith — Recessed-panel lobby desk — POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-RX-05-FIN-04-M.webp</image:loc><image:title>Monolith (PB-RX-05) — Roman Travertine &amp; Smoked Oak (FIN-04) — Recessed-panel lobby desk | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-RX-05-FIN-01-M.webp</image:loc><image:title>Monolith (PB-RX-05) — Sand Matte &amp; Natural Walnut (FIN-01) — Recessed-panel lobby desk | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-RX-05-FIN-02-M.webp</image:loc><image:title>Monolith (PB-RX-05) — Matte Anthracite &amp; American Walnut (FIN-02) — Recessed-panel lobby desk | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-RX-05-FIN-03-M.webp</image:loc><image:title>Monolith (PB-RX-05) — Alabaster White &amp; Nordic Oak (FIN-03) — Recessed-panel lobby desk | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/rooms/PB-RX-05_2.webp</image:loc><image:title>Monolith (PB-RX-05) — Architectural interior reference | POURBLOCK</image:title></image:image>
   </url>
   <url>
     <loc>https://pourblock.com/pb-rx-06.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/pb-rx-06.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/pb-rx-06.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/pb-rx-06.html"/>
-    <image:image><image:loc>https://pourblock.com/media/studio/PB-RX-06-FIN-02-M.webp</image:loc><image:title>Dual Plaza — Twin workstation with glass ledge — POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-RX-06-FIN-02-M.webp</image:loc><image:title>Dual Plaza (PB-RX-06) — Matte Anthracite &amp; American Walnut (FIN-02) — Twin workstation with glass ledge | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-RX-06-FIN-01-M.webp</image:loc><image:title>Dual Plaza (PB-RX-06) — Sand Matte &amp; Natural Walnut (FIN-01) — Twin workstation with glass ledge | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-RX-06-FIN-03-M.webp</image:loc><image:title>Dual Plaza (PB-RX-06) — Alabaster White &amp; Nordic Oak (FIN-03) — Twin workstation with glass ledge | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/studio/PB-RX-06-FIN-04-M.webp</image:loc><image:title>Dual Plaza (PB-RX-06) — Roman Travertine &amp; Smoked Oak (FIN-04) — Twin workstation with glass ledge | POURBLOCK</image:title></image:image>
+    <image:image><image:loc>https://pourblock.com/media/rooms/PB-RX-06_2.webp</image:loc><image:title>Dual Plaza (PB-RX-06) — Architectural interior reference | POURBLOCK</image:title></image:image>
   </url>
 </urlset>

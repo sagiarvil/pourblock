@@ -1,7 +1,8 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto');
 const buildAllLlms=require('./llms-100.cjs');
+const {HUBS,buildHubStatic}=require('./hubs.cjs');
 process.chdir(__dirname+'/../site');
-const {STUDIO,ASSETS}=require('./manifest.json'),DATA=require('./data.json'),P=DATA.PRODUCTS,save=(p,b)=>{fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,b)},read=p=>fs.readFileSync(p,'utf8'),cad=read('js/cad.js'),viewname=v=>['Front','Side','Plan'][v];
+const {STUDIO,ASSETS}=require('./manifest.json'),DATA=require('./data.json'),P=DATA.PRODUCTS,F=Object.values(DATA.FINISHES),save=(p,b)=>{fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,b)},read=p=>fs.readFileSync(p,'utf8'),cad=read('js/cad.js'),viewname=v=>['Front','Side','Plan'][v];
 const {dxf,projection}=Function('P','viewname',cad+';return {dxf,projection}')(P,viewname);
 const names=Function(read('js/copy.js')+';return copy')();
 const modelName=(i,en)=>Array.isArray(names[i][0])?names[i][0][+en]:names[i][0];
@@ -53,6 +54,8 @@ const websiteNode={
  publisher:{'@id':domain+'#organization'}
 };
 
+const hubBarHtml=en=>HUBS.map(h=>`<a href="${en?h.enSlug:h.trSlug.slice(3)}">${escXml(en?h.enNav:h.trNav)}</a>`).join(' · ');
+
 function staticProduct(i,en,visual,url,base){
  const p=P[i];
  const body=vm.runInContext('en='+en+';story('+i+')',sandbox);
@@ -63,6 +66,10 @@ function staticProduct(i,en,visual,url,base){
  const mName=modelName(i,en),subTitle=names[i][en?2:1],desc=names[i][en?4:3];
  const homeFile='index.html';
  const homeUrl=domain+(en?'':'tr/');
+ const catHub=HUBS.find(h=>h.key===(p.category==='coffee'?'kahve':'bankolar'));
+ const catHref=en?catHub.enSlug:catHub.trSlug.slice(3);
+ const catLabel=en?catHub.enNav:catHub.trNav;
+ const catUrl=domain+(en?catHub.enSlug:catHub.trSlug);
  const otherHref=(en?'tr/':'../')+p.sku.toLowerCase()+'.html';
  const specPairs=en?[
   ['Model & SKU',`${mName} (${p.sku})`],
@@ -106,7 +113,7 @@ function staticProduct(i,en,visual,url,base){
     '@id':url+'#service',
     name:mName+' — '+subTitle,
     serviceType:subTitle,
-    category:p.category==='coffee'?(en?'Coffee stations':'Kahve köşeleri'):(en?'Reception desks':'Karşılama bankoları'),
+    category:catLabel,
     description:en?p.enDesc:p.trDesc,
     provider:{'@id':domain+'#organization'},
     image:domain+visual,
@@ -117,12 +124,13 @@ function staticProduct(i,en,visual,url,base){
     '@type':'BreadcrumbList',
     itemListElement:[
      {'@type':'ListItem',position:1,name:'POURBLOCK',item:homeUrl},
-     {'@type':'ListItem',position:2,name:mName,item:url}
+     {'@type':'ListItem',position:2,name:catLabel,item:catUrl},
+     {'@type':'ListItem',position:3,name:mName,item:url}
     ]
    }
   ]
  };
- return '<h1>'+mName+' — '+subTitle+'</h1><img src="'+base+visual+'" width="1536" height="864" loading="eager" fetchpriority="high" alt="'+escXml(mName+' — '+subTitle)+'">'+specDl+sections+'<p><a href="'+homeFile+'">← POURBLOCK</a> · <a href="'+otherHref+'">'+(en?'Turkish (TR)':'English (EN)')+'</a></p><script type="application/ld+json">'+JSON.stringify(schema)+'</script>';
+ return '<h1>'+mName+' — '+subTitle+'</h1><img src="'+base+visual+'" width="1536" height="864" loading="eager" fetchpriority="high" alt="'+escXml(mName+' — '+subTitle)+'">'+specDl+sections+'<p><a href="'+homeFile+'">← POURBLOCK</a> · <a href="'+catHref+'">'+escXml(catLabel)+'</a> · <a href="'+otherHref+'">'+(en?'Turkish (TR)':'English (EN)')+'</a></p><script type="application/ld+json">'+JSON.stringify(schema)+'</script>';
 }
 
 function staticHome(en,visual,url,title,desc,base){
@@ -168,32 +176,59 @@ function staticHome(en,visual,url,title,desc,base){
   return `<tr><td><a href="${u}">${modelName(i,en)}</a></td><td>${p.sku}</td><td>${catLabel}</td><td>${p.sizes.join(' / ')} cm</td><td>${p.d} × ${p.h} cm</td><td>${p.defaultFinish}</td></tr>`;
  }).join('');
  const finishList=Object.values(DATA.FINISHES).map(f=>`<dt>${f.code}</dt><dd>${en?f.en:f.tr}</dd>`).join('');
- return '<p class="logo">'+identity+'</p><h1>'+h1Text+'</h1><img src="'+base+visual+'" width="1672" height="941" loading="eager" fetchpriority="high" alt="'+escXml(imgAlt)+'"><h2>'+(en?'Coffee stations and reception desks':'Kahve köşeleri ve karşılama bankoları')+'</h2><p>'+intro+'</p><p><a href="'+switchHref+'">'+switchLabel+'</a> · <a href="'+base+'technical/index.html">'+(en?'Technical Library (DXF / SVG / A4)':'Teknik Arşiv (DXF / SVG / A4)')+'</a></p><ul>'+displayOrder.map(i=>'<li><a href="'+P[i].sku.toLowerCase()+'.html">'+modelName(i,en)+' · '+names[i][en?2:1]+'</a></li>').join('')+'</ul><div class="table-wrap" style="overflow-x:auto"><table><thead><tr><th>Model</th><th>SKU</th><th>'+(en?'Collection':'Koleksiyon')+'</th><th>'+(en?'Widths (S / M / L)':'Genişlik (S / M / L)')+'</th><th>'+(en?'D × H':'D × Y')+'</th><th>'+(en?'Default finish':'Varsayılan yüzey')+'</th></tr></thead><tbody>'+tableRows+'</tbody></table></div><dl>'+finishList+'</dl><script type="application/ld+json">'+JSON.stringify(schema)+'</script>';
+ return '<p class="logo">'+identity+'</p><h1>'+h1Text+'</h1><img src="'+base+visual+'" width="1672" height="941" loading="eager" fetchpriority="high" alt="'+escXml(imgAlt)+'"><h2>'+(en?'Coffee stations and reception desks':'Kahve köşeleri ve karşılama bankoları')+'</h2><p>'+intro+'</p><p>'+hubBarHtml(en)+' · <a href="'+switchHref+'">'+switchLabel+'</a> · <a href="'+base+'technical/index.html">'+(en?'Technical Library (DXF / SVG / A4)':'Teknik Arşiv (DXF / SVG / A4)')+'</a></p><ul>'+displayOrder.map(i=>'<li><a href="'+P[i].sku.toLowerCase()+'.html">'+modelName(i,en)+' · '+names[i][en?2:1]+'</a></li>').join('')+'</ul><div class="table-wrap" style="overflow-x:auto"><table><thead><tr><th>Model</th><th>SKU</th><th>'+(en?'Collection':'Koleksiyon')+'</th><th>'+(en?'Widths (S / M / L)':'Genişlik (S / M / L)')+'</th><th>'+(en?'D × H':'D × Y')+'</th><th>'+(en?'Default finish':'Varsayılan yüzey')+'</th></tr></thead><tbody>'+tableRows+'</tbody></table></div><dl>'+finishList+'</dl><script type="application/ld+json">'+JSON.stringify(schema)+'</script>';
 }
 
 const assetVer=crypto.createHash('sha1').update(['data','copy','cad','editorial','motion','stories','photos','app'].map(x=>read('js/'+x+'.js')).join('')+['fonts','style','editorial','motion','stage','story','responsive'].map(x=>read('css/'+x+'.css')).join('')).digest('hex').slice(0,8);
 
-function make(file,route,title,desc,visual,lang='en',imgW=1536,imgH=864){
+function make(file,route,title,desc,visual,lang='en',imgW=1536,imgH=864,opts={}){
  const en=lang==='en';
  const base=en?'':'../';
  const relPath=file;
  const urlPath=relPath==='index.html'?'':(relPath==='tr/index.html'?'tr/':relPath);
  const url=domain+urlPath;
- const enPath=relPath.startsWith('tr/')?relPath.slice(3):relPath;
- const enUrl=domain+(enPath==='index.html'?'':enPath);
- const trUrl=domain+'tr/'+(enPath==='index.html'?'':enPath);
- const entry={url,enUrl,trUrl,img:domain+visual,imgTitle:title+' — POURBLOCK'};
- if(en)enEntries.push(entry);else trEntries.push(entry);
+ const enRel=opts.enRel||(relPath.startsWith('tr/')?relPath.slice(3):relPath);
+ const trRel=opts.trRel||('tr/'+enRel);
+ const enUrl=domain+(enRel==='index.html'?'':enRel);
+ const trUrl=domain+(trRel==='tr/index.html'?'tr/':trRel);
  const model=P.findIndex(m=>route==='urun/'+m.sku);
- const fallback=model<0?staticHome(en,visual,url,title,desc,base):staticProduct(model,en,visual,url,base);
+ let fallback='',images=opts.images||[{loc:domain+visual,title:title+' — POURBLOCK'}];
+ if(opts.hub){
+  const built=buildHubStatic(opts.hub,{en,domain,base,DATA,STUDIO,ASSETS,names,modelName,displayOrder,orgNode,websiteNode,escXml,identity});
+  fallback=built.html;
+  images=built.extraImages;
+ }else if(model<0){
+  fallback=staticHome(en,visual,url,title,desc,base);
+  images=[
+   {loc:domain+'media/film/nova.webp',title:(en?'Nova Portal — Office coffee station':'Nova Portal — Ofis kahve köşesi')+' — POURBLOCK'},
+   {loc:domain+'media/film/monolith.webp',title:(en?'Monolith — Architectural reception desk':'Monolith — Mimari karşılama bankosu')+' — POURBLOCK'}
+  ];
+ }else{
+  fallback=staticProduct(model,en,visual,url,base);
+  const p=P[model],mName=modelName(model,en),sub=names[model][en?2:1];
+  const defIdx=F.findIndex(x=>x.code===p.defaultFinish);
+  const orderedF=[defIdx,...F.map((_,k)=>k).filter(k=>k!==defIdx)];
+  images=orderedF.map(fIdx=>({
+   loc:domain+STUDIO[[model,fIdx,1].join('-')][0],
+   title:`${mName} (${p.sku}) — ${en?F[fIdx].en:F[fIdx].tr} (${F[fIdx].code}) — ${sub} | POURBLOCK`
+  }));
+  images.push({
+   loc:domain+ASSETS[p.sku+'_2'],
+   title:`${mName} (${p.sku}) — ${en?'Architectural interior reference':'Mimari mekân uygulaması'} | POURBLOCK`
+  });
+ }
+ const entry={url,enUrl,trUrl,images};
+ if(en)enEntries.push(entry);else trEntries.push(entry);
  const markup=fallback.match(/<script type="application\/ld\+json">.*?<\/script>/)?.[0]||'';
  const smFile=en?'sitemap-en.xml':'sitemap-tr.xml';
  const primaryLlm=en?'llms-en.txt':'llms-tr.txt';
+ const hubFootLinks=HUBS.map(h=>`<a href="${en?h.enSlug:h.trSlug.slice(3)}">${escXml(en?h.enNav:h.trNav)}</a>`).join('');
  const staticFootDocs=(en?[['sitemap.xml','Sitemap'],['sitemap-en.xml','Sitemap (EN)'],['sitemap-tr.xml','Sitemap (TR)'],['llms.txt','LLMs.txt'],['llms-en.txt','LLMs (EN)'],['llms-tr.txt','LLMs (TR)']]:[['sitemap.xml','Site Haritası'],['sitemap-tr.xml','Site Haritası (TR)'],['sitemap-en.xml','Site Haritası (EN)'],['llms.txt','LLMs.txt'],['llms-tr.txt','LLM Külliyatı (TR)'],['llms-en.txt','LLM Külliyatı (EN)']]).map(([f,l])=>`<a href="${base}${f}">${l}</a>`).join('');
- const staticFoot=`<div class="wrap"><div class="footIndex">${staticFootDocs}</div><div class="row spread"><span>${en?'Izmir · Turkey':'İzmir · Türkiye'}</span><span>${en?'Images are design visualisations.':'Görseller tasarım amaçlıdır.'}</span></div></div>`;
+ const staticFoot=`<div class="wrap"><div class="endlinks">${hubFootLinks}</div><div class="footIndex">${staticFootDocs}</div><div class="row spread"><span>${en?'Izmir · Turkey':'İzmir · Türkiye'}</span><span>${en?'Images are design visualisations.':'Görseller tasarım amaçlıdır.'}</span></div></div>`;
+ const ogType=model<0?'website':'article';
  save(relPath,`<!doctype html><html lang="${lang}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="google-site-verification" content="uGcvre4dyxpJmFQjl3gcetkcrfPaijpKz-3wXg6DZCc">
-<title>${escXml(title)} | POURBLOCK</title><meta name="description" content="${escXml(desc)}"><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"><link rel="canonical" href="${url}"><link rel="alternate" hreflang="en" href="${enUrl}"><link rel="alternate" hreflang="tr" href="${trUrl}"><link rel="alternate" hreflang="x-default" href="${enUrl}"><link rel="sitemap" type="application/xml" title="Sitemap" href="${domain}${smFile}"><link rel="llms-txt" href="${domain}${primaryLlm}"><link rel="llms-txt" hreflang="en" href="${domain}llms-en.txt"><link rel="llms-txt" hreflang="tr" href="${domain}llms-tr.txt"><meta property="og:type" content="${model<0?'website':'article'}"><meta property="og:locale" content="${en?'en_US':'tr_TR'}"><meta property="og:locale:alternate" content="${en?'tr_TR':'en_US'}"><meta property="og:url" content="${url}"><meta property="og:image" content="${domain+visual}"><meta property="og:image:width" content="${imgW}"><meta property="og:image:height" content="${imgH}"><meta property="og:image:alt" content="${escXml(title)}"><meta property="og:title" content="${escXml(title)} | POURBLOCK"><meta property="og:description" content="${escXml(desc)}"><meta property="og:site_name" content="POURBLOCK"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escXml(title)} | POURBLOCK"><meta name="twitter:description" content="${escXml(desc)}"><meta name="twitter:image" content="${domain+visual}"><link rel="icon" type="image/svg+xml" href="${base}media/logo.svg">
+<title>${escXml(title)} | POURBLOCK</title><meta name="description" content="${escXml(desc)}"><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"><link rel="canonical" href="${url}"><link rel="alternate" hreflang="en" href="${enUrl}"><link rel="alternate" hreflang="tr" href="${trUrl}"><link rel="alternate" hreflang="x-default" href="${enUrl}"><link rel="sitemap" type="application/xml" title="Sitemap" href="${domain}${smFile}"><link rel="llms-txt" href="${domain}${primaryLlm}"><link rel="llms-txt" hreflang="en" href="${domain}llms-en.txt"><link rel="llms-txt" hreflang="tr" href="${domain}llms-tr.txt"><meta property="og:type" content="${ogType}"><meta property="og:locale" content="${en?'en_US':'tr_TR'}"><meta property="og:locale:alternate" content="${en?'tr_TR':'en_US'}"><meta property="og:url" content="${url}"><meta property="og:image" content="${domain+visual}"><meta property="og:image:width" content="${imgW}"><meta property="og:image:height" content="${imgH}"><meta property="og:image:alt" content="${escXml(title)}"><meta property="og:title" content="${escXml(title)} | POURBLOCK"><meta property="og:description" content="${escXml(desc)}"><meta property="og:site_name" content="POURBLOCK"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escXml(title)} | POURBLOCK"><meta name="twitter:description" content="${escXml(desc)}"><meta name="twitter:image" content="${domain+visual}"><link rel="icon" type="image/svg+xml" href="${base}media/logo.svg">
 <link rel="stylesheet" href="${base}css/fonts.css?v=${assetVer}"><link rel="stylesheet" href="${base}css/style.css?v=${assetVer}"><link rel="stylesheet" href="${base}css/editorial.css?v=${assetVer}"><link rel="stylesheet" href="${base}css/motion.css?v=${assetVer}"><link rel="stylesheet" href="${base}css/stage.css?v=${assetVer}"><link rel="stylesheet" href="${base}css/story.css?v=${assetVer}"><link rel="stylesheet" href="${base}css/responsive.css?v=${assetVer}">${markup}</head>
 <body data-route="#/${route}" data-lang="${lang}" data-base="${base}"><header id="head">${model<0?'':`<noscript><div class="top"><a class="wordmark" href="index.html">${identity}</a></div></noscript>`}</header><main class="wrap" id="app">${fallback.replace(markup,'')}<noscript>${en?'Enable JavaScript for finish selection and quotes.':'Renk seçimi ve teklif listesi için JavaScript’i açın.'}</noscript></main><footer id="foot">${staticFoot}</footer><div id="status" role="status" aria-live="polite"></div>
 ${['data','copy','cad','editorial','motion','stories','photos','app'].map(x=>'<script src="'+base+'js/'+x+'.js?v='+assetVer+'"></script>').join('\n')}</body></html>`);
@@ -211,6 +246,19 @@ for(let lang of ['en','tr']){
   1672,
   941
  );
+ for(const hub of HUBS){
+  make(
+   en?hub.enSlug:hub.trSlug,
+   hub.route,
+   en?hub.enTitle:hub.trTitle,
+   en?hub.enDesc:hub.trDesc,
+   hub.visual,
+   lang,
+   hub.imgW,
+   hub.imgH,
+   {hub,enRel:hub.enSlug,trRel:hub.trSlug}
+  );
+ }
  for(let i of displayOrder){
   const p=P[i];
   let visual=STUDIO[[i,Object.keys(DATA.FINISHES).indexOf(p.defaultFinish),1].join('-')][0];
@@ -219,7 +267,7 @@ for(let lang of ['en','tr']){
  }
 }
 
-const renderUrlset=entries=>'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'+entries.map(u=>`  <url>\n    <loc>${escXml(u.url)}</loc>\n    <xhtml:link rel="alternate" hreflang="en" href="${escXml(u.enUrl)}"/>\n    <xhtml:link rel="alternate" hreflang="tr" href="${escXml(u.trUrl)}"/>\n    <xhtml:link rel="alternate" hreflang="x-default" href="${escXml(u.enUrl)}"/>\n    <image:image><image:loc>${escXml(u.img)}</image:loc><image:title>${escXml(u.imgTitle)}</image:title></image:image>\n  </url>`).join('\n')+'\n</urlset>\n';
+const renderUrlset=entries=>'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'+entries.map(u=>`  <url>\n    <loc>${escXml(u.url)}</loc>\n    <xhtml:link rel="alternate" hreflang="en" href="${escXml(u.enUrl)}"/>\n    <xhtml:link rel="alternate" hreflang="tr" href="${escXml(u.trUrl)}"/>\n    <xhtml:link rel="alternate" hreflang="x-default" href="${escXml(u.enUrl)}"/>\n${u.images.map(im=>`    <image:image><image:loc>${escXml(im.loc)}</image:loc><image:title>${escXml(im.title)}</image:title></image:image>`).join('\n')}\n  </url>`).join('\n')+'\n</urlset>\n';
 
 save('sitemap-en.xml',renderUrlset(enEntries));
 save('sitemap-tr.xml',renderUrlset(trEntries));
@@ -252,7 +300,7 @@ save('robots.txt',[
 ].join('\n'));
 
 const {llmsRoot,llmsEn,llmsTr}=buildAllLlms({
- DATA,STUDIO,names,modelName,displayOrder,domain,chapters,finishNotes,projectChecks
+ DATA,STUDIO,names,modelName,displayOrder,domain,chapters,finishNotes,projectChecks,HUBS
 });
 save('llms.txt',llmsRoot);
 save('llms-en.txt',llmsEn);
