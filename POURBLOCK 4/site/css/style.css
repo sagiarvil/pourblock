@@ -159,3 +159,132 @@ html{scroll-padding:24px}body{margin:0;background:#fff;color:var(--ink);font:14p
  .sheet .logo,.document .logo{font-size:15px}
  .sheet>.row:first-child{gap:12px}
 }
+
+/* Corporate Architectural WhatsApp & Direct Project Desk System */
+.waMark{flex:none;width:20px;height:20px;display:block}
+.corpWaDock{
+ position:fixed;z-index:12;
+ right:max(20px,env(safe-area-inset-right,0px));
+ bottom:max(20px,env(safe-area-inset-bottom,0px));
+ display:inline-flex;align-items:stretch;gap:0;
+ min-height:48px;background:rgba(25,25,23,.96);color:#f6f5f1;
+ border:1px solid rgba(156,116,71,.56);border-left:3px solid #9c7447;
+ box-shadow:0 12px 32px rgba(12,11,10,.26);
+ backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+ transition:transform .24s cubic-bezier(.22,.7,.26,1),border-color .2s,background-color .2s,box-shadow .24s,bottom .24s ease,opacity .2s
+}
+.corpWaDock:hover,.corpWaDock:focus-visible{
+ color:#fff;background:#22201c;border-color:#d5ab6b;border-left-color:#d5ab6b;
+ transform:translateY(-2px);box-shadow:0 16px 38px rgba(12,11,10,.36)
+}
+.corpWaDock:focus-visible{outline:2px solid #d5ab6b;outline-offset:3px}
+.corpWaEmblem{
+ position:relative;display:grid;place-items:center;width:46px;min-height:46px;flex:none;
+ background:linear-gradient(180deg,rgba(156,116,71,.22),rgba(156,116,71,.06));
+ border-right:1px solid rgba(255,255,255,.1)
+}
+.corpWaEmblem .waMark{width:21px;height:21px}
+.corpWaEmblem .waShield{stroke:#f6f5f1}
+.corpWaEmblem .waHandset{fill:#d5ab6b}
+.corpWaDock:hover .corpWaEmblem .waHandset{fill:#f0c98d}
+.corpWaDot{
+ position:absolute;top:8px;right:8px;width:6px;height:6px;
+ background:#4ea87a;box-shadow:0 0 0 1.5px #191917
+}
+.corpWaCopy{
+ display:flex;flex-direction:column;justify-content:center;gap:3px;
+ padding:7px 15px 7px 13px;white-space:nowrap
+}
+.corpWaKicker{
+ font:500 9.5px/1.1 var(--mono);letter-spacing:.15em;color:#d5ab6b;text-transform:uppercase
+}
+.corpWaTel{
+ font:500 13px/1.2 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:.025em;color:#f6f5f1
+}
+.corpWaCompact{display:none}
+html.locked .corpWaDock{opacity:0;pointer-events:none}
+body:has(.orderDock:not([hidden])) .corpWaDock{
+ bottom:calc(82px + env(safe-area-inset-bottom,0px))
+}
+body.landing #head:not(.pinned)~#corpWa,
+body.landing:has(#head:not(.pinned)) .corpWaDock{
+ right:var(--edge,max(5vw,env(safe-area-inset-right,0px)));
+ bottom:calc(max(env(safe-area-inset-bottom,0px),var(--screen,100vh) * .037) + 56px)
+}
+@media screen and (max-width:768px){
+ .corpWaCopy{display:none}
+ .corpWaCompact{
+  display:inline-flex;align-items:center;padding:0 12px 0 10px;
+  font:500 10.5px/1 var(--mono);letter-spacing:.13em;color:#f6f5f1
+ }
+ .corpWaDock{right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px))}
+ body.landing #head:not(.pinned)~#corpWa,
+ body.landing:has(#head:not(.pinned)) .corpWaDock{
+  border-left-width:2px
+ }
+ body.landing #head:not(.pinned)~#corpWa .corpWaCompact,
+ body.landing:has(#head:not(.pinned)) .corpWaDock .corpWaCompact{display:none}
+ body.landing #head:not(.pinned)~#corpWa .corpWaEmblem,
+ body.landing:has(#head:not(.pinned)) .corpWaDock .corpWaEmblem{border-right:0}
+}
+@media screen and (max-width:380px){
+ .corpWaCompact{display:none}
+ .corpWaEmblem{border-right:0}
+}
+
+.corpWaBtn,.corpWaInline{
+ display:inline-flex;align-items:center;justify-content:center;gap:10px;
+ min-height:48px;padding:10px 18px;
+ background:#191917;color:#f6f5f1;
+ border:1px solid #8c643d;border-left:3px solid #9c7447;
+ font:500 13.5px/1.3 Inter,Arial,sans-serif;text-align:center
+}
+.corpWaBtn{width:100%;margin-top:8px}
+.corpWaInline{min-height:54px;background:#2a2824;border-color:#a98050}
+.corpWaBtn .waHandset,.corpWaInline .waHandset{fill:#d5ab6b}
+.corpWaBtn:hover,.corpWaInline:hover{background:#2d2822;color:#fff;border-color:#d5ab6b}
+.formDirect{
+ display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;
+ margin-top:12px;padding-top:12px;border-top:1px solid var(--line);
+ font:12px/1.4 var(--mono);color:var(--sub)
+}
+.formDirect a{min-height:36px;display:inline-flex;align-items:center}
+
+.menuContact{
+ display:grid;grid-template-columns:1fr;gap:6px;
+ padding:12px 0;border-bottom:1px solid #d9d9d6
+}
+.menuContact a{
+ display:flex;align-items:center;gap:12px;min-height:46px;padding:6px 0
+}
+.menuContact svg{width:20px;height:20px;flex:none;color:#8c643d}
+.menuContact .waHandset{fill:#8c643d}
+.menuContact span{display:flex;flex-direction:column;min-width:0}
+.menuContact b{font:500 13px/1.25 Inter,Arial,sans-serif;color:var(--ink)}
+.menuContact small{margin:2px 0 0;font:12px/1.3 var(--mono);color:var(--sub);text-transform:none;letter-spacing:.01em}
+
+.footContact{
+ display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;
+ padding:16px 0;border-top:1px solid rgba(255,255,255,.14);
+ font:13px/1.4 var(--mono)
+}
+.footContact a{
+ display:inline-flex;align-items:center;gap:9px;min-height:44px;max-width:100%;overflow-wrap:anywhere
+}
+.footContact .footWa{
+ padding:0 14px;background:rgba(156,116,71,.14);
+ border:1px solid rgba(213,171,107,.45);border-left:3px solid #d5ab6b;color:#fff
+}
+.footContact .footWa .waHandset{fill:#d5ab6b}
+.footContact .footWa:hover{background:rgba(156,116,71,.28);color:#fff;border-color:#d5ab6b}
+@media screen and (max-width:800px){
+ .briefBar .corpWaInline{width:100%}
+}
+@media screen and (max-width:520px){
+ .footContact{gap:8px 16px;font-size:12px}
+ .footContact .footWa{width:100%;justify-content:center;padding:8px 12px}
+ .corpWaBtn{font-size:13px;padding:10px 12px}
+}
+@media print{
+ .corpWaDock,.corpWaBtn,.corpWaInline,.formDirect,.footContact,.menuContact{display:none!important}
+}

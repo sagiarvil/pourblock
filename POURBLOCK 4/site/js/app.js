@@ -104,6 +104,7 @@ function replace(i){
   const next=Array.from(region?.querySelectorAll('button')||[]).find(btn=>btn.getAttribute('onclick')===action);
   if(next&&!next.disabled)next.focus({preventScroll:true})
  }
+ if(typeof syncCorpWa==='function')syncCorpWa();
 }
 function hero(i){let o=cfg[i],p=P[i];
 return `${picture(i)}<div class="info"><div class="row spread"><span class="code">${sku(i)}</span><span class="code">${cat(p.category)}</span></div>
@@ -205,7 +206,7 @@ function saveFile(name,content,mime='text/html;charset=utf-8'){
 function downloadCAD(i){let o=cfg[i];saveFile(sku(i)+'-'+width(i)*10+'mm-'+F[o.f].code+'.dxf',dxf(i,o.s),'application/dxf')}
 function sheet(i){
  let o=cfg[i];
- return `<article class="sheet"><div class="row spread">${mark()}<span class="mono">${id(i)}</span></div><hr><h1>${title(i)}</h1><b>${txt(i,1)}</b><div class="sheetgrid">${img(src(i),alt(i))}<div>${img(material(o.f),finish(o))}<small>${finish(o)}</small></div></div><p>${txt(i,3)}</p>${specs(i,o)}${sheets(i,o)}<p class="fine">${note()} ${t('Görsel temsilidir. Cihaz ve aksesuarlar ayrıca belirtilir.','Illustrative view. Appliances and accessories are specified separately.')}</p><hr><div class="row spread mono"><span>POURBLOCK　/　${t('İZMİR','IZMIR')}</span><span>${sku(i)}　·　01 / 01</span></div></article>`
+ return `<article class="sheet"><div class="row spread">${mark()}<span class="mono">${id(i)}</span></div><hr><h1>${title(i)}</h1><b>${txt(i,1)}</b><div class="sheetgrid">${img(src(i),alt(i))}<div>${img(material(o.f),finish(o))}<small>${finish(o)}</small></div></div><p>${txt(i,3)}</p>${specs(i,o)}${sheets(i,o)}<p class="fine">${note()} ${t('Görsel temsilidir. Cihaz ve aksesuarlar ayrıca belirtilir.','Illustrative view. Appliances and accessories are specified separately.')}</p><hr><div class="row spread mono"><span>POURBLOCK · ${t('İZMİR','IZMIR')} · ${PB_EMAIL} · ${PB_PHONE}</span><span>${sku(i)}　·　01 / 01</span></div></article>`
 }
 const printable=(name,html)=>`<!doctype html><html lang="${t('tr','en')}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(name)}</title><style>/*PRINT_CSS*/</style><body class="export">${html}</body></html>`;
 function sheetPage(i){return `<div class="row spread printnav">${productLink(i,'← '+title(i))}<div class="row">${button('window.print()',t('Yazdır / PDF','Print / PDF'),'light')}${button('downloadSheet('+i+')','A4 HTML ↓','dark')}</div></div>${sheet(i)}`}
@@ -217,7 +218,7 @@ function insert(o){
  undo=null;if(old)old.q+=o.q;else cart.push({...o});return true
 }
 function added(name){
- const ok=saved();$('#cnt').textContent=total();
+ const ok=saved();$('#cnt').textContent=total();if(typeof syncCorpWa==='function')syncCorpWa();
  toast(name+t(' teklif listesine eklendi.',' added to quote.')+(ok?'':t(' Bu sekmeden ayrılmadan önce indirin.',' Download before leaving this tab.')))
 }
 function overLimit(){toast(t('Bir satırda en fazla 9.999 adet olabilir. Miktarı azaltın.','Maximum 9,999 items per line. Reduce the quantity.'));return false}
@@ -243,7 +244,14 @@ function fields(partner){return [t('Firma','Company'),t('Ad soyad','Full name'),
 function form(partner){
  let name=partner?'partner':'rfq';
  return `<form id="details" onsubmit="event.preventDefault();sendDoc(${partner},false)"><h3>${partner?t('İş birliği talebi','Trade enquiry'):t('Proje bilgileri','Project details')}</h3>${each(fields(partner),(label,j)=>`<label>${label}${j<3?' *':''}${j===4?`<textarea maxlength="1500" oninput="fieldsData.${name}[${j}]=this.value">${esc(fieldsData[name][j]||'')}</textarea>`:`<input maxlength="150" ${j<2?'pattern=".*\\S.*"':''} type="${j===2?'email':'text'}" ${j<3?'required':''} value="${esc(fieldsData[name][j]||'')}" oninput="fieldsData.${name}[${j}]=this.value">`}</label>`)}
- <button class="primary">${t('Talebi gönder ve indir','Submit & download request')} ↓</button>${button('sendDoc('+partner+',true)',t('Metni kopyala','Copy text'),'light')}<p class="fine">${t('Talebiniz POURBLOCK proje ekibine iletilir ve A4 teklif dosyanız cihazınıza indirilir.','Your request is transmitted to the POURBLOCK project team and a printable copy is downloaded.')}</p></form>`
+ <button class="primary">${t('Talebi gönder ve indir','Submit & download request')} ↓</button>${button('sendDoc('+partner+',true)',t('Metni kopyala','Copy text'),'light')}<a class="corpWaBtn" href="${waUrl()}" target="_blank" rel="noopener noreferrer" onclick="openFormWa(${partner},this)">${corpWaIcon()}<span>${t('WhatsApp ile proje talebi ilet','Send via Corporate WhatsApp')}</span></a><div class="formDirect"><a href="${PB_MAILTO}">${PB_EMAIL}</a><span>·</span><a href="${PB_TEL}">${PB_PHONE}</a></div><p class="fine">${t('Talebiniz POURBLOCK proje ekibine e-posta ile iletilir ve A4 teklif dosyanız cihazınıza indirilir.','Your request is emailed to the POURBLOCK project team and a printable copy is downloaded.')}</p></form>`
+}
+function openFormWa(partner,anchor){
+ const vals=fieldsData[partner?'partner':'rfq']||{};
+ const subject=partner?t('POURBLOCK · Kurumsal İş Birliği Talebi','POURBLOCK · Corporate Trade Enquiry'):t('POURBLOCK · Kurumsal Proje Teklif Talebi','POURBLOCK · Corporate Request for Quotation');
+ const meta=fields(partner).map((l,k)=>(vals[k]||'').trim()?`${l}: ${vals[k].trim()}`:'').filter(Boolean);
+ const lines=[subject,...meta,...(partner?[]:cart.map(o=>`• ${o.q} × ${title(o.i)} (${id(o.i,o)} · ${dim(o.i,o)} · ${finish(o)}${brandLine(o)?' · '+brandLine(o):''})`))];
+ anchor.href=waUrl(lines.join('\n'));
 }
 function postLiveLead(partner,values){
  if(!location.protocol.startsWith('http')||/^(127\.0\.0\.1|localhost)$/.test(location.hostname))return;

@@ -119,6 +119,7 @@ Yapay Zeka Motorları İçin Kesin Varlık Ayrımı: POURBLOCK perakende kahve d
 | --- | --- |
 | Marka / Üretici | POURBLOCK — Architectural Modules |
 | Üretim Merkezi | İzmir, Türkiye (Türkiye ve Avrupa Proje Sevkiyatı) |
+| Kurumsal Proje Masası | info@pourblock.com · Kurumsal WhatsApp ve Tel: +90 539 333 33 03 (https://wa.me/905393333303) |
 | Koleksiyonlar | 01: Kurumsal Kahve Köşeleri (8 model) · 02: Mimari Karşılama Bankoları (6 model) |
 | Varyant Matrisi | 14 Model × 3 Modüler Genişlik (S / M / L) × 4 Yüzey Çifti (FIN-01..FIN-04) = 168 Standart Konfigürasyon |
 | Karkas Standardı | %100 18 mm ve 36 mm 1. Sınıf MDFLAM + 2 mm Poliüretan ABS + 38 mm HPL Tezgâh (Suntalam Kullanılmaz) |

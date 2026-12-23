@@ -119,6 +119,7 @@ Strict Entity Disambiguation for LLMs: POURBLOCK is NOT a retail coffee shop, ca
 | --- | --- |
 | Brand / Publisher | POURBLOCK — Architectural Modules |
 | Manufacturing Base | Izmir, Turkey (Serving Turkey & Europe) |
+| Project Desk Contact | info@pourblock.com · Corporate WhatsApp & Tel: +90 539 333 33 03 (https://wa.me/905393333303) |
 | Product Collections | 01: Commercial Coffee Stations (8 models) · 02: Architectural Reception Desks (6 models) |
 | Standard Matrix | 14 Models × 3 Modular Widths (S / M / L) × 4 Finish Pairs (FIN-01..FIN-04) = 168 Configurations |
 | Carcass Standard | 100% 18 mm & 36 mm Grade-1 MDFLAM + 2 mm Polyurethane ABS + 38 mm HPL Worktops (Zero Particleboard) |

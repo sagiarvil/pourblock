@@ -40,6 +40,17 @@ const orgNode=en=>({
  name:'POURBLOCK',
  url:domain,
  logo:rasterLogo,
+ email:'info@pourblock.com',
+ telephone:'+905393333303',
+ contactPoint:{
+  '@type':'ContactPoint',
+  contactType:en?'B2B Project & Specification Desk':'Kurumsal Proje ve Teklif Masası',
+  telephone:'+905393333303',
+  email:'info@pourblock.com',
+  url:'https://wa.me/905393333303',
+  areaServed:['TR','Europe'],
+  availableLanguage:['tr','en']
+ },
  areaServed:['TR','Europe'],
  knowsAbout:en
   ?['Architectural Coffee Stations','Commercial Reception Desks','Modular Office Millwork','Healthcare Reception Joinery','1:1 CAD DXF Furniture Specifications']
@@ -268,13 +279,17 @@ function make(file,route,title,desc,visual,lang='en',imgW=1536,imgH=864,opts={})
  const primaryLlm=en?'llms-en.txt':'llms-tr.txt';
  const hubFootLinks=HUBS.map(h=>`<a href="${en?h.enSlug:h.trSlug.slice(3)}">${escXml(en?h.enNav:h.trNav)}</a>`).join('');
  const staticFootDocs=(en?[['sitemap.xml','Sitemap'],['sitemap-en.xml','Sitemap (EN)'],['sitemap-tr.xml','Sitemap (TR)'],['llms.txt','LLMs.txt'],['llms-en.txt','LLMs (EN)'],['llms-tr.txt','LLMs (TR)']]:[['sitemap.xml','Site Haritası'],['sitemap-tr.xml','Site Haritası (TR)'],['sitemap-en.xml','Site Haritası (EN)'],['llms.txt','LLMs.txt'],['llms-tr.txt','LLM Külliyatı (TR)'],['llms-en.txt','LLM Külliyatı (EN)']]).map(([f,l])=>`<a href="${base}${f}">${l}</a>`).join('');
- const staticFoot=`<div class="wrap"><div class="endlinks">${hubFootLinks}</div><div class="footIndex">${staticFootDocs}</div><div class="row spread"><span>${en?'Izmir · Turkey':'İzmir · Türkiye'}</span><span>${en?'Images are design visualisations.':'Görseller tasarım amaçlıdır.'}</span></div></div>`;
+ const staticWaIcon='<svg class="waMark" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none"><path class="waShield" d="M4.2 19.8l1.18-4.26a7.75 7.75 0 1 1 2.88 2.88L4.2 19.8Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter"/><path class="waHandset" d="M9.55 8.65c.18-.38.38-.42.68-.42h.52c.2 0 .42.1.5.36l.66 1.56c.08.2.06.42-.08.58l-.48.56c-.12.15-.14.3-.03.48.42.72 1.08 1.36 1.86 1.76.18.1.33.08.48-.06l.56-.56c.16-.16.38-.2.58-.1l1.56.74c.26.12.36.3.36.52v.48c0 .42-.32.88-.82 1.08-.58.24-1.36.26-2.24-.02-1.88-.58-3.62-2.24-4.3-4.1-.3-.82-.26-1.58.19-2.36Z" fill="currentColor"/></svg>';
+ const staticWaHref='https://wa.me/905393333303?text='+encodeURIComponent(en?'Hello POURBLOCK Project Desk, I would like to enquire about your architectural furniture collection.':'Merhaba POURBLOCK Proje Ekibi, kurumsal mimari mobilya koleksiyonunuz hakkında bilgi ve proje teklifi almak istiyorum.');
+ const staticContact=`<div class="footContact"><a class="footWa" href="${staticWaHref}" target="_blank" rel="noopener noreferrer">${staticWaIcon}<span>${en?'Corporate WhatsApp':'Kurumsal WhatsApp'} · +90 539 333 33 03</span></a><a href="tel:+905393333303">+90 539 333 33 03</a><a href="mailto:info@pourblock.com">info@pourblock.com</a></div>`;
+ const staticFoot=`<div class="wrap"><div class="endlinks">${hubFootLinks}</div>${staticContact}<div class="footIndex">${staticFootDocs}</div><div class="row spread"><span>${en?'Izmir · Turkey':'İzmir · Türkiye'}</span><span>${en?'Images are design visualisations.':'Görseller tasarım amaçlıdır.'}</span></div></div>`;
+ const staticWaDock=`<a id="corpWa" class="corpWaDock" href="${staticWaHref}" target="_blank" rel="noopener noreferrer" aria-label="${en?'Corporate WhatsApp Project Desk':'Kurumsal WhatsApp Proje Hattı'} · +90 539 333 33 03"><span class="corpWaEmblem">${staticWaIcon}<i class="corpWaDot" aria-hidden="true"></i></span><span class="corpWaCopy"><span class="corpWaKicker">${en?'PROJECT DESK · WHATSAPP':'PROJE MASASI · WHATSAPP'}</span><span class="corpWaTel">+90 539 333 33 03</span></span><span class="corpWaCompact">WHATSAPP</span></a>`;
  const ogType=model<0?'website':'article';
  save(relPath,`<!doctype html><html lang="${lang}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="google-site-verification" content="uGcvre4dyxpJmFQjl3gcetkcrfPaijpKz-3wXg6DZCc">
 <title>${escXml(title)} | POURBLOCK</title><meta name="description" content="${escXml(desc)}"><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"><link rel="canonical" href="${url}"><link rel="alternate" hreflang="en" href="${enUrl}"><link rel="alternate" hreflang="tr" href="${trUrl}"><link rel="alternate" hreflang="x-default" href="${enUrl}"><link rel="sitemap" type="application/xml" title="Sitemap" href="${domain}${smFile}"><link rel="llms-txt" href="${domain}${primaryLlm}"><link rel="llms-txt" hreflang="en" href="${domain}llms-en.txt"><link rel="llms-txt" hreflang="tr" href="${domain}llms-tr.txt"><meta property="og:type" content="${ogType}"><meta property="og:locale" content="${en?'en_US':'tr_TR'}"><meta property="og:locale:alternate" content="${en?'tr_TR':'en_US'}"><meta property="og:url" content="${url}"><meta property="og:image" content="${domain+visual}"><meta property="og:image:width" content="${imgW}"><meta property="og:image:height" content="${imgH}"><meta property="og:image:alt" content="${escXml(title)}"><meta property="og:title" content="${escXml(title)} | POURBLOCK"><meta property="og:description" content="${escXml(desc)}"><meta property="og:site_name" content="POURBLOCK"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escXml(title)} | POURBLOCK"><meta name="twitter:description" content="${escXml(desc)}"><meta name="twitter:image" content="${domain+visual}"><link rel="icon" type="image/svg+xml" href="${base}media/logo.svg">
 <link rel="stylesheet" href="${base}css/fonts.css?v=${assetVer}"><link rel="stylesheet" href="${base}css/style.css?v=${assetVer}"><link rel="stylesheet" href="${base}css/editorial.css?v=${assetVer}"><link rel="stylesheet" href="${base}css/motion.css?v=${assetVer}"><link rel="stylesheet" href="${base}css/stage.css?v=${assetVer}"><link rel="stylesheet" href="${base}css/story.css?v=${assetVer}"><link rel="stylesheet" href="${base}css/responsive.css?v=${assetVer}">${markup}</head>
-<body data-route="#/${route}" data-lang="${lang}" data-base="${base}"><header id="head">${model<0?'':`<noscript><div class="top"><a class="wordmark" href="index.html">${identity}</a></div></noscript>`}</header><main class="wrap" id="app">${fallback.replace(markup,'')}<noscript>${en?'Enable JavaScript for finish selection and quotes.':'Renk seçimi ve teklif listesi için JavaScript’i açın.'}</noscript></main><footer id="foot">${staticFoot}</footer><div id="status" role="status" aria-live="polite"></div>
+<body data-route="#/${route}" data-lang="${lang}" data-base="${base}"><header id="head">${model<0?'':`<noscript><div class="top"><a class="wordmark" href="index.html">${identity}</a></div></noscript>`}</header><main class="wrap" id="app">${fallback.replace(markup,'')}<noscript>${en?'Enable JavaScript for finish selection and quotes.':'Renk seçimi ve teklif listesi için JavaScript’i açın.'}</noscript></main><footer id="foot">${staticFoot}</footer>${staticWaDock}<div id="status" role="status" aria-live="polite"></div>
 ${['data','copy','cad','editorial','motion','stories','photos','app'].map(x=>'<script src="'+base+'js/'+x+'.js?v='+assetVer+'"></script>').join('\n')}</body></html>`);
 }
 
