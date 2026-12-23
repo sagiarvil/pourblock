@@ -45,6 +45,31 @@ html{scroll-padding:24px}body{margin:0;background:#fff;color:var(--ink);font:14p
 .logo span,.wordmark span{display:block;margin-right:-.155em}
 .wordmark{display:inline-flex;align-items:center;gap:.46em;white-space:nowrap;width:max-content}
 .wordmark svg{width:1.22em;height:1.22em;flex:none}
+@keyframes pbFinishCycle{
+ 0%,100%{fill:#c2aa95}
+ 12.5%{fill:#7a4e35}
+ 25%{fill:#3b3836}
+ 37.5%{fill:#5e3722}
+ 50%{fill:#cfc3b3}
+ 62.5%{fill:#c89d70}
+ 75%{fill:#b5987b}
+ 87.5%{fill:#493930}
+}
+@keyframes pbFinishCycleHero{
+ 0%,100%{fill:#dfd0c0}
+ 12.5%{fill:#b37a56}
+ 25%{fill:#85807b}
+ 37.5%{fill:#9c6344}
+ 50%{fill:#f3ede4}
+ 62.5%{fill:#ddb68b}
+ 75%{fill:#d4baa0}
+ 87.5%{fill:#8d7262}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+ .wordmark svg path,.logo svg path{animation:pbFinishCycle 14s ease-in-out infinite}
+ body.landing #head:not(.pinned):not(.open) .top .wordmark svg{filter:drop-shadow(0 1px 5px rgba(0,0,0,.36))}
+ body.landing #head:not(.pinned):not(.open) .top .wordmark svg path{animation-name:pbFinishCycleHero}
+}
 @media screen and (max-width:480px){
  .sheet .logo,.document .logo{font-size:15px}
  .sheet>.row:first-child{gap:12px}
