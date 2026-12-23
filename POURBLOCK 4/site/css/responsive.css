@@ -239,7 +239,7 @@
  #rightPane .menuBack{margin-top:-8px;margin-bottom:20px;min-height:44px}
  .units select,.settings button,.filelinks a,.filelinks button,.seg button,.card .gallery .seg button,.hero .gallery .seg button,
  .card .size,.hero .size,.cardbase a,.cardbase button,.swatch,.brandJump,.zoom,.archiveFiles a,
- .item .remove,.tradeitem button,.tradeitem>a,.trail>div>a,.endlinks a,.menuBase a,.card .code a{min-height:44px}
+ .item .remove,.tradeitem button,.tradeitem>a,.trail>div>a,.endlinks a,.footIndex a,.menuBase a,.card .code a{min-height:44px}
  .units select,.settings button,.filelinks button,.archiveFiles a,.tradeitem button,.tradeitem>a,.swatch,.seg button{min-width:44px}
  .archiveFiles a{padding-inline:4px}
  .filters input,.filters select,form input,.brandBloc input,.brandBloc select,.settings select{font-size:16px;min-height:44px}

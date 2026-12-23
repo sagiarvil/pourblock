@@ -1,6 +1,7 @@
 const reduced=matchMedia('(prefers-reduced-motion: reduce)'),compact=matchMedia('(max-width:1024px)');
 let activeMenu=0,fade,hoverDelay,observer,lastScroll=0,frame=0;
 const parts=()=>[['kahve',t('Kahve Köşesi','Coffee stations')],['bankolar',cat('reception')],['katalog',t('Tüm modeller','All models')],['malzemeler',t('Yüzeyler','Finishes')],['paketler',t('Proje paketleri','Project suites')],['bayi-portali',t('Mimar ve bayi','Trade library')]];
+const footDocs=()=>each(en?[['sitemap.xml','Sitemap'],['sitemap-en.xml','Sitemap (EN)'],['sitemap-tr.xml','Sitemap (TR)'],['llms.txt','LLMs.txt'],['llms-en.txt','LLMs (EN)'],['llms-tr.txt','LLMs (TR)']]:[['sitemap.xml','Site Haritası'],['sitemap-tr.xml','Site Haritası (TR)'],['sitemap-en.xml','Site Haritası (EN)'],['llms.txt','LLMs.txt'],['llms-tr.txt','LLM Külliyatı (TR)'],['llms-en.txt','LLM Külliyatı (EN)']],([f,label])=>`<a href="${BASE}${f}">${label}</a>`);
 function topbar(){
  clearTimeout(fade);clearTimeout(hoverDelay);
  document.documentElement.lang=t('tr','en');
@@ -28,7 +29,7 @@ function topbar(){
   el.onkeydown=e=>{if(e.key==='ArrowRight'){e.preventDefault();panel(n,true)}
   if(['ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();let k=(n+(e.key==='ArrowDown'?1:nodes.length-1))%nodes.length;nodes[k].focus();if(!compact.matches)panel(k)}};
  });
- $('#foot').innerHTML=`<div class="wrap"><div class="endlinks">${homeLogo()}${each(labels,([url,label])=>link(url,label))}<button aria-label="${t('Yukarı dön','Back to top')}" onclick="window.scrollTo({top:0,behavior:reduced.matches?'instant':'smooth'})">↑</button></div><div class="row spread"><span>${t('İzmir · Türkiye','Izmir · Turkey')}</span><span>${t('Görseller tasarım amaçlıdır.','Images are design visualisations.')}</span></div></div>`;
+ $('#foot').innerHTML=`<div class="wrap"><div class="endlinks">${homeLogo()}${each(labels,([url,label])=>link(url,label))}<button aria-label="${t('Yukarı dön','Back to top')}" onclick="window.scrollTo({top:0,behavior:reduced.matches?'instant':'smooth'})">↑</button></div><div class="footIndex">${footDocs()}</div><div class="row spread"><span>${t('İzmir · Türkiye','Izmir · Turkey')}</span><span>${t('Görseller tasarım amaçlıdır.','Images are design visualisations.')}</span></div></div>`;
 }
 function setLang(n){if(+en!==n){const i=activeMenu;switchLocale(!!n);if(!location.protocol.startsWith('http')||/^(127\.0\.0\.1|localhost)$/.test(location.hostname)){activeMenu=i;menuToggle(true)}}}
 function panel(n,enter=false){
