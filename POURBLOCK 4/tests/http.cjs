@@ -8,7 +8,7 @@ const server=http.createServer((req,res)=>{
   errors.push('HTTP 404 '+u.pathname);res.writeHead(404);return res.end()
  }
  const size=fs.statSync(file).size;
- const mime={'.webp':'image/webp','.svg':'image/svg+xml','.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css','.mp4':'video/mp4','.xml':'application/xml','.dxf':'application/dxf'};
+ const mime={'.webp':'image/webp','.svg':'image/svg+xml','.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css','.mp4':'video/mp4','.xml':'application/xml','.xsl':'text/xsl; charset=utf-8','.dxf':'application/dxf'};
  const headers={'Content-Type':mime[path.extname(file)]||'application/octet-stream','Accept-Ranges':'bytes'};
  const match=req.headers.range?.match(/^bytes=(\d+)-(\d*)$/);
  const start=match?+match[1]:0,end=Math.min(size-1,match?.[2]?+match[2]:size-1);

@@ -1,6 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto');
 const buildAllLlms=require('./llms-100.cjs');
 const {HUBS,buildHubStatic}=require('./hubs.cjs');
+const buildSitemapCss=require('./sitemap-css.cjs');
 process.chdir(__dirname+'/../site');
 const {STUDIO,ASSETS}=require('./manifest.json'),DATA=require('./data.json'),P=DATA.PRODUCTS,F=Object.values(DATA.FINISHES),save=(p,b)=>{fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,b)},read=p=>fs.readFileSync(p,'utf8'),cad=read('js/cad.js'),viewname=v=>['Front','Side','Plan'][v];
 const {dxf,projection}=Function('P','viewname',cad+';return {dxf,projection}')(P,viewname);
@@ -217,7 +218,7 @@ function make(file,route,title,desc,visual,lang='en',imgW=1536,imgH=864,opts={})
    title:`${mName} (${p.sku}) — ${en?'Architectural interior reference':'Mimari mekân uygulaması'} | POURBLOCK`
   });
  }
- const entry={url,enUrl,trUrl,images};
+ const entry={url,enUrl,trUrl,images,tier:opts.hub?'02-hub':(model<0?'01-root':(P[model].category==='coffee'?'03-coffee':'04-reception'))};
  if(en)enEntries.push(entry);else trEntries.push(entry);
  const markup=fallback.match(/<script type="application\/ld\+json">.*?<\/script>/)?.[0]||'';
  const smFile=en?'sitemap-en.xml':'sitemap-tr.xml';
@@ -267,15 +268,64 @@ for(let lang of ['en','tr']){
  }
 }
 
-const renderUrlset=entries=>'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'+entries.map(u=>`  <url>\n    <loc>${escXml(u.url)}</loc>\n    <xhtml:link rel="alternate" hreflang="en" href="${escXml(u.enUrl)}"/>\n    <xhtml:link rel="alternate" hreflang="tr" href="${escXml(u.trUrl)}"/>\n    <xhtml:link rel="alternate" hreflang="x-default" href="${escXml(u.enUrl)}"/>\n${u.images.map(im=>`    <image:image><image:loc>${escXml(im.loc)}</image:loc><image:title>${escXml(im.title)}</image:title></image:image>`).join('\n')}\n  </url>`).join('\n')+'\n</urlset>\n';
+const lastmodDate=new Date(Math.max(...['../source/data.json','../source/build.cjs','../source/hubs.cjs','../source/llms-100.cjs','js/copy.js','js/stories.js'].map(f=>fs.statSync(f).mtimeMs))).toISOString().slice(0,10);
 
+const tierHeaders={
+ '01-root':'  <!-- 01. CANONICAL ROOT ENTRYPOINT -->',
+ '02-hub':'  <!-- 02. COMMERCIAL CATEGORY & CAD SPECIFICATION HUBS -->',
+ '03-coffee':'  <!-- 03. COFFEE STATIONS COLLECTION (8 MODELS) -->',
+ '04-reception':'  <!-- 04. ARCHITECTURAL RECEPTION DESKS COLLECTION (6 MODELS) -->'
+};
+
+const renderUrlset=entries=>{
+ let lastTier='';
+ const blocks=entries.map(u=>{
+  const hdr=u.tier!==lastTier?(lastTier=u.tier,tierHeaders[u.tier]+'\n'):'';
+  const imgs=u.images.map(im=>[
+   '    <image:image>',
+   `      <image:loc>${escXml(im.loc)}</image:loc>`,
+   `      <image:title>${escXml(im.title)}</image:title>`,
+   '    </image:image>'
+  ].join('\n')).join('\n');
+  return hdr+[
+   '  <url>',
+   `    <loc>${escXml(u.url)}</loc>`,
+   `    <lastmod>${lastmodDate}</lastmod>`,
+   `    <xhtml:link rel="alternate" hreflang="en" href="${escXml(u.enUrl)}"/>`,
+   `    <xhtml:link rel="alternate" hreflang="tr" href="${escXml(u.trUrl)}"/>`,
+   `    <xhtml:link rel="alternate" hreflang="x-default" href="${escXml(u.enUrl)}"/>`,
+   imgs,
+   '  </url>'
+  ].join('\n');
+ }).join('\n');
+ return [
+  '<?xml version="1.0" encoding="UTF-8"?>',
+  '<?xml-stylesheet type="text/css" href="/sitemap.css"?>',
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
+  '        xmlns:xhtml="http://www.w3.org/1999/xhtml"',
+  '        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
+  blocks,
+  '</urlset>',
+  ''
+ ].join('\n');
+};
+
+if(fs.existsSync('sitemap.xsl'))fs.unlinkSync('sitemap.xsl');
+save('sitemap.css',buildSitemapCss());
 save('sitemap-en.xml',renderUrlset(enEntries));
 save('sitemap-tr.xml',renderUrlset(trEntries));
 save('sitemap.xml',[
  '<?xml version="1.0" encoding="UTF-8"?>',
+ '<?xml-stylesheet type="text/css" href="/sitemap.css"?>',
  '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
- `  <sitemap><loc>${domain}sitemap-en.xml</loc></sitemap>`,
- `  <sitemap><loc>${domain}sitemap-tr.xml</loc></sitemap>`,
+ '  <sitemap>',
+ `    <loc>${domain}sitemap-en.xml</loc>`,
+ `    <lastmod>${lastmodDate}</lastmod>`,
+ '  </sitemap>',
+ '  <sitemap>',
+ `    <loc>${domain}sitemap-tr.xml</loc>`,
+ `    <lastmod>${lastmodDate}</lastmod>`,
+ '  </sitemap>',
  '</sitemapindex>',
  ''
 ].join('\n'));

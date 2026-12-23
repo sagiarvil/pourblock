@@ -51,26 +51,27 @@ html{scroll-padding:24px}body{margin:0;background:#fff;color:var(--ink);font:14p
   display:inline-grid;grid-template-columns:auto auto;align-items:center;align-content:center;
   column-gap:.46em;row-gap:.24em;--sub-bar:#9c7447;--sub-ink:#686660
  }
+ .wordmark>span,.logo:not(.sheet .logo):not(.document .logo)>span{justify-self:center}
  body.landing #head:not(.pinned):not(.open) .top .wordmark{
   --sub-bar:#d5ab6b;--sub-ink:rgba(255,255,255,.8)
  }
  .wordmark::after,.logo:not(.sheet .logo):not(.document .logo)::after{
   content:"ARCHITECTURAL MODULES";
-  grid-column:1/-1;display:block;
-  font:500 clamp(6px,.31em,9.5px)/1 var(--mono);
-  letter-spacing:.26em;color:var(--sub-ink);
-  padding-left:2.05em;
-  background:linear-gradient(var(--sub-bar) 0 0) 0 50%/1.45em 1.65px no-repeat;
+  grid-column:2;justify-self:center;display:block;
+  font:500 clamp(5.8px,.285em,9px)/1 var(--mono);
+  letter-spacing:.21em;color:var(--sub-ink);
+  padding-left:1.85em;
+  background:linear-gradient(var(--sub-bar) 0 0) 0 50%/1.3em 1.65px no-repeat;
   white-space:nowrap
  }
  @media(max-width:550px){
   .top .wordmark::after{
-   font-size:clamp(5px,1.52vw,6.8px);letter-spacing:.125em;
-   padding-left:1.62em;background-size:1.12em 1.4px
+   font-size:clamp(4.7px,1.42vw,6.4px);letter-spacing:.105em;
+   padding-left:1.5em;background-size:1.05em 1.35px
   }
  }
  @media(max-width:365px){
-  .leftPane .wordmark::after{font-size:6.2px;letter-spacing:.13em}
+  .leftPane .wordmark::after{font-size:5.8px;letter-spacing:.11em}
  }
 }
 
