@@ -555,18 +555,18 @@
 
     return `<div class="pbConciergeCard" data-sku="${escHtml(m.sku)}">
       <div class="pbConciergeVisual">
-        <img src="${escHtml(imgUrl)}" alt="${escHtml(displayName + ' · ' + finishCode)}" width="124" height="70" loading="lazy">
+        <img src="${escHtml(imgUrl)}" alt="${escHtml(displayName + ' · ' + finishCode)}" width="118" height="67" loading="lazy">
         <div class="pbConciergeMeta">
-          <div class="pbConciergeSku">${escHtml(m.sku)} · ${escHtml(sizeKey)} · ${escHtml(finishCode)}</div>
-          <div class="pbConciergeName">${escHtml(displayName)}</div>
-          <div class="pbConciergeDim">${widthCm} × ${m.depthCm} × ${m.heightCm} cm (${widthCm * 10} × ${m.depthCm * 10} × ${m.heightCm * 10} mm)</div>
+          <div class="pbConciergeSku" translate="no">${escHtml(m.sku)} · ${escHtml(sizeKey)} · ${escHtml(finishCode)}</div>
+          <div class="pbConciergeName" translate="no">${escHtml(displayName)}</div>
+          <div class="pbConciergeDim" translate="no"><span>${widthCm} × ${m.depthCm} × ${m.heightCm} cm</span><span class="pbDimMm">${widthCm * 10} × ${m.depthCm * 10} × ${m.heightCm * 10} mm</span></div>
         </div>
       </div>
       <div class="pbConciergeNote">${escHtml(subTitle)} · ${escHtml(finLabel)}</div>
       <div class="pbConciergeActions">
         <a class="pbActPrimary" href="${escHtml(canonicalHref)}" data-open-sku="${escHtml(m.sku)}" data-open-fin="${escHtml(finishCode)}" data-open-sz="${escHtml(sizeKey)}">${lbl.open}</a>
         <button type="button" class="pbActQuote" data-add-idx="${m.index}" data-add-sz="${sizeIdx}" data-add-fin="${finObj.index}">${lbl.add}</button>
-        <a href="${escHtml(dxfUrl)}" download>${lbl.dxf}</a>
+        <a href="${escHtml(dxfUrl)}" download translate="no">${lbl.dxf}</a>
         <a href="${escHtml(sheetUrl)}" target="_blank" rel="noopener">${lbl.sheet}</a>
       </div>
     </div>`;
@@ -640,9 +640,20 @@
       extraHtml += buildEscalationCardHtml(lang, escalationTopic);
     }
 
-    wrap.innerHTML = `<div class="pbMsgKicker">${escHtml(kicker)}</div><div class="pbMsgBody">${bodyInner}</div>${extraHtml}`;
+    wrap.innerHTML = `<div class="pbMsgKicker" translate="no">${escHtml(kicker)}</div><div class="pbMsgBody">${bodyInner}</div>${extraHtml}`;
     streamEl.appendChild(wrap);
-    streamEl.scrollTop = streamEl.scrollHeight;
+    if (role === 'user') {
+      streamEl.scrollTop = streamEl.scrollHeight;
+    } else if (streamEl.children.length <= 1) {
+      streamEl.scrollTop = 0;
+    } else {
+      requestAnimationFrame(() => {
+        const sRect = streamEl.getBoundingClientRect();
+        const wRect = wrap.getBoundingClientRect();
+        const targetTop = Math.max(0, streamEl.scrollTop + (wRect.top - sRect.top) - 12);
+        streamEl.scrollTo({ top: targetTop, behavior: 'smooth' });
+      });
+    }
 
     if (waDirectEl) waDirectEl.href = buildWhatsAppHandoffUrl(lang, escalationTopic);
   }
@@ -770,37 +781,35 @@
     if (!chipsEl) return;
     const ctx = getPageContext();
     const tr = activeLang === 'tr';
-    const list = (typeof page === 'string' && page === 'urun' && ctx)
+    const pairs = (typeof page === 'string' && page === 'urun' && ctx)
       ? (tr
         ? [
-            `${ctx.model.nameTr} ölçüleri ve altyapısı nedir?`,
-            `${ctx.model.sku} 1:1 DXF ve A4 şartnamesi`,
-            `180 cm alana sığar mı?`,
-            `${ctx.model.sku} proje fiyatı ve termin`
+            [`${ctx.model.sku} Ölçü & Yapı`, `${ctx.model.nameTr} (${ctx.model.sku}) ölçüleri ve altyapısı nedir?`],
+            [`${ctx.model.sku} DXF & A4`, `${ctx.model.sku} 1:1 DXF çizimi ve A4 şartnamesi`],
+            ['≤ 180 cm Alana Uyum', `${ctx.model.sku} 180 cm boşluğa sığar mı?`],
+            ['Proje Fiyatı & Termin', `${ctx.model.sku} proje fiyatı ve teslim süresi nedir?`]
           ]
         : [
-            `${ctx.model.nameEn} dimensions & MEP specs`,
-            `${ctx.model.sku} 1:1 DXF & A4 data sheet`,
-            `Does it fit a 180 cm space?`,
-            `${ctx.model.sku} project pricing & lead time`
+            [`${ctx.model.sku} Specs & MEP`, `${ctx.model.nameEn} (${ctx.model.sku}) dimensions and MEP specs`],
+            [`${ctx.model.sku} DXF & A4`, `${ctx.model.sku} 1:1 DXF and A4 specification sheet`],
+            ['Fits in 180 cm?', `Does ${ctx.model.sku} fit in a 180 cm space?`],
+            ['Quote & Lead Time', `${ctx.model.sku} B2B project pricing and lead time`]
           ])
       : (tr
         ? [
-            '180 cm alana soğutuculu kahve köşesi',
-            'Klinik oturarak kayıt bankosu ve ikram ünitesi',
-            'Su tesisatsız ofis kahve ünitesi',
-            'Çift kişilik plaza karşılama bankosu',
-            'Özel ölçü ve B2B proje fiyatı'
+            ['≤ 180 cm Kahve Köşesi', '180 cm alana soğutuculu kahve köşesi'],
+            ['Klinik Banko & İkram', 'Klinik oturarak kayıt bankosu ve kapalı ikram ünitesi'],
+            ['Tesisatsız Ofis Kahve', 'Su tesisatsız ofis kahve ünitesi'],
+            ['Özel Ölçü & Fiyat', 'Özel ölçü ve B2B proje fiyatı almak istiyorum']
           ]
         : [
-            'Office coffee station under 180 cm with cooler',
-            'Clinic seated reception & hygienic pantry suite',
-            'No-plumbing office coffee station',
-            'Dual-operator corporate reception desk',
-            'Custom dimensions & B2B project quote'
+            ['≤ 180 cm Coffee Unit', 'Office coffee station under 180 cm with cooler'],
+            ['Clinic Desk & Pantry', 'Clinic seated reception desk and hygienic pantry'],
+            ['No-Plumbing Coffee', 'No-plumbing office coffee station'],
+            ['Custom Size & Quote', 'Custom dimensions and B2B project quotation']
           ]);
 
-    chipsEl.innerHTML = list.map(q => `<button type="button" class="pbChip" data-chip="${escHtml(q)}">${escHtml(q)}</button>`).join('');
+    chipsEl.innerHTML = pairs.map(([shortLabel, fullQuery]) => `<button type="button" class="pbChip" data-chip="${escHtml(fullQuery)}">${escHtml(shortLabel)}</button>`).join('');
   }
 
   function renderContextBar() {
@@ -829,15 +838,15 @@
     const waNode = deskEl.querySelector('.pbDeskWaDirect');
     const sendNode = deskEl.querySelector('.pbDeskSend');
     if (titleNode) titleNode.textContent = tr ? 'Projenizi konuşalım.' : 'Let’s discuss your project.';
-    if (subNode) subNode.textContent = tr ? 'Proje masası · 1:1 CAD & Şartname' : 'Project desk · 1:1 CAD & Specs';
+    if (subNode) subNode.textContent = tr ? 'WhatsApp · Proje masası' : 'WhatsApp · Project desk';
     if (waNode) {
       waNode.textContent = 'WhatsApp ↗';
       waNode.href = buildWhatsAppHandoffUrl(activeLang);
     }
     if (inputEl) {
       inputEl.placeholder = tr
-        ? 'Ölçü (ör. 185 cm), mekân veya teknik sorunuzu yazın...'
-        : 'Enter space width (e.g. 185 cm), room type, or question...';
+        ? 'Ölçü veya sorunuzu yazın...'
+        : 'Enter size or question...';
     }
     if (sendNode) sendNode.textContent = tr ? 'Gönder' : 'Send';
     renderContextBar();
@@ -864,12 +873,12 @@
       <div class="pbDeskHead">
         <div class="pbDeskEmblemCell">${iconSvg}</div>
         <div class="pbDeskTitles">
-          <div class="pbDeskEyebrow">POURBLOCK</div>
+          <div class="pbDeskEyebrow" translate="no">POURBLOCK</div>
           <div class="pbDeskTitle">Projenizi konuşalım.</div>
-          <div class="pbDeskSession"><i class="pbDeskLiveDot" aria-hidden="true"></i><span class="pbDeskSubText">Proje masası · 1:1 CAD &amp; Şartname</span></div>
+          <div class="pbDeskSession"><i class="pbDeskLiveDot" aria-hidden="true"></i><span class="pbDeskSubText">WhatsApp · Proje masası</span></div>
         </div>
         <div class="pbDeskHeadTools">
-          <a class="pbDeskWaDirect" href="https://wa.me/${kb.waNumber}" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+          <a class="pbDeskWaDirect" translate="no" href="https://wa.me/${kb.waNumber}" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
           <button type="button" class="pbDeskClose" aria-label="Close">×</button>
         </div>
       </div>

@@ -21,8 +21,8 @@ img=(url,label,cl='')=>`<img class="${cl}" src="${url}" alt="${esc(label)}" drag
 button=(fn,label,cl='',active)=>`<button type="button" class="${cl}" onclick="${fn}" ${active===undefined?'':'aria-pressed="'+!!active+'"'}>${label}</button>`,
 link=(url,label,cl='')=>`<a class="${cl}" href="#/${url}">${label}</a>`,
 productLink=(i,label,cl='')=>link('urun/'+sku(i),label,cl),pill=(arr,fn,n)=>`<div class="seg">${each(arr,(v,j)=>button(fn+'('+j+')',v,'',n===j))}</div>`,
-mark=()=>`<span class="logo">${PB_ICON}<span>POURBLOCK</span></span>`,
-homeLogo=()=>`<a class="wordmark" href="#/" aria-label="POURBLOCK · ${t('Ana sayfa','Home')}">${PB_ICON}<span>POURBLOCK</span></a>`,
+mark=()=>`<span class="logo" translate="no">${PB_ICON}<span>POURBLOCK</span></span>`,
+homeLogo=()=>`<a class="wordmark" translate="no" href="#/" aria-label="POURBLOCK · ${t('Ana sayfa','Home')}">${PB_ICON}<span>POURBLOCK</span></a>`,
 saved=()=>{
  try{localStorage.setItem('pourblock.studio.v3',JSON.stringify({cart,cfg:cfg.map(({f,s})=>[f,s]),en,unit}));return true}
  catch{return false}
