@@ -1,0 +1,338 @@
+const {PRODUCTS:P,BUNDLES:B,SECTORS}=DATA, F=Object.values(DATA.FINISHES),$=s=>document.querySelector(s),each=(arr,fn)=>arr.map(fn).join(''),esc=s=>String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+const cfg=P.map(p=>({f:F.findIndex(f=>f.code===p.defaultFinish),s:1,v:0,q:1,cad:0})),defaults=cfg.map(o=>({...o})),fieldsData={rfq:{},partner:{}},custom={};
+const projectCopy=window.PB_PHOTOS||null;
+const validChoice=(i,f,s)=>Number.isInteger(i)&&!!P[i]&&Number.isInteger(f)&&!!F[f]&&Number.isInteger(s)&&s>=0&&s<P[i].sizes.length;
+if(projectCopy?.photos){
+ for(const [key,value] of Object.entries(projectCopy.photos)){
+  if(/^\d+-\d+-\d+$/.test(key)&&validChoice(...key.split('-').map(Number))&&typeof value==='string'&&/^data:image\/(png|jpeg|webp);base64,[a-zA-Z0-9+/]+=*$/.test(value))custom[key]=value
+ }
+}
+const BASE=(typeof document!=='undefined'&&document.body?.dataset?.base)||'';
+const asset=u=>u.startsWith('data:')?u:BASE+u;
+let en=false,unit=0,cart=[],filter='all',query='',catFilter='all',group='all',page='',idx=6,home=6,globalMode=0,undo=null;
+const t=(a,b)=>en?b:a,loc=o=>en?o.en:o.tr,txt=(i,j)=>copy[i][j+(en?1:0)],title=i=>Array.isArray(copy[i][0])?copy[i][0][+en]:copy[i][0],sku=i=>P[i].sku,find=sku=>P.findIndex(p=>p.sku===sku),cat=c=>c==='coffee'?t('Kahve köşeleri','Coffee stations'):t('Karşılama bankoları','Reception desks'),cats=['coffee','reception'],
+// IDs stay stable so older saved selections, images and CAD keys continue to work.
+modelOrder=cats.flatMap(c=>P.map((_,i)=>i).filter(i=>P[i].category===c)),
+unitText=()=>['cm','mm','in'][unit],
+len=v=>unit===2?(v/2.54).toFixed(1):String(unit?v*10:v),width=(i,o=cfg[i])=>P[i].sizes[o.s],dim=(i,o=cfg[i])=>[width(i,o),P[i].d,P[i].h].map(len).join(' × ')+' '+unitText(),key=(i,o=cfg[i])=>[i,o.f,o.s].join('-'),id=(i,o=cfg[i])=>[sku(i),'SML'[o.s],F[o.f].code].join(' / '),
+src=(i,o=cfg[i])=>custom[key(i,o)]||asset(STUDIO[key(i,o)][0]),finish=o=>loc(F[o.f]),material=f=>asset(ASSETS[F[f].code]),room=i=>asset(ASSETS[sku(i)+'_2']),viewname=v=>[t('Ön görünüş','Front elevation'),t('Yan görünüş','Side elevation'),t('Üst görünüş','Plan')][v],gallery=v=>[t('Ürün','Studio'),t('Mekân','Interior'),t('Teknik çizim','Drawings'),t('Doku','Finish')][v],
+alt=(i,o=cfg[i])=>title(i)+' · '+finish(o)+' · '+dim(i,o),note=()=>t('Ön proje. Dış ölçüler katalog değerleridir. İç bölmeler, bağlantılar ve cihaz boşlukları imalattan önce atölyede teyit edilmelidir.','Preliminary design. Overall dimensions follow the catalogue. Verify partitions, connections and appliance clearances before fabrication.'),
+img=(url,label,cl='')=>`<img class="${cl}" src="${url}" alt="${esc(label)}" draggable="false">`,
+button=(fn,label,cl='',active)=>`<button type="button" class="${cl}" onclick="${fn}" ${active===undefined?'':'aria-pressed="'+!!active+'"'}>${label}</button>`,
+link=(url,label,cl='')=>`<a class="${cl}" href="#/${url}">${label}</a>`,
+productLink=(i,label,cl='')=>link('urun/'+sku(i),label,cl),pill=(arr,fn,n)=>`<div class="seg">${each(arr,(v,j)=>button(fn+'('+j+')',v,'',n===j))}</div>`,
+mark=()=>`<span class="logo">${PB_ICON}<span>POURBLOCK</span></span>`,
+homeLogo=()=>`<a class="wordmark" href="#/" aria-label="POURBLOCK · ${t('Ana sayfa','Home')}">${PB_ICON}<span>POURBLOCK</span></a>`,
+saved=()=>{
+ try{localStorage.setItem('pourblock.studio.v3',JSON.stringify({cart,cfg:cfg.map(({f,s})=>[f,s]),en,unit}));return true}
+ catch{return false}
+};
+try{
+ const d=JSON.parse(localStorage.getItem('pourblock.studio.v3'));
+ if(d&&typeof d==='object'){
+  if(Array.isArray(d.cart))for(const row of d.cart){
+   if(!row||!validChoice(row.i,row.f,row.s)||!Number.isInteger(row.q)||row.q<1||row.q>9999)continue;
+   const {i,f,s,q}=row;
+   let brand=null;
+   if(typeof row.brand?.name==='string'&&row.brand.name.trim()&&[0,1,2].includes(row.brand.mode))brand={name:row.brand.name.trim().slice(0,100),mode:row.brand.mode};
+   cart.push({i,f,s,q,brand})
+  }
+  if(Array.isArray(d.cfg))d.cfg.forEach((v,i)=>{if(Array.isArray(v)&&validChoice(i,v[0],v[1]))Object.assign(cfg[i],{f:v[0],s:v[1]})});
+  en=d.en===true;unit=[0,1,2].includes(d.unit)?d.unit:0
+ }
+}catch{}
+const total=()=>cart.reduce((n,o)=>n+o.q,0);
+if(projectCopy&&validChoice(projectCopy.product,projectCopy.variant?.f,projectCopy.variant?.s)){
+ const {f,s}=projectCopy.variant;Object.assign(cfg[projectCopy.product],{f,s})
+}
+function controls(i,small=false){
+ const o=cfg[i],p=P[i];
+ return `<div class="ctrl ${small?'compact':''}"><div class="row spread labels"><b>${t('Yüzey','Finish')}</b><span>${finish(o)}</span></div>
+ <div class="swatches">${each(F,(m,j)=>`<button class="swatch" title="${loc(m)}" aria-label="${loc(m)}" aria-pressed="${j===o.f}" onclick="pick(${i},'f',${j})">${img(material(j),loc(m))}</button>`)}</div>
+ <div class="row spread labels"><b>${t('Genişlik','Width')}</b><span class="mono">${dim(i)}</span></div>
+ <div class="sizes">${each(p.sizes,(w,j)=>button("pick("+i+",'s',"+j+")",'SML'[j]+' <span>('+len(w)+')</span>','size',o.s===j))}</div></div>`
+}
+function step(i,q,rf=false){
+ const name=rf?'cartStep':'qty';
+ const change=(n,label,mark)=>`<button type="button" aria-label="${label}" onclick="${name}(${i},${n})" ${(n<0?q<=1:q>=9999)?'disabled':''}>${mark}</button>`;
+ return `<div class="step">${change(-1,t('Adedi azalt','Decrease quantity'),'−')}<span aria-live="polite">${q}</span>${change(1,t('Adedi artır','Increase quantity'),'+')}</div>`
+}
+function picture(i,small=false){
+ let o=cfg[i],v=o.v,caption=[custom[key(i)]?t('Proje fotoğrafı','Project photo'):t('Stüdyo görselleştirmesi','Studio visualisation'),t('Referans uygulama · Standart model','Interior reference · Standard model'),viewname(o.cad)+' · mm',finish(o)][v],
+ visual=v===2?projection(i,o.s,o.cad):img([src(i),room(i),null,material(o.f)][v],v===0?alt(i):v===1?title(i)+' · '+caption:finish(o),'main-photo');
+ let footer=v===0?`<div class="rule" style="width:${STUDIO[key(i)][1]}%"><span>${len(width(i))} ${unitText()}</span></div>`:`<span class="caption">${caption}</span>`;
+ let strip='';
+ if(small)strip=`<div class="seg">${each([0,1,2],j=>button('view('+i+','+j+')',gallery(j),'',v===j))}</div>`;
+ else strip=`<div class="thumbs">${each([0,1,2,3],j=>button('view('+i+','+j+')',(j===2?projection(i,o.s,o.cad):img([src(i),room(i),null,material(o.f)][j],gallery(j)))+'<span>'+gallery(j)+'</span>','thumb',j===v))}</div>`;
+ let panel=`<div class="stage mode${v}">${visual}</div>`;
+ return `<div class="gallery">${small?productLink(i,panel):panel}${small?"":button("toggleZoom("+i+")",$("#model"+i)?.classList.contains("expanded")?t("Küçült","Reduce"):t("Büyüt","Enlarge"),"zoom")}<div class="measure">${footer}</div>${!small&&v===2?pill([0,1,2].map(viewname),'cadview',o.cad):''}${strip}</div>`
+}
+function syncGalleryMode(){
+ const panel=$('#globalmode');if(!panel)return;
+ const visible=[...document.querySelectorAll('#grids .card')].map(el=>cfg[+el.id.slice(4)].v);
+ if(visible.length)globalMode=visible.every(v=>v===visible[0])?visible[0]:-1;
+ panel.querySelectorAll('button').forEach((el,j)=>el.setAttribute('aria-pressed',String(j===globalMode)))
+}
+function pick(i,k,j){
+ let o=cfg[i];if($("#model"+i))$("#model"+i).classList.remove("expanded");o[k]=j;o.v=0;saved();
+ if(page==='urun'&&i===idx&&location.hash.startsWith('#/urun/')){
+  try{
+   const next='#/urun/'+sku(i)+'/'+F[o.f].code+'/'+'SML'[o.s];
+   const state=history.state;
+   if(state?.listOrigin)state.listOrigin=next;
+   history.replaceState(state,'',next)
+  }catch{}
+ }
+ replace(i);syncGalleryMode();
+ let el=document.querySelector('#model'+i+' .main-photo')||document.querySelector('#card'+i+' .main-photo');
+ if(el&&el.getBoundingClientRect().top < -25)el.scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'});
+}
+function view(i,j){cfg[i].v=j;replace(i);syncGalleryMode()}
+function cadview(v){cfg[idx].cad=v;replace(idx)}
+function qty(i,n){
+ cfg[i].q=Math.max(1,Math.min(9999,cfg[i].q+n));
+ const el=$('#model'+i+' .step');el.querySelector('span').textContent=cfg[i].q;el.firstElementChild.disabled=cfg[i].q<=1;el.lastElementChild.disabled=cfg[i].q>=9999
+}
+function replace(i){
+ const previous=document.activeElement;
+ const action=previous?.closest('.hero,.card')?previous.getAttribute('onclick'):null;
+ if($('#model'+i))$('#model'+i).innerHTML=hero(i);
+ if($('#card'+i))$('#card'+i).innerHTML=card(i);
+ if($('#tech'+i)){$('#tech'+i).innerHTML=tech(i);if($('.orderDock'))$('.orderDock').outerHTML=dock(i);nextFrame()}
+ if(action){
+  const region=$('#model'+i)||$('#card'+i);
+  const next=Array.from(region?.querySelectorAll('button')||[]).find(btn=>btn.getAttribute('onclick')===action);
+  if(next&&!next.disabled)next.focus({preventScroll:true})
+ }
+}
+function hero(i){let o=cfg[i],p=P[i];
+return `${picture(i)}<div class="info"><div class="row spread"><span class="code">${sku(i)}</span><span class="code">${cat(p.category)}</span></div>
+ ${page==='urun'?`<h1>${title(i)}</h1>`:`<h2 class="studioName">${title(i)}</h2>`}<div class="sub">${txt(i,1)}</div>
+ ${controls(i)}
+ <div class="actions">${step(i,o.q)}${button('add('+i+')',t('Teklife ekle','Add to quote')+'<span>+</span>','primary')}</div>
+ ${page==='urun'?button("$('#brandName').scrollIntoView({block:'center',behavior:reduced.matches?'instant':'smooth'});$('#brandName').focus({preventScroll:true})",t('Firma adı ve logo seçenekleri','Company name and logo options')+' ↓','brandJump'):''}
+ <div class="filelinks">${page==='urun'?link('sartname/'+sku(i),t('A4 şartname','A4 data sheet')+' <svg class="ne" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M3 3h10v10" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>'):productLink(i,t('Ürün detayları','Product details')+' <svg class="ne" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M3 3h10v10" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>')}${button('downloadCAD('+i+')','DXF ↓')}
+ ${page==='urun'?button('jumpTech()',t('Çizimler','Drawings')+' ↓'):link('sartname/'+sku(i),t('Şartname','Data sheet')+' <svg class="ne" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M3 3h10v10" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>')}</div></div>`}
+function toggleZoom(i){
+ const root=$('#model'+i);if(!root)return;
+ let on=root.classList.toggle('expanded');root.querySelector('.zoom').textContent=on?t('Küçült','Reduce'):t('Büyüt','Enlarge');
+ if(on)root.scrollIntoView({block:'start'})
+}
+function navline(i){
+ const fromList=page==='urun'&&history.state?.listOrigin===location.hash;
+ const back=fromList?`<a href="${esc(history.state.listHash)}" onclick="if(!event.metaKey&&!event.ctrlKey&&!event.shiftKey){event.preventDefault();history.back()}">← ${t('Koleksiyona dön','Back to collection')}</a>`:link(P[i].category==='coffee'?'kahve':'bankolar','← '+t('Koleksiyona dön','Back to collection'));
+ let list=modelOrder.filter(j=>page!=='urun'||P[j].category===P[i].category),j=list.indexOf(i),n=list.length;
+ let target=delta=>list[(j+delta+n)%n],arrow=(delta,text)=>{
+  const n=target(delta),label=(delta<0?t('Önceki model','Previous model'):t('Sonraki model','Next model'))+' · '+title(n);
+  return (page==='urun'?productLink(n,text):button('feature('+n+')',text)).replace(/^<(button|a) /,'<$1 aria-label="'+esc(label)+'" ')
+ };
+ return `<div class="trail row spread"><div>${page==='urun'?back:link('katalog',t('Koleksiyonu incele','Explore the collection')+' ↓')}</div><div class="row browse">${arrow(-1,'←')}<span class="mono">${String(j+1).padStart(2,'0')} / ${String(n).padStart(2,'0')}</span>${arrow(1,'→')}</div></div>`
+}
+function feature(i){idx=home=i;cfg[i].v=0;$('#featured').innerHTML=navline(i)+`<section id="model${i}" class="hero">${hero(i)}</section>`}
+function card(i){return `<div class="row spread code"><span>${sku(i)}</span>${productLink(i,t('Detay','Details')+' <svg class="ne" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M3 3h10v10" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>')}</div>${picture(i,true)}<h3>${productLink(i,title(i))}</h3><p class="sub">${txt(i,1)}</p>${controls(i,true)}<div class="cardbase">${productLink(i,t('Ürünü incele','View product')+' <svg class="ne" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M3 3h10v10" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>')}${button('add('+i+',1,false)',t('Teklife ekle','Add to quote')+' +','dark')}</div>`}
+function cardList(list){return `<div class="cards">${each(list,i=>`<article class="card" id="card${i}">${card(i)}</article>`)}</div>`}
+function catalog(){return `<section id="catalog"><div class="titlebar"><h2>${t('Koleksiyon','Collection')}</h2><div id="globalmode">${pill([0,1,2].map(gallery),'allViews',globalMode)}</div></div>
+ <div class="filters"><div class="seg">${each(['all',...cats],c=>button("changeCategory('"+c+"')",c==='all'?t('Tümü','All'):cat(c),'',catFilter===c))}</div><select aria-label="${t('Sektör','Sector')}" onchange="filter=this.value;grids()">${each(SECTORS.filter(s=>s.id==='all'||catFilter==='all'||P.some(p=>p.category===catFilter&&p.sector===s.id)),s=>`<option value="${s.id}" ${s.id===filter?'selected':''}>${s.id==='all'?t('Tüm sektörler','All sectors')+' ('+P.filter(p=>catFilter==='all'||p.category===catFilter).length+')':loc(s)}</option>`)}</select><input type="search" aria-label="${t('Model veya kod ara','Search model or code')}" placeholder="${t('Model veya kod ara','Search model or code')}" value="${esc(query)}" oninput="query=this.value;grids()"></div><div id="grids"></div></section>`}
+function changeCategory(c){
+ if(c!==catFilter)query='';
+ catFilter=c;
+ if(c!=='all'&&!P.some(p=>p.category===c&&p.sector===filter))filter='all';
+ renderCatalog()
+}
+function allViews(v){globalMode=v;cfg.forEach(o=>o.v=v);renderCatalog();if($('#model'+idx))replace(idx)}
+function renderCatalog(){$('#catalog').outerHTML=catalog();grids()}
+function groupTitle(c,n){return `<div class="group"><div>${img(room(c==='coffee'?6:0),cat(c))}</div><h2>${cat(c)} <sup>${n}</sup></h2></div>`}
+function matchesQuery(i,p,c,norm){
+ const aliases=c==='coffee'?'kahve köşesi kahve köşeleri kahve ünitesi kahve dolabı kahve barı coffee bar coffee corner coffee stations pantry':'banko karşılama resepsiyon reception desks front desk';
+ const compact=s=>norm(s).replace(/[^a-z0-9]+/g,'');
+ const term=compact(query);
+ if(/^pb[a-z]{0,2}\d{0,2}$/.test(term))return compact(p.sku).startsWith(term);
+ if(/^(banko|bankolar|karsilama|karsilamabankosu|karsilamabankolari|resepsiyon|reception|receptiondesks?)$/.test(term))return c==='reception';
+ if(/^(kahve|kahvekosesi|kahvekoseleri|coffee|coffeecorners?|coffeestations?)$/.test(term))return c==='coffee';
+ if(/^\d{3}(cm)?$/.test(term))return p.sizes.includes(parseInt(term,10));
+ const haystack=[p.sku,p.name,...copy[i],cat(c),aliases,...p.sizes].map(x=>compact(String(x))).join(' ');
+ return query.trim().split(/\s+/).every(x=>haystack.includes(compact(x)))
+}
+function grids(first=false){
+ if(!first&&observer)$('#grids').querySelectorAll('.enter:not(.arrived)').forEach(node=>observer.unobserve(node));
+ let norm=s=>s.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('ı','i');
+ $('#grids').innerHTML=each(cats,c=>{if(catFilter!=='all'&&c!==catFilter)return '';
+ let list=P.map((p,i)=>i).filter(i=>{let p=P[i];return p.category===c&&(filter==='all'||p.sector===filter)&&matchesQuery(i,p,c,norm)});
+ return list.length?groupTitle(c,list.length)+cardList(list):''})||`<div class="empty">${t('Eşleşen model bulunamadı.','No matches.')} ${button("query='';filter=catFilter='all';renderCatalog()",t('Filtreleri temizle','Clear filters'),'dark')}</div>`
+ syncGalleryMode();if(!first)revealCards($('#grids'))
+}
+
+function specs(i,o=cfg[i]){
+ return `<dl>${each([[t('G × D × Y','W × D × H'),dim(i,o)],[t('Yüzey','Finish'),F[o.f].code+' · '+finish(o)],[t('Yapı','Construction'),txt(i,5)],[t('Donanım','Fittings'),txt(i,7)],[t('Aydınlatma','Lighting'),t('3000 K sıcak beyaz LED','3000 K warm white LED')]],([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`)}</dl>`
+}
+const sheets=(i,o)=>`<div class="drawings">${each([0,1,2],j=>`<figure>${projection(i,o.s,j)}<figcaption>0${j+1}　${viewname(j)} · mm</figcaption></figure>`)}</div>`;
+function tech(i){
+ let o=cfg[i];
+ return `${craft(i)}
+ <section id="drawing"><div class="titlebar"><h2>${t('Teknik görünüşler','Technical drawings')}</h2>${button('downloadCAD('+i+')',t('DXF indir','Download DXF')+' · 1:1 mm ↓','dark')}</div>
+ ${sheets(i,o)}<p class="fine">${note()}</p></section><details><summary>${t('Bu seçime kendi ürün fotoğrafını ekle','Attach your product photo to this selection')}</summary><p>${t('JPG, PNG veya WebP ekleyin. Her fotoğraf yalnızca seçtiğiniz renk ve ölçüde görünür. Kalıcı kayıt için indirilen photos.js dosyasını sitenin js klasörüne koyun.','Add a JPG, PNG or WebP for this finish and size. Replace js/photos.js with the downloaded file to keep your images.')}</p><input type="file" accept="image/jpeg,image/png,image/webp" onchange="photo(this,${i})">${custom[key(i)]?button('delete custom[key('+i+')];replace('+i+')',t('Görseli sıfırla','Reset image'),'dark'):''}${Object.keys(custom).length?button("exportPhotos("+i+")",t("Fotoğraf dosyasını indir","Download photo file")+" ↓","dark personal"):""}</details>`
+}
+async function photo(el,i){
+ const f=el.files[0],k=key(i);if(!f)return;
+ if(f.size>12e6||!['image/jpeg','image/png','image/webp'].includes(f.type))return toast(t('En fazla 12 MB, JPG, PNG veya WebP seçin.','Select a JPG, PNG or WebP under 12 MB.'));
+ let fr=new FileReader();fr.onerror=()=>toast(t('Dosya okunamadı.','File could not be read.'));fr.onload=async()=>{let im=new Image();im.src=fr.result;try{await im.decode();custom[k]=fr.result;if(k===key(i)&&$('#model'+i)){view(i,0);let area=document.querySelector("#tech"+i+" details");if(area)area.open=true}}catch{toast(t('Görsel açılamadı.','Unable to read image.'))}};fr.readAsDataURL(f)
+}
+function exportPhotos(i){
+ const project={product:i,variant:{f:cfg[i].f,s:cfg[i].s},photos:custom};
+ saveFile('photos.js','window.PB_PHOTOS='+JSON.stringify(project),'application/javascript')
+}
+function jumpTech(){$('#drawing').scrollIntoView({behavior:reduced.matches?'instant':'smooth'})}
+function detail(i){
+ let related=P.map((_,j)=>j).filter(j=>j!==i&&P[i].category===P[j].category).slice(0,3);
+ return dock(i)+navline(i)+`<section id="model${i}" class="hero">${hero(i)}</section><div id="tech${i}">${tech(i)}</div><section><h2>${t('Aynı koleksiyondan','From the same collection')}</h2>${cardList(related)}</section>`
+}
+function materials(){
+ return `<section class="start"><h2>${t('Yüzey kütüphanesi','Finish library')}</h2><p>${t('Bir yüzey seçerek tüm modelleri aynı malzeme çiftiyle inceleyin. Teklif listeniz değişmez.','Choose one finish pair for the full collection. Your quote list is preserved.')}</p><div class="matgrid">${each(F,(m,j)=>`<article>${img(material(j),loc(m))}<small>${m.code}</small><h3>${loc(m)}</h3>${button('applyFinish('+j+')',t('Tüm modellere uygula','Apply to all models')+' <svg class="ne" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M3 3h10v10" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>','dark')}</article>`)}</div>
+ <div class="titlebar"><h2>${t('Üretim detayları','Construction details')}</h2>${button('applyFinish(-1)',t('Standart yüzeylere dön','Restore original finishes'),'light')}</div><div class="cards">${each([6,11,0],i=>productLink(i,img(src(i),title(i))+'<h3>'+title(i)+'</h3><p>'+txt(i,5)+'</p>'))}</div></section>`
+}
+function applyFinish(f){cfg.forEach((o,i)=>{o.f=f<0?defaults[i].f:f;o.v=0});globalMode=0;saved();if(location.hash==='#/katalog')route();else location.hash='#/katalog'}
+function variantLink(i,o,label,cls=''){return link('urun/'+sku(i)+'/'+F[o.f].code+'/'+'SML'[o.s],label,cls)}
+function suiteItems(b){return b.items.map(x=>({i:find(x.sku),q:x.qty,s:1,f:F.findIndex(m=>m.code===b.finish)}))}
+function suites(){return `<section class="start"><div class="titlebar"><h2>${t('Proje paketleri','Project suites')}</h2><div class="seg">${each(['all',...cats],c=>button("group='"+c+"';refresh()",c==='all'?t('Tümü','All'):cat(c),'',group===c))}</div></div>
+ ${each(cats,c=>group!=='all'&&group!==c?'':groupTitle(c,B.filter(b=>b.category===c).length)+`<div class="cards">${each(B,(b,j)=>b.category!==c?'':`<article class="suite">${img(room(find(b.items[0].sku)),b.code.split(' ')[0])}<small>${b.code.split(' ')[0]} · ${b.finish}</small><h3>${en?b.enTitle:b.trTitle}</h3><p>${en?b.enDesc:b.trDesc}</p><div>${each(suiteItems(b),o=>variantLink(o.i,o,img(src(o.i,o),title(o.i))+'<span>'+o.q+' × '+title(o.i)+'<small>'+dim(o.i,o)+'</small></span>','mini'))}</div>${button('addSuite('+j+')',t('Paketi teklife ekle','Add suite to quote')+' +','primary')}</article>`)}</div>`)}</section>`}
+function toast(message){let el=$('#status');el.textContent=message;clearTimeout(window.toastID);window.toastID=setTimeout(()=>el.textContent='',3200)}
+function saveFile(name,content,mime='text/html;charset=utf-8'){
+ if(mime.startsWith('text/html')&&!window.PB_EXPORT){
+ const script=document.createElement('script');const q=(document.querySelector('script[src*="js/app.js"]')?.src||'').split('?')[1];script.src=BASE+'js/print-assets.js'+(q?'?'+q:'');script.onload=()=>saveFile(name,content,mime);script.onerror=()=>toast(t('Belge kaynakları bulunamadı.','Missing print resources.'));document.head.append(script);return}
+ if(mime.startsWith('text/html'))content=content.replace('/*PRINT_CSS*/',()=>window.PB_EXPORT.css).replace(/src="(?:\.\.\/)?(media\/[\w./-]+)"/g,(m,k)=>window.PB_EXPORT[k]?'src="'+window.PB_EXPORT[k]+'"':m);
+ const a=document.createElement('a'),u=URL.createObjectURL(new Blob([content],{type:mime}));a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000)
+}
+function downloadCAD(i){let o=cfg[i];saveFile(sku(i)+'-'+width(i)*10+'mm-'+F[o.f].code+'.dxf',dxf(i,o.s),'application/dxf')}
+function sheet(i){
+ let o=cfg[i];
+ return `<article class="sheet"><div class="row spread">${mark()}<span class="mono">${id(i)}</span></div><hr><h1>${title(i)}</h1><b>${txt(i,1)}</b><div class="sheetgrid">${img(src(i),alt(i))}<div>${img(material(o.f),finish(o))}<small>${finish(o)}</small></div></div><p>${txt(i,3)}</p>${specs(i,o)}${sheets(i,o)}<p class="fine">${note()} ${t('Görsel temsilidir. Cihaz ve aksesuarlar ayrıca belirtilir.','Illustrative view. Appliances and accessories are specified separately.')}</p><hr><div class="row spread mono"><span>POURBLOCK　/　${t('İZMİR','IZMIR')}</span><span>${sku(i)}　·　01 / 01</span></div></article>`
+}
+const printable=(name,html)=>`<!doctype html><html lang="${t('tr','en')}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(name)}</title><style>/*PRINT_CSS*/</style><body class="export">${html}</body></html>`;
+function sheetPage(i){return `<div class="row spread printnav">${productLink(i,'← '+title(i))}<div class="row">${button('window.print()',t('Yazdır / PDF','Print / PDF'),'light')}${button('downloadSheet('+i+')','A4 HTML ↓','dark')}</div></div>${sheet(i)}`}
+function downloadSheet(i){saveFile(sku(i)+'-'+width(i)+'cm-'+F[cfg[i].f].code+'-A4.html',printable(title(i),sheet(i)))}
+function sameRow(x,o){return key(x.i,x)===key(o.i,o)&&x.brand?.name===o.brand?.name&&x.brand?.mode===o.brand?.mode}
+function insert(o){
+ const old=cart.find(x=>sameRow(x,o));
+ if((old?.q||0)+o.q>9999)return false;
+ undo=null;if(old)old.q+=o.q;else cart.push({...o});return true
+}
+function added(name){
+ const ok=saved();$('#cnt').textContent=total();
+ toast(name+t(' teklif listesine eklendi.',' added to quote.')+(ok?'':t(' Bu sekmeden ayrılmadan önce indirin.',' Download before leaving this tab.')))
+}
+function overLimit(){toast(t('Bir satırda en fazla 9.999 adet olabilir. Miktarı azaltın.','Maximum 9,999 items per line. Reduce the quantity.'));return false}
+function add(i,q=cfg[i].q,personal=true){
+ const {s,f,brand}=cfg[i];personal=personal&&page==='urun'&&i===idx;
+ if(!insert({i,s,f,q,brand:personal&&brand?{...brand,name:brand.name.trim()}:null}))return overLimit();
+ added(title(i));return true
+}
+function addAndGo(i){if(add(i))location.hash='#/teklif-sepeti'}
+function addSuite(j){
+ const items=suiteItems(B[j]);
+ if(items.some(o=>(cart.find(x=>sameRow(x,o))?.q||0)+o.q>9999))return overLimit();
+ items.forEach(insert);added(t('Paket','Suite'))
+}
+function cartStep(j,n){undo=null;cart[j].q=Math.max(1,Math.min(9999,cart[j].q+n));refresh()}
+function cartRemove(j){undo=cart.map(o=>({...o}));j===-1?cart=[]:cart.splice(j,1);refresh()}
+function row(o,live=false){
+ const i=o.i,j=cart.indexOf(o);
+ return `<div class="item" ${live?`data-row="${j}"`:''}>${img(src(i,o),alt(i,o))}<div><small>${id(i,o)}</small><h3>${live?variantLink(i,o,title(i)):title(i)}</h3><div>${finish(o)}</div><span class="mono">${dim(i,o)}</span>${brandLine(o)?`<div class="customText">${esc(brandLine(o))}</div>`:""}</div>${live?`<div>${step(j,o.q,true)}${button('cartRemove('+j+')',t('Kaldır','Remove'),'remove')}</div>`:`<b>× ${o.q}</b>`}</div>`
+}
+function grouped(rows,live=false){return each(cats,c=>{let list=rows.filter(o=>P[o.i].category===c);return list.length?`<div class="rows"><h3>${cat(c)}</h3>${each(list,o=>row(o,live))}</div>`:''})}
+function fields(partner){return [t('Firma','Company'),t('Ad soyad','Full name'),t('E-posta','Email'),t('Şehir / ülke','City / country'),partner?t('Çalışma alanı ve talep','Practice and request'):t('Proje notu','Project notes')]}
+function form(partner){
+ let name=partner?'partner':'rfq';
+ return `<form id="details" onsubmit="event.preventDefault();sendDoc(${partner},false)"><h3>${partner?t('İş birliği talebi','Trade enquiry'):t('Proje bilgileri','Project details')}</h3>${each(fields(partner),(label,j)=>`<label>${label}${j<3?' *':''}${j===4?`<textarea maxlength="1500" oninput="fieldsData.${name}[${j}]=this.value">${esc(fieldsData[name][j]||'')}</textarea>`:`<input maxlength="150" ${j<2?'pattern=".*\\S.*"':''} type="${j===2?'email':'text'}" ${j<3?'required':''} value="${esc(fieldsData[name][j]||'')}" oninput="fieldsData.${name}[${j}]=this.value">`}</label>`)}
+ <button class="primary">${t('Talebi indir','Download request')} ↓</button>${button('sendDoc('+partner+',true)',t('Metni kopyala','Copy text'),'light')}<p class="fine">${t('Talep cihazınızda hazırlanır. Otomatik gönderim yapılmaz.','Your request is prepared locally. Nothing is sent automatically.')}</p></form>`
+}
+async function sendDoc(partner,copyOnly){
+ const form=$('#details');
+ const inputs=Array.from(form.querySelectorAll('input,textarea'));
+ inputs.forEach((el,k)=>{if(el.tagName==='INPUT')el.value=el.value.trim();fieldsData[partner?'partner':'rfq'][k]=el.value});
+ if(!form.reportValidity())return;
+ let values=fieldsData[partner?'partner':'rfq'],subject=partner?t('İş birliği talebi','Trade enquiry'):t('Teklif talebi','Request for quotation'),lines=fields(partner).map((l,i)=>values[i]?l+' — '+values[i]:'').filter(Boolean);
+ if(copyOnly){
+ let raw=['POURBLOCK / '+subject,...lines,...(partner?[]:cats.flatMap(c=>cart.filter(o=>P[o.i].category===c).map(o=>[cat(c),o.q+' × '+title(o.i),id(o.i,o),dim(o.i,o),finish(o),brandLine(o)].filter(Boolean).join(' · '))))].join('\n');
+ try{await navigator.clipboard.writeText(raw)}catch{let a=document.createElement('textarea');a.value=raw;document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch{}finally{a.remove()}
+ if(!ok){saveFile('POURBLOCK.txt',raw,'text/plain;charset=utf-8');toast(t('Pano kullanılamıyor. Metin indirildi.','Clipboard unavailable. Text downloaded.'));return}}
+ toast(t('Metin kopyalandı.','Text copied.'));return
+ }
+ saveFile('POURBLOCK-'+(partner?'Trade':'RFQ')+'.html',printable(subject,`<div class="document">${mark()}<h2>${subject}</h2><p style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(lines.join('\n'))}</p>${partner?'':grouped(cart)}</div>`))
+}
+function rfq(){
+ return `<section class="start"><div class="titlebar"><h2>${t('Teklif listesi','Quote list')} <sup>${total()}</sup></h2><div class="row">${undo?button('cart=undo;undo=null;refresh()',t('Geri al','Undo'),'light'):''}${cart.length?button('cartRemove(-1)',t('Listeyi temizle','Clear list')):''}</div></div>${cart.length?`<div class="columns"><div>${grouped(cart,true)}${link('katalog',t('+ Ürün ekle','+ Add a product'),'light')}</div>${form(false)}</div>`:`<div class="empty"><p>${t('Henüz ürün seçmediniz.','No products selected yet.')}</p>${link('katalog',t('Koleksiyona dön','Browse collection'),'dark')}</div>`}</section>`
+}
+function summary(){saveFile('POURBLOCK-Catalogue.html',printable('POURBLOCK',`<div class="document">${mark()}<h2>${t('Koleksiyon','Collection')}</h2>${grouped(cfg.map(({f,s},i)=>({f,s,i,q:1})))}</div>`))}
+function trade(){return `<section class="start"><div class="titlebar"><h2>${t('Mimar & bayi','Trade library')}</h2><a class="light" href="#/arsiv">${t('Teknik arşivi aç','Open technical library')} ↗</a>${button('summary()',t('Katalog özeti','Catalogue summary')+' ↓','dark')}</div><div class="columns"><div><p class="fine">${note()}</p>${each(cats,c=>groupTitle(c,P.filter(p=>p.category===c).length)+each(P,(p,i)=>p.category!==c?'':`<div class="tradeitem">${productLink(i,img(src(i),title(i))+'<span>'+title(i)+'<small>'+dim(i)+'</small></span>','mini')}${link('sartname/'+sku(i),'A4 <svg class="ne" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M3 3h10v10" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>')}${button('downloadCAD('+i+')','DXF ↓')}</div>`))}</div>${form(true)}</div></section>`}
+function switchLocale(nextEn){
+ try{document.cookie='pb_lang='+(nextEn?'en':'tr')+'; path=/; max-age=31536000; SameSite=Lax'}catch{}
+ if(location.protocol.startsWith('http')&&!/^(127\.0\.0\.1|localhost)$/.test(location.hostname)){
+  const prefix=nextEn?'/':'/tr/';
+  let dest=prefix;
+  if(page==='urun'&&P[idx])dest=prefix+sku(idx).toLowerCase()+'.html'+(location.hash.startsWith('#/urun/')?location.hash:'');
+  else if(page)dest=prefix+'#/'+page+(page==='paketler'&&group!=='all'?'/'+group:'')+(page==='sartname'&&P[idx]?'/'+sku(idx):'');
+  location.href=dest;return;
+ }
+ en=!!nextEn;refresh();
+}
+function refresh(){
+ const ok=saved();draw();
+ if(!ok&&cart.length)toast(t('Teklif yalnızca bu sekmede tutuluyor. Ayrılmadan önce indirin.','Quote stored in this tab only. Download it before leaving.'))
+}
+function draw(){
+ clearTimeout(timer);$('#head').classList.remove('open');topbar();const label=parts().find(([r])=>r===page)?.[1];
+ document.title=(['urun','sartname'].includes(page)?title(idx)+' · '+txt(idx,1):label||({arsiv:t('Teknik arşiv','Technical archive'),'teklif-sepeti':t('Teklif listesi','Quote list')})[page]||t('Mimari mobilya','Architectural furniture'))+' | POURBLOCK';
+ $('#app').innerHTML=page==='arsiv'?archive():page==='urun'?detail(idx):page==='sartname'?sheetPage(idx):page==='teklif-sepeti'?rfq():page==='bayi-portali'?trade():page==='paketler'?suites():page==='malzemeler'?materials():page?catalog():landing();
+ if(!page)runFilm();
+ if($('#grids'))grids(true);
+ setupScene();
+}
+let pendingVisit=null;
+function rememberSelection(e){
+ const a=e.target.closest('a');
+ if(!a||!a.hash||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||a.target==='_blank')return;
+ if($('#catalog')&&a.hash!==location.hash){
+  const snapshot={hash:location.hash,catFilter,query,filter,y:scrollY,globalMode,views:cfg.map(o=>o.v)};
+  try{
+   history.replaceState({...history.state,pbList:snapshot},'');
+   if(a.closest('#grids .card'))pendingVisit={target:a.hash,listHash:location.hash}
+  }catch{}
+ }
+ if(a.closest('.item h3')){
+  const j=Number(a.closest('.item').dataset.row);
+  if(cart[j])pendingVisit={target:a.hash,brand:cart[j].brand||null}
+ }else if(a.closest('.suite .mini'))pendingVisit={target:a.hash,brand:null}
+}
+function route(e){
+ const visit=pendingVisit?.target===location.hash?pendingVisit:null;
+ pendingVisit=null;
+ if(visit?.listHash){
+  try{history.replaceState({...history.state,listOrigin:location.hash,listHash:visit.listHash},'')}catch{}
+ }
+ if((!location.hash||!$('#head').children.length)&&document.body.dataset.lang)en=document.body.dataset.lang==='en';
+ $("#status").textContent="";
+ let [,r='',s,finishCode,letter]=(location.hash||document.body.dataset.route||'#/').split('/');page=r;idx=home;if(r==='paketler')group=cats.includes(s)?s:'all';
+ if(!['','urun','sartname','bankolar','kahve','katalog','paketler','arsiv','malzemeler','teklif-sepeti','bayi-portali'].includes(r)){r='';page=''}
+ if(!page){slide=0;idx=home=6}
+ if(r==='urun'||r==='sartname'){idx=find(s);if(idx<0){idx=home=6;page=r='';slide=0}else{
+  const f=F.findIndex(x=>x.code===finishCode),sz=['S','M','L'].indexOf(letter);
+  if(validChoice(idx,f,sz))Object.assign(cfg[idx],{f,s:sz});
+  if(visit&&'brand' in visit){
+   cfg[idx].brand=visit.brand?{...visit.brand}:null;
+   cfg[idx].brandMode=visit.brand?.mode||0
+  }
+  cfg[idx].v=0
+ }}
+ if(['bankolar','kahve','katalog',''].includes(page)){catFilter=r==='bankolar'?'reception':r==='kahve'?'coffee':'all';query='';filter='all';cfg.forEach(o=>o.v=0);globalMode=0}
+ let y=0;
+ const restore=e?.type==='hashchange'&&history.state?.pbList;
+ if(restore&&restore.hash===location.hash&&['bankolar','kahve','katalog'].includes(page)){
+  catFilter=restore.catFilter;query=restore.query;filter=restore.filter;globalMode=restore.globalMode;
+  cfg.forEach((o,j)=>o.v=restore.views[j]||0);y=restore.y
+ }
+ draw();window.scrollTo(0,y);scene();
+}
+window.addEventListener('hashchange',route);
+document.addEventListener('click',rememberSelection);
+document.addEventListener('click',e=>{if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;const a=e.target.closest('a');if(a&&a.hash&&a.hash===location.hash){e.preventDefault();route()}});
+route();

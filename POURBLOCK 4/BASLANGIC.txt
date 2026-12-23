@@ -1,0 +1,97 @@
+POURBLOCK   /   Mimari mobilya koleksiyonu
+
+01   AÇILIŞ
+Arşivi tamamen açın. site/index.html Türkçe, site/en.html İngilizce girişidir.
+Güncel bir tarayıcı kullanın. JavaScript açık olmalıdır. Site yerel çalışır.
+Çevrimdışı kullanımda tarayıcılar sayfalar arasında farklı yerel depolama alanları kullanabilir.
+Teklif hazırlarken aynı sekmede site menüsü ile ilerleyin.
+
+AMBLEM VE KOLEKSİYON SIRASI
+Favicon, üst menü ve belgelerde aynı amblem kullanılır. Ana kaynak site/media/logo.svg
+dosyasıdır. Amblemi değiştirirseniz aşağıdaki iki derleme komutunu tekrar çalıştırın.
+Kahve Köşesi ilk kategoridir. Nova Portal açılış modelidir. Önceki kayıtların
+korunması için arka plandaki ürün kimlikleri sabit tutuldu.
+
+MOBİL KULLANIM
+Ana sayfadaki filmleri sağa veya sola kaydırarak değiştirebilirsiniz. Alt köşedeki
+düğme filmi duraklatır ve devam ettirir. Ürün adı detay sayfasını açar.
+Mobil kadrajlar ve güvenli ekran boşlukları site/css/responsive.css dosyasındadır.
+Farklı fotoğraflar veya yeni filmler kullanılırsa ürün sınırları değişebilir.
+Bu durumda yeni görüntülerle kadrajı ve test ölçülerini yeniden doğrulayın.
+
+02   ÜRÜN SEÇİMİ
+Menüden koleksiyonu açın. Ürün kartında veya detayda yüzey ve S/M/L ölçüsü seçin.
+Her seçim stüdyo görünümüne döner. Mekân fotoğrafları sabit tasarım örnekleridir.
+Menüden birimi değiştirin. Seçimi teklife ekleyin. Farklı varyantlar ayrı satırlardır.
+Teklif ile iş birliği talepleri cihazda hazırlanır. İndirin veya kopyalayın.
+Otomatik gönderim, CRM ve sunucuda kayıt yoktur. Bayi bölümü açık erişimlidir.
+
+KURUMSAL KİMLİK
+Ürün sayfasında “Firma adı ve logo seçenekleri” bağlantısını açın.
+Firma adını ve uygulama tercihini girip seçimi teklife ekleyin. Aynı ürüne farklı
+kurum adları verdiğinizde bunlar teklif dosyasında ayrı satır olur. Logo uygulaması bir
+talep seçeneğidir. Logo dosyası yüklenmez, imalat öncesinde yerleşim ayrıca onaylanır.
+Teklif sepetindeki firma adları bu tarayıcıda kayıtlı kalabilir. Paylaşılan bir cihazda
+işiniz sona erdiğinde teklif listesini temizleyin.
+
+MENÜ VE HAREKET
+Üç çizgili düğme kategori menüsünü açar. Bilgisayarda alt menü sağ sütundadır.
+Telefonda kategoriye dokunun. Geri düğmesi üst menüye döner. Esc menüyü kapatır.
+Sistem ayarlarında hareket azaltma açıksa otomatik film ve kart hareketi kapalıdır.
+İki dilin ürün metinleri site/js/stories.js ve site/js/copy.js içindedir.
+Her ürünün doğrudan açılan Türkçe ve İngilizce HTML sayfası vardır.
+tests/character-counts.csv her sayfada 12 varyant arasındaki en kısa paragraf toplamını
+verir. Başlıklar, düğmeler, form etiketleri ve teknik tablo bu hesaba dahil değildir.
+
+03   MİMARİ DOSYALAR
+Menüden Mimar ve bayi → Teknik arşiv yoluyla veya site/technical/index.html üzerinden model, genişlik ve yüzey seçin.
+336 A4 HTML föyü iki dilde hazırlanmıştır. Yazdır menüsünde A4 seçip PDF olarak kaydedebilirsiniz.
+Arşivdeki föyler site diziniyle birlikte çalışır. Tek başına iletilecek HTML için
+ürün sayfasında şartnameyi açıp A4 HTML düğmesini kullanın.
+42 DXF dosyasında çizim birimi milimetredir. 126 SVG ön, yan ve üst görünüş sunar.
+Katalog dış ölçüleri ile karşılaştırıldı. Kesim, montaj veya CNC için kullanmayın.
+İç bölmeler, taşıyıcılar, cihaz payları ve bağlantılar atölye onayı gerektirir.
+
+04   FOTOĞRAF VE İÇERİK
+Stüdyo ve mekân görselleri tasarım görselleştirmeleridir. Açılış filmleri
+üretilen iki görsele kamera hareketi uygulanarak hazırlanmıştır. Gerçek çekim değildir.
+Ürün detayından belirli seçime kendi fotoğrafınızı ekleyebilir, photos.js dosyasını
+indirip yedek aldıktan sonra site/js/photos.js yerine koyabilirsiniz. Bu dosya yalnızca
+o oturumda bulunan özel görüntüleri taşır. Kendi oluşturduğunuz güvenilir dosyayı kullanın.
+Kalıcı katalog güncellemesinde source/manifest.json içindeki STUDIO yollarını izleyin.
+Anahtar sırası sıfırdan başlayan ürün, yüzey ve ölçü indeksidir. İlgili WebP dosyasını
+beyaz fonlu, aynı kadraj ve oranda onaylı çekimle değiştirin. Her ölçü ayrı dosyadır.
+Metinler site/js/copy.js, ürün verileri source/data.json içindedir.
+Değişikliklerden sonra paket kökünde Node.js ile sırasıyla çalıştırın
+node source/build.cjs
+node source/sheets.cjs
+Açılış filmlerini yeniden üretmek için FFmpeg ile bash source/film.sh çalışır.
+
+05   YAYIN
+Yalnızca site klasörünün içeriğini pourblock.co alan adının web köküne yükleyin.
+source ve tests klasörlerini yayınlamayın. Mevcut siteyi önce yedekleyin.
+HTTPS, WebP ve MP4 sunumunu, dosya indirmelerini ve mobil görünümü kontrol edin.
+Gerçek fotoğrafları, ürün verilerini ve teknik çizimleri onaylatın. Taleplerin doğrudan
+size ulaşması için doğrulanmış alıcı ve sunucu bağlantısı eklenmelidir.
+
+06   TEST
+Chromium kontrolünde 168 ayrı görüntü, 168 detay seçimi ve 198 yerleşim denemesi.
+DXF denetiminde 42 dosya ve 126 görünüşün dış sınırları doğrulandı.
+Tekrar için paket kökünde Playwright ve Chromium, Python tarafında ezdxf kurulu olmalı.
+Kullanılan sürümler Node.js 24.24.0, Playwright 1.62.1, Chromium 133 ve ezdxf 1.4.5.
+Varsayılan Chromium yerine başka bir çalıştırılabilir dosya için PB_CHROME kullanılabilir.
+Komutları sırayla çalıştırın. İlk test, sonraki testlerin denetlediği geçici çıktıları oluşturur.
+node tests/qa.cjs
+node tests/screens.cjs
+node tests/experience.cjs
+node tests/dock.cjs
+node tests/audit.cjs
+node tests/http.cjs
+node tests/brand.cjs
+node tests/mobile.cjs
+node tests/phone-pages.cjs
+node tests/prints.cjs
+python3 tests/checkcad.py
+python3 tests/checkfiles.py
+
+Denetim kapsamı ve bulguları DENETIM.md dosyasında, sonuçlar tests/results.txt içindedir.

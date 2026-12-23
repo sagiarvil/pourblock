@@ -1,0 +1,75 @@
+# POURBLOCK
+
+> İzmir merkezli mimari mobilya üreticisi; kurumsal mekânlar, ofisler, klinikler ve lobiler için üç standart genişlikte (S/M/L) ve dört yüzey seçeneğinde (FIN-01–FIN-04) 8 kahve köşesi ve 6 karşılama bankosu üretir.
+
+## Varlık ve İş Modeli Tanımı
+- POURBLOCK perakende kafe zinciri değil; kurumsal ofis, klinik, showroom, otel ve tesis projelerine yönelik proje bazlı mimari mobilya üreticisidir.
+- Tüm modeller proje teklifi ile üretilir; sabit perakende e-ticaret fiyatı yayımlanmaz, teklif listesi ve teknik föyler üzerinden projelendirilir.
+
+## Yüzey Kütüphanesi (FIN-01 – FIN-04)
+- **FIN-01**: Kum Beji Mat & Doğal Ceviz
+- **FIN-02**: Mat Antrasit & Amerikan Ceviz
+- **FIN-03**: Alabaster Beyaz & İskandinav Meşe
+- **FIN-04**: Traverten Dokulu & Füme Meşe
+
+## Koleksiyon ve Kanonik Ürün Adresleri
+- Türkçe Katalog (/tr/): https://pourblock.com/tr/
+- İngilizce Katalog (Global): https://pourblock.com/
+- Teknik Arşiv (336 A4 Föy, 42 DXF 1:1 mm, 126 SVG): https://pourblock.com/technical/index.html
+
+### Kahve Köşeleri (8 Model)
+- **Nova Portal** (`PB-TP-01`) — Soğutucu yuvalı ofis kahve ünitesi | Genişlikler: 220 cm (2200 mm) / 260 cm (2600 mm) / 300 cm (3000 mm) | Derinlik × Yükseklik: 65 × 230 cm | Varsayılan: FIN-01 | https://pourblock.com/tr/pb-tp-01.html
+  - Soldaki aydınlatmalı niş fincanları sergiler. Soğutucu yuvası tezgâhın sağ altında yer alır. Orta bölüm kahve hazırlığı için boş kalır.
+  - Yapı: 350 mm sergileme nişi · 38 mm HPL tezgâh | Donanım: 600 mm havalandırmalı cihaz yuvası ve üçlü priz
+- **Monte Linea** (`PB-TP-02`) — Çıtalı yan panelli kahve ünitesi | Genişlikler: 200 cm (2000 mm) / 240 cm (2400 mm) / 280 cm (2800 mm) | Derinlik × Yükseklik: 65 × 225 cm | Varsayılan: FIN-02 | https://pourblock.com/tr/pb-tp-02.html
+  - İki tam boy çıtalı kanat hazırlık alanını çerçeveler. Tek açık raf günlük servise, kapalı üst dolaplar stoklara ayrılır.
+  - Yapı: 36 mm ışıklı raf · 38 mm tezgâh | Donanım: 600 mm soğutucu yuvası ve damacana bölmesi
+- **Zenith** (`PB-TP-03`) — Kapalı depolamalı klinik ünitesi | Genişlikler: 160 cm (1600 mm) / 200 cm (2000 mm) / 240 cm (2400 mm) | Derinlik × Yükseklik: 55 × 220 cm | Varsayılan: FIN-03 | https://pourblock.com/tr/pb-tp-03.html
+  - Fincanlar ve sarf malzemeleri kapak arkasında saklanır. Açık raf bulunmayan hazırlık nişi kesintisiz bir yüzey sunar.
+  - Yapı: 300 mm üst dolap derinliği · 36 mm niş çerçevesi | Donanım: Bas-aç kapaklar ve gömme atık halkası
+- **Coffee Point** (`PB-KS-01`) — Self servis kahve kiosku | Genişlikler: 120 cm (1200 mm) / 140 cm (1400 mm) / 160 cm (1600 mm) | Derinlik × Yükseklik: 75 × 215 cm | Varsayılan: FIN-02 | https://pourblock.com/tr/pb-ks-01.html
+  - Makine solda, üç bardak dispenseri sağ kolonda yer alır. Kilitli ve havalandırmalı alt bölümde su ve atık hazneleri için yer ayrılır.
+  - Yapı: 3 × Ø124 mm dispenser · 38 mm tezgâh | Donanım: İki spot ve kilitli servis kapakları
+- **Vitrina Gola** (`PB-KS-02`) — Cam vitrinli kahve dolabı | Genişlikler: 106 cm (1060 mm) / 140 cm (1400 mm) / 180 cm (1800 mm) | Derinlik × Yükseklik: 48 × 220 cm | Varsayılan: FIN-01 | https://pourblock.com/tr/pb-ks-02.html
+  - Üst bölümdeki dört ince çerçeveli cam kapak fincanları görünür tutar. Alt çekmeceler yatay Gola profiliyle açılır.
+  - Yapı: 4 mm füme cam · 530 mm net niş yüksekliği | Donanım: Alüminyum çerçeve ve frenli çekmece rayları
+- **Atrium** (`PB-IS-01`) — Işık köprülü kahve adası | Genişlikler: 240 cm (2400 mm) / 280 cm (2800 mm) / 320 cm (3200 mm) | Derinlik × Yükseklik: 160 × 220 cm | Varsayılan: FIN-04 | https://pourblock.com/tr/pb-is-01.html
+  - Serbest duran adanın dört tarafı da çıtalı yüzeyle kaplanır. Dört çelik dikme, ışık hattını tezgâhın üzerinde taşır.
+  - Yapı: 40 × 40 mm çelik profil · 38 mm tezgâh | Donanım: Zeminden su ve elektrik bağlantısı
+- **Credenza** (`PB-CR-01`) — Kitaplıklı ikram konsolu | Genişlikler: 160 cm (1600 mm) / 180 cm (1800 mm) / 210 cm (2100 mm) | Derinlik × Yükseklik: 46 × 200 cm | Varsayılan: FIN-02 | https://pourblock.com/tr/pb-cr-01.html
+  - Dört açık gözden oluşan kitaplık, servis tezgâhını soldan sınırlar. Fincan ve ikramlıklar kapaklı bölümde, küçük parçalar sağdaki üç çekmecede saklanır.
+  - Yapı: 400 mm kitaplık · 36 mm ışıklı raf | Donanım: Pirinç kulplar ve frenli çekmece rayları
+- **Endüstri** (`PB-HT-01`) — Toplu kullanıma uygun servis bankosu | Genişlikler: 260 cm (2600 mm) / 320 cm (3200 mm) / 380 cm (3800 mm) | Derinlik × Yükseklik: 65 × 140 cm | Varsayılan: FIN-02 | https://pourblock.com/tr/pb-ht-01.html
+  - Uzun tezgâh çay ve kahve servisini yan yana düzenler. Dört çekmecenin altındaki altı kapak, stoklara tezgâh boyunca erişim sağlar.
+  - Yapı: 500 mm sırt panosu · 38 mm HPL tezgâh | Donanım: Gola profil ve 120 mm yükseltilmiş ayaklar
+
+### Karşılama Bankoları (6 Model)
+- **Cantilever** (`PB-RX-01`) — Konsollu karşılama bankosu | Genişlikler: 240 cm (2400 mm) / 280 cm (2800 mm) / 320 cm (3200 mm) | Derinlik × Yükseklik: 95 × 110 cm | Varsayılan: FIN-02 | https://pourblock.com/tr/pb-rx-01.html
+  - Öne çıkan ahşap konsol, ziyaretçi ile iki kişilik çalışma alanı arasında bir evrak yüzeyi oluşturur. Altındaki ışık çizgisi konsolu ana gövdeden ayırır.
+  - Yapı: 36 mm gönye birleşimli konsol · 750 mm çalışma kotu | Donanım: Gizli kablo tavası ve priz kutusu
+- **Clinica Pure** (`PB-RX-02`) — Çift seviyeli hasta kabul bankosu | Genişlikler: 200 cm (2000 mm) / 220 cm (2200 mm) / 260 cm (2600 mm) | Derinlik × Yükseklik: 85 × 110 cm | Varsayılan: FIN-03 | https://pourblock.com/tr/pb-rx-02.html
+  - Ayakta karşılamaya ayrılan yüksek bölüm, sağda oturarak kayıt için alçalır. Çıtalı yüzey, alçak bölümü giriş yönünden görünür kılar.
+  - Yapı: 1.100 ve 750 mm kayıt yüzeyleri · 36 mm tabla | Donanım: Yazıcı ve ödeme terminali için kablo kanalı
+- **Kinetic L** (`PB-RX-03`) — L dönüşlü danışma bankosu | Genişlikler: 280 cm (2800 mm) / 320 cm (3200 mm) / 360 cm (3600 mm) | Derinlik × Yükseklik: 180 × 110 cm | Varsayılan: FIN-01 | https://pourblock.com/tr/pb-rx-03.html
+  - İki yaklaşım yönüne bakan bankoda tabla köşeyi kesintisiz döner. Ana kolun genişliği değişirken dönüş kolu sabit kalır.
+  - Yapı: 1.800 mm dönüş · 36 mm üst tabla | Donanım: Modüler köşe bağlantısı ve geri çekilmiş baza
+- **Strata** (`PB-RX-04`) — Dikey derzli ofis bankosu | Genişlikler: 160 cm (1600 mm) / 200 cm (2000 mm) / 240 cm (2400 mm) | Derinlik × Yükseklik: 80 × 108 cm | Varsayılan: FIN-01 | https://pourblock.com/tr/pb-rx-04.html
+  - Ön yüzdeki ince düşey derzler iki düz yan panel arasında devam eder. U biçimindeki üst tabla ekranları ziyaretçi tarafından gizler.
+  - Yapı: 36 mm U tabla · 750 mm iç çalışma yüzeyi | Donanım: Kilitli depolama ve frenli çekmeceler
+- **Monolith** (`PB-RX-05`) — İçerlek panelli lobi bankosu | Genişlikler: 200 cm (2000 mm) / 240 cm (2400 mm) / 280 cm (2800 mm) | Derinlik × Yükseklik: 90 × 110 cm | Varsayılan: FIN-04 | https://pourblock.com/tr/pb-rx-05.html
+  - Gönye birleşimli çerçevenin içindeki panel 60 mm geriye alınır. Üç kenardaki gizli ışık, yüzey dokusunu öne çıkarır.
+  - Yapı: 36 mm dış çerçeve · 60 mm girinti | Donanım: Pirinç derz profili ve zeminden kablo geçişi
+- **Dual Plaza** (`PB-RX-06`) — Cam etejerli çift çalışma bankosu | Genişlikler: 260 cm (2600 mm) / 300 cm (3000 mm) / 340 cm (3400 mm) | Derinlik × Yükseklik: 95 × 112 cm | Varsayılan: FIN-02 | https://pourblock.com/tr/pb-rx-06.html
+  - İki çıtalı uç modülü arasındaki cam etejer, evrak teslimini ortak bir yüzeyde toplar. Alt bölümde iki ayrı personel alanı bulunur.
+  - Yapı: 10 mm temperli cam · 120 mm dikmeler | Donanım: İki bilgisayar bölmesi ve çekmece grubu
+
+## Proje Paketleri
+- **RX-SUITE-01 • HOLDING & PLAZA** (FIN-02): Holding Ana Lobi & Yönetim Katı Banko Paketi — 1 × PB-RX-06 + 1 × PB-RX-01
+- **RX-SUITE-02 • KLİNİK & TIP MERKEZİ** (FIN-03): Poliklinik, Diş & Estetik Merkezi Hasta Kabul Paketi — 1 × PB-RX-02 + 1 × PB-RX-04
+- **RX-SUITE-03 • OTEL & SHOWROOM** (FIN-04): Showroom, Satış Ofisi & Butik Otel Resepsiyon Paketi — 1 × PB-RX-03 + 1 × PB-RX-05
+- **CF-SUITE-01 • PLAZA & YÖNETİM** (FIN-02): Yönetim Katı Kahve Sahnesi & Toplantı Odası Paketi — 1 × PB-TP-02 + 1 × PB-CR-01
+- **CF-SUITE-02 • HİJYENİK İKRAM & OFİS** (FIN-03): Klinik Bekleme Salonu & Doktor Dinlenme İkram Paketi — 1 × PB-TP-03 + 1 × PB-KS-02
+- **CF-SUITE-03 • SERİ KİOSK & KAMPÜS** (FIN-02): Kahve Operatörü & Fabrika/Kampüs Seri Kurulum Paketi — 5 × PB-KS-01 + 1 × PB-HT-01
+
+## Teknik Çizimler ve İmalat Kapsamı
+- Yerleşim planlaması için 42 adet 1:1 mm DXF ve 126 adet Ön/Yan/Üst SVG görünüşü sunulur. İç bölmeler, cihaz boşlukları ve tesisat bağlantıları imalat öncesinde atölye çiziminde kesinleştirilir.

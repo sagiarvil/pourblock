@@ -1,0 +1,157 @@
+const reduced=matchMedia('(prefers-reduced-motion: reduce)'),compact=matchMedia('(max-width:1024px)');
+let activeMenu=0,fade,hoverDelay,observer,lastScroll=0,frame=0;
+const parts=()=>[['kahve',t('Kahve Köşesi','Coffee stations')],['bankolar',cat('reception')],['katalog',t('Tüm modeller','All models')],['malzemeler',t('Yüzeyler','Finishes')],['paketler',t('Proje paketleri','Project suites')],['bayi-portali',t('Mimar ve bayi','Trade library')]];
+function topbar(){
+ clearTimeout(fade);clearTimeout(hoverDelay);
+ document.documentElement.lang=t('tr','en');
+ document.documentElement.classList.remove('locked');
+ document.body.classList.toggle('landing',!page);
+ const labels=parts(),name=t('Menü','Menu');
+ activeMenu=['urun','sartname'].includes(page)?cats.indexOf(P[idx].category):Math.max(0,labels.findIndex(([url])=>page===url));
+ $('#head').innerHTML=`<div class="top">
+ <button class="menukey" aria-label="${name}" aria-expanded="false" aria-controls="directory" aria-haspopup="dialog" onclick="menuToggle(true)"><i class="hamburger" aria-hidden="true"><b></b><b></b><b></b></i><span>${name}</span></button>
+ ${homeLogo()}<div class="tools"><button class="language" aria-label="${t('English','Türkçe')}" onclick="switchLocale(${!en})">${t('EN','TR')}</button>
+ <a class="cart" aria-label="${t('Teklif listesi','Quote list')}" href="#/teklif-sepeti">${ico('list')}<span class="quoteName">${t('Teklif','Quote')}</span><span id="cnt">${total()}</span></a></div></div>
+ <dialog id="directory" aria-label="${name}" oncancel="event.preventDefault();menuToggle(false)">
+ <div class="drawer"><div class="leftPane">
+ ${homeLogo()}
+ <nav aria-label="${name}">${each(labels,([url,label],j)=>`<button onclick="panel(${j},true)" aria-controls="rightPane" aria-expanded="false"><span>${label}</span>${ico('chevron')}</button>`)}</nav>
+ <div class="menuBase">${link('teklif-sepeti',ico('list')+'<span>'+t('Teklif listesi','Quote list')+' (<span id="menuQty">'+total()+'</span>)</span>'+ico('next'),'dCart')}
+ <div class="settings"><div>${each(['TR','EN'],(l,n)=>button('setLang('+n+')',l,'',+en===n))}</div>
+ <label class="units">${t('Ölçü','Units')}<select aria-label="${t('Ölçü birimi','Units')}" onchange="unit=+this.value;refresh()">${each(['CM','MM','IN'],(u,j)=>`<option value="${j}" ${j===unit?'selected':''}>${u}</option>`)}</select></label></div>
+ </div></div><div id="rightPane"></div><button class="drawerClose" autofocus aria-label="${t('Kapat','Close')}" onclick="menuToggle(false)">${ico('close')}</button></div></dialog>`;
+ const d=$('#directory'),nodes=d.querySelectorAll('nav button');
+ d.onclick=e=>{if(e.target===d)menuToggle(false)};
+ nodes.forEach((el,n)=>{
+  el.onpointerenter=e=>{if(e.pointerType==='mouse'&&!compact.matches)hoverDelay=setTimeout(()=>panel(n),100)};
+  el.onpointerleave=()=>clearTimeout(hoverDelay);
+  el.onkeydown=e=>{if(e.key==='ArrowRight'){e.preventDefault();panel(n,true)}
+  if(['ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();let k=(n+(e.key==='ArrowDown'?1:nodes.length-1))%nodes.length;nodes[k].focus();if(!compact.matches)panel(k)}};
+ });
+ $('#foot').innerHTML=`<div class="wrap"><div class="endlinks">${homeLogo()}${each(labels,([url,label])=>link(url,label))}<button aria-label="${t('Yukarı dön','Back to top')}" onclick="window.scrollTo({top:0,behavior:reduced.matches?'instant':'smooth'})">↑</button></div><div class="row spread"><span>${t('İzmir · Türkiye','Izmir · Turkey')}</span><span>${t('Görseller tasarım amaçlıdır.','Images are design visualisations.')}</span></div></div>`;
+}
+function setLang(n){if(+en!==n){const i=activeMenu;switchLocale(!!n);if(!location.protocol.startsWith('http')||/^(127\.0\.0\.1|localhost)$/.test(location.hostname)){activeMenu=i;menuToggle(true)}}}
+function panel(n,enter=false){
+ const d=$('#directory'),r=$('#rightPane');if(!d.open)return;
+ let [url,heading]=parts()[n],out='';
+ activeMenu=n;
+ if(r.dataset.n!==String(n)){
+  if(n<=2){
+   let list=modelOrder.filter(i=>n===2||P[i].category===cats[n]);
+   out=`<div class="tiles">${each(list,i=>productLink(i,`<div>${img(src(i),'')}</div><strong>${title(i)}${ico('next')}</strong>`))}</div>`
+  }else if(n===3){
+   out=`<div class="menuFin">${each(F,(m,i)=>`<button onclick="applyFinish(${i})">${img(material(i),'')}<span>${loc(m)}</span>${ico('next')}</button>`)}</div><p>${t('Seçtiğiniz yüzey tüm modellere uygulanır.','Your chosen finish will apply to all models.')}</p>`
+  }else if(n===4){
+   out=each(cats,(c,j)=>`<a class="menuPack" href="#/paketler/${c}">${img(room(c==='coffee'?11:0),'')}<strong>${cat(c)}${ico('next')}</strong></a>`)
+  }else{
+   out=`<div class="menuTrade">${img(room(6),'')}${link('arsiv',t('Teknik arşiv','Technical archive')+ico('next'))}${link('bayi-portali',t('Katalog ve iş birliği','Catalogue & enquiries')+ico('next'))}${link('teklif-sepeti',t('Teklif listesi','Quote list')+ico('next'))}</div>`
+  }
+  r.innerHTML=`<div class="rightInner"><button class="menuBack" onclick="menuBack()">${ico('prev')}${t('Menü','Menu')}</button><h2>${heading}</h2>${link(url,(n<=2?t('Tümünü gör','View all'):t('Bölümü aç','Explore'))+ico('next'),'navAll')}${out}</div>`;
+  r.dataset.n=n;r.scrollTop=0;
+ }
+ if(enter)d.classList.add('drill');
+ menuState();
+ if(enter)r.querySelector(compact.matches?'.menuBack':'.navAll').focus({preventScroll:true});
+}
+function menuState(){
+ const d=$('#directory'),sub=compact.matches&&d.classList.contains('drill');
+ $('.leftPane').inert=sub;$('#rightPane').inert=compact.matches&&!sub;
+ d.querySelectorAll('nav button').forEach((el,n)=>el.setAttribute('aria-expanded',String((!compact.matches||sub)&&n===activeMenu)))
+}
+function menuBack(){$('#directory').classList.remove('drill');menuState();document.querySelectorAll('#directory nav button')[activeMenu].focus({preventScroll:true})}
+function menuToggle(show){
+ const d=$('#directory'),key=$('.menukey');
+ clearTimeout(fade);clearTimeout(hoverDelay);key.setAttribute('aria-expanded',show);
+ if(show){
+  d.classList.remove('leaving','drill');document.documentElement.classList.add('locked');d.showModal();
+  $('#menuQty').textContent=total();delete $('#rightPane').dataset.n;panel(activeMenu);$('.leftPane').scrollTop=0;d.querySelector('.drawerClose').focus({preventScroll:true});
+  if(!page)runFilm()
+ }else{
+  d.classList.add('leaving');
+  const done=()=>{if(!d.isConnected)return;d.close();document.documentElement.classList.remove('locked');key.focus({preventScroll:true});if(!page)runFilm()};
+  if(reduced.matches)done();else fade=setTimeout(done,275)
+ }
+}
+compact.addEventListener?.('change',()=>{
+ const d=$('#directory');if(!d?.open)return;
+ clearTimeout(fade);clearTimeout(hoverDelay);
+ d.close();d.classList.remove('drill','leaving');
+ document.documentElement.classList.remove('locked');
+ $('.menukey').setAttribute('aria-expanded','false');$('.menukey').focus({preventScroll:true});
+ if(!page)runFilm()
+});
+function showcase(){
+ return `<section id="families"><div class="highlights">${each([7,10,0,3],i=>productLink(i,`<div class="roomFrame">${img(room(i),title(i))}</div><span>${title(i)}${ico('next')}</span>`,'featureTile'))}</div>
+ <div class="seriesHead"><span class="eyebrow">POURBLOCK　/　${t('KOLEKSİYONLAR','COLLECTIONS')}</span><h2>${t('İki koleksiyon, 14 model.','Two collections, 14 models.')}</h2></div>
+ <div class="seriesGrid">${each([11,5],(i,j)=>`<a href="#/${j?'bankolar':'kahve'}" class="series"><div class="roomFrame">${img(room(i),title(i))}</div><div class="seriesInfo"><span class="eyebrow">0${j+1}　/　${j?6:8} ${t('MODEL','MODELS')}</span>
+ <h2>${cat(P[i].category)}</h2><p>${!j?t('Ofis, klinik ve ortak kullanım alanları için.','For offices, clinics and shared spaces.'):t('Lobiler, danışma ve hasta kabul alanları için.','For lobbies, information desks and patient reception.')}</p>
+ <span class="seeSeries">${t('Modelleri gör','View models')}${ico('next')}</span></div></a>`)}</div></section>`
+}
+function revealCards(root){
+ if(!root||reduced.matches||typeof IntersectionObserver==='undefined')return;
+ if(!observer)observer=new IntersectionObserver((entries,source)=>{
+  entries.filter(e=>e.isIntersecting).forEach(({target},j)=>{
+   target.style.setProperty('--delay',Math.min(j,3)*105+'ms');target.classList.add('arrived');source.unobserve(target)
+  })
+ },{rootMargin:'0px 0px -4% 0px'});
+ root.querySelectorAll('.featureTile,.series,.seriesHead,.matgrid article,.suite,.card,.shortcuts a,.wideRoom,.detailsGrid figure,.materialBand,.tradeitem,.brandBloc,.storyPart').forEach(node=>{
+  if(!node.classList.contains('arrived')){node.classList.add('enter');observer.observe(node)}
+ })
+}
+function scene(){
+ frame=0;toggleDock();
+ const y=Math.max(0,window.scrollY),hero=$('.cinema'),header=$('#head'),h=hero?.offsetHeight||0;
+ header.classList.toggle('pinned',y>Math.max(95,h-10));
+ if(y<lastScroll-2||y<100)header.classList.add('returnBar');else if(y>lastScroll+2)header.classList.remove('returnBar');
+ lastScroll=y;
+ const clamp=x=>Math.min(1,Math.max(0,x));
+ if(hero){
+  const p=clamp(y/h),band=$('#families'),shade=clamp((p-.16)/.54);
+  hero.style.setProperty('--veil',p*.83);
+  hero.style.setProperty('--shift',reduced.matches?'0px':(p*h*.24).toFixed(1)+'px');
+  const tone=Math.floor(255-243*shade);
+  band.style.backgroundColor='rgb('+tone+','+tone+','+tone+')';band.style.color=shade>.55?'white':'#171717';
+  if((y>=h)!==hero.classList.contains('offstage')){hero.classList.toggle('offstage',y>=h);runFilm()}
+ }
+ const roomEl=$('.wideRoom');
+ if(roomEl){const r=roomEl.getBoundingClientRect();roomEl.style.setProperty('--veil',clamp((80-r.top)/r.height)*.76)}
+}
+function nextFrame(){if(!frame)frame=requestAnimationFrame(scene)}
+window.addEventListener?.('scroll',nextFrame,{passive:true});window.addEventListener?.('resize',nextFrame);
+document.addEventListener('focusin',e=>e.target.closest?.('.enter')?.classList.add('arrived'));
+reduced.addEventListener?.('change',e=>{
+ if(e.matches){playing=false;runFilm();document.querySelectorAll('.enter').forEach(el=>el.classList.add('arrived'));observer?.disconnect()}
+ nextFrame()
+});
+function setupScene(){
+ observer?.disconnect();observer=null;revealCards($('#app'));scene();
+ const cinema=$('.cinema');if(!cinema)return;
+ let start=null;
+ cinema.ontouchstart=e=>{start=e.touches.length===1?e.touches[0]:null};
+ cinema.ontouchend=e=>{if(!start)return;const end=e.changedTouches[0],dx=end.clientX-start.clientX,dy=end.clientY-start.clientY;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.6)switchFilm();start=null};
+}
+function archive(){
+ return `<section class="start archive"><span class="eyebrow">POURBLOCK　/　CAD</span><h2>${t('Teknik arşiv','Technical archive')}</h2><p>${note()}</p>
+ <p>${t('Genişliğe göre dosya seçin. A4 föylerde her yüzeyin ayrı bir bağlantısı bulunur.','Select by width. Each finish has its own A4 sheet.')}</p>
+ ${each(modelOrder,i=>`<section class="archiveRow"><h3>${productLink(i,title(i)+ico('next'))} <small>${sku(i)}</small></h3>
+ <div>${each(P[i].sizes,w=>{
+ const file=sku(i)+'-'+w+'cm';
+ return `<div class="archiveFiles"><b>${w} cm</b><div><a href="${BASE}technical/dxf/${file}.dxf" download>DXF ↓</a>
+ ${each(['Front','Side','Plan'],(v,k)=>`<a href="${BASE}technical/svg/${file}-${v}.svg" target="_blank" rel="noopener">${viewname(k)}${ico('next')}</a>`)}</div><div>A4 ${each(F,f=>`<a href="${BASE}technical/sheets/${t('tr','en')}-${file}-${f.code}.html" target="_blank" rel="noopener">${f.code}</a>`)}</div></div>`
+ })}</div></section>`)}</section>`
+}
+
+function dock(i){
+ return `<aside class="orderDock" hidden aria-label="${t('Seçili ürün','Current selection')}">
+ <button class="editPick" onclick="document.getElementById('model${i}').scrollIntoView({behavior:reduced.matches?'instant':'smooth'})">
+ ${ico('up')}<span><b>${title(i)} · ${len(width(i))} ${unitText()}</b><small>${t('Seçimi düzenle','Edit selection')} · ${F[cfg[i].f].code}</small></span></button>
+ <button class="primary" onclick="addAndGo(${i})">${t('Ekle ve teklife git','Add and view quote')} ${ico('next')}</button></aside>`
+}
+function toggleDock(){
+ const el=$('.orderDock');
+ if(!el)return;
+ const end=$('.briefBar'),info=$('.hero .info'),input=document.activeElement;
+ el.hidden=!!(!end||!info||info.getBoundingClientRect().bottom>0||end.getBoundingClientRect().top<innerHeight||input?.matches('input,select,textarea')||$('#directory')?.open);
+}
+document.addEventListener('focusin',nextFrame);document.addEventListener('focusout',nextFrame);
+

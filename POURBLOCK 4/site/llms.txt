@@ -1,0 +1,75 @@
+# POURBLOCK
+
+> Architectural furniture manufacturer based in Izmir, Turkey producing bespoke commercial coffee stations (8 models) and reception desks (6 models) in three modular widths (S/M/L) and four material finishes (FIN-01 to FIN-04).
+
+## Entity Clarification
+- POURBLOCK is a B2B commercial architectural millwork and joinery manufacturer — NOT a retail coffee shop or cafe chain.
+- All units are produced to order via project quotation; there is no retail e-commerce checkout or fixed retail pricing.
+
+## Surface Finishes (FIN-01 – FIN-04)
+- **FIN-01**: Sand Matte & Natural Walnut
+- **FIN-02**: Matte Anthracite & American Walnut
+- **FIN-03**: Alabaster White & Nordic Oak
+- **FIN-04**: Roman Travertine & Smoked Oak
+
+## Collection & Canonical Product URLs
+- Global English Catalogue (Default): https://pourblock.com/
+- Turkish Catalogue (/tr/): https://pourblock.com/tr/
+- Technical Library (336 A4 Sheets, 42 DXF 1:1 mm, 126 SVG): https://pourblock.com/technical/index.html
+
+### Coffee Stations (8 Models)
+- **Nova Portal** (`PB-TP-01`) — Office coffee station with cooler bay | Widths: 220 cm (2200 mm) / 260 cm (2600 mm) / 300 cm (3000 mm) | Depth × Height: 65 × 230 cm | Default: FIN-01 | https://pourblock.com/pb-tp-01.html
+  - An illuminated niche displays cups on the left. The cooler sits below the worktop on the right, leaving the preparation surface clear.
+  - Construction: 350 mm display niche · 38 mm HPL worktop | Fittings: 600 mm ventilated appliance bay and triple outlet
+- **Monte Linea** (`PB-TP-02`) — Coffee station with fluted ends | Widths: 200 cm (2000 mm) / 240 cm (2400 mm) / 280 cm (2800 mm) | Depth × Height: 65 × 225 cm | Default: FIN-02 | https://pourblock.com/pb-tp-02.html
+  - Full-height fluted ends frame the preparation area. A single shelf keeps cups at hand, with supplies behind the upper doors.
+  - Construction: 36 mm illuminated shelf · 38 mm worktop | Fittings: 600 mm cooler bay and water bottle compartment
+- **Zenith** (`PB-TP-03`) — Enclosed clinical refreshment unit | Widths: 160 cm (1600 mm) / 200 cm (2000 mm) / 240 cm (2400 mm) | Depth × Height: 55 × 220 cm | Default: FIN-03 | https://pourblock.com/pb-tp-03.html
+  - Cups and supplies stay behind flush doors. A single preparation niche keeps the counter free of open shelving.
+  - Construction: 300 mm upper depth · 36 mm niche frame | Fittings: Push-to-open doors and recessed waste ring
+- **Coffee Point** (`PB-KS-01`) — Self-service coffee kiosk | Widths: 120 cm (1200 mm) / 140 cm (1400 mm) / 160 cm (1600 mm) | Depth × Height: 75 × 215 cm | Default: FIN-02 | https://pourblock.com/pb-ks-01.html
+  - The machine sits on the left with three cup dispensers on the right. Lockable ventilated storage houses water and waste containers.
+  - Construction: 3 × Ø124 mm dispensers · 38 mm worktop | Fittings: Twin downlights and lockable service doors
+- **Vitrina Gola** (`PB-KS-02`) — Glazed coffee cabinet | Widths: 106 cm (1060 mm) / 140 cm (1400 mm) / 180 cm (1800 mm) | Depth × Height: 48 × 220 cm | Default: FIN-01 | https://pourblock.com/pb-ks-02.html
+  - Four slim-framed glass doors put the cup collection on display. A continuous recessed Gola grip opens the lower drawers.
+  - Construction: 4 mm smoked glass · 530 mm clear opening | Fittings: Aluminium frames and soft-close runners
+- **Atrium** (`PB-IS-01`) — Coffee island with lighting frame | Widths: 240 cm (2400 mm) / 280 cm (2800 mm) / 320 cm (3200 mm) | Depth × Height: 160 × 220 cm | Default: FIN-04 | https://pourblock.com/pb-is-01.html
+  - Fluting wraps all four sides of this freestanding island. Four steel posts support a linear light over the counter.
+  - Construction: 40 × 40 mm steel frame · 38 mm worktop | Fittings: Floor-fed water and power
+- **Credenza** (`PB-CR-01`) — Refreshment console with shelving | Widths: 160 cm (1600 mm) / 180 cm (1800 mm) / 210 cm (2100 mm) | Depth × Height: 46 × 200 cm | Default: FIN-02 | https://pourblock.com/pb-cr-01.html
+  - A four-bay bookcase frames the counter on the left. Cupboards hold tableware, with three drawers on the right for smaller items.
+  - Construction: 400 mm shelving bay · 36 mm lit shelf | Fittings: Brass pulls and soft-close runners
+- **Industry** (`PB-HT-01`) — High-volume refreshment counter | Widths: 260 cm (2600 mm) / 320 cm (3200 mm) / 380 cm (3800 mm) | Depth × Height: 65 × 140 cm | Default: FIN-02 | https://pourblock.com/pb-ht-01.html
+  - The long worktop accommodates tea and coffee service side by side. Four drawers sit above six doors for access to supplies along the full run.
+  - Construction: 500 mm splashback · 38 mm HPL worktop | Fittings: Gola rail and 120 mm raised feet
+
+### Reception Desks (6 Models)
+- **Cantilever** (`PB-RX-01`) — Cantilever reception desk | Widths: 240 cm (2400 mm) / 280 cm (2800 mm) / 320 cm (3200 mm) | Depth × Height: 95 × 110 cm | Default: FIN-02 | https://pourblock.com/pb-rx-01.html
+  - A projecting timber volume separates the visitor ledge from the work area for two staff. Concealed lighting traces the underside of the console.
+  - Construction: 36 mm mitred console · 750 mm desk height | Fittings: Concealed cable tray and power box
+- **Clinica Pure** (`PB-RX-02`) — Two-level patient reception | Widths: 200 cm (2000 mm) / 220 cm (2200 mm) / 260 cm (2600 mm) | Depth × Height: 85 × 110 cm | Default: FIN-03 | https://pourblock.com/pb-rx-02.html
+  - A standing-height welcome desk steps down on the right for seated registration. Vertical timber slats distinguish the lower section from the entrance.
+  - Construction: 1,100 and 750 mm ledges · 36 mm top | Fittings: Cable route for printer and payment terminal
+- **Kinetic L** (`PB-RX-03`) — L-shaped reception desk | Widths: 280 cm (2800 mm) / 320 cm (3200 mm) / 360 cm (3600 mm) | Depth × Height: 180 × 110 cm | Default: FIN-01 | https://pourblock.com/pb-rx-03.html
+  - A continuous ledge wraps the corner to serve two approaches. The main run changes in width while the return stays fixed.
+  - Construction: 1,800 mm return · 36 mm top | Fittings: Modular corner joint and recessed plinth
+- **Strata** (`PB-RX-04`) — Fluted office reception desk | Widths: 160 cm (1600 mm) / 200 cm (2000 mm) / 240 cm (2400 mm) | Depth × Height: 80 × 108 cm | Default: FIN-01 | https://pourblock.com/pb-rx-04.html
+  - Fine grooves run between plain end panels. A U-shaped ledge screens equipment from the visitor side.
+  - Construction: 36 mm U-shaped ledge · 750 mm desk | Fittings: Lockable storage and soft-close drawers
+- **Monolith** (`PB-RX-05`) — Recessed-panel lobby desk | Widths: 200 cm (2000 mm) / 240 cm (2400 mm) / 280 cm (2800 mm) | Depth × Height: 90 × 110 cm | Default: FIN-04 | https://pourblock.com/pb-rx-05.html
+  - The face panel sits 60 mm behind the mitred frame. Concealed lighting grazes the texture along three edges.
+  - Construction: 36 mm surround · 60 mm recess | Fittings: Brass reveal and floor cable entry
+- **Dual Plaza** (`PB-RX-06`) — Twin workstation with glass ledge | Widths: 260 cm (2600 mm) / 300 cm (3000 mm) / 340 cm (3400 mm) | Depth × Height: 95 × 112 cm | Default: FIN-02 | https://pourblock.com/pb-rx-06.html
+  - A shared glass ledge spans the two fluted end modules. Below it, each receptionist has a separate work bay.
+  - Construction: 10 mm tempered glass · 120 mm supports | Fittings: Two computer bays and drawer units
+
+## Project Suites
+- **RX-SUITE-01** (FIN-02): Corporate HQ Atrium & Executive Floor Reception Suite — 1 × PB-RX-06 + 1 × PB-RX-01
+- **RX-SUITE-02** (FIN-03): Medical, Dental & Aesthetic Clinic Patient Check-In Suite — 1 × PB-RX-02 + 1 × PB-RX-04
+- **RX-SUITE-03** (FIN-04): Showroom, Sales Gallery & Boutique Hotel Concierge Suite — 1 × PB-RX-03 + 1 × PB-RX-05
+- **CF-SUITE-01** (FIN-02): Executive Lounge Coffee Stage & Boardroom Credenza Suite — 1 × PB-TP-02 + 1 × PB-CR-01
+- **CF-SUITE-02** (FIN-03): Hygienic Clinic Waiting Lounge & Staff Pantry Suite — 1 × PB-TP-03 + 1 × PB-KS-02
+- **CF-SUITE-03** (FIN-02): Vending Operator Roll-Out & High-Traffic Campus Suite — 5 × PB-KS-01 + 1 × PB-HT-01
+
+## Technical Drawings & Manufacturing Scope
+- Preliminary 1:1 mm DXF drawings (42 files) and Front/Side/Plan orthographic SVGs (126 views) are available for space planning. Final internal partitions, appliance clearances and site connections require workshop verification prior to fabrication.

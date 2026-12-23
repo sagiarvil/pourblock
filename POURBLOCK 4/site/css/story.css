@@ -1,0 +1,59 @@
+@media screen{
+ .storyPart{display:grid;grid-template-columns: .88fr 1.25fr;gap:7vw;border-top:1px solid var(--line);padding:clamp(42px,6vw,110px) 0}
+ .storyPart h2{margin-top:20px;font-size:clamp(34px,3.6vw,68px);text-wrap:balance}
+ .storyPart .eyebrow{color:#745333}
+ .storyPart p{margin:0 0 1.25em;font-size:clamp(17px,1.38vw,23px);line-height:1.62;letter-spacing:-.014em;color:#464641}
+ .storyPart p:last-child{margin:0}
+ .longread{width:min(94%,1380px);margin:60px auto}
+ .longread:first-of-type .storyPart:first-child p:first-of-type{font-size:clamp(20px,1.65vw,29px)}
+ .brandJump{margin:18px 0 0;border-bottom:1px solid #afa69c;font-size:15px;padding-bottom:4px}
+ .brandBloc{background:#f2f1ed;padding:clamp(20px,2.5vw,46px);margin-top:34px}
+ .brandBloc label{display:block;font-size:15px;font-weight:500}
+ .brandBloc input,.brandBloc select{background:white;display:block;margin:8px 0 18px;width:100%;font-size:16px;font-weight:400;padding:14px;border:1px solid #dad8d2}
+ .brandBloc small{font:14px/1.5 Inter,sans-serif;letter-spacing:0;text-transform:none}.brandBloc button{width:100%}
+ .brandResult:not(:empty){font-size:18px;margin-bottom:16px;font-weight:500}
+ .customText,.brandResult{overflow-wrap:anywhere}
+ .briefBar,.briefBar>div+div{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+ .briefBar{padding:clamp(24px,4vw,65px);background:#21201e;color:#fff;margin-bottom:clamp(40px,6vw,100px)}
+ .briefBar p{color:#e8e5df;margin:8px 0 0}.briefBar .primary{background:white;color:#181818}
+ .briefBar .light{min-height:54px}.briefBar .light:hover{color:white;background:#fff2}
+ .craft .row+.longread .storyPart:first-child{border:none;padding-top:5px}
+ .craft .row+.longread .storyPart:first-child p:first-child{font-size:clamp(20px,1.7vw,30px);letter-spacing:-.024em;line-height:1.48;color:#1b1b19}
+ .detailsGrid{margin-bottom:45px}.detailsGrid figure{min-width:0}
+ @media(max-width:800px){.longread{width:100%;margin:34px auto}.storyPart{grid-template-columns:1fr;gap:22px;padding:32px 0}.storyPart h2{margin-top:10px}.brandBloc{padding:19px}.briefBar .light,.briefBar .primary,.briefBar>div+div{width:100%}.storyPart p{font-size:17px}.brandBloc select{font-size:16px}.brandJump{font-size:14px}}
+ .film.posterOnly.active video{animation:posterPan 9.75s ease-in-out alternate infinite}
+ @keyframes posterPan{to{scale:1.045}}
+}
+
+.orderDock[hidden]{display:none}
+.orderDock{position:fixed;z-index:8;inset:auto 0 0;display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fffffff7;border-top:1px solid var(--line);padding:12px 5vw calc(12px + env(safe-area-inset-bottom));backdrop-filter:blur(18px);animation:rise .32s ease-out}
+.orderDock small{margin:0;font:14px/1.5 Inter,sans-serif;text-transform:none;letter-spacing:normal}
+.orderDock b{font-weight:530;font-size:18px;letter-spacing:-.025em}.editPick{display:flex;text-align:left;align-items:center;gap:12px}.editPick svg{flex:none}
+.orderDock .primary{min-height:45px;font-size:16px}
+@keyframes rise{from{transform:translateY(100%)}to{transform:none}}
+@media(max-width:630px){.orderDock{padding:10px 4% calc(10px + env(safe-area-inset-bottom))}.editPick{gap:4px}.editPick svg{width:17px}.orderDock b{font-size:14px}.orderDock small{font-size:12px}.orderDock .primary{font-size:14px;padding:9px 12px;flex:none}.orderDock .primary svg{display:none}}
+@media(max-width:375px){.editPick svg{display:none}.orderDock b{font-size:13px}.orderDock small{font-size:11px}.orderDock .primary{font-size:13px;padding-inline:9px}}
+@media print{.orderDock,.brandBloc,.briefBar{display:none}}
+
+.film.posterOnly.active video{animation-play-state:var(--play,running)}
+
+@media screen{
+ .wordmark{letter-spacing:.155em}
+ .top .wordmark{transform:translateX(-50%);min-height:44px}
+ .leftPane .wordmark{align-self:flex-start}
+ #foot .wordmark{font-size:clamp(17px,1.5vw,25px)}
+ .leftPane .wordmark:hover,.endlinks .wordmark:hover{color:inherit;opacity:.76}
+ .wordmark:focus-visible{outline-color:currentColor;outline-offset:5px}
+ @media(max-width:550px){
+  .top{display:grid;grid-template-columns:44px minmax(0,1fr) auto;column-gap:6px}
+  .top .wordmark{position:static;transform:none;justify-self:center;font-size:clamp(14px,4.08vw,19px);letter-spacing:.115em;gap:.4em}
+
+  .top .wordmark svg{width:1.32em;height:1.32em}
+  .top .tools{justify-self:end}
+ }
+ @media(max-width:360px){
+  .top{padding-inline:3.5%;column-gap:4px}
+  .top .wordmark{font-size:clamp(12px,4vw,14.4px)}
+ }
+}
+

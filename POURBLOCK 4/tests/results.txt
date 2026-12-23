@@ -1,0 +1,35 @@
+POURBLOCK • 23.12.2026 • Chromium 133.0.6943.0
+PB-TP-01-2200mm-FIN-04.dxf
+PB-TP-01-220cm-FIN-04-A4.html
+POURBLOCK-RFQ.html
+POURBLOCK-Catalogue.html
+interactive downloads ok
+{"unique":168,"pixels":168,"samples":[[0,[209,187,228,205]],[1,[211,182,231,207]],[2,[215,187,230,214]],[3,[196,154,217,194]],[4,[212,183,233,206]],[5,[213,193,227,210]],[6,[201,168,216,199]],[7,[182,157,202,178]],[8,[215,181,234,212]],[9,[216,204,224,215]],[10,[207,195,215,206]],[11,[194,189,210,189]],[12,[181,171,191,179]],[13,[196,164,217,193]]]}
+detail 168
+browser errors []
+layout 198 0 []
+errors []
+tr minimum per product across 12 configurations [3759,3750,3615,3629,3622,3651,3648,3625,3638,3648,3615,3648,3623,3659]
+en minimum per product across 12 configurations [3561,3508,3365,3381,3419,3332,3414,3369,3376,3385,3301,3356,3371,3389]
+effects [ 'rgb(12, 12, 12)', '0ms', '105ms', '210ms', '315ms' ]
+personalised RFQ verified
+28 product pages, 336 descriptions, menu, archive, reduced motion passed
+TR and EN mobile order bar, edit, quote verified
+tr 390 home, film controls, menu, footer, coffee first, 14 cards on screen after scrolling
+tr search, filter reset, finish and size, keyboard focus, return to list, 12 suite links
+tr quote grouping, company retention, whitespace, undo, 9999 limit, 336 archive links, storage and invalid URL recovery passed
+en 1366 home, film controls, menu, footer, coffee first, 14 cards on screen after scrolling
+en search, filter reset, finish and size, keyboard focus, return to list, 12 suite links
+en quote grouping, company retention, whitespace, undo, 9999 limit, 336 archive links, storage and invalid URL recovery passed
+HTTP film pause, resume, menu lock, six navigation destinations passed
+HTTP trade form, clipboard download fallback, deep link reload, image validation/upload/export/reset, quote across pages, 504 archive entries passed
+TR/EN HTML fallback, no HTTP or uncaught JS errors
+Favicon path verified in header, menu, footer, technical archive, 336 sheets and 3 exports. Header geometry checks: 286 passed.
+Hero scenarios 260 at 65 viewport / inset combinations x two slides x TR/EN. Min. object edge margin 18.6 CSS px. Failed viewport cases 0
+Touch menu, breakpoint reset, film navigation, category, finish and width passed.
+Separate mobile archive: 504 links, 12 viewport sizes, 44px minimum targets passed.
+Touch layouts incl. 14 products, two locales, 12 sizes, 100-character company name and 9,999 quantity. Total 576 failed 0
+A4 sheets 336 language, SKU, dimension, two decoded images, finish and 3 drawings verified. Print page count errors 0 []
+42 DXFs open, mm, 126 orthographic views with verified extents, no audit errors or fixes
+Static audit: 367 HTML documents, 30 sitemap entries, 126 SVG sizes, 3155 references, 744 distinct files. No missing files.
+2 H264 MP4 files fully decoded with FFmpeg
