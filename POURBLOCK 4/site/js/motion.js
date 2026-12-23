@@ -18,7 +18,7 @@ function topbar(){
  ${homeLogo()}
  <nav aria-label="${name}">${each(labels,([url,label],j)=>`<button onclick="panel(${j},true)" aria-controls="rightPane" aria-expanded="false"><span>${label}</span>${ico('chevron')}</button>`)}</nav>
  <div class="menuBase">${link('teklif-sepeti',ico('list')+'<span>'+t('Teklif listesi','Quote list')+' (<span id="menuQty">'+total()+'</span>)</span>'+ico('next'),'dCart')}
- <div class="menuContact"><a class="menuWa" href="${waUrl()}" target="_blank" rel="noopener noreferrer">${corpWaIcon()}<span><b>${t('Kurumsal WhatsApp','Corporate WhatsApp')}</b><small>${PB_PHONE}</small></span></a><a class="menuMail" href="${PB_MAILTO}">${ico('mail')}<span><b>${t('Proje E-posta','Project Desk')}</b><small>${PB_EMAIL}</small></span></a></div>
+ <div class="menuContact"><a class="menuWa" href="${waUrl()}" target="_blank" rel="noopener noreferrer">${corpWaIcon()}<span><b>${t('Kurumsal WhatsApp','Corporate WhatsApp')}</b><small>${t('Proje ve teklif masası','Project & quote desk')}</small></span></a><a class="menuMail" href="${PB_MAILTO}">${ico('mail')}<span><b>${t('Proje E-posta','Project Desk')}</b><small>${PB_EMAIL}</small></span></a></div>
  <div class="settings"><div>${each(['TR','EN'],(l,n)=>button('setLang('+n+')',l,'',+en===n))}</div>
  <label class="units">${t('Ölçü','Units')}<select aria-label="${t('Ölçü birimi','Units')}" onchange="unit=+this.value;refresh()">${each(['CM','MM','IN'],(u,j)=>`<option value="${j}" ${j===unit?'selected':''}>${u}</option>`)}</select></label></div>
  </div></div><div id="rightPane"></div><button class="drawerClose" autofocus aria-label="${t('Kapat','Close')}" onclick="menuToggle(false)">${ico('close')}</button></div></dialog>`;
@@ -30,7 +30,7 @@ function topbar(){
   el.onkeydown=e=>{if(e.key==='ArrowRight'){e.preventDefault();panel(n,true)}
   if(['ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();let k=(n+(e.key==='ArrowDown'?1:nodes.length-1))%nodes.length;nodes[k].focus();if(!compact.matches)panel(k)}};
  });
- $('#foot').innerHTML=`<div class="wrap"><div class="endlinks">${homeLogo()}${each(labels,([url,label])=>link(url,label))}<button aria-label="${t('Yukarı dön','Back to top')}" onclick="window.scrollTo({top:0,behavior:reduced.matches?'instant':'smooth'})">↑</button></div><div class="footContact"><a class="footWa" href="${waUrl()}" target="_blank" rel="noopener noreferrer">${corpWaIcon()}<span>${t('Kurumsal WhatsApp','Corporate WhatsApp')} · ${PB_PHONE}</span></a><a href="${PB_TEL}">${PB_PHONE}</a><a href="${PB_MAILTO}">${PB_EMAIL}</a></div><div class="footIndex">${footDocs()}</div><div class="row spread"><span>${t('İzmir · Türkiye','Izmir · Turkey')}</span><span>${t('Görseller tasarım amaçlıdır.','Images are design visualisations.')}</span></div></div>`;
+ $('#foot').innerHTML=`<div class="wrap"><div class="endlinks">${homeLogo()}${each(labels,([url,label])=>link(url,label))}<button aria-label="${t('Yukarı dön','Back to top')}" onclick="window.scrollTo({top:0,behavior:reduced.matches?'instant':'smooth'})">↑</button></div><div class="footContact"><a class="footWa" href="${waUrl()}" target="_blank" rel="noopener noreferrer">${corpWaIcon()}<span>${t('Kurumsal WhatsApp · Proje Masası','Corporate WhatsApp · Project Desk')}</span></a><a href="${PB_MAILTO}">${PB_EMAIL}</a></div><div class="footIndex">${footDocs()}</div><div class="row spread"><span>${t('İzmir · Türkiye','Izmir · Turkey')}</span><span>${t('Görseller tasarım amaçlıdır.','Images are design visualisations.')}</span></div></div>`;
  syncCorpWa();
 }
 function syncCorpWa(){
@@ -45,11 +45,11 @@ function syncCorpWa(){
   document.body.append(el);
  }
  const href=waUrl();
- const kicker=t('PROJE MASASI · WHATSAPP','PROJECT DESK · WHATSAPP');
- const label=t('Kurumsal WhatsApp Proje Hattı','Corporate WhatsApp Project Desk')+' · '+PB_PHONE;
+ const sub=t('PROJE MASASI','PROJECT DESK');
+ const label=t('Kurumsal WhatsApp Proje Masası','Corporate WhatsApp Project Desk');
  el.href=href;
  el.setAttribute('aria-label',label);
- el.innerHTML=`<span class="corpWaEmblem">${corpWaIcon()}<i class="corpWaDot" aria-hidden="true"></i></span><span class="corpWaCopy"><span class="corpWaKicker">${kicker}</span><span class="corpWaTel">${PB_PHONE}</span></span><span class="corpWaCompact">${t('WHATSAPP','WHATSAPP')}</span>`;
+ el.innerHTML=`<span class="corpWaEmblem">${corpWaIcon()}<i class="corpWaDot" aria-hidden="true"></i></span><span class="corpWaCopy"><span class="corpWaTitle">WHATSAPP</span><span class="corpWaSub">${sub}</span></span>`;
  document.querySelectorAll('.footWa,.menuWa').forEach(a=>{a.href=href});
 }
 function setLang(n){if(+en!==n){const i=activeMenu;switchLocale(!!n);if(!location.protocol.startsWith('http')||/^(127\.0\.0\.1|localhost)$/.test(location.hostname)){activeMenu=i;menuToggle(true)}}}
