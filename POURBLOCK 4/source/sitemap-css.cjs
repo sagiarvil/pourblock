@@ -1,11 +1,12 @@
 // Generates /sitemap.css — W3C CSS Level 3 XML Namespace stylesheet (@namespace)
-// Compatible with Chrome 143+ (where XSLT was removed), Safari, Firefox, and Edge,
-// while keeping sitemap.xml, sitemap-en.xml, and sitemap-tr.xml 100% pure standard XML for Googlebot & AI crawlers.
+// Supports Sitemaps 0.9 + xhtml:link + Google Image 1.1 + Google Video 1.1 in Chrome 143+, Safari, Firefox & Edge.
 
 module.exports = function buildSitemapCss() {
   return `@namespace sm url("http://www.sitemaps.org/schemas/sitemap/0.9");
 @namespace xhtml url("http://www.w3.org/1999/xhtml");
 @namespace image url("http://www.google.com/schemas/sitemap-image/1.1");
+@namespace video url("http://www.google.com/schemas/sitemap-video/1.1");
+@namespace xml url("http://www.w3.org/XML/1998/namespace");
 
 :root {
   background: #F8FAFC;
@@ -17,14 +18,14 @@ module.exports = function buildSitemapCss() {
 sm|sitemapindex,
 sm|urlset {
   display: block;
-  max-width: 1240px;
+  max-width: 1280px;
   margin: 0 auto;
   padding: 36px 24px 72px;
   counter-reset: row;
 }
 
-sm|sitemapindex::before {
-  content: "POURBLOCK — MASTER XML SITEMAP INDEX  ·  2 Language Partitions (EN Global + TR Türkiye)  ·  40 Canonical URLs  ·  160 Indexed WebP Images";
+sm|sitemapindex::before,
+sm|urlset::before {
   display: block;
   background: #FFFFFF;
   color: #0F172A;
@@ -32,21 +33,20 @@ sm|sitemapindex::before {
   border-left: 4px solid #8C643D;
   padding: 20px 24px;
   margin-bottom: 20px;
-  font: 600 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
-  letter-spacing: 0.03em;
+  font: 600 13px/1.55 ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+  letter-spacing: 0.025em;
+}
+
+sm|sitemapindex::before {
+  content: "POURBLOCK — MASTER XML SITEMAP INDEX  ·  2 Language Partitions (EN Global + TR Türkiye)  ·  40 Canonical URLs  ·  384 Indexed WebP Images  ·  4 MP4 Video Entries";
 }
 
 sm|urlset::before {
-  content: "POURBLOCK — CANONICAL XML SITEMAP  ·  20 Canonical URLs (Root + 5 Commercial Hubs + 14 Models)  ·  Hreflang (EN / TR / x-default)  ·  80 WebP Images";
-  display: block;
-  background: #FFFFFF;
-  color: #0F172A;
-  border: 1px solid #CBD5E1;
-  border-left: 4px solid #8C643D;
-  padding: 20px 24px;
-  margin-bottom: 20px;
-  font: 600 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
-  letter-spacing: 0.03em;
+  content: "POURBLOCK — ENGLISH CANONICAL XML SITEMAP (EN)  ·  20 Canonical URLs (Root + 5 Commercial Hubs + 14 Models)  ·  Hreflang (en / tr / x-default)  ·  192 WebP Images  ·  2 Architectural MP4 Videos";
+}
+
+sm|urlset[xml|lang="tr"]::before {
+  content: "POURBLOCK — TÜRKÇE KANONİK XML SİTE HARİTASI (TR)  ·  20 Kanonik URL (Ana Sayfa + 5 Ticari Merkez + 14 Model)  ·  Hreflang (tr / en / x-default)  ·  192 WebP Görsel  ·  2 Mimari MP4 Video";
 }
 
 sm|sitemap,
@@ -59,7 +59,7 @@ sm|url {
   background: #FFFFFF;
   border: 1px solid #E2E8F0;
   padding: 16px 20px;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
   counter-increment: row;
 }
 
@@ -124,14 +124,61 @@ xhtml|link[hreflang="x-default"] {
   display: none;
 }
 
+video|video {
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) minmax(260px, 1.35fr);
+  gap: 4px 16px;
+  grid-column: 2 / -1;
+  background: #FEFCE8;
+  border: 1px solid #FDE047;
+  border-left: 3px solid #CA8A04;
+  padding: 9px 12px;
+  font-size: 12px;
+}
+
+video|content_loc {
+  display: block;
+  grid-column: 1;
+  grid-row: 1;
+  font: 600 11.5px/1.4 ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+  color: #854D0E;
+  word-break: break-all;
+}
+
+video|content_loc::before {
+  content: "VIDEO MP4: ";
+}
+
+video|title {
+  display: block;
+  grid-column: 2;
+  grid-row: 1;
+  font-weight: 600;
+  color: #1E293B;
+}
+
+video|description {
+  display: block;
+  grid-column: 1 / -1;
+  color: #475569;
+  font-size: 11.5px;
+}
+
+video|thumbnail_loc,
+video|duration,
+video|publication_date,
+video|family_friendly {
+  display: none;
+}
+
 image|image {
   display: grid;
-  grid-template-columns: minmax(260px, 1fr) minmax(260px, 1.25fr);
-  gap: 6px 16px;
+  grid-template-columns: minmax(260px, 1fr) minmax(260px, 1.35fr);
+  gap: 4px 16px;
   grid-column: 2 / -1;
   background: #F8FAFC;
   border: 1px solid #E2E8F0;
-  padding: 7px 12px;
+  padding: 6px 12px;
   font-size: 12px;
 }
 
@@ -159,8 +206,13 @@ image|title {
     grid-row: 2;
     justify-self: start;
   }
-  image|image {
+  image|image,
+  video|video {
     grid-template-columns: 1fr;
+  }
+  video|title {
+    grid-column: 1;
+    grid-row: 2;
   }
 }
 `;

@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?xml-stylesheet type="text/css" href="/sitemap.css"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+<urlset xml:lang="tr"
+        xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml"
-        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <!-- 01. CANONICAL ROOT ENTRYPOINT -->
   <url>
     <loc>https://pourblock.com/tr/</loc>
@@ -18,6 +20,24 @@
       <image:loc>https://pourblock.com/media/film/monolith.webp</image:loc>
       <image:title>Monolith — Mimari karşılama bankosu — POURBLOCK</image:title>
     </image:image>
+    <video:video>
+      <video:thumbnail_loc>https://pourblock.com/media/film/nova.webp</video:thumbnail_loc>
+      <video:title>POURBLOCK Kahve Köşeleri — Nova Portal Mimari Görünüm</video:title>
+      <video:description>POURBLOCK Nova Portal (PB-TP-01) ışıklı vitrinli ve 600 mm soğutucu yuvalı ofis kahve köşesi mimari görünümü.</video:description>
+      <video:content_loc>https://pourblock.com/media/film/nova.mp4</video:content_loc>
+      <video:duration>10</video:duration>
+      <video:publication_date>2026-12-23</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://pourblock.com/media/film/monolith.webp</video:thumbnail_loc>
+      <video:title>POURBLOCK Karşılama Bankoları — Monolith Mimari Görünüm</video:title>
+      <video:description>POURBLOCK Monolith (PB-RX-05) 3 kenar 3000K COB LED aydınlatmalı traverten karşılama bankosu mimari görünümü.</video:description>
+      <video:content_loc>https://pourblock.com/media/film/monolith.mp4</video:content_loc>
+      <video:duration>10</video:duration>
+      <video:publication_date>2026-12-23</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
   </url>
   <!-- 02. COMMERCIAL CATEGORY & CAD SPECIFICATION HUBS -->
   <url>
@@ -96,23 +116,55 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/pb-tp-01.html"/>
     <image:image>
       <image:loc>https://pourblock.com/media/studio/PB-TP-01-FIN-01-M.webp</image:loc>
-      <image:title>Nova Portal (PB-TP-01) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — Soğutucu yuvalı ofis kahve ünitesi | POURBLOCK</image:title>
+      <image:title>Nova Portal (PB-TP-01) — M 260 cm (2600 mm) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — Soğutucu yuvalı ofis kahve ünitesi | POURBLOCK</image:title>
     </image:image>
     <image:image>
       <image:loc>https://pourblock.com/media/studio/PB-TP-01-FIN-02-M.webp</image:loc>
-      <image:title>Nova Portal (PB-TP-01) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — Soğutucu yuvalı ofis kahve ünitesi | POURBLOCK</image:title>
+      <image:title>Nova Portal (PB-TP-01) — M 260 cm (2600 mm) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — Soğutucu yuvalı ofis kahve ünitesi | POURBLOCK</image:title>
     </image:image>
     <image:image>
       <image:loc>https://pourblock.com/media/studio/PB-TP-01-FIN-03-M.webp</image:loc>
-      <image:title>Nova Portal (PB-TP-01) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — Soğutucu yuvalı ofis kahve ünitesi | POURBLOCK</image:title>
+      <image:title>Nova Portal (PB-TP-01) — M 260 cm (2600 mm) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — Soğutucu yuvalı ofis kahve ünitesi | POURBLOCK</image:title>
     </image:image>
     <image:image>
       <image:loc>https://pourblock.com/media/studio/PB-TP-01-FIN-04-M.webp</image:loc>
-      <image:title>Nova Portal (PB-TP-01) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — Soğutucu yuvalı ofis kahve ünitesi | POURBLOCK</image:title>
+      <image:title>Nova Portal (PB-TP-01) — M 260 cm (2600 mm) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — Soğutucu yuvalı ofis kahve ünitesi | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-TP-01-FIN-01-S.webp</image:loc>
+      <image:title>Nova Portal (PB-TP-01) — S 220 cm (2200 mm) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — Soğutucu yuvalı ofis kahve ünitesi | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-TP-01-FIN-02-S.webp</image:loc>
+      <image:title>Nova Portal (PB-TP-01) — S 220 cm (2200 mm) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — Soğutucu yuvalı ofis kahve ünitesi | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-TP-01-FIN-03-S.webp</image:loc>
+      <image:title>Nova Portal (PB-TP-01) — S 220 cm (2200 mm) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — Soğutucu yuvalı ofis kahve ünitesi | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-TP-01-FIN-04-S.webp</image:loc>
+      <image:title>Nova Portal (PB-TP-01) — S 220 cm (2200 mm) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — Soğutucu yuvalı ofis kahve ünitesi | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-TP-01-FIN-01-L.webp</image:loc>
+      <image:title>Nova Portal (PB-TP-01) — L 300 cm (3000 mm) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — Soğutucu yuvalı ofis kahve ünitesi | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-TP-01-FIN-02-L.webp</image:loc>
+      <image:title>Nova Portal (PB-TP-01) — L 300 cm (3000 mm) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — Soğutucu yuvalı ofis kahve ünitesi | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-TP-01-FIN-03-L.webp</image:loc>
+      <image:title>Nova Portal (PB-TP-01) — L 300 cm (3000 mm) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — Soğutucu yuvalı ofis kahve ünitesi | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-TP-01-FIN-04-L.webp</image:loc>
+      <image:title>Nova Portal (PB-TP-01) — L 300 cm (3000 mm) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — Soğutucu yuvalı ofis kahve ünitesi | POURBLOCK</image:title>
     </image:image>
     <image:image>
       <image:loc>https://pourblock.com/media/rooms/PB-TP-01_2.webp</image:loc>
-      <image:title>Nova Portal (PB-TP-01) — Mimari mekân uygulaması | POURBLOCK</image:title>
+      <image:title>Nova Portal (PB-TP-01) — Mimari mekân uygulaması (65 × 230 cm) | POURBLOCK</image:title>
     </image:image>
   </url>
   <url>
@@ -123,23 +175,55 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/pb-tp-02.html"/>
     <image:image>
       <image:loc>https://pourblock.com/media/studio/PB-TP-02-FIN-02-M.webp</image:loc>
-      <image:title>Monte Linea (PB-TP-02) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — Çıtalı yan panelli kahve ünitesi | POURBLOCK</image:title>
+      <image:title>Monte Linea (PB-TP-02) — M 240 cm (2400 mm) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — Çıtalı yan panelli kahve ünitesi | POURBLOCK</image:title>
     </image:image>
     <image:image>
       <image:loc>https://pourblock.com/media/studio/PB-TP-02-FIN-01-M.webp</image:loc>
-      <image:title>Monte Linea (PB-TP-02) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — Çıtalı yan panelli kahve ünitesi | POURBLOCK</image:title>
+      <image:title>Monte Linea (PB-TP-02) — M 240 cm (2400 mm) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — Çıtalı yan panelli kahve ünitesi | POURBLOCK</image:title>
     </image:image>
     <image:image>
       <image:loc>https://pourblock.com/media/studio/PB-TP-02-FIN-03-M.webp</image:loc>
-      <image:title>Monte Linea (PB-TP-02) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — Çıtalı yan panelli kahve ünitesi | POURBLOCK</image:title>
+      <image:title>Monte Linea (PB-TP-02) — M 240 cm (2400 mm) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — Çıtalı yan panelli kahve ünitesi | POURBLOCK</image:title>
     </image:image>
     <image:image>
       <image:loc>https://pourblock.com/media/studio/PB-TP-02-FIN-04-M.webp</image:loc>
-      <image:title>Monte Linea (PB-TP-02) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — Çıtalı yan panelli kahve ünitesi | POURBLOCK</image:title>
+      <image:title>Monte Linea (PB-TP-02) — M 240 cm (2400 mm) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — Çıtalı yan panelli kahve ünitesi | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-TP-02-FIN-02-S.webp</image:loc>
+      <image:title>Monte Linea (PB-TP-02) — S 200 cm (2000 mm) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — Çıtalı yan panelli kahve ünitesi | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-TP-02-FIN-01-S.webp</image:loc>
+      <image:title>Monte Linea (PB-TP-02) — S 200 cm (2000 mm) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — Çıtalı yan panelli kahve ünitesi | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-TP-02-FIN-03-S.webp</image:loc>
+      <image:title>Monte Linea (PB-TP-02) — S 200 cm (2000 mm) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — Çıtalı yan panelli kahve ünitesi | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-TP-02-FIN-04-S.webp</image:loc>
+      <image:title>Monte Linea (PB-TP-02) — S 200 cm (2000 mm) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — Çıtalı yan panelli kahve ünitesi | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-TP-02-FIN-02-L.webp</image:loc>
+      <image:title>Monte Linea (PB-TP-02) — L 280 cm (2800 mm) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — Çıtalı yan panelli kahve ünitesi | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-TP-02-FIN-01-L.webp</image:loc>
+      <image:title>Monte Linea (PB-TP-02) — L 280 cm (2800 mm) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — Çıtalı yan panelli kahve ünitesi | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-TP-02-FIN-03-L.webp</image:loc>
+      <image:title>Monte Linea (PB-TP-02) — L 280 cm (2800 mm) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — Çıtalı yan panelli kahve ünitesi | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-TP-02-FIN-04-L.webp</image:loc>
+      <image:title>Monte Linea (PB-TP-02) — L 280 cm (2800 mm) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — Çıtalı yan panelli kahve ünitesi | POURBLOCK</image:title>
     </image:image>
     <image:image>
       <image:loc>https://pourblock.com/media/rooms/PB-TP-02_2.webp</image:loc>
-      <image:title>Monte Linea (PB-TP-02) — Mimari mekân uygulaması | POURBLOCK</image:title>
+      <image:title>Monte Linea (PB-TP-02) — Mimari mekân uygulaması (65 × 225 cm) | POURBLOCK</image:title>
     </image:image>
   </url>
   <url>
@@ -150,23 +234,55 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/pb-tp-03.html"/>
     <image:image>
       <image:loc>https://pourblock.com/media/studio/PB-TP-03-FIN-03-M.webp</image:loc>
-      <image:title>Zenith (PB-TP-03) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — Kapalı depolamalı klinik ünitesi | POURBLOCK</image:title>
+      <image:title>Zenith (PB-TP-03) — M 200 cm (2000 mm) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — Kapalı depolamalı klinik ünitesi | POURBLOCK</image:title>
     </image:image>
     <image:image>
       <image:loc>https://pourblock.com/media/studio/PB-TP-03-FIN-01-M.webp</image:loc>
-      <image:title>Zenith (PB-TP-03) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — Kapalı depolamalı klinik ünitesi | POURBLOCK</image:title>
+      <image:title>Zenith (PB-TP-03) — M 200 cm (2000 mm) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — Kapalı depolamalı klinik ünitesi | POURBLOCK</image:title>
     </image:image>
     <image:image>
       <image:loc>https://pourblock.com/media/studio/PB-TP-03-FIN-02-M.webp</image:loc>
-      <image:title>Zenith (PB-TP-03) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — Kapalı depolamalı klinik ünitesi | POURBLOCK</image:title>
+      <image:title>Zenith (PB-TP-03) — M 200 cm (2000 mm) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — Kapalı depolamalı klinik ünitesi | POURBLOCK</image:title>
     </image:image>
     <image:image>
       <image:loc>https://pourblock.com/media/studio/PB-TP-03-FIN-04-M.webp</image:loc>
-      <image:title>Zenith (PB-TP-03) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — Kapalı depolamalı klinik ünitesi | POURBLOCK</image:title>
+      <image:title>Zenith (PB-TP-03) — M 200 cm (2000 mm) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — Kapalı depolamalı klinik ünitesi | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-TP-03-FIN-03-S.webp</image:loc>
+      <image:title>Zenith (PB-TP-03) — S 160 cm (1600 mm) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — Kapalı depolamalı klinik ünitesi | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-TP-03-FIN-01-S.webp</image:loc>
+      <image:title>Zenith (PB-TP-03) — S 160 cm (1600 mm) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — Kapalı depolamalı klinik ünitesi | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-TP-03-FIN-02-S.webp</image:loc>
+      <image:title>Zenith (PB-TP-03) — S 160 cm (1600 mm) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — Kapalı depolamalı klinik ünitesi | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-TP-03-FIN-04-S.webp</image:loc>
+      <image:title>Zenith (PB-TP-03) — S 160 cm (1600 mm) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — Kapalı depolamalı klinik ünitesi | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-TP-03-FIN-03-L.webp</image:loc>
+      <image:title>Zenith (PB-TP-03) — L 240 cm (2400 mm) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — Kapalı depolamalı klinik ünitesi | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-TP-03-FIN-01-L.webp</image:loc>
+      <image:title>Zenith (PB-TP-03) — L 240 cm (2400 mm) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — Kapalı depolamalı klinik ünitesi | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-TP-03-FIN-02-L.webp</image:loc>
+      <image:title>Zenith (PB-TP-03) — L 240 cm (2400 mm) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — Kapalı depolamalı klinik ünitesi | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-TP-03-FIN-04-L.webp</image:loc>
+      <image:title>Zenith (PB-TP-03) — L 240 cm (2400 mm) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — Kapalı depolamalı klinik ünitesi | POURBLOCK</image:title>
     </image:image>
     <image:image>
       <image:loc>https://pourblock.com/media/rooms/PB-TP-03_2.webp</image:loc>
-      <image:title>Zenith (PB-TP-03) — Mimari mekân uygulaması | POURBLOCK</image:title>
+      <image:title>Zenith (PB-TP-03) — Mimari mekân uygulaması (55 × 220 cm) | POURBLOCK</image:title>
     </image:image>
   </url>
   <url>
@@ -177,23 +293,55 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/pb-ks-01.html"/>
     <image:image>
       <image:loc>https://pourblock.com/media/studio/PB-KS-01-FIN-02-M.webp</image:loc>
-      <image:title>Coffee Point (PB-KS-01) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — Self servis kahve kiosku | POURBLOCK</image:title>
+      <image:title>Coffee Point (PB-KS-01) — M 140 cm (1400 mm) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — Self servis kahve kiosku | POURBLOCK</image:title>
     </image:image>
     <image:image>
       <image:loc>https://pourblock.com/media/studio/PB-KS-01-FIN-01-M.webp</image:loc>
-      <image:title>Coffee Point (PB-KS-01) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — Self servis kahve kiosku | POURBLOCK</image:title>
+      <image:title>Coffee Point (PB-KS-01) — M 140 cm (1400 mm) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — Self servis kahve kiosku | POURBLOCK</image:title>
     </image:image>
     <image:image>
       <image:loc>https://pourblock.com/media/studio/PB-KS-01-FIN-03-M.webp</image:loc>
-      <image:title>Coffee Point (PB-KS-01) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — Self servis kahve kiosku | POURBLOCK</image:title>
+      <image:title>Coffee Point (PB-KS-01) — M 140 cm (1400 mm) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — Self servis kahve kiosku | POURBLOCK</image:title>
     </image:image>
     <image:image>
       <image:loc>https://pourblock.com/media/studio/PB-KS-01-FIN-04-M.webp</image:loc>
-      <image:title>Coffee Point (PB-KS-01) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — Self servis kahve kiosku | POURBLOCK</image:title>
+      <image:title>Coffee Point (PB-KS-01) — M 140 cm (1400 mm) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — Self servis kahve kiosku | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-KS-01-FIN-02-S.webp</image:loc>
+      <image:title>Coffee Point (PB-KS-01) — S 120 cm (1200 mm) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — Self servis kahve kiosku | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-KS-01-FIN-01-S.webp</image:loc>
+      <image:title>Coffee Point (PB-KS-01) — S 120 cm (1200 mm) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — Self servis kahve kiosku | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-KS-01-FIN-03-S.webp</image:loc>
+      <image:title>Coffee Point (PB-KS-01) — S 120 cm (1200 mm) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — Self servis kahve kiosku | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-KS-01-FIN-04-S.webp</image:loc>
+      <image:title>Coffee Point (PB-KS-01) — S 120 cm (1200 mm) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — Self servis kahve kiosku | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-KS-01-FIN-02-L.webp</image:loc>
+      <image:title>Coffee Point (PB-KS-01) — L 160 cm (1600 mm) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — Self servis kahve kiosku | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-KS-01-FIN-01-L.webp</image:loc>
+      <image:title>Coffee Point (PB-KS-01) — L 160 cm (1600 mm) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — Self servis kahve kiosku | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-KS-01-FIN-03-L.webp</image:loc>
+      <image:title>Coffee Point (PB-KS-01) — L 160 cm (1600 mm) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — Self servis kahve kiosku | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-KS-01-FIN-04-L.webp</image:loc>
+      <image:title>Coffee Point (PB-KS-01) — L 160 cm (1600 mm) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — Self servis kahve kiosku | POURBLOCK</image:title>
     </image:image>
     <image:image>
       <image:loc>https://pourblock.com/media/rooms/PB-KS-01_2.webp</image:loc>
-      <image:title>Coffee Point (PB-KS-01) — Mimari mekân uygulaması | POURBLOCK</image:title>
+      <image:title>Coffee Point (PB-KS-01) — Mimari mekân uygulaması (75 × 215 cm) | POURBLOCK</image:title>
     </image:image>
   </url>
   <url>
@@ -204,23 +352,55 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/pb-ks-02.html"/>
     <image:image>
       <image:loc>https://pourblock.com/media/studio/PB-KS-02-FIN-01-M.webp</image:loc>
-      <image:title>Vitrina Gola (PB-KS-02) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — Cam vitrinli kahve dolabı | POURBLOCK</image:title>
+      <image:title>Vitrina Gola (PB-KS-02) — M 140 cm (1400 mm) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — Cam vitrinli kahve dolabı | POURBLOCK</image:title>
     </image:image>
     <image:image>
       <image:loc>https://pourblock.com/media/studio/PB-KS-02-FIN-02-M.webp</image:loc>
-      <image:title>Vitrina Gola (PB-KS-02) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — Cam vitrinli kahve dolabı | POURBLOCK</image:title>
+      <image:title>Vitrina Gola (PB-KS-02) — M 140 cm (1400 mm) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — Cam vitrinli kahve dolabı | POURBLOCK</image:title>
     </image:image>
     <image:image>
       <image:loc>https://pourblock.com/media/studio/PB-KS-02-FIN-03-M.webp</image:loc>
-      <image:title>Vitrina Gola (PB-KS-02) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — Cam vitrinli kahve dolabı | POURBLOCK</image:title>
+      <image:title>Vitrina Gola (PB-KS-02) — M 140 cm (1400 mm) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — Cam vitrinli kahve dolabı | POURBLOCK</image:title>
     </image:image>
     <image:image>
       <image:loc>https://pourblock.com/media/studio/PB-KS-02-FIN-04-M.webp</image:loc>
-      <image:title>Vitrina Gola (PB-KS-02) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — Cam vitrinli kahve dolabı | POURBLOCK</image:title>
+      <image:title>Vitrina Gola (PB-KS-02) — M 140 cm (1400 mm) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — Cam vitrinli kahve dolabı | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-KS-02-FIN-01-S.webp</image:loc>
+      <image:title>Vitrina Gola (PB-KS-02) — S 106 cm (1060 mm) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — Cam vitrinli kahve dolabı | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-KS-02-FIN-02-S.webp</image:loc>
+      <image:title>Vitrina Gola (PB-KS-02) — S 106 cm (1060 mm) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — Cam vitrinli kahve dolabı | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-KS-02-FIN-03-S.webp</image:loc>
+      <image:title>Vitrina Gola (PB-KS-02) — S 106 cm (1060 mm) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — Cam vitrinli kahve dolabı | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-KS-02-FIN-04-S.webp</image:loc>
+      <image:title>Vitrina Gola (PB-KS-02) — S 106 cm (1060 mm) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — Cam vitrinli kahve dolabı | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-KS-02-FIN-01-L.webp</image:loc>
+      <image:title>Vitrina Gola (PB-KS-02) — L 180 cm (1800 mm) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — Cam vitrinli kahve dolabı | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-KS-02-FIN-02-L.webp</image:loc>
+      <image:title>Vitrina Gola (PB-KS-02) — L 180 cm (1800 mm) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — Cam vitrinli kahve dolabı | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-KS-02-FIN-03-L.webp</image:loc>
+      <image:title>Vitrina Gola (PB-KS-02) — L 180 cm (1800 mm) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — Cam vitrinli kahve dolabı | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-KS-02-FIN-04-L.webp</image:loc>
+      <image:title>Vitrina Gola (PB-KS-02) — L 180 cm (1800 mm) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — Cam vitrinli kahve dolabı | POURBLOCK</image:title>
     </image:image>
     <image:image>
       <image:loc>https://pourblock.com/media/rooms/PB-KS-02_2.webp</image:loc>
-      <image:title>Vitrina Gola (PB-KS-02) — Mimari mekân uygulaması | POURBLOCK</image:title>
+      <image:title>Vitrina Gola (PB-KS-02) — Mimari mekân uygulaması (48 × 220 cm) | POURBLOCK</image:title>
     </image:image>
   </url>
   <url>
@@ -231,23 +411,55 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/pb-is-01.html"/>
     <image:image>
       <image:loc>https://pourblock.com/media/studio/PB-IS-01-FIN-04-M.webp</image:loc>
-      <image:title>Atrium (PB-IS-01) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — Işık köprülü kahve adası | POURBLOCK</image:title>
+      <image:title>Atrium (PB-IS-01) — M 280 cm (2800 mm) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — Işık köprülü kahve adası | POURBLOCK</image:title>
     </image:image>
     <image:image>
       <image:loc>https://pourblock.com/media/studio/PB-IS-01-FIN-01-M.webp</image:loc>
-      <image:title>Atrium (PB-IS-01) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — Işık köprülü kahve adası | POURBLOCK</image:title>
+      <image:title>Atrium (PB-IS-01) — M 280 cm (2800 mm) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — Işık köprülü kahve adası | POURBLOCK</image:title>
     </image:image>
     <image:image>
       <image:loc>https://pourblock.com/media/studio/PB-IS-01-FIN-02-M.webp</image:loc>
-      <image:title>Atrium (PB-IS-01) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — Işık köprülü kahve adası | POURBLOCK</image:title>
+      <image:title>Atrium (PB-IS-01) — M 280 cm (2800 mm) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — Işık köprülü kahve adası | POURBLOCK</image:title>
     </image:image>
     <image:image>
       <image:loc>https://pourblock.com/media/studio/PB-IS-01-FIN-03-M.webp</image:loc>
-      <image:title>Atrium (PB-IS-01) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — Işık köprülü kahve adası | POURBLOCK</image:title>
+      <image:title>Atrium (PB-IS-01) — M 280 cm (2800 mm) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — Işık köprülü kahve adası | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-IS-01-FIN-04-S.webp</image:loc>
+      <image:title>Atrium (PB-IS-01) — S 240 cm (2400 mm) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — Işık köprülü kahve adası | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-IS-01-FIN-01-S.webp</image:loc>
+      <image:title>Atrium (PB-IS-01) — S 240 cm (2400 mm) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — Işık köprülü kahve adası | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-IS-01-FIN-02-S.webp</image:loc>
+      <image:title>Atrium (PB-IS-01) — S 240 cm (2400 mm) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — Işık köprülü kahve adası | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-IS-01-FIN-03-S.webp</image:loc>
+      <image:title>Atrium (PB-IS-01) — S 240 cm (2400 mm) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — Işık köprülü kahve adası | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-IS-01-FIN-04-L.webp</image:loc>
+      <image:title>Atrium (PB-IS-01) — L 320 cm (3200 mm) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — Işık köprülü kahve adası | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-IS-01-FIN-01-L.webp</image:loc>
+      <image:title>Atrium (PB-IS-01) — L 320 cm (3200 mm) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — Işık köprülü kahve adası | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-IS-01-FIN-02-L.webp</image:loc>
+      <image:title>Atrium (PB-IS-01) — L 320 cm (3200 mm) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — Işık köprülü kahve adası | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-IS-01-FIN-03-L.webp</image:loc>
+      <image:title>Atrium (PB-IS-01) — L 320 cm (3200 mm) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — Işık köprülü kahve adası | POURBLOCK</image:title>
     </image:image>
     <image:image>
       <image:loc>https://pourblock.com/media/rooms/PB-IS-01_2.webp</image:loc>
-      <image:title>Atrium (PB-IS-01) — Mimari mekân uygulaması | POURBLOCK</image:title>
+      <image:title>Atrium (PB-IS-01) — Mimari mekân uygulaması (160 × 220 cm) | POURBLOCK</image:title>
     </image:image>
   </url>
   <url>
@@ -258,23 +470,55 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/pb-cr-01.html"/>
     <image:image>
       <image:loc>https://pourblock.com/media/studio/PB-CR-01-FIN-02-M.webp</image:loc>
-      <image:title>Credenza (PB-CR-01) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — Kitaplıklı ikram konsolu | POURBLOCK</image:title>
+      <image:title>Credenza (PB-CR-01) — M 180 cm (1800 mm) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — Kitaplıklı ikram konsolu | POURBLOCK</image:title>
     </image:image>
     <image:image>
       <image:loc>https://pourblock.com/media/studio/PB-CR-01-FIN-01-M.webp</image:loc>
-      <image:title>Credenza (PB-CR-01) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — Kitaplıklı ikram konsolu | POURBLOCK</image:title>
+      <image:title>Credenza (PB-CR-01) — M 180 cm (1800 mm) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — Kitaplıklı ikram konsolu | POURBLOCK</image:title>
     </image:image>
     <image:image>
       <image:loc>https://pourblock.com/media/studio/PB-CR-01-FIN-03-M.webp</image:loc>
-      <image:title>Credenza (PB-CR-01) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — Kitaplıklı ikram konsolu | POURBLOCK</image:title>
+      <image:title>Credenza (PB-CR-01) — M 180 cm (1800 mm) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — Kitaplıklı ikram konsolu | POURBLOCK</image:title>
     </image:image>
     <image:image>
       <image:loc>https://pourblock.com/media/studio/PB-CR-01-FIN-04-M.webp</image:loc>
-      <image:title>Credenza (PB-CR-01) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — Kitaplıklı ikram konsolu | POURBLOCK</image:title>
+      <image:title>Credenza (PB-CR-01) — M 180 cm (1800 mm) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — Kitaplıklı ikram konsolu | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-CR-01-FIN-02-S.webp</image:loc>
+      <image:title>Credenza (PB-CR-01) — S 160 cm (1600 mm) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — Kitaplıklı ikram konsolu | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-CR-01-FIN-01-S.webp</image:loc>
+      <image:title>Credenza (PB-CR-01) — S 160 cm (1600 mm) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — Kitaplıklı ikram konsolu | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-CR-01-FIN-03-S.webp</image:loc>
+      <image:title>Credenza (PB-CR-01) — S 160 cm (1600 mm) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — Kitaplıklı ikram konsolu | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-CR-01-FIN-04-S.webp</image:loc>
+      <image:title>Credenza (PB-CR-01) — S 160 cm (1600 mm) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — Kitaplıklı ikram konsolu | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-CR-01-FIN-02-L.webp</image:loc>
+      <image:title>Credenza (PB-CR-01) — L 210 cm (2100 mm) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — Kitaplıklı ikram konsolu | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-CR-01-FIN-01-L.webp</image:loc>
+      <image:title>Credenza (PB-CR-01) — L 210 cm (2100 mm) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — Kitaplıklı ikram konsolu | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-CR-01-FIN-03-L.webp</image:loc>
+      <image:title>Credenza (PB-CR-01) — L 210 cm (2100 mm) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — Kitaplıklı ikram konsolu | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-CR-01-FIN-04-L.webp</image:loc>
+      <image:title>Credenza (PB-CR-01) — L 210 cm (2100 mm) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — Kitaplıklı ikram konsolu | POURBLOCK</image:title>
     </image:image>
     <image:image>
       <image:loc>https://pourblock.com/media/rooms/PB-CR-01_2.webp</image:loc>
-      <image:title>Credenza (PB-CR-01) — Mimari mekân uygulaması | POURBLOCK</image:title>
+      <image:title>Credenza (PB-CR-01) — Mimari mekân uygulaması (46 × 200 cm) | POURBLOCK</image:title>
     </image:image>
   </url>
   <url>
@@ -285,23 +529,55 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/pb-ht-01.html"/>
     <image:image>
       <image:loc>https://pourblock.com/media/studio/PB-HT-01-FIN-02-M.webp</image:loc>
-      <image:title>Endüstri (PB-HT-01) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — Toplu kullanıma uygun servis bankosu | POURBLOCK</image:title>
+      <image:title>Endüstri (PB-HT-01) — M 320 cm (3200 mm) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — Toplu kullanıma uygun servis bankosu | POURBLOCK</image:title>
     </image:image>
     <image:image>
       <image:loc>https://pourblock.com/media/studio/PB-HT-01-FIN-01-M.webp</image:loc>
-      <image:title>Endüstri (PB-HT-01) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — Toplu kullanıma uygun servis bankosu | POURBLOCK</image:title>
+      <image:title>Endüstri (PB-HT-01) — M 320 cm (3200 mm) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — Toplu kullanıma uygun servis bankosu | POURBLOCK</image:title>
     </image:image>
     <image:image>
       <image:loc>https://pourblock.com/media/studio/PB-HT-01-FIN-03-M.webp</image:loc>
-      <image:title>Endüstri (PB-HT-01) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — Toplu kullanıma uygun servis bankosu | POURBLOCK</image:title>
+      <image:title>Endüstri (PB-HT-01) — M 320 cm (3200 mm) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — Toplu kullanıma uygun servis bankosu | POURBLOCK</image:title>
     </image:image>
     <image:image>
       <image:loc>https://pourblock.com/media/studio/PB-HT-01-FIN-04-M.webp</image:loc>
-      <image:title>Endüstri (PB-HT-01) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — Toplu kullanıma uygun servis bankosu | POURBLOCK</image:title>
+      <image:title>Endüstri (PB-HT-01) — M 320 cm (3200 mm) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — Toplu kullanıma uygun servis bankosu | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-HT-01-FIN-02-S.webp</image:loc>
+      <image:title>Endüstri (PB-HT-01) — S 260 cm (2600 mm) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — Toplu kullanıma uygun servis bankosu | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-HT-01-FIN-01-S.webp</image:loc>
+      <image:title>Endüstri (PB-HT-01) — S 260 cm (2600 mm) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — Toplu kullanıma uygun servis bankosu | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-HT-01-FIN-03-S.webp</image:loc>
+      <image:title>Endüstri (PB-HT-01) — S 260 cm (2600 mm) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — Toplu kullanıma uygun servis bankosu | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-HT-01-FIN-04-S.webp</image:loc>
+      <image:title>Endüstri (PB-HT-01) — S 260 cm (2600 mm) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — Toplu kullanıma uygun servis bankosu | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-HT-01-FIN-02-L.webp</image:loc>
+      <image:title>Endüstri (PB-HT-01) — L 380 cm (3800 mm) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — Toplu kullanıma uygun servis bankosu | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-HT-01-FIN-01-L.webp</image:loc>
+      <image:title>Endüstri (PB-HT-01) — L 380 cm (3800 mm) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — Toplu kullanıma uygun servis bankosu | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-HT-01-FIN-03-L.webp</image:loc>
+      <image:title>Endüstri (PB-HT-01) — L 380 cm (3800 mm) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — Toplu kullanıma uygun servis bankosu | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-HT-01-FIN-04-L.webp</image:loc>
+      <image:title>Endüstri (PB-HT-01) — L 380 cm (3800 mm) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — Toplu kullanıma uygun servis bankosu | POURBLOCK</image:title>
     </image:image>
     <image:image>
       <image:loc>https://pourblock.com/media/rooms/PB-HT-01_2.webp</image:loc>
-      <image:title>Endüstri (PB-HT-01) — Mimari mekân uygulaması | POURBLOCK</image:title>
+      <image:title>Endüstri (PB-HT-01) — Mimari mekân uygulaması (65 × 140 cm) | POURBLOCK</image:title>
     </image:image>
   </url>
   <!-- 04. ARCHITECTURAL RECEPTION DESKS COLLECTION (6 MODELS) -->
@@ -313,23 +589,55 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/pb-rx-01.html"/>
     <image:image>
       <image:loc>https://pourblock.com/media/studio/PB-RX-01-FIN-02-M.webp</image:loc>
-      <image:title>Cantilever (PB-RX-01) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — Konsollu karşılama bankosu | POURBLOCK</image:title>
+      <image:title>Cantilever (PB-RX-01) — M 280 cm (2800 mm) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — Konsollu karşılama bankosu | POURBLOCK</image:title>
     </image:image>
     <image:image>
       <image:loc>https://pourblock.com/media/studio/PB-RX-01-FIN-01-M.webp</image:loc>
-      <image:title>Cantilever (PB-RX-01) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — Konsollu karşılama bankosu | POURBLOCK</image:title>
+      <image:title>Cantilever (PB-RX-01) — M 280 cm (2800 mm) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — Konsollu karşılama bankosu | POURBLOCK</image:title>
     </image:image>
     <image:image>
       <image:loc>https://pourblock.com/media/studio/PB-RX-01-FIN-03-M.webp</image:loc>
-      <image:title>Cantilever (PB-RX-01) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — Konsollu karşılama bankosu | POURBLOCK</image:title>
+      <image:title>Cantilever (PB-RX-01) — M 280 cm (2800 mm) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — Konsollu karşılama bankosu | POURBLOCK</image:title>
     </image:image>
     <image:image>
       <image:loc>https://pourblock.com/media/studio/PB-RX-01-FIN-04-M.webp</image:loc>
-      <image:title>Cantilever (PB-RX-01) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — Konsollu karşılama bankosu | POURBLOCK</image:title>
+      <image:title>Cantilever (PB-RX-01) — M 280 cm (2800 mm) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — Konsollu karşılama bankosu | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-RX-01-FIN-02-S.webp</image:loc>
+      <image:title>Cantilever (PB-RX-01) — S 240 cm (2400 mm) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — Konsollu karşılama bankosu | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-RX-01-FIN-01-S.webp</image:loc>
+      <image:title>Cantilever (PB-RX-01) — S 240 cm (2400 mm) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — Konsollu karşılama bankosu | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-RX-01-FIN-03-S.webp</image:loc>
+      <image:title>Cantilever (PB-RX-01) — S 240 cm (2400 mm) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — Konsollu karşılama bankosu | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-RX-01-FIN-04-S.webp</image:loc>
+      <image:title>Cantilever (PB-RX-01) — S 240 cm (2400 mm) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — Konsollu karşılama bankosu | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-RX-01-FIN-02-L.webp</image:loc>
+      <image:title>Cantilever (PB-RX-01) — L 320 cm (3200 mm) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — Konsollu karşılama bankosu | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-RX-01-FIN-01-L.webp</image:loc>
+      <image:title>Cantilever (PB-RX-01) — L 320 cm (3200 mm) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — Konsollu karşılama bankosu | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-RX-01-FIN-03-L.webp</image:loc>
+      <image:title>Cantilever (PB-RX-01) — L 320 cm (3200 mm) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — Konsollu karşılama bankosu | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-RX-01-FIN-04-L.webp</image:loc>
+      <image:title>Cantilever (PB-RX-01) — L 320 cm (3200 mm) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — Konsollu karşılama bankosu | POURBLOCK</image:title>
     </image:image>
     <image:image>
       <image:loc>https://pourblock.com/media/rooms/PB-RX-01_2.webp</image:loc>
-      <image:title>Cantilever (PB-RX-01) — Mimari mekân uygulaması | POURBLOCK</image:title>
+      <image:title>Cantilever (PB-RX-01) — Mimari mekân uygulaması (95 × 110 cm) | POURBLOCK</image:title>
     </image:image>
   </url>
   <url>
@@ -340,23 +648,55 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/pb-rx-02.html"/>
     <image:image>
       <image:loc>https://pourblock.com/media/studio/PB-RX-02-FIN-03-M.webp</image:loc>
-      <image:title>Clinica Pure (PB-RX-02) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — Çift seviyeli hasta kabul bankosu | POURBLOCK</image:title>
+      <image:title>Clinica Pure (PB-RX-02) — M 220 cm (2200 mm) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — Çift seviyeli hasta kabul bankosu | POURBLOCK</image:title>
     </image:image>
     <image:image>
       <image:loc>https://pourblock.com/media/studio/PB-RX-02-FIN-01-M.webp</image:loc>
-      <image:title>Clinica Pure (PB-RX-02) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — Çift seviyeli hasta kabul bankosu | POURBLOCK</image:title>
+      <image:title>Clinica Pure (PB-RX-02) — M 220 cm (2200 mm) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — Çift seviyeli hasta kabul bankosu | POURBLOCK</image:title>
     </image:image>
     <image:image>
       <image:loc>https://pourblock.com/media/studio/PB-RX-02-FIN-02-M.webp</image:loc>
-      <image:title>Clinica Pure (PB-RX-02) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — Çift seviyeli hasta kabul bankosu | POURBLOCK</image:title>
+      <image:title>Clinica Pure (PB-RX-02) — M 220 cm (2200 mm) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — Çift seviyeli hasta kabul bankosu | POURBLOCK</image:title>
     </image:image>
     <image:image>
       <image:loc>https://pourblock.com/media/studio/PB-RX-02-FIN-04-M.webp</image:loc>
-      <image:title>Clinica Pure (PB-RX-02) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — Çift seviyeli hasta kabul bankosu | POURBLOCK</image:title>
+      <image:title>Clinica Pure (PB-RX-02) — M 220 cm (2200 mm) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — Çift seviyeli hasta kabul bankosu | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-RX-02-FIN-03-S.webp</image:loc>
+      <image:title>Clinica Pure (PB-RX-02) — S 200 cm (2000 mm) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — Çift seviyeli hasta kabul bankosu | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-RX-02-FIN-01-S.webp</image:loc>
+      <image:title>Clinica Pure (PB-RX-02) — S 200 cm (2000 mm) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — Çift seviyeli hasta kabul bankosu | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-RX-02-FIN-02-S.webp</image:loc>
+      <image:title>Clinica Pure (PB-RX-02) — S 200 cm (2000 mm) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — Çift seviyeli hasta kabul bankosu | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-RX-02-FIN-04-S.webp</image:loc>
+      <image:title>Clinica Pure (PB-RX-02) — S 200 cm (2000 mm) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — Çift seviyeli hasta kabul bankosu | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-RX-02-FIN-03-L.webp</image:loc>
+      <image:title>Clinica Pure (PB-RX-02) — L 260 cm (2600 mm) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — Çift seviyeli hasta kabul bankosu | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-RX-02-FIN-01-L.webp</image:loc>
+      <image:title>Clinica Pure (PB-RX-02) — L 260 cm (2600 mm) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — Çift seviyeli hasta kabul bankosu | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-RX-02-FIN-02-L.webp</image:loc>
+      <image:title>Clinica Pure (PB-RX-02) — L 260 cm (2600 mm) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — Çift seviyeli hasta kabul bankosu | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-RX-02-FIN-04-L.webp</image:loc>
+      <image:title>Clinica Pure (PB-RX-02) — L 260 cm (2600 mm) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — Çift seviyeli hasta kabul bankosu | POURBLOCK</image:title>
     </image:image>
     <image:image>
       <image:loc>https://pourblock.com/media/rooms/PB-RX-02_2.webp</image:loc>
-      <image:title>Clinica Pure (PB-RX-02) — Mimari mekân uygulaması | POURBLOCK</image:title>
+      <image:title>Clinica Pure (PB-RX-02) — Mimari mekân uygulaması (85 × 110 cm) | POURBLOCK</image:title>
     </image:image>
   </url>
   <url>
@@ -367,23 +707,55 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/pb-rx-03.html"/>
     <image:image>
       <image:loc>https://pourblock.com/media/studio/PB-RX-03-FIN-01-M.webp</image:loc>
-      <image:title>Kinetic L (PB-RX-03) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — L dönüşlü danışma bankosu | POURBLOCK</image:title>
+      <image:title>Kinetic L (PB-RX-03) — M 320 cm (3200 mm) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — L dönüşlü danışma bankosu | POURBLOCK</image:title>
     </image:image>
     <image:image>
       <image:loc>https://pourblock.com/media/studio/PB-RX-03-FIN-02-M.webp</image:loc>
-      <image:title>Kinetic L (PB-RX-03) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — L dönüşlü danışma bankosu | POURBLOCK</image:title>
+      <image:title>Kinetic L (PB-RX-03) — M 320 cm (3200 mm) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — L dönüşlü danışma bankosu | POURBLOCK</image:title>
     </image:image>
     <image:image>
       <image:loc>https://pourblock.com/media/studio/PB-RX-03-FIN-03-M.webp</image:loc>
-      <image:title>Kinetic L (PB-RX-03) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — L dönüşlü danışma bankosu | POURBLOCK</image:title>
+      <image:title>Kinetic L (PB-RX-03) — M 320 cm (3200 mm) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — L dönüşlü danışma bankosu | POURBLOCK</image:title>
     </image:image>
     <image:image>
       <image:loc>https://pourblock.com/media/studio/PB-RX-03-FIN-04-M.webp</image:loc>
-      <image:title>Kinetic L (PB-RX-03) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — L dönüşlü danışma bankosu | POURBLOCK</image:title>
+      <image:title>Kinetic L (PB-RX-03) — M 320 cm (3200 mm) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — L dönüşlü danışma bankosu | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-RX-03-FIN-01-S.webp</image:loc>
+      <image:title>Kinetic L (PB-RX-03) — S 280 cm (2800 mm) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — L dönüşlü danışma bankosu | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-RX-03-FIN-02-S.webp</image:loc>
+      <image:title>Kinetic L (PB-RX-03) — S 280 cm (2800 mm) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — L dönüşlü danışma bankosu | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-RX-03-FIN-03-S.webp</image:loc>
+      <image:title>Kinetic L (PB-RX-03) — S 280 cm (2800 mm) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — L dönüşlü danışma bankosu | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-RX-03-FIN-04-S.webp</image:loc>
+      <image:title>Kinetic L (PB-RX-03) — S 280 cm (2800 mm) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — L dönüşlü danışma bankosu | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-RX-03-FIN-01-L.webp</image:loc>
+      <image:title>Kinetic L (PB-RX-03) — L 360 cm (3600 mm) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — L dönüşlü danışma bankosu | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-RX-03-FIN-02-L.webp</image:loc>
+      <image:title>Kinetic L (PB-RX-03) — L 360 cm (3600 mm) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — L dönüşlü danışma bankosu | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-RX-03-FIN-03-L.webp</image:loc>
+      <image:title>Kinetic L (PB-RX-03) — L 360 cm (3600 mm) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — L dönüşlü danışma bankosu | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-RX-03-FIN-04-L.webp</image:loc>
+      <image:title>Kinetic L (PB-RX-03) — L 360 cm (3600 mm) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — L dönüşlü danışma bankosu | POURBLOCK</image:title>
     </image:image>
     <image:image>
       <image:loc>https://pourblock.com/media/rooms/PB-RX-03_2.webp</image:loc>
-      <image:title>Kinetic L (PB-RX-03) — Mimari mekân uygulaması | POURBLOCK</image:title>
+      <image:title>Kinetic L (PB-RX-03) — Mimari mekân uygulaması (180 × 110 cm) | POURBLOCK</image:title>
     </image:image>
   </url>
   <url>
@@ -394,23 +766,55 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/pb-rx-04.html"/>
     <image:image>
       <image:loc>https://pourblock.com/media/studio/PB-RX-04-FIN-01-M.webp</image:loc>
-      <image:title>Strata (PB-RX-04) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — Dikey derzli ofis bankosu | POURBLOCK</image:title>
+      <image:title>Strata (PB-RX-04) — M 200 cm (2000 mm) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — Dikey derzli ofis bankosu | POURBLOCK</image:title>
     </image:image>
     <image:image>
       <image:loc>https://pourblock.com/media/studio/PB-RX-04-FIN-02-M.webp</image:loc>
-      <image:title>Strata (PB-RX-04) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — Dikey derzli ofis bankosu | POURBLOCK</image:title>
+      <image:title>Strata (PB-RX-04) — M 200 cm (2000 mm) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — Dikey derzli ofis bankosu | POURBLOCK</image:title>
     </image:image>
     <image:image>
       <image:loc>https://pourblock.com/media/studio/PB-RX-04-FIN-03-M.webp</image:loc>
-      <image:title>Strata (PB-RX-04) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — Dikey derzli ofis bankosu | POURBLOCK</image:title>
+      <image:title>Strata (PB-RX-04) — M 200 cm (2000 mm) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — Dikey derzli ofis bankosu | POURBLOCK</image:title>
     </image:image>
     <image:image>
       <image:loc>https://pourblock.com/media/studio/PB-RX-04-FIN-04-M.webp</image:loc>
-      <image:title>Strata (PB-RX-04) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — Dikey derzli ofis bankosu | POURBLOCK</image:title>
+      <image:title>Strata (PB-RX-04) — M 200 cm (2000 mm) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — Dikey derzli ofis bankosu | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-RX-04-FIN-01-S.webp</image:loc>
+      <image:title>Strata (PB-RX-04) — S 160 cm (1600 mm) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — Dikey derzli ofis bankosu | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-RX-04-FIN-02-S.webp</image:loc>
+      <image:title>Strata (PB-RX-04) — S 160 cm (1600 mm) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — Dikey derzli ofis bankosu | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-RX-04-FIN-03-S.webp</image:loc>
+      <image:title>Strata (PB-RX-04) — S 160 cm (1600 mm) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — Dikey derzli ofis bankosu | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-RX-04-FIN-04-S.webp</image:loc>
+      <image:title>Strata (PB-RX-04) — S 160 cm (1600 mm) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — Dikey derzli ofis bankosu | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-RX-04-FIN-01-L.webp</image:loc>
+      <image:title>Strata (PB-RX-04) — L 240 cm (2400 mm) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — Dikey derzli ofis bankosu | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-RX-04-FIN-02-L.webp</image:loc>
+      <image:title>Strata (PB-RX-04) — L 240 cm (2400 mm) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — Dikey derzli ofis bankosu | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-RX-04-FIN-03-L.webp</image:loc>
+      <image:title>Strata (PB-RX-04) — L 240 cm (2400 mm) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — Dikey derzli ofis bankosu | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-RX-04-FIN-04-L.webp</image:loc>
+      <image:title>Strata (PB-RX-04) — L 240 cm (2400 mm) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — Dikey derzli ofis bankosu | POURBLOCK</image:title>
     </image:image>
     <image:image>
       <image:loc>https://pourblock.com/media/rooms/PB-RX-04_2.webp</image:loc>
-      <image:title>Strata (PB-RX-04) — Mimari mekân uygulaması | POURBLOCK</image:title>
+      <image:title>Strata (PB-RX-04) — Mimari mekân uygulaması (80 × 108 cm) | POURBLOCK</image:title>
     </image:image>
   </url>
   <url>
@@ -421,23 +825,55 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/pb-rx-05.html"/>
     <image:image>
       <image:loc>https://pourblock.com/media/studio/PB-RX-05-FIN-04-M.webp</image:loc>
-      <image:title>Monolith (PB-RX-05) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — İçerlek panelli lobi bankosu | POURBLOCK</image:title>
+      <image:title>Monolith (PB-RX-05) — M 240 cm (2400 mm) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — İçerlek panelli lobi bankosu | POURBLOCK</image:title>
     </image:image>
     <image:image>
       <image:loc>https://pourblock.com/media/studio/PB-RX-05-FIN-01-M.webp</image:loc>
-      <image:title>Monolith (PB-RX-05) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — İçerlek panelli lobi bankosu | POURBLOCK</image:title>
+      <image:title>Monolith (PB-RX-05) — M 240 cm (2400 mm) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — İçerlek panelli lobi bankosu | POURBLOCK</image:title>
     </image:image>
     <image:image>
       <image:loc>https://pourblock.com/media/studio/PB-RX-05-FIN-02-M.webp</image:loc>
-      <image:title>Monolith (PB-RX-05) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — İçerlek panelli lobi bankosu | POURBLOCK</image:title>
+      <image:title>Monolith (PB-RX-05) — M 240 cm (2400 mm) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — İçerlek panelli lobi bankosu | POURBLOCK</image:title>
     </image:image>
     <image:image>
       <image:loc>https://pourblock.com/media/studio/PB-RX-05-FIN-03-M.webp</image:loc>
-      <image:title>Monolith (PB-RX-05) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — İçerlek panelli lobi bankosu | POURBLOCK</image:title>
+      <image:title>Monolith (PB-RX-05) — M 240 cm (2400 mm) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — İçerlek panelli lobi bankosu | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-RX-05-FIN-04-S.webp</image:loc>
+      <image:title>Monolith (PB-RX-05) — S 200 cm (2000 mm) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — İçerlek panelli lobi bankosu | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-RX-05-FIN-01-S.webp</image:loc>
+      <image:title>Monolith (PB-RX-05) — S 200 cm (2000 mm) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — İçerlek panelli lobi bankosu | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-RX-05-FIN-02-S.webp</image:loc>
+      <image:title>Monolith (PB-RX-05) — S 200 cm (2000 mm) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — İçerlek panelli lobi bankosu | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-RX-05-FIN-03-S.webp</image:loc>
+      <image:title>Monolith (PB-RX-05) — S 200 cm (2000 mm) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — İçerlek panelli lobi bankosu | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-RX-05-FIN-04-L.webp</image:loc>
+      <image:title>Monolith (PB-RX-05) — L 280 cm (2800 mm) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — İçerlek panelli lobi bankosu | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-RX-05-FIN-01-L.webp</image:loc>
+      <image:title>Monolith (PB-RX-05) — L 280 cm (2800 mm) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — İçerlek panelli lobi bankosu | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-RX-05-FIN-02-L.webp</image:loc>
+      <image:title>Monolith (PB-RX-05) — L 280 cm (2800 mm) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — İçerlek panelli lobi bankosu | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-RX-05-FIN-03-L.webp</image:loc>
+      <image:title>Monolith (PB-RX-05) — L 280 cm (2800 mm) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — İçerlek panelli lobi bankosu | POURBLOCK</image:title>
     </image:image>
     <image:image>
       <image:loc>https://pourblock.com/media/rooms/PB-RX-05_2.webp</image:loc>
-      <image:title>Monolith (PB-RX-05) — Mimari mekân uygulaması | POURBLOCK</image:title>
+      <image:title>Monolith (PB-RX-05) — Mimari mekân uygulaması (90 × 110 cm) | POURBLOCK</image:title>
     </image:image>
   </url>
   <url>
@@ -448,23 +884,55 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/pb-rx-06.html"/>
     <image:image>
       <image:loc>https://pourblock.com/media/studio/PB-RX-06-FIN-02-M.webp</image:loc>
-      <image:title>Dual Plaza (PB-RX-06) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — Cam etejerli çift çalışma bankosu | POURBLOCK</image:title>
+      <image:title>Dual Plaza (PB-RX-06) — M 300 cm (3000 mm) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — Cam etejerli çift çalışma bankosu | POURBLOCK</image:title>
     </image:image>
     <image:image>
       <image:loc>https://pourblock.com/media/studio/PB-RX-06-FIN-01-M.webp</image:loc>
-      <image:title>Dual Plaza (PB-RX-06) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — Cam etejerli çift çalışma bankosu | POURBLOCK</image:title>
+      <image:title>Dual Plaza (PB-RX-06) — M 300 cm (3000 mm) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — Cam etejerli çift çalışma bankosu | POURBLOCK</image:title>
     </image:image>
     <image:image>
       <image:loc>https://pourblock.com/media/studio/PB-RX-06-FIN-03-M.webp</image:loc>
-      <image:title>Dual Plaza (PB-RX-06) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — Cam etejerli çift çalışma bankosu | POURBLOCK</image:title>
+      <image:title>Dual Plaza (PB-RX-06) — M 300 cm (3000 mm) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — Cam etejerli çift çalışma bankosu | POURBLOCK</image:title>
     </image:image>
     <image:image>
       <image:loc>https://pourblock.com/media/studio/PB-RX-06-FIN-04-M.webp</image:loc>
-      <image:title>Dual Plaza (PB-RX-06) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — Cam etejerli çift çalışma bankosu | POURBLOCK</image:title>
+      <image:title>Dual Plaza (PB-RX-06) — M 300 cm (3000 mm) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — Cam etejerli çift çalışma bankosu | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-RX-06-FIN-02-S.webp</image:loc>
+      <image:title>Dual Plaza (PB-RX-06) — S 260 cm (2600 mm) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — Cam etejerli çift çalışma bankosu | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-RX-06-FIN-01-S.webp</image:loc>
+      <image:title>Dual Plaza (PB-RX-06) — S 260 cm (2600 mm) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — Cam etejerli çift çalışma bankosu | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-RX-06-FIN-03-S.webp</image:loc>
+      <image:title>Dual Plaza (PB-RX-06) — S 260 cm (2600 mm) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — Cam etejerli çift çalışma bankosu | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-RX-06-FIN-04-S.webp</image:loc>
+      <image:title>Dual Plaza (PB-RX-06) — S 260 cm (2600 mm) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — Cam etejerli çift çalışma bankosu | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-RX-06-FIN-02-L.webp</image:loc>
+      <image:title>Dual Plaza (PB-RX-06) — L 340 cm (3400 mm) — Mat Antrasit &amp; Amerikan Ceviz (FIN-02) — Cam etejerli çift çalışma bankosu | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-RX-06-FIN-01-L.webp</image:loc>
+      <image:title>Dual Plaza (PB-RX-06) — L 340 cm (3400 mm) — Kum Beji Mat &amp; Doğal Ceviz (FIN-01) — Cam etejerli çift çalışma bankosu | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-RX-06-FIN-03-L.webp</image:loc>
+      <image:title>Dual Plaza (PB-RX-06) — L 340 cm (3400 mm) — Alabaster Beyaz &amp; İskandinav Meşe (FIN-03) — Cam etejerli çift çalışma bankosu | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-RX-06-FIN-04-L.webp</image:loc>
+      <image:title>Dual Plaza (PB-RX-06) — L 340 cm (3400 mm) — Traverten Dokulu &amp; Füme Meşe (FIN-04) — Cam etejerli çift çalışma bankosu | POURBLOCK</image:title>
     </image:image>
     <image:image>
       <image:loc>https://pourblock.com/media/rooms/PB-RX-06_2.webp</image:loc>
-      <image:title>Dual Plaza (PB-RX-06) — Mimari mekân uygulaması | POURBLOCK</image:title>
+      <image:title>Dual Plaza (PB-RX-06) — Mimari mekân uygulaması (95 × 112 cm) | POURBLOCK</image:title>
     </image:image>
   </url>
 </urlset>

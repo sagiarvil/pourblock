@@ -155,6 +155,26 @@ function staticHome(en,visual,url,title,desc,base){
    inLanguage:en?'en':'tr',
    isPartOf:{'@id':domain+'#website'},
    mainEntity:{'@type':'ItemList',itemListElement:listItems}
+  },
+  {
+   '@type':'VideoObject',
+   '@id':url+'#video-nova',
+   name:en?'POURBLOCK Coffee Stations — Nova Portal Architectural Overview':'POURBLOCK Kahve Köşeleri — Nova Portal Mimari Görünüm',
+   description:en?'Architectural visualisation of POURBLOCK modular office coffee station Nova Portal (PB-TP-01) with lit display niche and under-counter cooler bay.':'POURBLOCK Nova Portal (PB-TP-01) ışıklı vitrinli ve soğutucu yuvalı kurumsal ofis kahve köşesi mimari film sunumu.',
+   thumbnailUrl:domain+'media/film/nova.webp',
+   contentUrl:domain+'media/film/nova.mp4',
+   uploadDate:'2026-12-23',
+   duration:'PT10S'
+  },
+  {
+   '@type':'VideoObject',
+   '@id':url+'#video-monolith',
+   name:en?'POURBLOCK Reception Desks — Monolith Architectural Overview':'POURBLOCK Karşılama Bankoları — Monolith Mimari Görünüm',
+   description:en?'Architectural visualisation of POURBLOCK Monolith (PB-RX-05) recessed travertine reception desk with 3-sided 3000K COB LED halo.':'POURBLOCK Monolith (PB-RX-05) 3 kenar 3000K COB LED aydınlatmalı traverten karşılama bankosu mimari film sunumu.',
+   thumbnailUrl:domain+'media/film/monolith.webp',
+   contentUrl:domain+'media/film/monolith.mp4',
+   uploadDate:'2026-12-23',
+   duration:'PT10S'
   }
  ];
  if(!en){
@@ -193,7 +213,7 @@ function make(file,route,title,desc,visual,lang='en',imgW=1536,imgH=864,opts={})
  const enUrl=domain+(enRel==='index.html'?'':enRel);
  const trUrl=domain+(trRel==='tr/index.html'?'tr/':trRel);
  const model=P.findIndex(m=>route==='urun/'+m.sku);
- let fallback='',images=opts.images||[{loc:domain+visual,title:title+' — POURBLOCK'}];
+ let fallback='',images=opts.images||[{loc:domain+visual,title:title+' — POURBLOCK'}],videos=[];
  if(opts.hub){
   const built=buildHubStatic(opts.hub,{en,domain,base,DATA,STUDIO,ASSETS,names,modelName,displayOrder,orgNode,websiteNode,escXml,identity});
   fallback=built.html;
@@ -204,21 +224,44 @@ function make(file,route,title,desc,visual,lang='en',imgW=1536,imgH=864,opts={})
    {loc:domain+'media/film/nova.webp',title:(en?'Nova Portal — Office coffee station':'Nova Portal — Ofis kahve köşesi')+' — POURBLOCK'},
    {loc:domain+'media/film/monolith.webp',title:(en?'Monolith — Architectural reception desk':'Monolith — Mimari karşılama bankosu')+' — POURBLOCK'}
   ];
+  videos=[
+   {
+    thumb:domain+'media/film/nova.webp',
+    content:domain+'media/film/nova.mp4',
+    duration:10,
+    title:en?'POURBLOCK Coffee Stations — Nova Portal Architectural Overview':'POURBLOCK Kahve Köşeleri — Nova Portal Mimari Görünüm',
+    desc:en?'Architectural visualisation of POURBLOCK modular office coffee station Nova Portal (PB-TP-01) with lit display niche and 600 mm cooler bay.':'POURBLOCK Nova Portal (PB-TP-01) ışıklı vitrinli ve 600 mm soğutucu yuvalı ofis kahve köşesi mimari görünümü.'
+   },
+   {
+    thumb:domain+'media/film/monolith.webp',
+    content:domain+'media/film/monolith.mp4',
+    duration:10,
+    title:en?'POURBLOCK Reception Desks — Monolith Architectural Overview':'POURBLOCK Karşılama Bankoları — Monolith Mimari Görünüm',
+    desc:en?'Architectural visualisation of POURBLOCK Monolith (PB-RX-05) recessed travertine reception desk with 3-sided 3000K COB LED halo.':'POURBLOCK Monolith (PB-RX-05) 3 kenar 3000K COB LED aydınlatmalı traverten karşılama bankosu mimari görünümü.'
+   }
+  ];
  }else{
   fallback=staticProduct(model,en,visual,url,base);
   const p=P[model],mName=modelName(model,en),sub=names[model][en?2:1];
   const defIdx=F.findIndex(x=>x.code===p.defaultFinish);
   const orderedF=[defIdx,...F.map((_,k)=>k).filter(k=>k!==defIdx)];
-  images=orderedF.map(fIdx=>({
-   loc:domain+STUDIO[[model,fIdx,1].join('-')][0],
-   title:`${mName} (${p.sku}) — ${en?F[fIdx].en:F[fIdx].tr} (${F[fIdx].code}) — ${sub} | POURBLOCK`
-  }));
+  const orderedS=[1,0,2];
+  images=[];
+  for(const sIdx of orderedS){
+   const sz='SML'[sIdx],w=p.sizes[sIdx];
+   for(const fIdx of orderedF){
+    images.push({
+     loc:domain+STUDIO[[model,fIdx,sIdx].join('-')][0],
+     title:`${mName} (${p.sku}) — ${sz} ${w} cm (${w*10} mm) — ${en?F[fIdx].en:F[fIdx].tr} (${F[fIdx].code}) — ${sub} | POURBLOCK`
+    });
+   }
+  }
   images.push({
    loc:domain+ASSETS[p.sku+'_2'],
-   title:`${mName} (${p.sku}) — ${en?'Architectural interior reference':'Mimari mekân uygulaması'} | POURBLOCK`
+   title:`${mName} (${p.sku}) — ${en?'Architectural interior reference':'Mimari mekân uygulaması'} (${p.d} × ${p.h} cm) | POURBLOCK`
   });
  }
- const entry={url,enUrl,trUrl,images,tier:opts.hub?'02-hub':(model<0?'01-root':(P[model].category==='coffee'?'03-coffee':'04-reception'))};
+ const entry={url,enUrl,trUrl,images,videos,tier:opts.hub?'02-hub':(model<0?'01-root':(P[model].category==='coffee'?'03-coffee':'04-reception'))};
  if(en)enEntries.push(entry);else trEntries.push(entry);
  const markup=fallback.match(/<script type="application\/ld\+json">.*?<\/script>/)?.[0]||'';
  const smFile=en?'sitemap-en.xml':'sitemap-tr.xml';
@@ -277,7 +320,7 @@ const tierHeaders={
  '04-reception':'  <!-- 04. ARCHITECTURAL RECEPTION DESKS COLLECTION (6 MODELS) -->'
 };
 
-const renderUrlset=entries=>{
+const renderUrlset=(entries,langCode)=>{
  let lastTier='';
  const blocks=entries.map(u=>{
   const hdr=u.tier!==lastTier?(lastTier=u.tier,tierHeaders[u.tier]+'\n'):'';
@@ -287,6 +330,17 @@ const renderUrlset=entries=>{
    `      <image:title>${escXml(im.title)}</image:title>`,
    '    </image:image>'
   ].join('\n')).join('\n');
+  const vids=(u.videos||[]).map(vd=>[
+   '    <video:video>',
+   `      <video:thumbnail_loc>${escXml(vd.thumb)}</video:thumbnail_loc>`,
+   `      <video:title>${escXml(vd.title)}</video:title>`,
+   `      <video:description>${escXml(vd.desc)}</video:description>`,
+   `      <video:content_loc>${escXml(vd.content)}</video:content_loc>`,
+   `      <video:duration>${vd.duration}</video:duration>`,
+   `      <video:publication_date>${lastmodDate}</video:publication_date>`,
+   '      <video:family_friendly>yes</video:family_friendly>',
+   '    </video:video>'
+  ].join('\n')).join('\n');
   return hdr+[
    '  <url>',
    `    <loc>${escXml(u.url)}</loc>`,
@@ -295,15 +349,18 @@ const renderUrlset=entries=>{
    `    <xhtml:link rel="alternate" hreflang="tr" href="${escXml(u.trUrl)}"/>`,
    `    <xhtml:link rel="alternate" hreflang="x-default" href="${escXml(u.enUrl)}"/>`,
    imgs,
+   ...(vids?[vids]:[]),
    '  </url>'
   ].join('\n');
  }).join('\n');
  return [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<?xml-stylesheet type="text/css" href="/sitemap.css"?>',
-  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
+  `<urlset xml:lang="${langCode}"`,
+  '        xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
   '        xmlns:xhtml="http://www.w3.org/1999/xhtml"',
-  '        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
+  '        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"',
+  '        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">',
   blocks,
   '</urlset>',
   ''
@@ -312,8 +369,8 @@ const renderUrlset=entries=>{
 
 if(fs.existsSync('sitemap.xsl'))fs.unlinkSync('sitemap.xsl');
 save('sitemap.css',buildSitemapCss());
-save('sitemap-en.xml',renderUrlset(enEntries));
-save('sitemap-tr.xml',renderUrlset(trEntries));
+save('sitemap-en.xml',renderUrlset(enEntries,'en'));
+save('sitemap-tr.xml',renderUrlset(trEntries,'tr'));
 save('sitemap.xml',[
  '<?xml version="1.0" encoding="UTF-8"?>',
  '<?xml-stylesheet type="text/css" href="/sitemap.css"?>',
