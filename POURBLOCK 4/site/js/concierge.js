@@ -27,8 +27,10 @@
     nicheCm: null,
     lastQuery: '',
     lastReadout: '',
+    lastTopicIds: [],
     correctionLog: '',
     needsEscalation: false,
+    formOpen: false,
     transcript: []
   };
 
@@ -115,46 +117,56 @@
     }
   };
 
-  /* ---- Simplified, customer-friendly copy (overrides the technical labels above) ---- */
+  /* ---- Simplified, customer-friendly copy with smart connected navigation ---- */
   Object.assign(UI.tr, {
     hello: 'Size nasıl yardımcı olalım?',
-    helloSub: 'Ürün seçimi, ölçü kontrolü ve teklif için buradayız.',
+    helloSub: 'Ölçünüze göre model seçimi, alternatif karşılaştırma, teknik çizim ve teklif.',
     quick: [
-      { id: 'size', label: 'Ölçüme uygun ürün bul', hint: 'Duvar boşluğunuzu yazın' },
-      { id: 'quote', label: 'Fiyat / teklif almak istiyorum', hint: 'Size dönüş yapalım' },
-      { id: 'cad', label: 'Çizim (DXF) ve şartname indir', hint: 'Mimarlar için, ücretsiz' }
+      { id: 'size', label: 'Ölçüme uygun ürün bul', hint: 'Duvar boşluğunuzu veya mekânı yazın' },
+      { id: 'quote', label: 'Fiyat / teklif almak istiyorum', hint: 'Hızlı proje dönüşü isteyin' },
+      { id: 'cad', label: 'Çizim (DXF) ve şartname indir', hint: '1:1 AutoCAD ve A4 föyler' }
     ],
-    sizePrompt: 'Duvar boşluğunuzun genişliğini yazın, size en uygun ürünü seçelim. Örnek: **185 cm**',
-    cmdPlaceholder: 'Sorunuzu yazın...',
-    cmdRun: 'Gönder',
-    more: 'Devamını oku', less: 'Kapat',
-    cardOpen: 'Ürünü Gör', cardAdd: '+ Teklife Ekle', cardAdded: '✓ Teklifte',
-    details: 'Boyut, yüzey ve çizim',
+    sizePrompt: 'Duvar boşluğunuzun genişliğini ve kullanım alanını yazın; sığan en uygun modelleri ve alternatiflerini hemen çıkaralım. Örnek: **185 cm klinik kahve köşesi**',
+    cmdPlaceholder: 'Ölçü veya sorunuzu yazın...',
+    cmdRun: 'Sor',
+    askedPrefix: 'Sorunuz:',
+    linksTitle: 'İlgili Sayfa ve Bölümler',
+    nextTitle: 'Bağlantılı Sorular & Alternatifler',
+    startersTitle: 'Örnek sorular (tıklayıp deneyin)',
+    more: 'Devamını oku', less: 'Kısalt',
+    cardOpen: 'Ürünü Gör', cardAdd: '+ Teklife Ekle', cardAdded: '✓ Teklifte (Aç)',
+    toggleCad: '1:1 Çizim', togglePhoto: 'Fotoğraf',
     footWa: 'WhatsApp’tan yazın', footCall: 'Sizi arayalım',
+    openFormChip: 'Teklif / Dönüş Formunu Aç ↓',
     fldName: 'Adınız / Firmanız', fldContact: 'Telefon veya e-posta', fldNote: 'Notunuz (isteğe bağlı)',
     btnSendLead: 'Gönder', leadTitle: 'Size dönüş yapalım',
     langBtn: 'EN', closeLbl: 'Kapat'
   });
   Object.assign(UI.en, {
     hello: 'How can we help?',
-    helloSub: 'Product selection, size check and quotes, in one place.',
+    helloSub: 'Space matching, alternative models, 1:1 CAD drawings and project quotes.',
     quick: [
-      { id: 'size', label: 'Find a product for my space', hint: 'Enter your wall width' },
-      { id: 'quote', label: 'Get a price / quotation', hint: 'We will get back to you' },
-      { id: 'cad', label: 'Download CAD (DXF) & spec', hint: 'For architects, free' }
+      { id: 'size', label: 'Find a product for my space', hint: 'Enter wall width or room type' },
+      { id: 'quote', label: 'Get a price / quotation', hint: 'Request a project callback' },
+      { id: 'cad', label: 'Download CAD (DXF) & spec', hint: 'Free 1:1 AutoCAD & A4 sheets' }
     ],
-    sizePrompt: 'Type the width of your wall niche and we will pick the best fit. Example: **185 cm**',
-    cmdPlaceholder: 'Type your question...',
-    cmdRun: 'Send',
-    more: 'Read more', less: 'Close',
-    cardOpen: 'View Product', cardAdd: '+ Add to Quote', cardAdded: '✓ In Quote',
-    details: 'Size, finish & drawings',
+    sizePrompt: 'Type your available wall width and room type; we will match fitting models and alternatives. Example: **185 cm clinic coffee unit**',
+    cmdPlaceholder: 'Enter size or question...',
+    cmdRun: 'Ask',
+    askedPrefix: 'Your question:',
+    linksTitle: 'Related Pages & Components',
+    nextTitle: 'Connected Questions & Alternatives',
+    startersTitle: 'Try asking',
+    more: 'Read more', less: 'Show less',
+    cardOpen: 'View Product', cardAdd: '+ Add to Quote', cardAdded: '✓ In Quote (Open)',
+    toggleCad: '1:1 Drawing', togglePhoto: 'Photo',
     footWa: 'Chat on WhatsApp', footCall: 'Request a call back',
+    openFormChip: 'Open Callback / Quote Form ↓',
     fldName: 'Your name / company', fldContact: 'Phone or email', fldNote: 'Note (optional)',
     btnSendLead: 'Send', leadTitle: 'We will get back to you',
     langBtn: 'TR', closeLbl: 'Close'
   });
-  UI.tr.actRfqDone = '✓ Teklifte'; UI.en.actRfqDone = '✓ In Quote';
+  UI.tr.actRfqDone = '✓ Teklifte (Aç)'; UI.en.actRfqDone = '✓ In Quote (Open)';
 
   /* =========================================================================
    * STAGE 1: ZERO-COST TR/EN FUZZY LEVENSHTEIN & PHONETIC NLP ENGINE
@@ -754,7 +766,13 @@
 
       if (!chosenSkus.length && state.lockedSku) chosenSkus = [state.lockedSku];
 
-      return { readout: parts.join('\n\n'), skus: chosenSkus, escalate: shouldEscalate, needsServerReasoning: false };
+      return {
+        readout: parts.join('\n\n'),
+        skus: chosenSkus,
+        topicIds: matchedTopics.map(function (mt) { return mt.topic.id; }),
+        escalate: shouldEscalate,
+        needsServerReasoning: false
+      };
     }
 
     // Abstract / open-ended semantic match against compiled HUBS FAQs (single source of truth from hubs.cjs)
@@ -947,9 +965,248 @@
     var sentences = plain.replace(/\n+/g, ' ¶ ').match(/.+?[.!?](?=\s|$)/g) || [plain];
     var head = '';
     var i = 0;
-    while (i < sentences.length && (head.length < 150 || i < 1)) { head += (head ? ' ' : '') + sentences[i]; i++; }
+    while (i < sentences.length && (head.length < 340 || i < 2)) { head += (head ? ' ' : '') + sentences[i]; i++; }
     var tail = sentences.slice(i).join(' ');
-    return { head: head.replace(/ ¶ /g, ' '), tail: tail.replace(/ ¶ /g, '\n\n').trim() };
+    return { head: head.replace(/ ¶ /g, '\n\n'), tail: tail.replace(/ ¶ /g, '\n\n').trim() };
+  }
+
+  // Build SPA-aware or canonical link href so links work seamlessly across index, product, hub & contact pages
+  function buildSiteHref(hashRoute, enFile, trFile) {
+    if (typeof route === 'function' && hashRoute) return '#/' + hashRoute;
+    var isTr = activeLang === 'tr';
+    if (isTr) return (basePath === '../' ? '' : 'tr/') + trFile;
+    return basePath + enFile;
+  }
+
+  function buildStarterChips() {
+    var isTr = activeLang === 'tr';
+    if (state.contextKey === 'product' && state.lockedSku) {
+      var lm = findModel(state.lockedSku);
+      var nm = lm ? (isTr ? lm.nameTr : lm.nameEn) : state.lockedSku;
+      return isTr ? [
+        [nm + ' 180 cm alana sığar mı?', state.lockedSku + ' 180 cm bosluga sigar mi'],
+        ['Su tesisatı gerekir mi?', state.lockedSku + ' su tesisati ve gider gerekiyor mu'],
+        ['Uyumlu modelle takım yap', 'Uyumlu modelle takım yap'],
+        ['Asansör ve kapıdan geçer mi?', 'Asansöre ve kapıdan sığar mı?']
+      ] : [
+        ['Fits in 180 cm space?', 'Does ' + state.lockedSku + ' fit in 180 cm space?'],
+        ['Is plumbing required?', 'Does ' + state.lockedSku + ' require water plumbing?'],
+        ['Pair with matching model', 'Pair with matching desk or suite'],
+        ['Elevator & doorway access?', 'Does it fit through standard elevators?']
+      ];
+    }
+    if (state.contextKey === 'reception') {
+      return isTr ? [
+        ['2 kişilik plaza bankosu', '2 kisilik karsilama bankosu'],
+        ['Klinik oturarak kayıt bankosu', 'Klinik hasta kabul oturarak kayit bankosu'],
+        ['200 cm kompakt ofis bankosu', '200 cm bosluga uygun kompakt ofis bankosu'],
+        ['Banko + kahve köşesi takımı', 'Lobi bankosu ve uyumlu kahve kosesi takimi']
+      ] : [
+        ['2-person plaza reception desk', 'Two receptionist corporate plaza desk'],
+        ['Seated clinic check-in desk', 'Wheelchair accessible clinic reception desk'],
+        ['Compact desk under 200 cm', 'Compact office reception desk under 200 cm'],
+        ['Reception + coffee suite', 'Coordinated reception desk and coffee station suite']
+      ];
+    }
+    return isTr ? [
+      ['180 cm alana kahve köşesi', '180 cm boslugum var tesisatsiz ofis kahve kosesi'],
+      ['Klinik banko + ikram takımı', 'Klinik hasta kabul bankosu ve kapali kahve unitesı takimi'],
+      ['58 cm kahve makinesi sığar mı?', '58 cm yuksekliginde kahve makinemiz ust nise sigar mi'],
+      ['2 kişilik karşılama bankosu', '2 kisilik karsilama bankosu ve kablo gizleme']
+    ] : [
+      ['Coffee unit for 180 cm space', 'Plumbing-free office coffee station for 180 cm niche'],
+      ['Clinic desk + pantry suite', 'Clinic reception desk and hygienic refreshment unit suite'],
+      ['Fits 58 cm coffee machine?', 'Does a 58 cm tall coffee machine fit inside upper bay?'],
+      ['2-person reception desk', 'Two receptionist plaza desk with concealed wiring']
+    ];
+  }
+
+  // Build interconnected links to related site pages, suites, partner models, finishes & CAD archive
+  function buildConnectedLinks() {
+    var isTr = activeLang === 'tr';
+    var links = [];
+    var seen = {};
+    function pushLink(label, href, attrs) {
+      if (!label || !href || seen[href + label]) return;
+      seen[href + label] = true;
+      links.push({ label: label, href: href, attrs: attrs || '' });
+    }
+
+    var primarySku = state.displayedSkus[0] || state.lockedSku;
+    var primaryModel = primarySku ? findModel(primarySku) : null;
+    var primaryVar = primaryModel ? getVariant(primaryModel.sku) : null;
+    var topics = state.lastTopicIds || [];
+
+    // 1. If escalation / pricing / contact relevant, offer direct scroll-to-form + contact page
+    if (state.needsEscalation) {
+      pushLink(UI[activeLang].openFormChip, '#pbt-form', 'data-scroll-form="1" class="pbtSmartLink is-accent"');
+      var contactHref = isTr ? (basePath === '../' ? 'iletisim.html' : 'tr/iletisim.html') : (basePath + 'contact.html');
+      pushLink(isTr ? 'İletişim & İzmir Proje Masası ↗' : 'Contact & Izmir Project Desk ↗', contactHref, 'class="pbtSmartLink"');
+    }
+
+    // 2. Partner / Complementary Model Link (interconnects Coffee <-> Reception!)
+    if (primaryModel && primaryModel.pairSku && state.displayedSkus.indexOf(primaryModel.pairSku) === -1) {
+      var partner = findModel(primaryModel.pairSku);
+      if (partner) {
+        var pFin = primaryVar ? primaryVar.finish : partner.defaultFinish;
+        var pagePrefix = isTr ? (basePath === '../' ? '' : 'tr/') : basePath;
+        var pHref = (typeof route === 'function')
+          ? ('#/urun/' + partner.sku + '/' + pFin + '/M')
+          : (pagePrefix + partner.slug + '.html#/urun/' + partner.sku + '/' + pFin + '/M');
+        var pRole = partner.collection === 'reception' ? (isTr ? 'Uyumlu Banko: ' : 'Matching Desk: ') : (isTr ? 'Uyumlu Kahve: ' : 'Matching Coffee: ');
+        pushLink(pRole + (isTr ? partner.nameTr : partner.nameEn) + ' →', pHref, 'class="pbtSmartLink" data-nav-spa="1"');
+      }
+    }
+
+    // 3. Matching Turnkey Project Suite Link from kb.suites
+    if (primaryModel && Array.isArray(kb.suites)) {
+      var matchedSuite = kb.suites.find(function (s) {
+        return (s.items || []).some(function (it) { return it.sku === primaryModel.sku; });
+      });
+      if (matchedSuite) {
+        var sTitle = isTr ? matchedSuite.trTitle : matchedSuite.enTitle;
+        var shortSuite = sTitle.length > 26 ? (isTr ? 'İlgili Proje Paketi' : 'Matching Project Suite') : sTitle;
+        pushLink((isTr ? 'Paket: ' : 'Suite: ') + shortSuite + ' →', buildSiteHref('paketler/' + matchedSuite.category, 'project-suites.html', 'proje-paketleri.html'), 'class="pbtSmartLink" data-nav-spa="1"');
+      }
+    }
+
+    // 4. CAD Archive / Trade Library when CAD or technical topics active
+    if (topics.indexOf('CAD-DXF-ARCHIVE') !== -1 || topics.indexOf('LOG-ELEVATOR-MODULAR') !== -1) {
+      pushLink(isTr ? '504 Dosya CAD Arşivi →' : '504-File CAD Archive →', buildSiteHref('arsiv', 'technical/index.html', '../technical/index.html').replace('tr/../', ''), 'class="pbtSmartLink" data-nav-spa="1"');
+      pushLink(isTr ? 'Mimar & Bayi Kütüphanesi →' : 'Architect & Trade Library →', buildSiteHref('bayi-portali', 'trade-library.html', 'mimar-ve-bayi.html'), 'class="pbtSmartLink" data-nav-spa="1"');
+    }
+
+    // 5. Surface & Finish Library link (shows active finish code!)
+    if (primaryVar) {
+      pushLink((isTr ? 'Yüzey Kartelası (' + primaryVar.finish + ') →' : 'Finish Library (' + primaryVar.finish + ') →'), buildSiteHref('malzemeler', 'finishes.html', 'yuzeyler.html'), 'class="pbtSmartLink" data-nav-spa="1"');
+    }
+
+    // 6. Collection Comparison link (8 Coffee Stations or 6 Reception Desks)
+    if (primaryModel) {
+      if (primaryModel.collection === 'coffee') {
+        pushLink(isTr ? '8 Kahve Köşesini Karşılaştır →' : 'Compare All 8 Coffee Models →', buildSiteHref('kahve', 'coffee-stations.html', 'kahve-koseleri.html'), 'class="pbtSmartLink" data-nav-spa="1"');
+      } else {
+        pushLink(isTr ? '6 Banko Modelini Karşılaştır →' : 'Compare All 6 Reception Desks →', buildSiteHref('bankolar', 'reception-desks.html', 'karsilama-bankolari.html'), 'class="pbtSmartLink" data-nav-spa="1"');
+      }
+    } else {
+      pushLink(isTr ? 'Proje Paketleri (6 Takım) →' : 'Project Suites (6 Sets) →', buildSiteHref('paketler', 'project-suites.html', 'proje-paketleri.html'), 'class="pbtSmartLink" data-nav-spa="1"');
+    }
+
+    // 7. Live Quote Cart link when user has items in cart
+    var cartQty = (typeof total === 'function') ? total() : 0;
+    if (cartQty > 0) {
+      pushLink((isTr ? 'Teklif Sepetiniz (' + cartQty + ') →' : 'Your Quote List (' + cartQty + ') →'), buildSiteHref('teklif-sepeti', 'index.html#/teklif-sepeti', 'index.html#/teklif-sepeti'), 'class="pbtSmartLink is-accent" data-nav-spa="1"');
+    }
+
+    return links.slice(0, 4);
+  }
+
+  // Build non-repeating, context-connected follow-up & alternative questions
+  function buildFollowUpQuestions() {
+    var isTr = activeLang === 'tr';
+    var asked = state.transcript
+      .filter(function (t) { return t.role === 'user'; })
+      .map(function (t) { return foldText(t.text); });
+
+    function wasAsked(keywordRx) {
+      return asked.some(function (a) { return keywordRx.test(a); });
+    }
+
+    var pool = [];
+    var primarySku = state.displayedSkus[0] || state.lockedSku;
+    var m = primarySku ? findModel(primarySku) : null;
+    var v = m ? getVariant(m.sku) : null;
+    var partner = (m && m.pairSku) ? findModel(m.pairSku) : null;
+
+    if (m && m.collection === 'coffee') {
+      if (partner && state.displayedSkus.length < 2 && !wasAsked(/\b(takim|eslestir|pair|suite)\b/)) {
+        pool.push(isTr
+          ? ['Uyumlu ' + partner.nameTr + ' bankosuyla takım yap', 'Uyumlu bankoyla takım yap']
+          : ['Pair with matching ' + partner.nameEn + ' desk', 'Pair with matching desk']);
+      }
+      if (!wasAsked(/\b(tesisat|su|gider|plumb|water)\b/)) {
+        pool.push(isTr
+          ? ['Su tesisatı veya gider gerekir mi?', m.sku + ' su tesisati ve gider gerekiyor mu?']
+          : ['Does it require water plumbing?', 'Does ' + m.sku + ' require water plumbing?']);
+      }
+      if (!wasAsked(/\b(makine|franke|ust nis|machine|appliance)\b/)) {
+        pool.push(isTr
+          ? ['Kahve makinem üst boşluğa sığar mı?', '58 cm yuksekliginde kahve makinemiz ust nise sigar mi?']
+          : ['Will a 58 cm coffee machine fit?', 'Does a 58 cm tall coffee machine fit inside upper bay?']);
+      }
+      if (!m.hasCooler && !wasAsked(/\b(sogutucu|buzdolabi|cooler|fridge)\b/)) {
+        pool.push(isTr
+          ? ['Mini buzdolabı yuvalı alternatifleri göster', 'Mini buzdolabi ve sogutucu yuvali kahve kosesi modelleri']
+          : ['Show alternatives with mini-cooler bay', 'Office coffee stations with under-counter mini-cooler bay']);
+      } else if (m.widths.S > 140 && !wasAsked(/\b(106|120|kompakt|daha kucuk|smaller)\b/)) {
+        pool.push(isTr
+          ? ['Daha küçük / dar alternatif var mı?', '140 cm altinda en kompakt kahve kosesi modelleri']
+          : ['Show more compact alternatives (<140 cm)', 'Compact office coffee station under 140 cm']);
+      }
+      if (v && v.size !== 'L' && !wasAsked(/\b(buyuk|buyugu|larger|next size)\b/)) {
+        pool.push(isTr
+          ? ['Bir büyük boyutu kaç cm?', 'Bir boy büyüğü kaç cm?']
+          : ['What is the next larger width?', 'Switch to next larger width']);
+      } else if (v && v.size !== 'S' && !wasAsked(/\b(kucugu|smaller)\b/)) {
+        pool.push(isTr
+          ? ['Daha kompakt boyutu kaç cm?', 'Daha küçüğü kaç cm?']
+          : ['What is the smaller width?', 'Switch to compact size']);
+      }
+      if (!wasAsked(/\b(asansor|kapidan|tasima|elevator)\b/)) {
+        pool.push(isTr
+          ? ['Asansör ve kapıdan kaç parça geçer?', 'Asansöre ve kapıdan sığar mı?']
+          : ['Does it fit in standard elevators?', 'Elevator and doorway modular access']);
+      }
+      if (!wasAsked(/\b(fiyat|teklif|termin|price|quote)\b/)) {
+        pool.push(isTr
+          ? ['Fiyat teklifi ve teslim süresi nedir?', m.sku + ' proje fiyati ve teslim suresi nedir?']
+          : ['How do pricing and lead time work?', m.sku + ' B2B project pricing and delivery lead time']);
+      }
+    } else if (m && m.collection === 'reception') {
+      if (partner && state.displayedSkus.length < 2 && !wasAsked(/\b(takim|eslestir|pair|suite)\b/)) {
+        pool.push(isTr
+          ? ['Uyumlu ' + partner.nameTr + ' kahve ünitesiyle takım yap', 'Uyumlu kahve ünitesiyle takım yap']
+          : ['Pair with matching ' + partner.nameEn + ' coffee unit', 'Pair with matching suite']);
+      }
+      if (!wasAsked(/\b(logo|isimlik|tabela|signage|branding)\b/)) {
+        pool.push(isTr
+          ? ['Ön cepheye kurumsal logo eklenir mi?', 'Banko on cephesine kurumsal firma logosu uygulanir mi?']
+          : ['Can our company logo be added?', 'Can our corporate logo be integrated onto the reception desk?']);
+      }
+      if (!wasAsked(/\b(kablo|monitor|priz|cable|wiring)\b/)) {
+        pool.push(isTr
+          ? ['Monitör ve kablolar nasıl gizleniyor?', 'Bankoda monitor ve elektrik kablolari nasil gizlenir?']
+          : ['How are monitors & cables hidden?', 'How are monitors and power cables concealed?']);
+      }
+      if (!m.seatedCheckIn && !wasAsked(/\b(oturarak|klinik|engelli|seated|wheelchair)\b/)) {
+        pool.push(isTr
+          ? ['Oturarak kayıt / klinik bankosu alternatifi', 'Oturarak hasta kayit ve engelsiz erisimli klinik bankosu']
+          : ['Seated / wheelchair clinic desk alternative', 'Seated wheelchair-accessible clinic reception desk']);
+      } else if (m.sku !== 'PB-RX-06' && !wasAsked(/\b(2 kisilik|iki kisilik|two person|twin)\b/)) {
+        pool.push(isTr
+          ? ['2 kişilik veya L dönüşlü alternatif bankolar', '2 kisilik karsilama bankosu alternatifleri']
+          : ['2-person plaza desk alternatives', 'Twin-workstation 2-staff reception desk']);
+      }
+      if (v && v.size !== 'L' && !wasAsked(/\b(buyuk|buyugu|larger)\b/)) {
+        pool.push(isTr
+          ? ['Bir büyük boyutu kaç cm?', 'Bir boy büyüğü kaç cm?']
+          : ['What is the next larger width?', 'Switch to next larger width']);
+      }
+      if (!wasAsked(/\b(fiyat|teklif|termin|price|quote)\b/)) {
+        pool.push(isTr
+          ? ['Fiyat teklifi ve teslim süresi nedir?', m.sku + ' proje fiyati ve teslim suresi nedir?']
+          : ['How do pricing and lead time work?', m.sku + ' B2B project pricing and delivery lead time']);
+      }
+    } else {
+      pool.push(
+        isTr ? ['180 cm alana uygun kahve köşeleri', '180 cm bosluga uygun tesisatsiz kahve kosesi'] : ['Coffee stations under 180 cm', 'Plumbing-free coffee station under 180 cm'],
+        isTr ? ['Klinik banko + ikram ünitesi takımı', 'Klinik bankosu ve kapali hijyenik kahve unitesi takimi'] : ['Clinic reception + pantry suite', 'Clinic reception desk and hygienic refreshment unit suite'],
+        isTr ? ['Yüzey numune kutusu (FIN 01–04) iste', 'FIN-01..FIN-04 fiziksel numune kutusu talebi'] : ['Request finish sample box (FIN 01–04)', 'Request architectural finish sample box'],
+        isTr ? ['Avrupa ve şehir dışı sevkiyat süreci', 'Turkiye ve Avrupa sevkiyat ve teslim suresi nasil isliyor?'] : ['Turkey & European export shipping', 'How do production lead times and European shipping work?']
+      );
+    }
+
+    return pool.slice(0, 4);
   }
 
   function renderUnitCardsHtml() {
@@ -962,6 +1219,7 @@
       var curView = state.viewMode[m.sku] || 'photo';
       var pagePrefix = activeLang === 'tr' ? (basePath === '../' ? '' : 'tr/') : basePath;
       var modelHref = pagePrefix + m.slug + '.html#/urun/' + m.sku + '/' + v.finish + '/' + v.size;
+      var finObj = kb.finishes.find(function (f) { return f.code === v.finish; }) || kb.finishes[0];
 
       var szHtml = SIZE_KEYS.map(function (sz) {
         return '<button type="button" class="pbtChoice' + (v.size === sz ? ' is-on' : '') + '" data-unit-sz="' + sz + '" data-unit-sku="' + m.sku + '" translate="no">' + m.widths[sz] + ' cm</button>';
@@ -976,36 +1234,41 @@
         ? '<img src="' + escHtml(studioImgUrl(m, v.size, v.finish)) + '" alt="' + escHtml((activeLang === 'tr' ? m.nameTr : m.nameEn) + ' · ' + v.finish) + '" width="320" height="180" loading="lazy">'
         : buildOrthographicCadSvg(m, v.size, v.finish, state.nicheCm, true);
 
+      var nextView = curView === 'photo' ? 'cad' : 'photo';
+      var toggleLabel = curView === 'photo' ? copy.toggleCad : copy.togglePhoto;
+
       return (
         '<article class="pbtUnit" data-card-sku="' + m.sku + '">' +
-          '<div class="pbtUnitPhoto' + (curView === 'photo' ? ' is-photo' : '') + '">' + stage + '</div>' +
+          '<div class="pbtUnitPhoto' + (curView === 'photo' ? ' is-photo' : '') + '">' +
+            '<button type="button" class="pbtPhotoToggle" data-set-view="' + nextView + '" data-view-sku="' + m.sku + '">' + escHtml(toggleLabel) + '</button>' +
+            stage +
+          '</div>' +
           '<div class="pbtUnitBody">' +
-            '<h4 class="pbtUnitName" translate="no">' + escHtml(activeLang === 'tr' ? m.nameTr : m.nameEn) + '</h4>' +
-            '<p class="pbtUnitSub">' + escHtml(activeLang === 'tr' ? m.subTr : m.subEn) + '</p>' +
+            '<div class="pbtUnitHeadRow">' +
+              '<h4 class="pbtUnitName" translate="no">' + escHtml(activeLang === 'tr' ? m.nameTr : m.nameEn) + '</h4>' +
+              '<span class="pbtUnitCode" translate="no">' + escHtml(m.sku + ' · ' + v.finish) + '</span>' +
+            '</div>' +
+            '<p class="pbtUnitSub">' + escHtml((activeLang === 'tr' ? m.subTr : m.subEn) + ' · ' + (activeLang === 'tr' ? finObj.nameTr : finObj.nameEn)) + '</p>' +
             '<p class="pbtUnitDim" translate="no"><span>' + wCm + ' × ' + m.depth + ' × ' + m.height + ' cm</span></p>' +
+            '<div class="pbtInlineConfig">' +
+              '<div class="pbtChoices">' + szHtml + '</div>' +
+              '<div class="pbtSwatchesRow">' + finHtml + '</div>' +
+            '</div>' +
             '<div class="pbtBtnRow">' +
               '<a class="pbtBtn is-dark" href="' + escHtml(modelHref) + '" data-open-sku="' + m.sku + '" data-open-fin="' + v.finish + '" data-open-sz="' + v.size + '">' + escHtml(copy.cardOpen) + '</a>' +
               '<button type="button" class="pbtBtn is-line" data-add-rfq="' + m.sku + '">' + escHtml(copy.cardAdd) + '</button>' +
             '</div>' +
-            '<details class="pbtDetails"><summary>' + escHtml(copy.details) + '</summary>' +
-              '<div class="pbtDetailsBody">' +
-                '<div class="pbtRow"><span class="pbtLbl">' + (activeLang === 'tr' ? 'Genişlik' : 'Width') + '</span><div class="pbtChoices">' + szHtml + '</div></div>' +
-                '<div class="pbtRow"><span class="pbtLbl">' + (activeLang === 'tr' ? 'Yüzey' : 'Finish') + '</span><div class="pbtChoices">' + finHtml + '</div></div>' +
-                '<div class="pbtRow"><span class="pbtLbl">' + (activeLang === 'tr' ? 'Görünüm' : 'View') + '</span><div class="pbtChoices">' +
-                  '<button type="button" class="pbtChoice' + (curView === 'photo' ? ' is-on' : '') + '" data-set-view="photo" data-view-sku="' + m.sku + '">' + (activeLang === 'tr' ? 'Fotoğraf' : 'Photo') + '</button>' +
-                  '<button type="button" class="pbtChoice' + (curView === 'cad' ? ' is-on' : '') + '" data-set-view="cad" data-view-sku="' + m.sku + '">' + (activeLang === 'tr' ? 'Çizim' : 'Drawing') + '</button></div></div>' +
-                '<div class="pbtBtnRow">' +
-                  '<a class="pbtBtn is-line" href="' + escHtml(realDxfUrl(m, v.size)) + '" download data-dl-dxf="' + m.sku + '" translate="no">' + escHtml(copy.actDxf) + '</a>' +
-                  '<a class="pbtBtn is-line" href="' + escHtml(realSheetUrl(m, v.size, v.finish)) + '" target="_blank" rel="noopener">' + escHtml(copy.actA4) + '</a>' +
-                '</div>' +
-              '</div></details>' +
+            '<div class="pbtDocLinks">' +
+              '<a href="' + escHtml(realDxfUrl(m, v.size)) + '" download data-dl-dxf="' + m.sku + '" translate="no">' + escHtml(copy.actDxf) + '</a>' +
+              '<a href="' + escHtml(realSheetUrl(m, v.size, v.finish)) + '" target="_blank" rel="noopener">' + escHtml(copy.actA4) + '</a>' +
+            '</div>' +
           '</div>' +
         '</article>'
       );
     }).join('');
   }
 
-  function renderTerminalState(triggerScroll) {
+  function renderTerminalState(scrollTarget) {
     if (!deskEl) return;
     var copy = UI[activeLang];
 
@@ -1021,19 +1284,80 @@
     deskEl.querySelector('.pbtInput').placeholder = copy.cmdPlaceholder;
     deskEl.querySelector('.pbtRunBtn').textContent = copy.cmdRun;
 
+    // Contextual starter chips when no question has been asked yet
+    var startersBox = deskEl.querySelector('[data-t-starters]');
+    if (!state.lastReadout) {
+      var starters = buildStarterChips();
+      startersBox.hidden = false;
+      startersBox.innerHTML =
+        '<span class="pbtSubLabel">' + escHtml(copy.startersTitle) + '</span>' +
+        '<div class="pbtChipGrid">' +
+          starters.map(function (pair) {
+            return '<button type="button" class="pbtNextChip" data-ask-q="' + escHtml(pair[1]) + '">' + escHtml(pair[0]) + '</button>';
+          }).join('') +
+        '</div>';
+    } else {
+      startersBox.hidden = true;
+      startersBox.innerHTML = '';
+    }
+
     var answerBox = deskEl.querySelector('.pbtReadout');
     var textEl = deskEl.querySelector('.pbtReadoutText');
+    var linksBox = deskEl.querySelector('[data-t-links]');
+    var nextBox = deskEl.querySelector('[data-t-next]');
+
     if (state.lastReadout) {
+      var echoHtml = state.lastQuery
+        ? '<div class="pbtAskedEcho"><span>' + escHtml(copy.askedPrefix) + '</span> “' + escHtml(state.lastQuery) + '”</div>'
+        : '';
       var sh = shortenReadout(state.lastReadout);
-      var html = '<span>' + formatRich(sh.head) + '</span>';
+      var html = echoHtml + '<div class="pbtAnswerProse"><span>' + formatRich(sh.head) + '</span>';
       if (sh.tail) {
         html += ' <span class="pbtTail" hidden>' + formatRich(sh.tail) + '</span> <button type="button" class="pbtMore" data-more>' + escHtml(copy.more) + '</button>';
       }
+      html += '</div>';
       textEl.innerHTML = html;
+
+      // Connected site pages & components
+      var cLinks = buildConnectedLinks();
+      if (cLinks.length) {
+        linksBox.hidden = false;
+        linksBox.innerHTML =
+          '<span class="pbtSubLabel">' + escHtml(copy.linksTitle) + '</span>' +
+          '<div class="pbtSmartLinks">' +
+            cLinks.map(function (lk) {
+              return '<a href="' + escHtml(lk.href) + '" ' + lk.attrs + '>' + escHtml(lk.label) + '</a>';
+            }).join('') +
+          '</div>';
+      } else {
+        linksBox.hidden = true;
+        linksBox.innerHTML = '';
+      }
+
+      // Connected follow-up & alternative questions
+      var nextQs = buildFollowUpQuestions();
+      if (nextQs.length) {
+        nextBox.hidden = false;
+        nextBox.innerHTML =
+          '<span class="pbtSubLabel">' + escHtml(copy.nextTitle) + '</span>' +
+          '<div class="pbtChipGrid">' +
+            nextQs.map(function (pair) {
+              return '<button type="button" class="pbtNextChip" data-ask-q="' + escHtml(pair[1]) + '">' + escHtml(pair[0]) + '</button>';
+            }).join('') +
+          '</div>';
+      } else {
+        nextBox.hidden = true;
+        nextBox.innerHTML = '';
+      }
+
       answerBox.hidden = false;
     } else {
       answerBox.hidden = true;
       textEl.innerHTML = '';
+      linksBox.hidden = true;
+      linksBox.innerHTML = '';
+      nextBox.hidden = true;
+      nextBox.innerHTML = '';
     }
 
     deskEl.querySelector('[data-t-units]').innerHTML = state.lastReadout ? renderUnitCardsHtml() : '';
@@ -1051,14 +1375,17 @@
     formEl.querySelector('[name="note"]').placeholder = copy.fldNote;
     formEl.querySelector('[type="submit"]').textContent = copy.btnSendLead;
 
-    if (triggerScroll) {
+    if (scrollTarget) {
       var bodyEl = deskEl.querySelector('.pbtBody');
-      var target = state.formOpen ? formEl : answerBox;
-      requestAnimationFrame(function () {
-        var bRect = bodyEl.getBoundingClientRect();
-        var tRect = target.getBoundingClientRect();
-        bodyEl.scrollTo({ top: Math.max(0, bodyEl.scrollTop + (tRect.top - bRect.top) - 10), behavior: 'smooth' });
-      });
+      var target = (scrollTarget === 'form' && state.formOpen) ? formEl : answerBox;
+      if (target && !target.hidden) {
+        requestAnimationFrame(function () {
+          var bRect = bodyEl.getBoundingClientRect();
+          var tRect = target.getBoundingClientRect();
+          var nextTop = Math.max(0, bodyEl.scrollTop + (tRect.top - bRect.top) - 10);
+          bodyEl.scrollTo({ top: nextTop, behavior: 'smooth' });
+        });
+      }
     }
   }
 
@@ -1099,12 +1426,14 @@
     }
 
     state.lastReadout = res.readout;
+    state.lastTopicIds = res.topicIds || [];
     if (res.skus && res.skus.length) state.displayedSkus = res.skus;
     state.needsEscalation = !!res.escalate;
     state.formOpen = !!res.escalate;
     state.transcript.push({ role: 'assistant', text: res.readout });
 
-    renderTerminalState(true);
+    // ALWAYS scroll straight to the answer box when the user asks a text question!
+    renderTerminalState('answer');
     syncDockButton();
   }
 
@@ -1208,9 +1537,14 @@
           '<input class="pbtInput" type="text" autocomplete="off">' +
           '<button class="pbtRunBtn" type="submit"></button>' +
         '</div></form>' +
-        '<section class="pbtReadout" aria-live="polite" hidden><div class="pbtReadoutText"></div></section>' +
+        '<div class="pbtStarters" data-t-starters></div>' +
+        '<section class="pbtReadout" aria-live="polite" hidden>' +
+          '<div class="pbtReadoutText"></div>' +
+          '<div class="pbtLinksWrap" data-t-links hidden></div>' +
+          '<div class="pbtNextWrap" data-t-next hidden></div>' +
+        '</section>' +
         '<div class="pbtUnits" data-t-units></div>' +
-        '<form class="pbtLeadForm">' +
+        '<form class="pbtLeadForm" id="pbt-form">' +
           '<strong class="pbtLeadTitle" data-t-leadtitle></strong>' +
           '<input class="pbtField" type="text" name="name" required>' +
           '<input class="pbtField" type="text" name="contact" required>' +
@@ -1242,18 +1576,42 @@
         more.textContent = tail.hidden ? UI[activeLang].more : UI[activeLang].less;
         return;
       }
+      var askBtn = ev.target.closest('[data-ask-q]');
+      if (askBtn) {
+        runTerminalQuery(askBtn.getAttribute('data-ask-q'));
+        return;
+      }
+      var scrollFormBtn = ev.target.closest('[data-scroll-form]');
+      if (scrollFormBtn) {
+        ev.preventDefault();
+        state.formOpen = true;
+        renderTerminalState('form');
+        deskEl.querySelector('.pbtLeadForm input')?.focus({ preventScroll: true });
+        return;
+      }
+      var spaLink = ev.target.closest('[data-nav-spa]');
+      if (spaLink && !ev.metaKey && !ev.ctrlKey && !ev.shiftKey) {
+        var href = spaLink.getAttribute('href') || '';
+        if (href.indexOf('#/') === 0 && typeof route === 'function') {
+          ev.preventDefault();
+          closeTerminal();
+          if (location.hash === href) route(); else location.hash = href;
+          return;
+        }
+      }
       var qBtn = ev.target.closest('[data-quick]');
       if (qBtn) {
         var kind = qBtn.getAttribute('data-quick');
         if (kind === 'size') {
+          state.lastQuery = '';
           state.lastReadout = UI[activeLang].sizePrompt;
           state.displayedSkus = [];
           state.formOpen = false;
-          renderTerminalState(true);
-          deskEl.querySelector('.pbtInput').focus();
+          renderTerminalState('answer');
+          deskEl.querySelector('.pbtInput').focus({ preventScroll: true });
         } else if (kind === 'quote') {
           state.formOpen = true;
-          renderTerminalState(true);
+          renderTerminalState('form');
           deskEl.querySelector('.pbtLeadForm input').focus({ preventScroll: true });
         } else {
           runTerminalQuery(activeLang === 'tr' ? '1:1 AutoCAD DXF çizimleri ve A4 teknik şartname föyleri' : '1:1 AutoCAD DXF drawings and A4 specification sheets');
@@ -1261,11 +1619,11 @@
         return;
       }
       var vBtn = ev.target.closest('[data-set-view]');
-      if (vBtn) { state.viewMode[vBtn.getAttribute('data-view-sku')] = vBtn.getAttribute('data-set-view'); keepDetailsOpen(); return; }
+      if (vBtn) { state.viewMode[vBtn.getAttribute('data-view-sku')] = vBtn.getAttribute('data-set-view'); renderTerminalState(false); return; }
       var szBtn = ev.target.closest('[data-unit-sz]');
-      if (szBtn) { getVariant(szBtn.getAttribute('data-unit-sku'), szBtn.getAttribute('data-unit-sz'), null); keepDetailsOpen(); syncDockButton(); return; }
+      if (szBtn) { getVariant(szBtn.getAttribute('data-unit-sku'), szBtn.getAttribute('data-unit-sz'), null); renderTerminalState(false); syncDockButton(); return; }
       var finBtn = ev.target.closest('[data-unit-fin]');
-      if (finBtn) { getVariant(finBtn.getAttribute('data-unit-sku'), null, finBtn.getAttribute('data-unit-fin')); keepDetailsOpen(); syncDockButton(); return; }
+      if (finBtn) { getVariant(finBtn.getAttribute('data-unit-sku'), null, finBtn.getAttribute('data-unit-fin')); renderTerminalState(false); syncDockButton(); return; }
       var dxfLink = ev.target.closest('[data-dl-dxf]');
       if (dxfLink && !location.protocol?.startsWith('http')) {
         ev.preventDefault();
@@ -1283,19 +1641,13 @@
         return;
       }
       var rfqBtn = ev.target.closest('[data-add-rfq]');
-      if (rfqBtn) { addRfqItem(rfqBtn.getAttribute('data-add-rfq'), rfqBtn); return; }
+      if (rfqBtn) { addRfqItem(rfqBtn.getAttribute('data-add-rfq'), rfqBtn); renderTerminalState(false); return; }
       if (ev.target.closest('[data-t-cb-toggle]')) {
         state.formOpen = !state.formOpen;
-        renderTerminalState(state.formOpen);
+        renderTerminalState(state.formOpen ? 'form' : false);
         if (state.formOpen) deskEl.querySelector('.pbtLeadForm input').focus({ preventScroll: true });
       }
     });
-
-    function keepDetailsOpen() {
-      renderTerminalState(false);
-      var d = deskEl.querySelector('.pbtDetails');
-      if (d) d.open = true;
-    }
 
     deskEl.querySelector('.pbtCmdBox').addEventListener('submit', function (ev) {
       ev.preventDefault();
