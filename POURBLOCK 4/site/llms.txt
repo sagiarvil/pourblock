@@ -71,5 +71,28 @@
 - **CF-SUITE-02** (FIN-03): Hygienic Clinic Waiting Lounge & Staff Pantry Suite — 1 × PB-TP-03 + 1 × PB-KS-02
 - **CF-SUITE-03** (FIN-02): Vending Operator Roll-Out & High-Traffic Campus Suite — 5 × PB-KS-01 + 1 × PB-HT-01
 
+## Specification Matrix (14 Models)
+| Model | SKU | Collection | Widths (S/M/L) | D × H (cm) | Default | Canonical URL |
+| --- | --- | --- | --- | --- | --- | --- |
+| Nova Portal | PB-TP-01 | Coffee station | 220 / 260 / 300 cm | 65 × 230 | FIN-01 | https://pourblock.com/pb-tp-01.html |
+| Monte Linea | PB-TP-02 | Coffee station | 200 / 240 / 280 cm | 65 × 225 | FIN-02 | https://pourblock.com/pb-tp-02.html |
+| Zenith | PB-TP-03 | Coffee station | 160 / 200 / 240 cm | 55 × 220 | FIN-03 | https://pourblock.com/pb-tp-03.html |
+| Coffee Point | PB-KS-01 | Coffee station | 120 / 140 / 160 cm | 75 × 215 | FIN-02 | https://pourblock.com/pb-ks-01.html |
+| Vitrina Gola | PB-KS-02 | Coffee station | 106 / 140 / 180 cm | 48 × 220 | FIN-01 | https://pourblock.com/pb-ks-02.html |
+| Atrium | PB-IS-01 | Coffee station | 240 / 280 / 320 cm | 160 × 220 | FIN-04 | https://pourblock.com/pb-is-01.html |
+| Credenza | PB-CR-01 | Coffee station | 160 / 180 / 210 cm | 46 × 200 | FIN-02 | https://pourblock.com/pb-cr-01.html |
+| Industry | PB-HT-01 | Coffee station | 260 / 320 / 380 cm | 65 × 140 | FIN-02 | https://pourblock.com/pb-ht-01.html |
+| Cantilever | PB-RX-01 | Reception desk | 240 / 280 / 320 cm | 95 × 110 | FIN-02 | https://pourblock.com/pb-rx-01.html |
+| Clinica Pure | PB-RX-02 | Reception desk | 200 / 220 / 260 cm | 85 × 110 | FIN-03 | https://pourblock.com/pb-rx-02.html |
+| Kinetic L | PB-RX-03 | Reception desk | 280 / 320 / 360 cm | 180 × 110 | FIN-01 | https://pourblock.com/pb-rx-03.html |
+| Strata | PB-RX-04 | Reception desk | 160 / 200 / 240 cm | 80 × 108 | FIN-01 | https://pourblock.com/pb-rx-04.html |
+| Monolith | PB-RX-05 | Reception desk | 200 / 240 / 280 cm | 90 × 110 | FIN-04 | https://pourblock.com/pb-rx-05.html |
+| Dual Plaza | PB-RX-06 | Reception desk | 260 / 300 / 340 cm | 95 × 112 | FIN-02 | https://pourblock.com/pb-rx-06.html |
+
 ## Technical Drawings & Manufacturing Scope
 - Preliminary 1:1 mm DXF drawings (42 files) and Front/Side/Plan orthographic SVGs (126 views) are available for space planning. Final internal partitions, appliance clearances and site connections require workshop verification prior to fabrication.
+
+## Frequently Asked Questions (FAQ)
+- **What width options are available?** Every model is configured in three modular widths (S / M / L, ranging from 106 cm to 380 cm depending on the model) while depth and height remain fixed per model.
+- **Can units be customised with corporate branding?** Yes. Company name, logo or branch signage options (company name only, logo only, or company name and logo) can be specified in the quote list and confirmed against finish samples and workshop drawings.
+- **Are CAD files ready for CNC cutting?** No. The 42 DXF and 126 SVG files represent preliminary overall external dimensions for architectural space planning; internal partitions and appliance clearances require workshop drawing approval.

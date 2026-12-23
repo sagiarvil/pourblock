@@ -74,7 +74,9 @@ for i,p in enumerate(products):
 for name in ['nova','monolith']:
     check('media/film/'+name+'.mp4')
     check('media/film/'+name+'.webp')
-for file in ['js/print-assets.js','robots.txt','sitemap.xml','llms.txt','llms-tr.txt','technical/index.html']:
+import hashlib
+indexnow_key = hashlib.sha256(b'pourblock.com:indexnow:v1').hexdigest()[:32]
+for file in ['js/print-assets.js','robots.txt','sitemap.xml','llms.txt','llms-tr.txt','technical/index.html',f'{indexnow_key}.txt']:
     check(file)
 missing=[f for f in root.rglob('*') if f.is_file() and f not in refs]
 assert not missing,missing

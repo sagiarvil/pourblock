@@ -71,5 +71,28 @@
 - **CF-SUITE-02 • HİJYENİK İKRAM & OFİS** (FIN-03): Klinik Bekleme Salonu & Doktor Dinlenme İkram Paketi — 1 × PB-TP-03 + 1 × PB-KS-02
 - **CF-SUITE-03 • SERİ KİOSK & KAMPÜS** (FIN-02): Kahve Operatörü & Fabrika/Kampüs Seri Kurulum Paketi — 5 × PB-KS-01 + 1 × PB-HT-01
 
+## Ölçü ve Model Matrisi (14 Model)
+| Model | SKU | Koleksiyon | Genişlik (S/M/L) | D × Y (cm) | Varsayılan | Kanonik Adres |
+| --- | --- | --- | --- | --- | --- | --- |
+| Nova Portal | PB-TP-01 | Kahve köşesi | 220 / 260 / 300 cm | 65 × 230 | FIN-01 | https://pourblock.com/tr/pb-tp-01.html |
+| Monte Linea | PB-TP-02 | Kahve köşesi | 200 / 240 / 280 cm | 65 × 225 | FIN-02 | https://pourblock.com/tr/pb-tp-02.html |
+| Zenith | PB-TP-03 | Kahve köşesi | 160 / 200 / 240 cm | 55 × 220 | FIN-03 | https://pourblock.com/tr/pb-tp-03.html |
+| Coffee Point | PB-KS-01 | Kahve köşesi | 120 / 140 / 160 cm | 75 × 215 | FIN-02 | https://pourblock.com/tr/pb-ks-01.html |
+| Vitrina Gola | PB-KS-02 | Kahve köşesi | 106 / 140 / 180 cm | 48 × 220 | FIN-01 | https://pourblock.com/tr/pb-ks-02.html |
+| Atrium | PB-IS-01 | Kahve köşesi | 240 / 280 / 320 cm | 160 × 220 | FIN-04 | https://pourblock.com/tr/pb-is-01.html |
+| Credenza | PB-CR-01 | Kahve köşesi | 160 / 180 / 210 cm | 46 × 200 | FIN-02 | https://pourblock.com/tr/pb-cr-01.html |
+| Endüstri | PB-HT-01 | Kahve köşesi | 260 / 320 / 380 cm | 65 × 140 | FIN-02 | https://pourblock.com/tr/pb-ht-01.html |
+| Cantilever | PB-RX-01 | Karşılama bankosu | 240 / 280 / 320 cm | 95 × 110 | FIN-02 | https://pourblock.com/tr/pb-rx-01.html |
+| Clinica Pure | PB-RX-02 | Karşılama bankosu | 200 / 220 / 260 cm | 85 × 110 | FIN-03 | https://pourblock.com/tr/pb-rx-02.html |
+| Kinetic L | PB-RX-03 | Karşılama bankosu | 280 / 320 / 360 cm | 180 × 110 | FIN-01 | https://pourblock.com/tr/pb-rx-03.html |
+| Strata | PB-RX-04 | Karşılama bankosu | 160 / 200 / 240 cm | 80 × 108 | FIN-01 | https://pourblock.com/tr/pb-rx-04.html |
+| Monolith | PB-RX-05 | Karşılama bankosu | 200 / 240 / 280 cm | 90 × 110 | FIN-04 | https://pourblock.com/tr/pb-rx-05.html |
+| Dual Plaza | PB-RX-06 | Karşılama bankosu | 260 / 300 / 340 cm | 95 × 112 | FIN-02 | https://pourblock.com/tr/pb-rx-06.html |
+
 ## Teknik Çizimler ve İmalat Kapsamı
 - Yerleşim planlaması için 42 adet 1:1 mm DXF ve 126 adet Ön/Yan/Üst SVG görünüşü sunulur. İç bölmeler, cihaz boşlukları ve tesisat bağlantıları imalat öncesinde atölye çiziminde kesinleştirilir.
+
+## Sıkça Sorulan Sorular (SSS)
+- **Hangi ölçü seçenekleri sunuluyor?** Her model kendi içinde üç standart genişlikte (S / M / L, modele göre 106 cm ile 380 cm aralığında) üretilir; derinlik ve toplam yükseklik model bazında sabittir.
+- **Kuruma özel firma adı ve logo uygulanabiliyor mu?** Evet. Yalnızca firma adı, yalnızca logo veya firma adı ve logo seçenekleri teklif listesine eklenebilir; harf boyutu ve yerleşim imalat öncesi çizim ve numune ile onaylanır.
+- **DXF çizimleri doğrudan CNC kesim için kullanılabilir mi?** Hayır. 42 DXF ve 126 SVG dosyası mimari yerleşim planlaması için dış ölçüleri gösterir; iç bölmeler, cihaz payları ve bağlantılar atölye çiziminde kesinleştirilir.

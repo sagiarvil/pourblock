@@ -18,6 +18,7 @@ let maps={css:read('css/fonts.css')+read('css/style.css')};
 for(let file of [...Object.values(STUDIO).map(r=>r[0]),...Object.values(ASSETS)])maps[file]='data:image/webp;base64,'+fs.readFileSync(file).toString('base64');
 save('js/print-assets.js','window.PB_EXPORT='+JSON.stringify(maps));
 
+const indexNowKey=crypto.createHash('sha256').update('pourblock.com:indexnow:v1').digest('hex').slice(0,32);
 let urlEntries=[];const domain='https://pourblock.com/',rasterLogo=domain+'media/logo.png';
 // Keep a readable copy in every product HTML document for search and no-script visitors.
 const vm=require('vm');
@@ -32,6 +33,10 @@ const orgNode=en=>({
  name:'POURBLOCK',
  url:domain,
  logo:rasterLogo,
+ areaServed:['TR','Europe'],
+ knowsAbout:en
+  ?['Architectural Coffee Stations','Commercial Reception Desks','Modular Office Millwork','Healthcare Reception Joinery','1:1 CAD DXF Furniture Specifications']
+  :['Mimari Kahve Köşeleri','Kurumsal Karşılama Bankoları','Modüler Ofis Mobilyası','Klinik Hasta Kabul Bankoları','1:1 CAD DXF Teknik Çizimler'],
  address:{'@type':'PostalAddress',addressLocality:en?'Izmir':'İzmir',addressCountry:'TR'}
 });
 const websiteNode={
@@ -126,7 +131,15 @@ function staticHome(en,visual,url,title,desc,base){
  const schema={'@context':'https://schema.org','@graph':graph};
  const switchHref=en?'tr/index.html':'../index.html';
  const switchLabel=en?'Turkish (TR)':'English (EN)';
- return '<p class="logo">'+identity+'</p><h1>'+h1Text+'</h1><img src="'+base+visual+'" width="1672" height="941" alt="'+escXml(imgAlt)+'"><h2>'+(en?'Coffee stations and reception desks':'Kahve köşeleri ve karşılama bankoları')+'</h2><p><a href="'+switchHref+'">'+switchLabel+'</a> · <a href="'+base+'technical/index.html">'+(en?'Technical Library (DXF / SVG / A4)':'Teknik Arşiv (DXF / SVG / A4)')+'</a></p><ul>'+displayOrder.map(i=>'<li><a href="'+P[i].sku.toLowerCase()+'.html">'+modelName(i,en)+' · '+names[i][en?2:1]+'</a></li>').join('')+'</ul><script type="application/ld+json">'+JSON.stringify(schema)+'</script>';
+ const intro=en
+  ?'POURBLOCK manufactures 14 architectural furniture models across two commercial collections: 8 modular coffee stations and 6 reception desks, each offered in three widths (S/M/L) and four material finishes (FIN-01 to FIN-04) with 1:1 mm DXF and orthographic SVG documentation.'
+  :'POURBLOCK iki kurumsal koleksiyonda 14 mimari mobilya modeli üretir: her biri üç standart genişlikte (S/M/L) ve dört yüzey seçeneğinde (FIN-01–FIN-04) sunulan 8 modüler kahve köşesi ve 6 karşılama bankosu, 1:1 mm DXF ve SVG teknik çizimlerle projelendirilir.';
+ const tableRows=displayOrder.map(i=>{
+  const p=P[i],u=P[i].sku.toLowerCase()+'.html',catLabel=p.category==='coffee'?(en?'Coffee station':'Kahve köşesi'):(en?'Reception desk':'Karşılama bankosu');
+  return `<tr><td><a href="${u}">${modelName(i,en)}</a></td><td>${p.sku}</td><td>${catLabel}</td><td>${p.sizes.join(' / ')} cm</td><td>${p.d} × ${p.h} cm</td><td>${p.defaultFinish}</td></tr>`;
+ }).join('');
+ const finishList=Object.values(DATA.FINISHES).map(f=>`<dt>${f.code}</dt><dd>${en?f.en:f.tr}</dd>`).join('');
+ return '<p class="logo">'+identity+'</p><h1>'+h1Text+'</h1><img src="'+base+visual+'" width="1672" height="941" alt="'+escXml(imgAlt)+'"><h2>'+(en?'Coffee stations and reception desks':'Kahve köşeleri ve karşılama bankoları')+'</h2><p>'+intro+'</p><p><a href="'+switchHref+'">'+switchLabel+'</a> · <a href="'+base+'technical/index.html">'+(en?'Technical Library (DXF / SVG / A4)':'Teknik Arşiv (DXF / SVG / A4)')+'</a></p><ul>'+displayOrder.map(i=>'<li><a href="'+P[i].sku.toLowerCase()+'.html">'+modelName(i,en)+' · '+names[i][en?2:1]+'</a></li>').join('')+'</ul><div class="table-wrap" style="overflow-x:auto"><table><thead><tr><th>'+(en?'Model':'Model')+'</th><th>SKU</th><th>'+(en?'Collection':'Koleksiyon')+'</th><th>'+(en?'Widths (S / M / L)':'Genişlik (S / M / L)')+'</th><th>'+(en?'D × H':'D × Y')+'</th><th>'+(en?'Default finish':'Varsayılan yüzey')+'</th></tr></thead><tbody>'+tableRows+'</tbody></table></div><dl>'+finishList+'</dl><script type="application/ld+json">'+JSON.stringify(schema)+'</script>';
 }
 
 function make(file,route,title,desc,visual,lang='en',imgW=1536,imgH=864){
@@ -146,7 +159,7 @@ function make(file,route,title,desc,visual,lang='en',imgW=1536,imgH=864){
 const assetVer=crypto.createHash('sha1').update(['data','copy','cad','editorial','motion','stories','photos','app'].map(x=>read('js/'+x+'.js')).join('')+['fonts','style','editorial','motion','stage','story','responsive'].map(x=>read('css/'+x+'.css')).join('')).digest('hex').slice(0,8);
  save(relPath,`<!doctype html><html lang="${lang}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="google-site-verification" content="uGcvre4dyxpJmFQjl3gcetkcrfPaijpKz-3wXg6DZCc">
-<title>${escXml(title)} | POURBLOCK</title><meta name="description" content="${escXml(desc)}"><link rel="canonical" href="${url}"><link rel="alternate" hreflang="en" href="${enUrl}"><link rel="alternate" hreflang="tr" href="${trUrl}"><link rel="alternate" hreflang="x-default" href="${enUrl}"><link rel="llms-txt" href="${domain}llms.txt"><link rel="llms-txt" hreflang="tr" href="${domain}llms-tr.txt"><meta property="og:type" content="${model<0?'website':'article'}"><meta property="og:locale" content="${en?'en_US':'tr_TR'}"><meta property="og:locale:alternate" content="${en?'tr_TR':'en_US'}"><meta property="og:url" content="${url}"><meta property="og:image" content="${domain+visual}"><meta property="og:image:width" content="${imgW}"><meta property="og:image:height" content="${imgH}"><meta property="og:image:alt" content="${escXml(title)}"><meta property="og:title" content="${escXml(title)} | POURBLOCK"><meta property="og:description" content="${escXml(desc)}"><meta property="og:site_name" content="POURBLOCK"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escXml(title)} | POURBLOCK"><meta name="twitter:description" content="${escXml(desc)}"><meta name="twitter:image" content="${domain+visual}"><link rel="icon" type="image/svg+xml" href="${base}media/logo.svg">
+<title>${escXml(title)} | POURBLOCK</title><meta name="description" content="${escXml(desc)}"><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"><link rel="canonical" href="${url}"><link rel="alternate" hreflang="en" href="${enUrl}"><link rel="alternate" hreflang="tr" href="${trUrl}"><link rel="alternate" hreflang="x-default" href="${enUrl}"><link rel="sitemap" type="application/xml" title="Sitemap" href="${domain}sitemap.xml"><link rel="llms-txt" href="${domain}llms.txt"><link rel="llms-txt" hreflang="tr" href="${domain}llms-tr.txt"><meta property="og:type" content="${model<0?'website':'article'}"><meta property="og:locale" content="${en?'en_US':'tr_TR'}"><meta property="og:locale:alternate" content="${en?'tr_TR':'en_US'}"><meta property="og:url" content="${url}"><meta property="og:image" content="${domain+visual}"><meta property="og:image:width" content="${imgW}"><meta property="og:image:height" content="${imgH}"><meta property="og:image:alt" content="${escXml(title)}"><meta property="og:title" content="${escXml(title)} | POURBLOCK"><meta property="og:description" content="${escXml(desc)}"><meta property="og:site_name" content="POURBLOCK"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escXml(title)} | POURBLOCK"><meta name="twitter:description" content="${escXml(desc)}"><meta name="twitter:image" content="${domain+visual}"><link rel="icon" type="image/svg+xml" href="${base}media/logo.svg">
 <link rel="stylesheet" href="${base}css/fonts.css?v=${assetVer}"><link rel="stylesheet" href="${base}css/style.css?v=${assetVer}"><link rel="stylesheet" href="${base}css/editorial.css?v=${assetVer}"><link rel="stylesheet" href="${base}css/motion.css?v=${assetVer}"><link rel="stylesheet" href="${base}css/stage.css?v=${assetVer}"><link rel="stylesheet" href="${base}css/story.css?v=${assetVer}"><link rel="stylesheet" href="${base}css/responsive.css?v=${assetVer}">${markup}</head>
 <body data-route="#/${route}" data-lang="${lang}" data-base="${base}"><header id="head">${model<0?'':`<noscript><div class="top"><a class="wordmark" href="index.html">${identity}</a></div></noscript>`}</header><main class="wrap" id="app">${fallback.replace(markup,'')}<noscript>${en?'Enable JavaScript for finish selection and quotes.':'Renk seçimi ve teklif listesi için JavaScript’i açın.'}</noscript></main><footer id="foot"></footer><div id="status" role="status" aria-live="polite"></div>
 ${['data','copy','cad','editorial','motion','stories','photos','app'].map(x=>'<script src="'+base+'js/'+x+'.js?v='+assetVer+'"></script>').join('\n')}</body></html>`);
@@ -240,13 +253,33 @@ function buildLlms(en){
   lines.push(`- **${suiteCode}** (${b.finish}): ${en?b.enTitle:b.trTitle} — ${items}`);
  }
  lines.push('');
+ lines.push(en?'## Specification Matrix (14 Models)':'## Ölçü ve Model Matrisi (14 Model)');
+ lines.push(en?'| Model | SKU | Collection | Widths (S/M/L) | D × H (cm) | Default | Canonical URL |':'| Model | SKU | Koleksiyon | Genişlik (S/M/L) | D × Y (cm) | Varsayılan | Kanonik Adres |');
+ lines.push('| --- | --- | --- | --- | --- | --- | --- |');
+ for(const i of displayOrder){
+  const p=P[i],u=domain+(en?'':'tr/')+p.sku.toLowerCase()+'.html',cName=p.category==='coffee'?(en?'Coffee station':'Kahve köşesi'):(en?'Reception desk':'Karşılama bankosu');
+  lines.push(`| ${modelName(i,en)} | ${p.sku} | ${cName} | ${p.sizes.join(' / ')} cm | ${p.d} × ${p.h} | ${p.defaultFinish} | ${u} |`);
+ }
+ lines.push('');
  lines.push(en?'## Technical Drawings & Manufacturing Scope':'## Teknik Çizimler ve İmalat Kapsamı');
  lines.push(en
   ? '- Preliminary 1:1 mm DXF drawings (42 files) and Front/Side/Plan orthographic SVGs (126 views) are available for space planning. Final internal partitions, appliance clearances and site connections require workshop verification prior to fabrication.'
   : '- Yerleşim planlaması için 42 adet 1:1 mm DXF ve 126 adet Ön/Yan/Üst SVG görünüşü sunulur. İç bölmeler, cihaz boşlukları ve tesisat bağlantıları imalat öncesinde atölye çiziminde kesinleştirilir.');
+ lines.push('');
+ lines.push(en?'## Frequently Asked Questions (FAQ)':'## Sıkça Sorulan Sorular (SSS)');
+ lines.push(en
+  ? '- **What width options are available?** Every model is configured in three modular widths (S / M / L, ranging from 106 cm to 380 cm depending on the model) while depth and height remain fixed per model.'
+  : '- **Hangi ölçü seçenekleri sunuluyor?** Her model kendi içinde üç standart genişlikte (S / M / L, modele göre 106 cm ile 380 cm aralığında) üretilir; derinlik ve toplam yükseklik model bazında sabittir.');
+ lines.push(en
+  ? '- **Can units be customised with corporate branding?** Yes. Company name, logo or branch signage options (company name only, logo only, or company name and logo) can be specified in the quote list and confirmed against finish samples and workshop drawings.'
+  : '- **Kuruma özel firma adı ve logo uygulanabiliyor mu?** Evet. Yalnızca firma adı, yalnızca logo veya firma adı ve logo seçenekleri teklif listesine eklenebilir; harf boyutu ve yerleşim imalat öncesi çizim ve numune ile onaylanır.');
+ lines.push(en
+  ? '- **Are CAD files ready for CNC cutting?** No. The 42 DXF and 126 SVG files represent preliminary overall external dimensions for architectural space planning; internal partitions and appliance clearances require workshop drawing approval.'
+  : '- **DXF çizimleri doğrudan CNC kesim için kullanılabilir mi?** Hayır. 42 DXF ve 126 SVG dosyası mimari yerleşim planlaması için dış ölçüleri gösterir; iç bölmeler, cihaz payları ve bağlantılar atölye çiziminde kesinleştirilir.');
  lines.push('');
  return lines.join('\n');
 }
 
 save('llms.txt',buildLlms(true));
 save('llms-tr.txt',buildLlms(false));
+save(indexNowKey+'.txt',indexNowKey+'\n');
