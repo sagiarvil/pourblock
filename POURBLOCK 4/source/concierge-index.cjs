@@ -93,7 +93,7 @@ const SKU_META = {
     noUpperCab: true,
     badgeTr: '3000K COB LED Halo · Traverten Prestij',
     badgeEn: '3000K COB LED Halo · Travertine Lobby',
-    tokens: ['monolith', 'monolit', 'pbrx05', 'travertine', 'traverten', 'traverten banko', 'ledli banko', 'isikli banko', 'stone', 'tas dokulu', 'hotel', 'otel', 'butik otel', 'vip', 'galeri', 'halo led', 'cob led', 'smoked oak', 'fume mese', 'prestij', 'lobi']
+    tokens: ['monolith', 'monolit', 'pbrx05', 'travertine', 'traverten', 'traverten banko', 'ledli banko', 'isikli banko', 'stone', 'tas dokulu', 'hotel', 'otel', 'butik otel', 'vip', 'galeri', 'halo led', 'cob led', 'smoked oak', 'fume mese', 'prestij', 'lobi', 'sik', 'showroom', 'misafir karsilama', 'prestijli']
   },
   'PB-RX-06': {
     cadStyle: 'rx_dual_plaza',
@@ -129,7 +129,7 @@ const SKU_META = {
     noUpperCab: false,
     badgeTr: 'Soğutucu & Damacana Yuvalı',
     badgeEn: 'Cooler & Bottled Water Bay',
-    tokens: ['nova', 'portal', 'pbtp01', 'flagship', 'cooler', 'mini buzdolabi', 'buzdolabi', 'sogutucu', 'damacana', 'sebil', 'milk fridge', 'sut sogutucu', 'fincan vitrini', 'pirinc nis', 'brass', 'office', 'ofis', 'plaza', 'pantry', 'tesisatsiz', 'chute']
+    tokens: ['nova', 'portal', 'pbtp01', 'flagship', 'cooler', 'mini buzdolabi', 'buzdolabi', 'sogutucu', 'damacana', 'sebil', 'milk fridge', 'sut sogutucu', 'fincan vitrini', 'pirinc nis', 'brass', 'office', 'ofis', 'plaza', 'pantry', 'tesisatsiz', 'chute', 'calisanlar', 'personel', 'ofis mutfagi', 'cay kahve', 'bekleme alani', 'waiting room', 'breakroom', 'lounge']
   },
   'PB-TP-02': {
     cadStyle: 'fluted_portal',

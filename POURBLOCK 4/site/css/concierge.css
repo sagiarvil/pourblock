@@ -131,6 +131,9 @@
     pointer-events: none;
     transform: translateY(8px);
   }
+  body:has(.orderDock:not([hidden])) a#corpWa.corpWaDock {
+    bottom: calc(86px + env(safe-area-inset-bottom, 0px));
+  }
 
   /* =====================================================================
    * 02. BACKDROP & PROJECT TERMINAL // 01 (<aside role="dialog">)
@@ -746,6 +749,9 @@
       border-radius: 6px;
       right: max(14px, env(safe-area-inset-right, 0px));
       bottom: max(14px, env(safe-area-inset-bottom, 0px));
+    }
+    body:has(.orderDock:not([hidden])) a#corpWa.corpWaDock {
+      bottom: calc(86px + env(safe-area-inset-bottom, 0px));
     }
     a#corpWa.corpWaDock .corpWaEmblem { width: 56px; min-height: 58px; }
     a#corpWa.corpWaDock .waMark { width: 30px; height: 30px; }

@@ -503,7 +503,11 @@
         "smoked oak",
         "fume mese",
         "prestij",
-        "lobi"
+        "lobi",
+        "sik",
+        "showroom",
+        "misafir karsilama",
+        "prestijli"
       ]
     },
     {
@@ -680,7 +684,15 @@
         "plaza",
         "pantry",
         "tesisatsiz",
-        "chute"
+        "chute",
+        "calisanlar",
+        "personel",
+        "ofis mutfagi",
+        "cay kahve",
+        "bekleme alani",
+        "waiting room",
+        "breakroom",
+        "lounge"
       ]
     },
     {

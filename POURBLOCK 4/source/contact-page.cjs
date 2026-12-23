@@ -380,11 +380,13 @@ function buildContactPage({ lang, domain, base, assetVer, icon, DATA, names, mod
     font-weight: 400;
   }
   .input-box select {
-    appearance: none;
     -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-color: transparent;
     cursor: pointer;
-    padding-right: 22px;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='%231b1b19'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+    padding-right: 26px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='%238c643d'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 2px center;
     background-size: 14px;

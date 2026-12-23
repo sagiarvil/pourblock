@@ -717,17 +717,61 @@
 
       if (!chosenSkus.length && state.lockedSku) chosenSkus = [state.lockedSku];
 
-      return { readout: parts.join('\n\n'), skus: chosenSkus, escalate: shouldEscalate };
+      return { readout: parts.join('\n\n'), skus: chosenSkus, escalate: shouldEscalate, needsServerReasoning: false };
     }
 
-    // Zero hallucination fallback + local gap logger
+    // Abstract / open-ended semantic match against compiled HUBS FAQs (single source of truth from hubs.cjs)
+    var bestFaq = null;
+    var bestFaqScore = 0;
+    (kb.faqs || []).forEach(function (faq) {
+      var qTxt = foldText(lang === 'tr' ? (faq.qTr + ' ' + faq.aTr) : (faq.qEn + ' ' + faq.aEn));
+      var hits = 0;
+      qWords.forEach(function (qw) {
+        if (qw.length >= 3 && qTxt.indexOf(qw) !== -1) hits++;
+      });
+      if (hits > bestFaqScore) {
+        bestFaqScore = hits;
+        bestFaq = faq;
+      }
+    });
+    if (bestFaq && bestFaqScore >= 2) {
+      var faqAns = lang === 'tr' ? bestFaq.aTr : bestFaq.aEn;
+      return {
+        readout: faqAns,
+        skus: state.lockedSku ? [state.lockedSku] : [],
+        escalate: false,
+        needsServerReasoning: false
+      };
+    }
+
+    // Abstract collection / superlative queries ("en küçük", "en büyük", "ofise kahve alanı", "lobiye şık banko")
+    var asksSmallestModel = /\b(en kucuk|en dar|minimum|smallest|narrowest|most compact)\b/.test(norm);
+    var asksLargestModel = /\b(en buyuk|en genis|maksimum|largest|widest|biggest)\b/.test(norm);
+    if (asksSmallestModel || asksLargestModel) {
+      var pickSku = asksSmallestModel ? (wantsReception ? 'PB-RX-04' : 'PB-KS-02') : (wantsReception ? 'PB-RX-03' : 'PB-HT-01');
+      var pickM = findModel(pickSku);
+      if (pickM) {
+        getVariant(pickSku, asksSmallestModel ? 'S' : 'L', pickM.defaultFinish);
+        return {
+          readout: lang === 'tr'
+            ? '**' + pickM.nameTr + ' (' + pickM.sku + ')** — ' + pickM.summaryTr + ' Ölçüler: **S:' + pickM.widths.S + ' / M:' + pickM.widths.M + ' / L:' + pickM.widths.L + ' cm**.'
+            : '**' + pickM.nameEn + ' (' + pickM.sku + ')** — ' + pickM.summaryEn + ' Widths: **S:' + pickM.widths.S + ' / M:' + pickM.widths.M + ' / L:' + pickM.widths.L + ' cm**.',
+          skus: [pickSku],
+          escalate: false,
+          needsServerReasoning: false
+        };
+      }
+    }
+
+    // Zero hallucination fallback -> allow Layer 2 (/api/concierge) server reasoning when online, else log gap & escalate
     logKnowledgeGap(rawQuery, lang);
     return {
       readout: lang === 'tr'
         ? 'PROJE MÜHENDİSLİĞİ İNCELEMESİ: Sorduğunuz detay standart katalog kurallarının dışında özel bir değerlendirme gerektiriyor. Yanlış bilgi üretmemek adına sorunuz özetlendi; **tek tıkla WhatsApp Proje Masamıza aktarabilir** veya iletişim bilginizi bırakabilirsiniz.'
         : 'ENGINEERING DESK ESCALATION: Your query involves project-specific parameters outside standard catalogue rules. Transmit the brief via **WhatsApp** or leave your contact below for direct engineering review.',
       skus: state.lockedSku ? [state.lockedSku] : [activeModel.sku],
-      escalate: true
+      escalate: true,
+      needsServerReasoning: true
     };
   }
 
@@ -998,7 +1042,7 @@
     formEl.querySelector('[type="submit"]').textContent = copy.btnSendLead;
   }
 
-  function runTerminalQuery(queryStr, modeId) {
+  async function runTerminalQuery(queryStr, modeId) {
     var clean = String(queryStr || '').trim();
     if (!clean) return;
     if (modeId) state.activeMode = modeId;
@@ -1006,6 +1050,34 @@
     state.transcript.push({ role: 'user', text: clean });
 
     var res = solveUserQuery(clean);
+    if (res.needsServerReasoning && typeof location !== 'undefined' && location.protocol?.startsWith('http') && !/^(127\.0\.0\.1|localhost)$/.test(location.hostname)) {
+      try {
+        var srvResp = await fetch('/api/concierge', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            session_id: sessionId,
+            lang: activeLang,
+            page_url: location.pathname + location.hash,
+            active_sku: state.lockedSku || state.displayedSkus[0] || '',
+            query: clean,
+            history: state.transcript.slice(-6)
+          })
+        });
+        if (srvResp.ok) {
+          var srv = await srvResp.json();
+          if (srv && srv.reply) {
+            res.readout = srv.reply;
+            if (srv.recommended_sku && findModel(srv.recommended_sku)) {
+              getVariant(srv.recommended_sku, srv.recommended_size || 'M', srv.recommended_finish || null);
+              res.skus = [srv.recommended_sku];
+            }
+            res.escalate = Boolean(srv.needs_escalation);
+          }
+        }
+      } catch (_) {}
+    }
+
     state.lastReadout = res.readout;
     if (res.skus && res.skus.length) state.displayedSkus = res.skus;
     state.needsEscalation = !!res.escalate;
