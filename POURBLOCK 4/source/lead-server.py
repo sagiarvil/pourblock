@@ -23,7 +23,7 @@ WEBHOOK_URL = os.environ.get("PB_LEAD_WEBHOOK_URL", "").strip()
 SENDMAIL_BIN = Path(os.environ.get("PB_SENDMAIL_BIN", "/usr/sbin/sendmail"))
 SMTP_HOST = os.environ.get("PB_SMTP_HOST", "127.0.0.1").strip()
 SMTP_PORT = int(os.environ.get("PB_SMTP_PORT", "25"))
-MAIL_TO = os.environ.get("PB_LEAD_MAIL_TO", "barisbagirlar@gmail.com").strip()
+MAIL_TO = os.environ.get("PB_LEAD_MAIL_TO", "info@pourblock.com").strip()
 MAIL_FROM = os.environ.get("PB_LEAD_MAIL_FROM", "info@pourblock.com").strip()
 DISABLE_MAIL = os.environ.get("PB_DISABLE_MAIL", "0").strip() == "1"
 HOST = "127.0.0.1"
