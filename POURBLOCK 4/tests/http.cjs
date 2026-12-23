@@ -47,8 +47,10 @@ const server=http.createServer((req,res)=>{
  await p.evaluate(()=>{Object.defineProperty(navigator,'clipboard',{value:undefined,configurable:true});document.execCommand=()=>false});
  const [txt,raw]=await read('form .light');assert.equal(txt,'POURBLOCK.txt');assert(raw.includes('İzmir'));
  await p.goto(origin+'/index.html#/urun/PB-TP-01/FIN-04/S');
- await p.waitForSelector('#model6');await click('.hero .size:nth-child(3)');await click('.hero .swatch:nth-child(3)');
- assert(p.url().endsWith('#/urun/PB-TP-01/FIN-03/L'));
+ await p.waitForSelector('#model6');
+ assert(p.url().endsWith('#/products/nova-portal-office-coffee-station-with-cooler-bay/roman-travertine-and-smoked-oak/220cm'));
+ await click('.hero .size:nth-child(3)');await click('.hero .swatch:nth-child(3)');
+ assert(p.url().endsWith('#/products/nova-portal-office-coffee-station-with-cooler-bay/alabaster-white-and-nordic-oak/300cm'));
  await p.reload();assert.equal(await p.locator('.hero .main-photo').getAttribute('src'),'media/studio/PB-TP-01-FIN-03-L.webp');
  await click('details summary');
  const input='details input[type=file]';
@@ -63,7 +65,7 @@ const server=http.createServer((req,res)=>{
  await click('.hero .swatch:nth-child(4)');assert(await p.evaluate(()=>!$('.hero .main-photo').src.startsWith('data:')));
  await click('.hero .swatch:nth-child(3)');await click('details summary');await click('details button.dark:not(.personal)');
  assert.equal(await p.locator('.hero .main-photo').getAttribute('src'),'media/studio/PB-TP-01-FIN-03-L.webp');
- await click('.actions .primary');await p.goto(origin+'/pb-rx-01.html');await click('.cart');await p.waitForSelector('.item');
+ await click('.actions .primary');await p.goto(origin+'/cantilever-executive-reception-desk.html');await click('.cart');await p.waitForSelector('.item');
  assert.equal(await p.locator('.item small').innerText(),'PB-TP-01 / L / FIN-03');
  await p.goto(origin+'/technical/index.html');
  assert.equal(await p.locator('tbody tr').count(),42);

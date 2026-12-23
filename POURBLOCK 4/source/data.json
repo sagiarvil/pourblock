@@ -3,22 +3,30 @@
     "FIN-01": {
       "code": "FIN-01",
       "tr": "Kum Beji Mat & Doğal Ceviz",
-      "en": "Sand Matte & Natural Walnut"
+      "en": "Sand Matte & Natural Walnut",
+      "trSlug": "kum-beji-mat-ve-dogal-ceviz",
+      "enSlug": "sand-matte-and-natural-walnut"
     },
     "FIN-02": {
       "code": "FIN-02",
       "tr": "Mat Antrasit & Amerikan Ceviz",
-      "en": "Matte Anthracite & American Walnut"
+      "en": "Matte Anthracite & American Walnut",
+      "trSlug": "mat-antrasit-ve-amerikan-ceviz",
+      "enSlug": "matte-anthracite-and-american-walnut"
     },
     "FIN-03": {
       "code": "FIN-03",
       "tr": "Alabaster Beyaz & İskandinav Meşe",
-      "en": "Alabaster White & Nordic Oak"
+      "en": "Alabaster White & Nordic Oak",
+      "trSlug": "alabaster-beyaz-ve-iskandinav-mese",
+      "enSlug": "alabaster-white-and-nordic-oak"
     },
     "FIN-04": {
       "code": "FIN-04",
       "tr": "Traverten Dokulu & Füme Meşe",
-      "en": "Roman Travertine & Smoked Oak"
+      "en": "Roman Travertine & Smoked Oak",
+      "trSlug": "traverten-dokulu-ve-fume-mese",
+      "enSlug": "roman-travertine-and-smoked-oak"
     }
   },
   "SECTORS": [
@@ -61,6 +69,8 @@
   "PRODUCTS": [
     {
       "sku": "PB-RX-01",
+      "trSlug": "cantilever-konsollu-karsilama-bankosu",
+      "enSlug": "cantilever-executive-reception-desk",
       "category": "reception",
       "sector": "plaza",
       "name": "CANTILEVER 280",
@@ -90,6 +100,8 @@
     },
     {
       "sku": "PB-RX-02",
+      "trSlug": "clinica-pure-cift-seviyeli-hasta-kabul-bankosu",
+      "enSlug": "clinica-pure-two-level-patient-reception-desk",
       "category": "reception",
       "sector": "clinic",
       "name": "CLINICA PURE 220",
@@ -119,6 +131,8 @@
     },
     {
       "sku": "PB-RX-03",
+      "trSlug": "kinetic-l-donuslu-danisma-bankosu",
+      "enSlug": "kinetic-l-shaped-reception-desk",
       "category": "reception",
       "sector": "showroom",
       "name": "KINETIC L-320",
@@ -148,6 +162,8 @@
     },
     {
       "sku": "PB-RX-04",
+      "trSlug": "strata-dikey-derzli-ofis-karsilama-bankosu",
+      "enSlug": "strata-fluted-office-reception-desk",
       "category": "reception",
       "sector": "office",
       "name": "STRATA 200",
@@ -177,6 +193,8 @@
     },
     {
       "sku": "PB-RX-05",
+      "trSlug": "monolith-icerlek-panelli-lobi-karsilama-bankosu",
+      "enSlug": "monolith-recessed-panel-lobby-reception-desk",
       "category": "reception",
       "sector": "showroom",
       "name": "MONOLITH TRAVERTINE 240",
@@ -206,6 +224,8 @@
     },
     {
       "sku": "PB-RX-06",
+      "trSlug": "dual-plaza-cam-etejerli-cift-calisma-bankosu",
+      "enSlug": "dual-plaza-twin-workstation-glass-reception-desk",
       "category": "reception",
       "sector": "plaza",
       "name": "DUAL PLAZA 300",
@@ -235,6 +255,8 @@
     },
     {
       "sku": "PB-TP-01",
+      "trSlug": "nova-portal-sogutucu-yuvali-ofis-kahve-kosesi",
+      "enSlug": "nova-portal-office-coffee-station-with-cooler-bay",
       "category": "coffee",
       "sector": "plaza",
       "name": "NOVA PORTAL 260",
@@ -264,6 +286,8 @@
     },
     {
       "sku": "PB-TP-02",
+      "trSlug": "monte-linea-citali-yan-panelli-ofis-kahve-kosesi",
+      "enSlug": "monte-linea-fluted-office-coffee-station",
       "category": "coffee",
       "sector": "plaza",
       "name": "MONTE LINEA 240",
@@ -293,6 +317,8 @@
     },
     {
       "sku": "PB-TP-03",
+      "trSlug": "zenith-kapali-depolamali-klinik-kahve-ve-ikram-kosesi",
+      "enSlug": "zenith-enclosed-clinical-refreshment-station",
       "category": "coffee",
       "sector": "clinic",
       "name": "ZENITH 200",
@@ -322,6 +348,8 @@
     },
     {
       "sku": "PB-KS-01",
+      "trSlug": "coffee-point-self-servis-kahve-kiosku",
+      "enSlug": "coffee-point-self-service-coffee-kiosk",
       "category": "coffee",
       "sector": "vending",
       "name": "COFFEE POINT 140",
@@ -351,6 +379,8 @@
     },
     {
       "sku": "PB-KS-02",
+      "trSlug": "vitrina-gola-cam-vitrinli-ofis-kahve-kosesi",
+      "enSlug": "vitrina-gola-glazed-office-coffee-cabinet",
       "category": "coffee",
       "sector": "office",
       "name": "VITRINA GOLA 140",
@@ -380,6 +410,8 @@
     },
     {
       "sku": "PB-IS-01",
+      "trSlug": "atrium-isik-koprulu-ofis-kahve-adasi",
+      "enSlug": "atrium-freestanding-office-coffee-island",
       "category": "coffee",
       "sector": "showroom",
       "name": "ATRIUM 280",
@@ -409,6 +441,8 @@
     },
     {
       "sku": "PB-CR-01",
+      "trSlug": "credenza-kitaplikli-toplanti-odasi-kahve-konsolu",
+      "enSlug": "credenza-boardroom-coffee-and-refreshment-console",
       "category": "coffee",
       "sector": "office",
       "name": "CREDENZA 180",
@@ -438,6 +472,8 @@
     },
     {
       "sku": "PB-HT-01",
+      "trSlug": "endustri-yuksek-kapasiteli-cay-ve-kahve-istasyonu",
+      "enSlug": "industry-high-volume-tea-and-coffee-counter",
       "category": "coffee",
       "sector": "industrial",
       "name": "ENDUSTRI 320",

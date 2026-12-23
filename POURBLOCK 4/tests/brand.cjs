@@ -9,7 +9,7 @@ const slots=['.top .wordmark','.leftPane .wordmark','#foot .wordmark'];
  for(const lang of ['index','tr/index']){
   await p.goto(pathToFileURL('site/'+lang+'.html').href);await p.evaluate(()=>document.fonts.ready);
   for(const route of ['','kahve','bankolar','katalog','paketler','malzemeler','bayi-portali','teklif-sepeti','arsiv','urun/PB-TP-01','sartname/PB-TP-01']){
-   if(route)await p.evaluate(r=>location.hash='#/'+r,route);
+   if(route)await p.evaluate(r=>{location.hash='#/'+semanticRoute(r)},route);
    await p.waitForFunction(r=>page===r.split('/')[0],route);
    for(const sel of slots){
     assert.equal(await p.locator(sel+' svg path').getAttribute('d'),d);

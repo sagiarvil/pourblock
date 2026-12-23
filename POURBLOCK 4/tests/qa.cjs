@@ -4,7 +4,7 @@ const launch=require('./local.cjs'),assert=require('assert/strict'),fs=require('
  const p=await b.newPage({offline:false,viewport:{width:1440,height:960},acceptDownloads:true});p.setDefaultTimeout(5000);let errors=[];
  p.on('pageerror',e=>{errors.push(e.message);console.error(e.message)});p.on('requestfailed',r=>!r.url().endsWith('.mp4')&&errors.push(r.url().slice(0,70)));
  await p.goto('file://'+process.cwd()+'/site/tr/index.html');await p.evaluate(()=>document.fonts.ready);
- const click=async x=>await p.locator(x).first().click(),route=async page=>{await p.evaluate(url=>{location.hash='#/'+url},page);await p.waitForFunction(url=>window.location.hash==='#/'+url&&page===url.split('/')[0],page)};
+ const click=async x=>await p.locator(x).first().click(),route=async pg=>{await p.evaluate(url=>{location.hash='#/'+semanticRoute(url)},pg);await p.waitForFunction(url=>{const exp='#/'+semanticRoute(url);return window.location.hash===exp&&page===url.split('/')[0]},pg)};
  const shot=async n=>{await p.evaluate(()=>Promise.all([...document.images].map(i=>i.decode())));await p.screenshot({path:'tests/'+n+'.jpg',quality:93})};
  const dl=async(selector,path)=>{let [d]=await Promise.all([p.waitForEvent('download'),click(selector)]);console.log(d.suggestedFilename());await d.saveAs('tests/qa/'+path)};
  await click('#model6 .thumb:nth-child(2)');await click('#model6 .swatch:nth-child(2)');await click('#model6 .size:nth-child(3)');await shot('dark');

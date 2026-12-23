@@ -11,7 +11,7 @@ const products=require('../source/data.json').PRODUCTS;
  for(let lang of ['tr','en']){
   let mins=[];
   for(const product of products){
-   const filename=(lang==='tr'?'tr/':'')+product.sku.toLowerCase()+'.html';
+   const filename=(lang==='tr'?'tr/'+product.trSlug:product.enSlug)+'.html';
    const plain=fs.readFileSync('site/'+filename,'utf8');
    assert([...plain.matchAll(/<p>(.*?)<\/p>/g)].map(m=>m[1]).join('').length>=3000);
    await go(filename);
@@ -44,7 +44,7 @@ const products=require('../source/data.json').PRODUCTS;
  await click('.menukey');await click('nav button:nth-child(1)');await click('.menuBack');await click('nav button:nth-child(1)');await click('.tiles a');await page.waitForSelector('#model6');
  await click('.brandJump');await page.fill('#brandName','ACME & <West>');await page.selectOption('#brandStyle','2');
  await click('.brandBloc .primary');await page.fill('#brandName','ACME East');await click('.brandBloc .primary');
- await page.evaluate(()=>location.hash='#/teklif-sepeti');await page.waitForSelector('.item');
+ await page.evaluate(()=>location.hash='#/'+semanticRoute('teklif-sepeti'));await page.waitForSelector('.item');
  assert.equal(await page.locator('.item').count(),2);
  await page.evaluate(()=>scrollTo(0,0));await click('button.language');
  assert((await page.locator('.customText').first().innerText()).includes('Company name and logo'));

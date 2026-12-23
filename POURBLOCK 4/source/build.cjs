@@ -11,9 +11,14 @@ const names=Function(read('js/copy.js')+';return copy')();
 const modelName=(i,en)=>Array.isArray(names[i][0])?names[i][0][+en]:names[i][0];
 const escXml=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');
 
-// Clean legacy en*.html from earlier structure
+// Clean legacy non-semantic .html files from site/ and site/tr/ (redirected via HTTP 301 in Nginx)
 for(const f of fs.readdirSync('.')){
- if(/^en(-pb-[a-z0-9-]+)?\.html$/.test(f))fs.unlinkSync(f);
+ if(/^(?:en(?:-pb-[a-z0-9-]+)?|pb-[a-z0-9-]+|coffee-stations|finishes|trade-library)\.html$/.test(f))fs.unlinkSync(f);
+}
+if(fs.existsSync('tr')){
+ for(const f of fs.readdirSync('tr')){
+  if(/^(?:pb-[a-z0-9-]+|yuzeyler|mimar-ve-bayi)\.html$/.test(f))fs.unlinkSync('tr/'+f);
+ }
 }
 
 // The favicon is the single source for every use of the emblem.
@@ -84,7 +89,7 @@ function staticProduct(i,en,visual,url,base){
  const catHref=en?catHub.enSlug:catHub.trSlug.slice(3);
  const catLabel=en?catHub.enNav:catHub.trNav;
  const catUrl=domain+(en?catHub.enSlug:catHub.trSlug);
- const otherHref=(en?'tr/':'../')+p.sku.toLowerCase()+'.html';
+ const otherHref=(en?'tr/'+p.trSlug:'../'+p.enSlug)+'.html';
  const specPairs=en?[
   ['Model & SKU',`${mName} (${p.sku})`],
   ['Sector Context',p.sectorContextEN],
@@ -151,8 +156,9 @@ function staticHome(en,visual,url,title,desc,base){
  const h1Text=en?'POURBLOCK — Architectural Coffee Stations &amp; Reception Desks':'POURBLOCK — Mimari Kahve Köşeleri ve Karşılama Bankoları';
  const imgAlt=en?'Nova Portal — Architectural office coffee station by POURBLOCK':'Nova Portal — POURBLOCK mimari ofis kahve köşesi';
  const prefix=en?'':'tr/';
+ const pFile=p=>(en?p.enSlug:p.trSlug)+'.html';
  const listItems=displayOrder.map((i,pos)=>{
-  const fName=prefix+P[i].sku.toLowerCase()+'.html';
+  const fName=prefix+pFile(P[i]);
   const fImg=STUDIO[[i,Object.keys(DATA.FINISHES).indexOf(P[i].defaultFinish),1].join('-')][0];
   return {'@type':'ListItem',position:pos+1,name:modelName(i,en),url:domain+fName,image:domain+fImg};
  });
@@ -206,11 +212,11 @@ function staticHome(en,visual,url,title,desc,base){
   ?'POURBLOCK is an Izmir-based B2B architectural furniture manufacturer producing 14 commercial models across two collections: 8 modular coffee stations and 6 reception desks, each configurable in three widths (S/M/L) and four finishes (FIN-01 to FIN-04) with 1:1 mm DXF and orthographic SVG drawings.'
   :'POURBLOCK, İzmir merkezli B2B mimari mobilya üreticisidir; iki kurumsal koleksiyonda her biri üç standart genişlikte (S/M/L) ve dört yüzey seçeneğinde (FIN-01–FIN-04) sunulan 8 modüler kahve köşesi ve 6 karşılama bankosunu 1:1 mm DXF ve SVG teknik çizimlerle üretir.';
  const tableRows=displayOrder.map(i=>{
-  const p=P[i],u=p.sku.toLowerCase()+'.html',catLabel=p.category==='coffee'?(en?'Coffee station':'Kahve köşesi'):(en?'Reception desk':'Karşılama bankosu');
+  const p=P[i],u=pFile(p),catLabel=p.category==='coffee'?(en?'Coffee station':'Kahve köşesi'):(en?'Reception desk':'Karşılama bankosu');
   return `<tr><td><a href="${u}">${modelName(i,en)}</a></td><td>${p.sku}</td><td>${catLabel}</td><td>${p.sizes.join(' / ')} cm</td><td>${p.d} × ${p.h} cm</td><td>${p.defaultFinish}</td></tr>`;
  }).join('');
  const finishList=Object.values(DATA.FINISHES).map(f=>`<dt>${f.code}</dt><dd>${en?f.en:f.tr}</dd>`).join('');
- return '<p class="logo">'+identity+'</p><h1>'+h1Text+'</h1><img src="'+base+visual+'" width="1672" height="941" loading="eager" fetchpriority="high" alt="'+escXml(imgAlt)+'"><h2>'+(en?'Coffee stations and reception desks':'Kahve köşeleri ve karşılama bankoları')+'</h2><p>'+intro+'</p><p>'+hubBarHtml(en)+' · <a href="'+switchHref+'">'+switchLabel+'</a> · <a href="'+base+'technical/index.html">'+(en?'Technical Library (DXF / SVG / A4)':'Teknik Arşiv (DXF / SVG / A4)')+'</a></p><ul>'+displayOrder.map(i=>'<li><a href="'+P[i].sku.toLowerCase()+'.html">'+modelName(i,en)+' · '+names[i][en?2:1]+'</a></li>').join('')+'</ul><div class="table-wrap" style="overflow-x:auto"><table><thead><tr><th>Model</th><th>SKU</th><th>'+(en?'Collection':'Koleksiyon')+'</th><th>'+(en?'Widths (S / M / L)':'Genişlik (S / M / L)')+'</th><th>'+(en?'D × H':'D × Y')+'</th><th>'+(en?'Default finish':'Varsayılan yüzey')+'</th></tr></thead><tbody>'+tableRows+'</tbody></table></div><dl>'+finishList+'</dl><script type="application/ld+json">'+JSON.stringify(schema)+'</script>';
+ return '<p class="logo">'+identity+'</p><h1>'+h1Text+'</h1><img src="'+base+visual+'" width="1672" height="941" loading="eager" fetchpriority="high" alt="'+escXml(imgAlt)+'"><h2>'+(en?'Coffee stations and reception desks':'Kahve köşeleri ve karşılama bankoları')+'</h2><p>'+intro+'</p><p>'+hubBarHtml(en)+' · <a href="'+switchHref+'">'+switchLabel+'</a> · <a href="'+base+'technical/index.html">'+(en?'Technical Library (DXF / SVG / A4)':'Teknik Arşiv (DXF / SVG / A4)')+'</a></p><ul>'+displayOrder.map(i=>'<li><a href="'+pFile(P[i])+'">'+modelName(i,en)+' · '+names[i][en?2:1]+'</a></li>').join('')+'</ul><div class="table-wrap" style="overflow-x:auto"><table><thead><tr><th>Model</th><th>SKU</th><th>'+(en?'Collection':'Koleksiyon')+'</th><th>'+(en?'Widths (S / M / L)':'Genişlik (S / M / L)')+'</th><th>'+(en?'D × H':'D × Y')+'</th><th>'+(en?'Default finish':'Varsayılan yüzey')+'</th></tr></thead><tbody>'+tableRows+'</tbody></table></div><dl>'+finishList+'</dl><script type="application/ld+json">'+JSON.stringify(schema)+'</script>';
 }
 
 const {llmsRoot,llmsEn,llmsTr}=buildAllLlms({
@@ -234,7 +240,7 @@ function make(file,route,title,desc,visual,lang='en',imgW=1536,imgH=864,opts={})
  const trRel=opts.trRel||('tr/'+enRel);
  const enUrl=domain+(enRel==='index.html'?'':enRel);
  const trUrl=domain+(trRel==='tr/index.html'?'tr/':trRel);
- const model=P.findIndex(m=>route==='urun/'+m.sku);
+ const model=Number.isInteger(opts.modelIdx)?opts.modelIdx:P.findIndex(m=>route==='urun/'+m.sku);
  let fallback='',images=opts.images||[{loc:domain+visual,title:title+' — POURBLOCK'}],videos=[];
  if(opts.hub){
   const built=buildHubStatic(opts.hub,{en,domain,base,DATA,STUDIO,ASSETS,names,modelName,displayOrder,orgNode,websiteNode,escXml,identity});
@@ -319,7 +325,7 @@ for(let lang of ['en','tr']){
  for(const hub of HUBS){
   make(
    en?hub.enSlug:hub.trSlug,
-   hub.route,
+   en?hub.enRoute:hub.trRoute,
    en?hub.enTitle:hub.trTitle,
    en?hub.enDesc:hub.trDesc,
    hub.visual,
@@ -332,7 +338,17 @@ for(let lang of ['en','tr']){
  for(let i of displayOrder){
   const p=P[i];
   let visual=STUDIO[[i,Object.keys(DATA.FINISHES).indexOf(p.defaultFinish),1].join('-')][0];
-  make((en?'':'tr/')+p.sku.toLowerCase()+'.html','urun/'+p.sku,modelName(i,en)+' — '+names[i][en?2:1],names[i][en?4:3],visual,lang,1536,864);
+  make(
+   (en?p.enSlug:'tr/'+p.trSlug)+'.html',
+   en?'products/'+p.enSlug:'urunler/'+p.trSlug,
+   modelName(i,en)+' — '+names[i][en?2:1],
+   names[i][en?4:3],
+   visual,
+   lang,
+   1536,
+   864,
+   {modelIdx:i,enRel:p.enSlug+'.html',trRel:'tr/'+p.trSlug+'.html'}
+  );
   if(en)for(let s=0;s<3;s++){let name=p.sku+'-'+p.sizes[s]+'cm';save('technical/dxf/'+name+'.dxf',dxf(i,s));for(let v=0;v<3;v++)save('technical/svg/'+name+'-'+viewname(v)+'.svg',projection(i,s,v))}
  }
  const cp=buildContactPage({lang,domain,base:en?'':'../',assetVer,icon,DATA,names,modelName,displayOrder,orgNode,websiteNode,escXml});

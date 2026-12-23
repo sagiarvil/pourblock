@@ -898,12 +898,21 @@
       if (page === 'malzemeler') { state.contextKey = 'finishes'; state.lockedSku = null; return; }
       if (page === 'arsiv' || page === 'bayi-portali') { state.contextKey = 'technical'; state.lockedSku = null; return; }
     }
-    var pMatch = (location.pathname || '').match(/pb-(?:tp|ks|is|cr|ht|rx)-0[1-6]/i);
-    if (pMatch) {
-      state.contextKey = 'product';
-      state.lockedSku = pMatch[0].toUpperCase();
-      state.displayedSkus = [state.lockedSku];
-      return;
+    var pName = ((location.pathname || '').split('/').pop() || '').replace(/\.html$/i, '').toLowerCase();
+    if (pName && pName !== 'index') {
+      var matchedM = (kb.models || []).find(function (m) {
+        return m.sku.toLowerCase() === pName || (m.enSlug && m.enSlug.toLowerCase() === pName) || (m.trSlug && m.trSlug.toLowerCase() === pName);
+      });
+      if (matchedM) {
+        state.contextKey = 'product';
+        state.lockedSku = matchedM.sku;
+        state.displayedSkus = [state.lockedSku];
+        return;
+      }
+      if (pName === 'office-coffee-stations' || pName === 'coffee-stations' || pName === 'kahve-koseleri') { state.contextKey = 'coffee'; state.lockedSku = null; return; }
+      if (pName === 'reception-desks' || pName === 'karsilama-bankolari') { state.contextKey = 'reception'; state.lockedSku = null; state.displayedSkus = ['PB-RX-05']; return; }
+      if (pName === 'architectural-finishes' || pName === 'finishes' || pName === 'mimari-yuzeyler' || pName === 'yuzeyler') { state.contextKey = 'finishes'; state.lockedSku = null; return; }
+      if (pName === 'trade-and-cad-library' || pName === 'trade-library' || pName === 'mimar-ve-bayi-kutuphanesi' || pName === 'mimar-ve-bayi') { state.contextKey = 'technical'; state.lockedSku = null; return; }
     }
     state.contextKey = 'home';
     state.lockedSku = null;
@@ -937,9 +946,10 @@
     var fObj = kb.finishes.find(function (f) { return f.code === v.finish; }) || kb.finishes[0];
 
     if (btn.classList.contains('is-done')) {
+      var qHash = activeLang === 'en' ? '#/quote-list' : '#/teklif-listesi';
       closeTerminal();
-      if (typeof page === 'string') location.hash = '#/teklif-sepeti';
-      else location.href = (activeLang === 'en' ? basePath + 'index.html#/teklif-sepeti' : 'index.html#/teklif-sepeti');
+      if (typeof page === 'string') location.hash = qHash;
+      else location.href = (activeLang === 'en' ? basePath + 'index.html' + qHash : 'index.html' + qHash);
       return;
     }
 
@@ -970,10 +980,25 @@
     return { head: head.replace(/ ¶ /g, '\n\n'), tail: tail.replace(/ ¶ /g, '\n\n').trim() };
   }
 
+  function modelSlugForLang(model, isTr) {
+    return isTr ? (model.trSlug || model.slug) : (model.enSlug || model.slug);
+  }
+  function finishSlugForLang(finCode, isTr) {
+    var fObj = (kb.finishes || []).find(function (f) { return f.code === finCode; }) || kb.finishes[0];
+    return fObj ? (isTr ? (fObj.trSlug || fObj.code.toLowerCase()) : (fObj.enSlug || fObj.code.toLowerCase())) : String(finCode || '').toLowerCase();
+  }
+  function buildSemanticProductHash(model, finCode, sizeKey, isTr) {
+    var mSlug = modelSlugForLang(model, isTr);
+    var fSlug = finishSlugForLang(finCode, isTr);
+    var wCm = (model.widths || model.widthsCm)[sizeKey] || model.widths.M;
+    return '#/' + (isTr ? 'urunler/' : 'products/') + mSlug + '/' + fSlug + '/' + wCm + 'cm';
+  }
+
   // Build SPA-aware or canonical link href so links work seamlessly across index, product, hub & contact pages
-  function buildSiteHref(hashRoute, enFile, trFile) {
-    if (typeof route === 'function' && hashRoute) return '#/' + hashRoute;
+  function buildSiteHref(trHash, enHash, enFile, trFile) {
     var isTr = activeLang === 'tr';
+    var h = isTr ? trHash : enHash;
+    if (typeof route === 'function' && h) return '#/' + h;
     if (isTr) return (basePath === '../' ? '' : 'tr/') + trFile;
     return basePath + enFile;
   }
@@ -1050,9 +1075,10 @@
       if (partner) {
         var pFin = primaryVar ? primaryVar.finish : partner.defaultFinish;
         var pagePrefix = isTr ? (basePath === '../' ? '' : 'tr/') : basePath;
+        var pHash = buildSemanticProductHash(partner, pFin, 'M', isTr);
         var pHref = (typeof route === 'function')
-          ? ('#/urun/' + partner.sku + '/' + pFin + '/M')
-          : (pagePrefix + partner.slug + '.html#/urun/' + partner.sku + '/' + pFin + '/M');
+          ? pHash
+          : (pagePrefix + modelSlugForLang(partner, isTr) + '.html' + pHash);
         var pRole = partner.collection === 'reception' ? (isTr ? 'Uyumlu Banko: ' : 'Matching Desk: ') : (isTr ? 'Uyumlu Kahve: ' : 'Matching Coffee: ');
         pushLink(pRole + (isTr ? partner.nameTr : partner.nameEn) + ' →', pHref, 'class="pbtSmartLink" data-nav-spa="1"');
       }
@@ -1066,36 +1092,38 @@
       if (matchedSuite) {
         var sTitle = isTr ? matchedSuite.trTitle : matchedSuite.enTitle;
         var shortSuite = sTitle.length > 26 ? (isTr ? 'İlgili Proje Paketi' : 'Matching Project Suite') : sTitle;
-        pushLink((isTr ? 'Paket: ' : 'Suite: ') + shortSuite + ' →', buildSiteHref('paketler/' + matchedSuite.category, 'project-suites.html', 'proje-paketleri.html'), 'class="pbtSmartLink" data-nav-spa="1"');
+        var trCat = matchedSuite.category === 'coffee' ? 'kahve-koseleri' : 'karsilama-bankolari';
+        var enCat = matchedSuite.category === 'coffee' ? 'office-coffee-stations' : 'reception-desks';
+        pushLink((isTr ? 'Paket: ' : 'Suite: ') + shortSuite + ' →', buildSiteHref('proje-paketleri/' + trCat, 'project-suites/' + enCat, 'project-suites.html', 'proje-paketleri.html'), 'class="pbtSmartLink" data-nav-spa="1"');
       }
     }
 
     // 4. CAD Archive / Trade Library when CAD or technical topics active
     if (topics.indexOf('CAD-DXF-ARCHIVE') !== -1 || topics.indexOf('LOG-ELEVATOR-MODULAR') !== -1) {
-      pushLink(isTr ? '504 Dosya CAD Arşivi →' : '504-File CAD Archive →', buildSiteHref('arsiv', 'technical/index.html', '../technical/index.html').replace('tr/../', ''), 'class="pbtSmartLink" data-nav-spa="1"');
-      pushLink(isTr ? 'Mimar & Bayi Kütüphanesi →' : 'Architect & Trade Library →', buildSiteHref('bayi-portali', 'trade-library.html', 'mimar-ve-bayi.html'), 'class="pbtSmartLink" data-nav-spa="1"');
+      pushLink(isTr ? '504 Dosya CAD Arşivi →' : '504-File CAD Archive →', buildSiteHref('teknik-cad-arsivi', 'technical-cad-archive', 'technical/index.html', '../technical/index.html').replace('tr/../', ''), 'class="pbtSmartLink" data-nav-spa="1"');
+      pushLink(isTr ? 'Mimar & Bayi Kütüphanesi →' : 'Architect & Trade Library →', buildSiteHref('mimar-ve-bayi-kutuphanesi', 'trade-and-cad-library', 'trade-and-cad-library.html', 'mimar-ve-bayi-kutuphanesi.html'), 'class="pbtSmartLink" data-nav-spa="1"');
     }
 
     // 5. Surface & Finish Library link (shows active finish code!)
     if (primaryVar) {
-      pushLink((isTr ? 'Yüzey Kartelası (' + primaryVar.finish + ') →' : 'Finish Library (' + primaryVar.finish + ') →'), buildSiteHref('malzemeler', 'finishes.html', 'yuzeyler.html'), 'class="pbtSmartLink" data-nav-spa="1"');
+      pushLink((isTr ? 'Yüzey Kartelası (' + primaryVar.finish + ') →' : 'Finish Library (' + primaryVar.finish + ') →'), buildSiteHref('mimari-yuzeyler', 'architectural-finishes', 'architectural-finishes.html', 'mimari-yuzeyler.html'), 'class="pbtSmartLink" data-nav-spa="1"');
     }
 
     // 6. Collection Comparison link (8 Coffee Stations or 6 Reception Desks)
     if (primaryModel) {
       if (primaryModel.collection === 'coffee') {
-        pushLink(isTr ? '8 Kahve Köşesini Karşılaştır →' : 'Compare All 8 Coffee Models →', buildSiteHref('kahve', 'coffee-stations.html', 'kahve-koseleri.html'), 'class="pbtSmartLink" data-nav-spa="1"');
+        pushLink(isTr ? '8 Kahve Köşesini Karşılaştır →' : 'Compare All 8 Coffee Models →', buildSiteHref('kahve-koseleri', 'office-coffee-stations', 'office-coffee-stations.html', 'kahve-koseleri.html'), 'class="pbtSmartLink" data-nav-spa="1"');
       } else {
-        pushLink(isTr ? '6 Banko Modelini Karşılaştır →' : 'Compare All 6 Reception Desks →', buildSiteHref('bankolar', 'reception-desks.html', 'karsilama-bankolari.html'), 'class="pbtSmartLink" data-nav-spa="1"');
+        pushLink(isTr ? '6 Banko Modelini Karşılaştır →' : 'Compare All 6 Reception Desks →', buildSiteHref('karsilama-bankolari', 'reception-desks', 'reception-desks.html', 'karsilama-bankolari.html'), 'class="pbtSmartLink" data-nav-spa="1"');
       }
     } else {
-      pushLink(isTr ? 'Proje Paketleri (6 Takım) →' : 'Project Suites (6 Sets) →', buildSiteHref('paketler', 'project-suites.html', 'proje-paketleri.html'), 'class="pbtSmartLink" data-nav-spa="1"');
+      pushLink(isTr ? 'Proje Paketleri (6 Takım) →' : 'Project Suites (6 Sets) →', buildSiteHref('proje-paketleri', 'project-suites', 'project-suites.html', 'proje-paketleri.html'), 'class="pbtSmartLink" data-nav-spa="1"');
     }
 
     // 7. Live Quote Cart link when user has items in cart
     var cartQty = (typeof total === 'function') ? total() : 0;
     if (cartQty > 0) {
-      pushLink((isTr ? 'Teklif Sepetiniz (' + cartQty + ') →' : 'Your Quote List (' + cartQty + ') →'), buildSiteHref('teklif-sepeti', 'index.html#/teklif-sepeti', 'index.html#/teklif-sepeti'), 'class="pbtSmartLink is-accent" data-nav-spa="1"');
+      pushLink((isTr ? 'Teklif Sepetiniz (' + cartQty + ') →' : 'Your Quote List (' + cartQty + ') →'), buildSiteHref('teklif-listesi', 'quote-list', 'index.html#/quote-list', 'index.html#/teklif-listesi'), 'class="pbtSmartLink is-accent" data-nav-spa="1"');
     }
 
     return links.slice(0, 4);
@@ -1217,8 +1245,10 @@
       var v = getVariant(sku);
       var wCm = m.widths[v.size] || m.widths.M;
       var curView = state.viewMode[m.sku] || 'photo';
-      var pagePrefix = activeLang === 'tr' ? (basePath === '../' ? '' : 'tr/') : basePath;
-      var modelHref = pagePrefix + m.slug + '.html#/urun/' + m.sku + '/' + v.finish + '/' + v.size;
+      var isTr = activeLang === 'tr';
+      var pagePrefix = isTr ? (basePath === '../' ? '' : 'tr/') : basePath;
+      var unitHash = buildSemanticProductHash(m, v.finish, v.size, isTr);
+      var modelHref = pagePrefix + modelSlugForLang(m, isTr) + '.html' + unitHash;
       var finObj = kb.finishes.find(function (f) { return f.code === v.finish; }) || kb.finishes[0];
 
       var szHtml = SIZE_KEYS.map(function (sz) {
@@ -1635,7 +1665,10 @@
       var openLink = ev.target.closest('[data-open-sku]');
       if (openLink && !ev.metaKey && !ev.ctrlKey && !ev.shiftKey && typeof route === 'function') {
         ev.preventDefault();
-        var targetHash = '#/urun/' + openLink.dataset.openSku + '/' + openLink.dataset.openFin + '/' + openLink.dataset.openSz;
+        var om = findModel(openLink.dataset.openSku);
+        var targetHash = om
+          ? buildSemanticProductHash(om, openLink.dataset.openFin, openLink.dataset.openSz, activeLang === 'tr')
+          : ('#/urun/' + openLink.dataset.openSku + '/' + openLink.dataset.openFin + '/' + openLink.dataset.openSz);
         closeTerminal();
         if (location.hash === targetHash) route(); else location.hash = targetHash;
         return;

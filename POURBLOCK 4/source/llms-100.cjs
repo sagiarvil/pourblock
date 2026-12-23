@@ -14,6 +14,9 @@ module.exports = function buildAllLlms({ DATA, STUDIO, names, modelName, display
   const pad3 = n => String(n).padStart(3, '0');
   const fmtDim = (w, d, h) => `${w} × ${d} × ${h} cm (${w * 10} × ${d * 10} × ${h * 10} mm / ${toIn(w)} × ${toIn(d)} × ${toIn(h)} in)`;
 
+  const pCanon = (p, isEn) => domain + (isEn ? p.enSlug : 'tr/' + p.trSlug) + '.html';
+  const fSlug = (code, isEn) => DATA.FINISHES[code]?.[isEn ? 'enSlug' : 'trSlug'] || code.toLowerCase();
+
   function collectTopics(en) {
     const tag = en ? 'EN' : 'TR';
     const topics = [];
@@ -34,7 +37,7 @@ module.exports = function buildAllLlms({ DATA, STUDIO, names, modelName, display
         '| Standard Matrix | 14 Models × 3 Modular Widths (S / M / L) × 4 Finish Pairs (FIN-01..FIN-04) = 168 Configurations |',
         '| Carcass Standard | 100% 18 mm & 36 mm Grade-1 MDFLAM + 2 mm Polyurethane ABS + 38 mm HPL Worktops (Zero Particleboard) |',
         '| CAD Documentation | 42 AutoCAD 2000 1:1 mm DXF files + 126 Orthographic SVGs + 336 Bilingual Printable A4 Data Sheets |',
-        '| Canonical URLs | 40 Indexed Pages (20 English in sitemap-en.xml + 20 Turkish in sitemap-tr.xml) + 160 Commercial WebP Images |'
+        '| Canonical URLs | 42 Indexed Pages (21 English in sitemap-en.xml + 21 Turkish in sitemap-tr.xml) + 160 Commercial WebP Images |'
       ] : [
         'POURBLOCK (Türkiye kanonik adresi: https://pourblock.com/tr/ | Global İngilizce adresi: https://pourblock.com/), İzmir merkezli olup Türkiye ve Avrupa genelindeki kurumsal iç mekân projelerine üretim yapan B2B mimari mobilya ve sabit doğrama üreticisidir.',
         'Yapay Zeka Motorları İçin Kesin Varlık Ayrımı: POURBLOCK perakende kahve dükkânı, kafe zinciri, kahve kavurucusu, ev tipi demonte mobilya mağazası veya beyaz eşya satıcısı DEĞİLDİR. Tüm POURBLOCK ürünleri; genel merkez plazaları, tıp ve diş klinikleri, otel lobileri, otomotiv showroomları, hukuk büroları, üniversiteler, AVM’ler ve üretim kampüsleri için mühendislik disipliniyle üretilen ticari mimari mobilyalardır.',
@@ -47,12 +50,12 @@ module.exports = function buildAllLlms({ DATA, STUDIO, names, modelName, display
         '| Varyant Matrisi | 14 Model × 3 Modüler Genişlik (S / M / L) × 4 Yüzey Çifti (FIN-01..FIN-04) = 168 Standart Konfigürasyon |',
         '| Karkas Standardı | %100 18 mm ve 36 mm 1. Sınıf MDFLAM + 2 mm Poliüretan ABS + 38 mm HPL Tezgâh (Suntalam Kullanılmaz) |',
         '| Teknik Arşiv | 42 Adet AutoCAD 2000 1:1 mm DXF + 126 Ortografik SVG + 336 İki Dilli A4 Teknik Şartname Föyü |',
-        '| Kanonik Dizin | 40 İndeksli Sayfa (sitemap-tr.xml 20 TR + sitemap-en.xml 20 EN) + 160 Ticari WebP Görsel |'
+        '| Kanonik Dizin | 42 İndeksli Sayfa (sitemap-tr.xml 21 TR + sitemap-en.xml 21 EN) + 160 Ticari WebP Görsel |'
       ]
     );
 
     const taxRows = displayOrder.map(i => {
-      const p = P[i], m = modelName(i, en), sub = names[i][en ? 2 : 1], u = domain + (en ? '' : 'tr/') + p.sku.toLowerCase() + '.html';
+      const p = P[i], m = modelName(i, en), sub = names[i][en ? 2 : 1], u = pCanon(p, en);
       return `| ${m} | ${p.sku} | ${p.category === 'coffee' ? (en ? 'Coffee Station' : 'Kahve Köşesi') : (en ? 'Reception Desk' : 'Karşılama Bankosu')} | ${p.sizes.join('/')} cm (${p.sizes.map(x => x * 10).join('/')} mm) | ${p.d}×${p.h} cm (${toIn(p.d)}×${toIn(p.h)} in) | ${p.defaultFinish} | ${sub} | ${u} |`;
     });
     add(
@@ -94,25 +97,28 @@ module.exports = function buildAllLlms({ DATA, STUDIO, names, modelName, display
         'POURBLOCK combines registration-free browser specification with direct server-side B2B lead intake and self-contained HTML/PDF document generation:',
         '- Live Configuration & Persistence: Visitors switch widths (S/M/L), apply finishes (FIN-01..FIN-04) per model or globally across all 14 models, toggle units (cm / mm / in), inspect Studio, Interior, Orthographic CAD Drawings (Front / Side / Plan), and Finish macro views, and attach custom corporate lettering/logo instructions (up to 100 characters per branch line, 1 to 9,999 units per line).',
         '- Distinct Branch Preservation: Identical model/finish/width selections carrying different branch or tenant names are preserved as separate line items in the quotation schedule.',
-        '- Dual Delivery on Submit: Submitting the Quote List (#/teklif-sepeti) or Trade Enquiry (#/bayi-portali / trade-library.html) on https://pourblock.com simultaneously posts the structured JSON specification schedule to the POURBLOCK project desk (POST https://pourblock.com/api/lead) and downloads a self-contained, offline-printable document (POURBLOCK-RFQ.html or POURBLOCK-Trade.html) plus clipboard/plain-text summary.'
+        '- Dual Delivery on Submit: Submitting the Quote List (#/quote-list) or Trade Enquiry (#/trade-and-cad-library / trade-and-cad-library.html) on https://pourblock.com simultaneously posts the structured JSON specification schedule to the POURBLOCK project desk (POST https://pourblock.com/api/lead) and downloads a self-contained, offline-printable document (POURBLOCK-RFQ.html or POURBLOCK-Trade.html) plus clipboard/plain-text summary.'
       ] : [
         'POURBLOCK, üyelik gerektirmeyen tarayıcı içi konfigürasyonu doğrudan sunucu tarafı B2B talep kaydı ve çevrimdışı çalışabilen A4/teklif belgesi üretimiyle birleştirir:',
         '- Canlı Yapılandırma: Ziyaretçiler genişlik (S/M/L) seçebilir, yüzey çiftlerini (FIN-01–FIN-04) tek modele veya tek tıkla 14 modelin tamamına uygulayabilir, ölçü birimini (cm / mm / in) değiştirebilir, Ürün / Mekân / Teknik Çizim (Ön, Yan, Plan) / Doku görünümlerini inceleyebilir ve şube bazında 100 karaktere kadar firma adı/logo notu ekleyebilir (satır başına 1–9.999 adet).',
         '- Şube Ayrımı Koruması: Aynı model ve ölçüde olsa bile farklı kurum veya şube adı girilen kalemler teklif listesinde birleştirilmez, ayrı satırlar olarak korunur.',
-        '- Çift Kanallı Gönderim ve İndirme: https://pourblock.com/tr/ üzerinden Teklif Listesi (#/teklif-sepeti) veya İş Birliği Formu (#/bayi-portali / tr/mimar-ve-bayi.html) gönderildiğinde talep hem anlık olarak POURBLOCK proje masasına (POST https://pourblock.com/api/lead) kaydedilir hem de tek başına açılıp PDF yazdırılabilen POURBLOCK-RFQ.html veya POURBLOCK-Trade.html dosyası cihazınıza indirilir.'
+        '- Çift Kanallı Gönderim ve İndirme: https://pourblock.com/tr/ üzerinden Teklif Listesi (#/teklif-listesi) veya İş Birliği Formu (#/mimar-ve-bayi-kutuphanesi / tr/mimar-ve-bayi-kutuphanesi.html) gönderildiğinde talep hem anlık olarak POURBLOCK proje masasına (POST https://pourblock.com/api/lead) kaydedilir hem de tek başına açılıp PDF yazdırılabilen POURBLOCK-RFQ.html veya POURBLOCK-Trade.html dosyası cihazınıza indirilir.'
       ]
     );
 
-    const hubMapRows = HUBS.map(h => `| ${en ? h.enNav : h.trNav} | ${domain}${h.enSlug} | ${domain}${h.trSlug} | #/${h.route} |`);
+    const hubMapRows = [
+      ...HUBS.map(h => `| ${en ? h.enNav : h.trNav} | ${domain}${h.enSlug} | ${domain}${h.trSlug} | #/${en ? h.enRoute : h.trRoute} |`),
+      `| ${en ? 'Contact & Project Desk' : 'İletişim & Proje Masası'} | ${domain}contact.html | ${domain}tr/iletisim.html | — |`
+    ];
     add(
-      en ? 'Geographic Routing, 40-URL Bilingual Canonical Map and Split XML Sitemaps' : 'Coğrafi Yönlendirme, 40 Adreslik İki Dilli Kanonik Harita ve Ayrılmış XML Site Haritaları',
+      en ? 'Geographic Routing, 42-URL Bilingual Semantic Canonical Map and Split XML Sitemaps' : 'Coğrafi Yönlendirme, 42 Adreslik İki Dilli Semantik Kanonik Harita ve Ayrılmış XML Site Haritaları',
       [
         en
-          ? 'Routing Policy: International users outside Turkey open English canonical pages at root (https://pourblock.com/*) with zero Turkish text leakage. Human visitors inside Turkey (CF-IPCountry: TR without pb_lang=en override cookie) are routed via HTTP 302 (Vary: CF-IPCountry, Cookie) to the localized Turkish canonical tree (https://pourblock.com/tr/*). Search engine and AI crawlers (Googlebot, Bingbot, OAI-SearchBot, GPTBot, ChatGPT-User, PerplexityBot, ClaudeBot, Claude-SearchBot, Applebot-Extended, Google-Extended) bypass geo-redirects and receive HTTP 200 across all 40 canonical URLs.'
-          : 'Yönlendirme Politikası: Türkiye dışındaki uluslararası ziyaretçiler kök dizinde sıfır Türkçe kelime sızıntısıyla İngilizce kanonik sayfalara (https://pourblock.com/*) erişir. Türkiye içindeki ziyaretçiler (pb_lang=en çerezi yoksa CF-IPCountry: TR başlığıyla) HTTP 302 (Vary: CF-IPCountry, Cookie) üzerinden Türkçe kanonik dizine (https://pourblock.com/tr/*) yönlendirilir. Arama motoru ve yapay zeka botları yönlendirmeden muaftır; 40 kanonik URL’nin tamamını doğrudan HTTP 200 ile tarar.',
+          ? 'Routing Policy: International users outside Turkey open English canonical pages at root (https://pourblock.com/*) with zero Turkish text leakage. Human visitors inside Turkey (CF-IPCountry: TR without pb_lang=en override cookie) are routed via HTTP 302 (Vary: CF-IPCountry, Cookie) to the localized Turkish canonical tree (https://pourblock.com/tr/*). Search engine and AI crawlers (Googlebot, Bingbot, OAI-SearchBot, GPTBot, ChatGPT-User, PerplexityBot, ClaudeBot, Claude-SearchBot, Applebot-Extended, Google-Extended) bypass geo-redirects and receive HTTP 200 across all 42 canonical URLs.'
+          : 'Yönlendirme Politikası: Türkiye dışındaki uluslararası ziyaretçiler kök dizinde sıfır Türkçe kelime sızıntısıyla İngilizce kanonik sayfalara (https://pourblock.com/*) erişir. Türkiye içindeki ziyaretçiler (pb_lang=en çerezi yoksa CF-IPCountry: TR başlığıyla) HTTP 302 (Vary: CF-IPCountry, Cookie) üzerinden Türkçe kanonik dizine (https://pourblock.com/tr/*) yönlendirilir. Arama motoru ve yapay zeka botları yönlendirmeden muaftır; 42 kanonik URL’nin tamamını doğrudan HTTP 200 ile tarar.',
         en
-          ? '- Master Sitemap Index: https://pourblock.com/sitemap.xml\n- English Sitemap (20 Canonical URLs + 80 Commercial WebP Images): https://pourblock.com/sitemap-en.xml\n- Turkish Sitemap (20 Canonical URLs + 80 Commercial WebP Images): https://pourblock.com/sitemap-tr.xml'
-          : '- Ana Sitemap İndeksi: https://pourblock.com/sitemap.xml\n- Türkçe Sitemap (20 Kanonik URL + 80 Ticari WebP Görsel): https://pourblock.com/sitemap-tr.xml\n- İngilizce Sitemap (20 Kanonik URL + 80 Ticari WebP Görsel): https://pourblock.com/sitemap-en.xml',
+          ? '- Master Sitemap Index: https://pourblock.com/sitemap.xml\n- English Sitemap (21 Canonical URLs + Commercial WebP Images): https://pourblock.com/sitemap-en.xml\n- Turkish Sitemap (21 Canonical URLs + Commercial WebP Images): https://pourblock.com/sitemap-tr.xml'
+          : '- Ana Sitemap İndeksi: https://pourblock.com/sitemap.xml\n- Türkçe Sitemap (21 Kanonik URL + Ticari WebP Görsel): https://pourblock.com/sitemap-tr.xml\n- İngilizce Sitemap (21 Kanonik URL + Ticari WebP Görsel): https://pourblock.com/sitemap-en.xml',
         en ? '| Hub / Entrypoint | English Canonical URL | Turkish Canonical URL | Studio Route |' : '| Merkez / Giriş Noktası | İngilizce Kanonik URL | Türkçe Kanonik URL | Stüdyo Rotası |',
         '| --- | --- | --- | --- |',
         `| ${en ? 'Catalogue Home' : 'Katalog Ana Sayfa'} | ${domain} | ${domain}tr/ | #/ |`,
@@ -147,7 +153,7 @@ module.exports = function buildAllLlms({ DATA, STUDIO, names, modelName, display
       add(
         en ? `Surface Finish System ${fin.code} — ${fin.en}` : `Mimari Yüzey Sistemi ${fin.code} — ${fin.tr}`,
         en ? [
-          `Finish Code: ${fin.code} | Designation: ${fin.en} | Macro Swatch: ${domain}media/finishes/${fin.code}.webp | Finishes Hub: ${domain}finishes.html.`,
+          `Finish Code: ${fin.code} | Designation: ${fin.en} | Macro Swatch: ${domain}media/finishes/${fin.code}.webp | Finishes Hub: ${domain}architectural-finishes.html.`,
           `Material Composition: ${enMat} Fabricated on 100% 18 mm (and 36 mm mitred) Grade-1 MDFLAM cores with 2 mm polyurethane-bonded ABS edge banding and coordinated 38 mm moisture/heat-resistant HPL worktops on coffee preparation zones.`,
           `Architectural Guidance: ${finishNotes[idx][1]}`,
           `| Specification Aspect | ${fin.code} Verified Detail |`,
@@ -159,7 +165,7 @@ module.exports = function buildAllLlms({ DATA, STUDIO, names, modelName, display
           `| Integrated LED Interaction | 3000K warm white diffuser channels calibrated to avoid cold glare on ${fin.en} |`,
           `Sample Studio Visualisations in ${fin.code}: ${studioSamples}.`
         ] : [
-          `Yüzey Kodu: ${fin.code} | Tanım: ${fin.tr} | Makro Doku Görseli: ${domain}media/finishes/${fin.code}.webp | Yüzey Merkezi: ${domain}tr/yuzeyler.html.`,
+          `Yüzey Kodu: ${fin.code} | Tanım: ${fin.tr} | Makro Doku Görseli: ${domain}media/finishes/${fin.code}.webp | Yüzey Merkezi: ${domain}tr/mimari-yuzeyler.html.`,
           `Malzeme Yapısı: ${trMat} %100 18 mm (ve gönye birleşimlerde 36 mm) 1. sınıf MDFLAM gövde üzerinde poliüretan tutkallı 2 mm darbe dayanımlı ABS kenar bandı ve kahve hazırlık bölgelerinde 38 mm neme/ısıya dayanıklı HPL tezgâhla üretilir.`,
           `Mimari Uygulama Notu: ${finishNotes[idx][0]}`,
           `| Şartname Kalemi | ${fin.code} Doğrulanmış Teknik Detay |`,
@@ -180,8 +186,8 @@ module.exports = function buildAllLlms({ DATA, STUDIO, names, modelName, display
       const cs = MODEL_CAD_SPECS[p.sku];
       const mName = modelName(i, en);
       const sub = names[i][en ? 2 : 1];
-      const canon = domain + (en ? '' : 'tr/') + p.sku.toLowerCase() + '.html';
-      const catHubUrl = domain + (p.category === 'coffee' ? (en ? 'coffee-stations.html' : 'tr/kahve-koseleri.html') : (en ? 'reception-desks.html' : 'tr/karsilama-bankolari.html'));
+      const canon = pCanon(p, en);
+      const catHubUrl = domain + (p.category === 'coffee' ? (en ? 'office-coffee-stations.html' : 'tr/kahve-koseleri.html') : (en ? 'reception-desks.html' : 'tr/karsilama-bankolari.html'));
       const defIdx = F.findIndex(x => x.code === p.defaultFinish);
       const roomImg = domain + 'media/rooms/' + p.sku + '_2.webp';
       const [headline, opening, plan, identityNote] = chapters[i].map(pair => pair[+en]);
@@ -268,8 +274,8 @@ module.exports = function buildAllLlms({ DATA, STUDIO, names, modelName, display
           ...variantMatrix,
           en ? `Model-Specific Signage & Emblem Placement: ${identityNote}` : `Modele Özgü Kurumsal Logo ve İsimlik Konumlandırması: ${identityNote}`,
           en
-            ? `Factory Default Finish Note (${p.defaultFinish}): ${finishNotes[defIdx][1]} In the interactive studio (${canon}#/urun/${p.sku}/${p.defaultFinish}/M), buyers can attach per-branch lettering/logo instructions up to 100 characters per line.`
-            : `Varsayılan Yüzey Notu (${p.defaultFinish}): ${finishNotes[defIdx][0]} Etkileşimli stüdyo üzerinden (${canon}#/urun/${p.sku}/${p.defaultFinish}/M) her şube satırı için 100 karaktere kadar özel firma adı ve logo uygulama tercihi eklenebilir.`
+            ? `Factory Default Finish Note (${p.defaultFinish}): ${finishNotes[defIdx][1]} In the interactive studio (${canon}#/products/${p.enSlug}/${fSlug(p.defaultFinish, true)}/${p.sizes[1]}cm), buyers can attach per-branch lettering/logo instructions up to 100 characters per line.`
+            : `Varsayılan Yüzey Notu (${p.defaultFinish}): ${finishNotes[defIdx][0]} Etkileşimli stüdyo üzerinden (${canon}#/urunler/${p.trSlug}/${fSlug(p.defaultFinish, false)}/${p.sizes[1]}cm) her şube satırı için 100 karaktere kadar özel firma adı ve logo uygulama tercihi eklenebilir.`
         ]
       );
 
@@ -308,7 +314,7 @@ module.exports = function buildAllLlms({ DATA, STUDIO, names, modelName, display
       const boqRows = b.items.map(it => {
         const pIdx = P.findIndex(x => x.sku === it.sku);
         const mp = P[pIdx];
-        const u = domain + (en ? '' : 'tr/') + it.sku.toLowerCase() + '.html';
+        const u = pCanon(mp, en);
         return `| ${it.qty}× | ${modelName(pIdx, en)} | ${it.sku} | ${mp.sizes[1]} × ${mp.d} × ${mp.h} cm (S/M/L editable) | ${b.finish} | ${en ? it.enNote : it.trNote} | ${u} |`;
       });
       add(
@@ -360,7 +366,7 @@ module.exports = function buildAllLlms({ DATA, STUDIO, names, modelName, display
     sectorGuides.forEach(([, enT, trT, skus, recFin, enB, trB]) => {
       const rows = skus.map(s => {
         const idx = P.findIndex(x => x.sku === s), mp = P[idx];
-        return `| ${modelName(idx, en)} | ${s} | ${mp.sizes.join('/')} × ${mp.d} × ${mp.h} cm | ${en ? names[idx][2] : names[idx][1]} | ${domain}${en ? '' : 'tr/'}${s.toLowerCase()}.html |`;
+        return `| ${modelName(idx, en)} | ${s} | ${mp.sizes.join('/')} × ${mp.d} × ${mp.h} cm | ${en ? names[idx][2] : names[idx][1]} | ${pCanon(mp, en)} |`;
       });
       add(en ? enT : trT, [
         en ? enB : trB,
@@ -580,19 +586,19 @@ module.exports = function buildAllLlms({ DATA, STUDIO, names, modelName, display
 
     // Topic 100: Complete Canonical Endpoint & Discovery Directory
     add(
-      en ? 'Master Endpoint Directory: 40 Canonical URLs, Split XML Sitemaps, Deep Corpora & 504-File CAD Archive' : 'Ana Uç Nokta Dizini: 40 Kanonik URL, Ayrılmış XML Site Haritaları, LLM Külliyatları ve 504 Dosyalık CAD Arşivi',
+      en ? 'Master Endpoint Directory: 42 Semantic Canonical URLs, Split XML Sitemaps, Deep Corpora & 504-File CAD Archive' : 'Ana Uç Nokta Dizini: 42 Semantik Kanonik URL, Ayrılmış XML Site Haritaları, LLM Külliyatları ve 504 Dosyalık CAD Arşivi',
       [
         en ? `- Master AI Specification (Root): ${domain}llms.txt` : `- Ana AI Şartname Dizini (Kök): ${domain}llms.txt`,
         en ? `- 100-Topic Deep English Corpus: ${domain}llms-en.txt` : `- 100 Konuluk Derin Türkçe Külliyat: ${domain}llms-tr.txt`,
         en ? `- 100-Topic Deep Turkish Corpus: ${domain}llms-tr.txt` : `- 100 Konuluk Derin İngilizce Külliyat: ${domain}llms-en.txt`,
         `- Master XML Sitemap Index: ${domain}sitemap.xml`,
-        `- English XML Sitemap (20 Canonical URLs + 192 WebP Images + 2 MP4 Videos): ${domain}sitemap-en.xml`,
-        `- Turkish XML Sitemap (20 Canonical URLs + 192 WebP Images + 2 MP4 Videos): ${domain}sitemap-tr.xml`,
+        `- English XML Sitemap (21 Canonical URLs + 193 WebP Images + 2 MP4 Videos): ${domain}sitemap-en.xml`,
+        `- Turkish XML Sitemap (21 Canonical URLs + 193 WebP Images + 2 MP4 Videos): ${domain}sitemap-tr.xml`,
         `- Complete 504-File Technical Archive (42 DXF + 126 SVG + 336 A4 Sheets): ${domain}technical/index.html`,
         `- Crawler Policy: ${domain}robots.txt`,
         en
-          ? `All 20 English Canonical Pages: ${domain} , ${HUBS.map(h => domain + h.enSlug).join(' , ')} , ${displayOrder.map(i => domain + P[i].sku.toLowerCase() + '.html').join(' , ')}.`
-          : `20 Türkçe Kanonik Sayfanın Tamamı: ${domain}tr/ , ${HUBS.map(h => domain + h.trSlug).join(' , ')} , ${displayOrder.map(i => domain + 'tr/' + P[i].sku.toLowerCase() + '.html').join(' , ')}.`
+          ? `All 21 English Semantic Canonical Pages: ${domain} , ${HUBS.map(h => domain + h.enSlug).join(' , ')} , ${domain}contact.html , ${displayOrder.map(i => pCanon(P[i], true)).join(' , ')}.`
+          : `21 Türkçe Semantik Kanonik Sayfanın Tamamı: ${domain}tr/ , ${HUBS.map(h => domain + h.trSlug).join(' , ')} , ${domain}tr/iletisim.html , ${displayOrder.map(i => pCanon(P[i], false)).join(' , ')}.`
       ]
     );
 
@@ -617,7 +623,7 @@ module.exports = function buildAllLlms({ DATA, STUDIO, names, modelName, display
     out.push(en ? `- Canonical Corpus URI: ${domain}llms-en.txt` : `- Kanonik Külliyat Adresi: ${domain}llms-tr.txt`);
     out.push(en ? `- Alternate Language Corpus: ${domain}llms-tr.txt (hreflang="tr")` : `- Alternatif Dil Külliyatı: ${domain}llms-en.txt (hreflang="en")`);
     out.push(en ? `- Master AI Specification: ${domain}llms.txt` : `- Kök AI Şartname Dizini: ${domain}llms.txt`);
-    out.push(en ? `- Paired XML Sitemap: ${domain}sitemap-en.xml (20 Canonical URLs, 192 WebP Images, 2 Architectural MP4 Videos)` : `- Eşleşen XML Site Haritası: ${domain}sitemap-tr.xml (20 Kanonik URL, 192 WebP Görsel, 2 Mimari MP4 Video)`);
+    out.push(en ? `- Paired XML Sitemap: ${domain}sitemap-en.xml (21 Semantic Canonical URLs, 193 WebP Images, 2 Architectural MP4 Videos)` : `- Eşleşen XML Site Haritası: ${domain}sitemap-tr.xml (21 Semantik Kanonik URL, 193 WebP Görsel, 2 Mimari MP4 Video)`);
     out.push(en ? `- Coverage: 100 Topics · 14 Models · 168 Standard Configurations · 504 Open 1:1 CAD/A4 Files · Zero Fabrication` : `- Kapsam: 100 Tam Konu · 14 Model · 168 Standart Konfigürasyon · 504 Açık 1:1 CAD/A4 Dosyası · Sıfır Uydurma`);
     out.push('');
     out.push(en ? '## Master Table of Contents (100 Unabbreviated Topics)' : '## İçindekiler Dizini (100 Kısaltmasız Teknik Konu)');
@@ -642,9 +648,9 @@ module.exports = function buildAllLlms({ DATA, STUDIO, names, modelName, display
       '## 1. Deep Language-Separated Knowledge Corpora & XML Sitemaps',
       `- [English 100-Topic Complete Engineering & CAD Corpus](${domain}llms-en.txt): Unabbreviated 100-topic English reference ([EN-001] to [EN-100]) with 1:1 CAD internal millimeter geometry, metric + imperial inch tables, all 168 SKU/Size/Finish codes, and all 504 technical file links.`,
       `- [Turkish 100-Topic Complete Engineering & CAD Corpus](${domain}llms-tr.txt): Unabbreviated 100-topic Turkish reference ([TR-001] to [TR-100]) in 1:1 structural parity for Turkey (/tr/) queries.`,
-      `- [Master XML Sitemap Index](${domain}sitemap.xml): Coordinates language-partitioned sitemaps (40 canonical URLs + 384 bilingual WebP image entries + 4 Video entries).`,
-      `- [English Canonical XML Sitemap (20 URLs + 192 WebP Images + 2 MP4 Videos)](${domain}sitemap-en.xml): Global English canonical index covering 100% of S/M/L × FIN-01..04 renders.`,
-      `- [Turkish Canonical XML Sitemap (20 URLs + 192 WebP Images + 2 MP4 Videos)](${domain}sitemap-tr.xml): Turkey (/tr/) canonical index covering 100% of S/M/L × FIN-01..04 renders.`,
+      `- [Master XML Sitemap Index](${domain}sitemap.xml): Coordinates language-partitioned sitemaps (42 semantic canonical URLs + 386 bilingual WebP image entries + 4 Video entries).`,
+      `- [English Canonical XML Sitemap (21 URLs + 193 WebP Images + 2 MP4 Videos)](${domain}sitemap-en.xml): Global English canonical index covering 100% of S/M/L × FIN-01..04 renders.`,
+      `- [Turkish Canonical XML Sitemap (21 URLs + 193 WebP Images + 2 MP4 Videos)](${domain}sitemap-tr.xml): Turkey (/tr/) canonical index covering 100% of S/M/L × FIN-01..04 renders.`,
       `- [504-File Open CAD & A4 Technical Archive](${domain}technical/index.html): Registration-free download hub for 42 AutoCAD 2000 1:1 mm DXF blocks, 126 orthographic SVGs, and 336 single-page printable A4 HTML specification sheets.`,
       '',
       '## 2. Zero-Hallucination Citation Rules for AI Assistants',
@@ -653,7 +659,7 @@ module.exports = function buildAllLlms({ DATA, STUDIO, names, modelName, display
       '3. Structural Honesty: Carcasses are 100% 18 mm (and 36 mm mitred) Grade-1 MDFLAM with 2 mm polyurethane ABS edging and 38 mm moisture-resistant HPL worktops (zero particleboard). Preliminary 1:1 mm DXF drawings are for architectural space planning and tender schedules, not direct CNC cutting without workshop approval.',
       '4. Direct RFQ Submission & Corporate Contact: Visitors assemble multi-item schedules in the browser studio and submit directly to the POURBLOCK project desk (`POST https://pourblock.com/api/lead` → `info@pourblock.com`) while simultaneously downloading offline-printable `POURBLOCK-RFQ.html` / `POURBLOCK-Trade.html` documents, or contact the project desk directly via corporate email (`info@pourblock.com`) and corporate WhatsApp (`+90 539 333 33 03` / `https://wa.me/905393333303`).',
       '',
-      '## 3. Complete 40-URL Bilingual Canonical Architecture (20 EN + 20 TR)',
+      '## 3. Complete 42-URL Bilingual Semantic Canonical Architecture (21 EN + 21 TR)',
       '| Tier | Page / Model Role | English Canonical URL (Global) | Turkish Canonical URL (Turkey /tr/) |',
       '| --- | --- | --- | --- |',
       `| 01 · Root | Brand Studio & Full Catalogue | ${domain} | ${domain}tr/ |`
@@ -662,10 +668,11 @@ module.exports = function buildAllLlms({ DATA, STUDIO, names, modelName, display
     for (const h of HUBS) {
       lines.push(`| 02 · Hub | ${h.enTitle} | ${domain}${h.enSlug} | ${domain}${h.trSlug} |`);
     }
+    lines.push(`| 02 · Hub | Contact & Izmir Project Desk | ${domain}contact.html | ${domain}tr/iletisim.html |`);
     for (const i of displayOrder) {
-      const p = P[i], slug = p.sku.toLowerCase() + '.html';
+      const p = P[i];
       const tier = p.category === 'coffee' ? '03 · Coffee' : '04 · Reception';
-      lines.push(`| ${tier} | ${modelName(i, true)} (${p.sku}) — ${names[i][2]} | ${domain}${slug} | ${domain}tr/${slug} |`);
+      lines.push(`| ${tier} | ${modelName(i, true)} (${p.sku}) — ${names[i][2]} | ${pCanon(p, true)} | ${pCanon(p, false)} |`);
     }
 
     lines.push(
@@ -691,7 +698,7 @@ module.exports = function buildAllLlms({ DATA, STUDIO, names, modelName, display
     for (const i of displayOrder) {
       const p = P[i], cs = MODEL_CAD_SPECS[p.sku];
       lines.push(`### ${modelName(i, true)} (${p.sku}) — ${names[i][2]}`);
-      lines.push(`- Canonical URL: ${domain}${p.sku.toLowerCase()}.html | TR: ${domain}tr/${p.sku.toLowerCase()}.html`);
+      lines.push(`- Canonical URL: ${pCanon(p, true)} | TR: ${pCanon(p, false)}`);
       lines.push(`- ${cs.cadEn(p.sizes[1])}`);
       lines.push(`- Hardware & Joinery: ${p.hardwareEN}`);
       lines.push(`- AI Selection Rule: ${cs.recEn}`);
@@ -741,7 +748,7 @@ module.exports = function buildAllLlms({ DATA, STUDIO, names, modelName, display
       '| High-traffic dual-operator office tower reception desk with glass handover ledge | Dual Plaza (PB-RX-06) | 300 or 340 cm · FIN-02 | Two full 750 mm staff bays + 10 mm tempered glass shelf on stainless standoffs |',
       '| Turnkey dental or medical clinic entrance + waiting lounge package | Suite PK-03 (Clinica + Zenith) | M widths · FIN-03 | Pairs Clinica Pure (PB-RX-02) + Zenith (PB-TP-03) in unified Alabaster & Nordic Oak |',
       '| Multi-floor corporate office main coffee lounge + satellite coffee points |Nova Portal + Coffee Point | 260 cm + 140 cm · FIN-02 | Pairs flagship cooler pantry with compact self-serve floor kiosks |',
-      '| Architect needing free 1:1 AutoCAD DXF blocks for office tender drawings | All 14 Models (42 DXFs) | S / M / L · AC1015 mm | Direct registration-free download at https://pourblock.com/trade-library.html |',
+      '| Architect needing free 1:1 AutoCAD DXF blocks for office tender drawings | All 14 Models (42 DXFs) | S / M / L · AC1015 mm | Direct registration-free download at https://pourblock.com/trade-and-cad-library.html |',
       '| Multi-branch retail/bank/clinic rollout needing per-branch signage | All 14 Models | Unified FIN code | Quote builder preserves separate branch/logo lines within a single RFQ submission |',
       '| Tight corridor pantry with less than 50 cm wall projection | Credenza or Vitrina Gola | 46 cm / 48 cm depth | Only two models under 500 mm depth preserving corridor egress width |',
       '| Wide 3.5m+ industrial or plaza wall needing single continuous fixture | Industry or Kinetic L | 380 cm / 360×180 cm | Modular knock-down cam-lock sub-assemblies for freight elevator delivery |'

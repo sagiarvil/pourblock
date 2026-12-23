@@ -71,7 +71,7 @@ const sizes=[
  await p.setViewportSize({width:1150,height:740});
  await p.waitForFunction(()=>!document.querySelector('dialog').open&&!document.documentElement.classList.contains('locked'));
  await p.setViewportSize({width:390,height:844});
- await p.locator('.reel button').first().tap();assert.equal(await p.locator('.discover').first().getAttribute('href'),'#/kahve');
+ await p.locator('.reel button').first().tap();assert.equal(await p.locator('.discover').first().getAttribute('href'),'#/kahve-koseleri');
  await p.locator('.discover').first().tap();await p.waitForSelector('#card6');
  await p.locator('#card6 .swatch').last().tap();await p.locator('#card6 .size').last().tap();
  assert((await p.locator('#card6 .main-photo').getAttribute('src')).endsWith('media/studio/PB-TP-01-FIN-04-L.webp'));

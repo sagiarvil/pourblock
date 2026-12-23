@@ -15,7 +15,7 @@ function buildContactPage({ lang, domain, base, assetVer, icon, DATA, names, mod
   const otherHref = en ? 'tr/iletisim.html' : '../contact.html';
   const title = en ? 'Contact & Izmir Project Desk' : 'İletişim & İzmir Proje Masası';
   const desc = en
-    ? 'Contact POURBLOCK in Izmir, Turkey. Request B2B quotations, bespoke dimensions, 1:1 AutoCAD DXF support or architectural sample boxes via info@pourblock.com or WhatsApp.'
+    ? 'Contact POURBLOCK in Izmir, Turkey. Request B2B quotes, bespoke sizes, 1:1 AutoCAD DXF files or finish samples via info@pourblock.com or WhatsApp.'
     : 'POURBLOCK iletişim. Kurumsal kahve köşesi, karşılama bankosu, özel ölçü ve proje teklif talepleriniz için mesaj bırakın. İzmir · info@pourblock.com.';
 
   const waHref = 'https://wa.me/905393333303?text=' + encodeURIComponent(
@@ -61,18 +61,18 @@ function buildContactPage({ lang, domain, base, assetVer, icon, DATA, names, mod
   };
 
   const navItems = en ? [
-    ['coffee-stations.html', 'Coffee Stations'],
+    ['office-coffee-stations.html', 'Coffee Stations'],
     ['reception-desks.html', 'Reception Desks'],
-    ['finishes.html', 'Finishes'],
+    ['architectural-finishes.html', 'Finishes'],
     ['project-suites.html', 'Project Suites'],
-    ['trade-library.html', 'Trade & CAD'],
+    ['trade-and-cad-library.html', 'Trade & CAD'],
     ['contact.html', 'Contact', true]
   ] : [
     ['kahve-koseleri.html', 'Kahve Köşeleri'],
-    ['karsilama-bankolari.html', 'Bankolar'],
-    ['yuzeyler.html', 'Yüzeyler'],
+    ['karsilama-bankolari.html', 'Karşılama Bankoları'],
+    ['mimari-yuzeyler.html', 'Yüzeyler'],
     ['proje-paketleri.html', 'Proje Paketleri'],
-    ['mimar-ve-bayi.html', 'Mimar & CAD'],
+    ['mimar-ve-bayi-kutuphanesi.html', 'Mimar & CAD'],
     ['iletisim.html', 'İletişim', true]
   ];
 
@@ -715,7 +715,7 @@ function buildContactPage({ lang, domain, base, assetVer, icon, DATA, names, mod
   }
 </style>
 </head>
-<body data-route="#/iletisim" data-lang="${lang}" data-base="${base}">
+<body data-route="#/${en ? 'contact' : 'iletisim'}" data-lang="${lang}" data-base="${base}">
   <a class="skip-link" href="#main">${en ? 'Skip to content' : 'İçeriğe geç'}</a>
 
   <div class="page-shell">
@@ -724,11 +724,11 @@ function buildContactPage({ lang, domain, base, assetVer, icon, DATA, names, mod
         <a aria-label="POURBLOCK ${en ? 'Home' : 'Ana sayfa'}" class="brand-link" href="${homeHref}" translate="no">${icon}<span>POURBLOCK</span></a>
         <nav aria-label="${en ? 'Primary navigation' : 'Ana menü'}" class="primary-nav" id="primary-nav">
           ${navItems.map(([href, label, active]) => `<a href="${href}"${active ? ' class="active" aria-current="page"' : ''}>${escXml(label)}</a>`).join('')}
-          <a class="mobile-contact" href="${homeHref}#/teklif-sepeti">${en ? 'Request Quote' : 'Teklif Al'}</a>
+          <a class="mobile-contact" href="${homeHref}#/${en ? 'quote-list' : 'teklif-listesi'}">${en ? 'Request Quote' : 'Teklif Al'}</a>
         </nav>
         <div class="header-tools">
           <a class="lang-pill" href="${otherHref}" hreflang="${en ? 'tr' : 'en'}" translate="no">${en ? 'TR' : 'EN'}</a>
-          <a class="header-cta" href="${homeHref}#/teklif-sepeti">${en ? 'Request Quote' : 'Teklif Al'}</a>
+          <a class="header-cta" href="${homeHref}#/${en ? 'quote-list' : 'teklif-listesi'}">${en ? 'Request Quote' : 'Teklif Al'}</a>
           <button aria-controls="primary-nav" aria-expanded="false" aria-label="${en ? 'Open menu' : 'Menüyü aç'}" class="mobile-toggle" id="nav-toggle" type="button">${en ? 'Menu' : 'Menü'}</button>
         </div>
       </div>
@@ -991,18 +991,18 @@ function buildContactPage({ lang, domain, base, assetVer, icon, DATA, names, mod
           <div>
             <div class="footer-col-title">${en ? 'Collections' : 'Koleksiyonlar'}</div>
             <ul class="footer-links">
-              <li><a href="${en ? 'coffee-stations.html' : 'kahve-koseleri.html'}">${en ? 'Coffee Stations (8)' : 'Kahve Köşeleri (8)'}</a></li>
+              <li><a href="${en ? 'office-coffee-stations.html' : 'kahve-koseleri.html'}">${en ? 'Coffee Stations (8)' : 'Kahve Köşeleri (8)'}</a></li>
               <li><a href="${en ? 'reception-desks.html' : 'karsilama-bankolari.html'}">${en ? 'Reception Desks (6)' : 'Karşılama Bankoları (6)'}</a></li>
-              <li><a href="${en ? 'finishes.html' : 'yuzeyler.html'}">${en ? 'Finishes (FIN-01..04)' : 'Yüzeyler (FIN-01..04)'}</a></li>
+              <li><a href="${en ? 'architectural-finishes.html' : 'mimari-yuzeyler.html'}">${en ? 'Finishes (FIN-01..04)' : 'Yüzeyler (FIN-01..04)'}</a></li>
               <li><a href="${en ? 'project-suites.html' : 'proje-paketleri.html'}">${en ? 'Project Suites' : 'Proje Paketleri'}</a></li>
             </ul>
           </div>
           <div>
             <div class="footer-col-title">${en ? 'Technical' : 'Teknik & Kurumsal'}</div>
             <ul class="footer-links">
-              <li><a href="${en ? 'trade-library.html' : 'mimar-ve-bayi.html'}">${en ? 'Architect & Trade CAD' : 'Mimar & Bayi Portalı'}</a></li>
+              <li><a href="${en ? 'trade-and-cad-library.html' : 'mimar-ve-bayi-kutuphanesi.html'}">${en ? 'Architect & Trade CAD' : 'Mimar & Bayi Kütüphanesi'}</a></li>
               <li><a href="${base}technical/index.html">${en ? '504-File CAD Archive' : '504 Dosyalık CAD Arşivi'}</a></li>
-              <li><a href="${homeHref}#/teklif-sepeti">${en ? 'Quote Builder (RFQ)' : 'Teklif Oluşturucu'}</a></li>
+              <li><a href="${homeHref}#/${en ? 'quote-list' : 'teklif-listesi'}">${en ? 'Quote Builder (RFQ)' : 'Teklif Oluşturucu'}</a></li>
               <li><a href="${base}llms.txt">LLMs.txt</a></li>
             </ul>
           </div>

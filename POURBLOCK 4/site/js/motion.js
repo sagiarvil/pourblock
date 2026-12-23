@@ -12,7 +12,7 @@ function topbar(){
  $('#head').innerHTML=`<div class="top">
  <button class="menukey" aria-label="${name}" aria-expanded="false" aria-controls="directory" aria-haspopup="dialog" onclick="menuToggle(true)"><i class="hamburger" aria-hidden="true"><b></b><b></b><b></b></i><span>${name}</span></button>
  ${homeLogo()}<div class="tools"><button class="language" aria-label="${t('English','Türkçe')}" onclick="switchLocale(${!en})">${t('EN','TR')}</button>
- <a class="cart" aria-label="${t('Teklif listesi','Quote list')}" href="#/teklif-sepeti">${ico('list')}<span class="quoteName">${t('Teklif','Quote')}</span><span id="cnt">${total()}</span></a></div></div>
+ <a class="cart" aria-label="${t('Teklif listesi','Quote list')}" href="#/${semanticRoute('teklif-sepeti')}">${ico('list')}<span class="quoteName">${t('Teklif','Quote')}</span><span id="cnt">${total()}</span></a></div></div>
  <dialog id="directory" aria-label="${name}" oncancel="event.preventDefault();menuToggle(false)">
  <div class="drawer"><div class="leftPane">
  ${homeLogo()}
@@ -65,7 +65,7 @@ function panel(n,enter=false){
   }else if(n===3){
    out=`<div class="menuFin">${each(F,(m,i)=>`<button onclick="applyFinish(${i})">${img(material(i),'')}<span>${loc(m)}</span>${ico('next')}</button>`)}</div><p>${t('Seçtiğiniz yüzey tüm modellere uygulanır.','Your chosen finish will apply to all models.')}</p>`
   }else if(n===4){
-   out=each(cats,(c,j)=>`<a class="menuPack" href="#/paketler/${c}">${img(room(c==='coffee'?11:0),'')}<strong>${cat(c)}${ico('next')}</strong></a>`)
+   out=each(cats,(c,j)=>`<a class="menuPack" href="#/${semanticRoute('paketler/'+c)}">${img(room(c==='coffee'?11:0),'')}<strong>${cat(c)}${ico('next')}</strong></a>`)
   }else{
    out=`<div class="menuTrade">${img(room(6),'')}${link('arsiv',t('Teknik arşiv','Technical archive')+ico('next'))}${link('bayi-portali',t('Katalog ve iş birliği','Catalogue & enquiries')+ico('next'))}${link('teklif-sepeti',t('Teklif listesi','Quote list')+ico('next'))}</div>`
   }
@@ -106,7 +106,7 @@ compact.addEventListener?.('change',()=>{
 function showcase(){
  return `<section id="families"><div class="highlights">${each([7,10,0,3],i=>productLink(i,`<div class="roomFrame">${img(room(i),title(i))}</div><span>${title(i)}${ico('next')}</span>`,'featureTile'))}</div>
  <div class="seriesHead"><span class="eyebrow">POURBLOCK　/　${t('KOLEKSİYONLAR','COLLECTIONS')}</span><h2>${t('İki koleksiyon, 14 model.','Two collections, 14 models.')}</h2></div>
- <div class="seriesGrid">${each([11,5],(i,j)=>`<a href="#/${j?'bankolar':'kahve'}" class="series"><div class="roomFrame">${img(room(i),title(i))}</div><div class="seriesInfo"><span class="eyebrow">0${j+1}　/　${j?6:8} ${t('MODEL','MODELS')}</span>
+ <div class="seriesGrid">${each([11,5],(i,j)=>`<a href="#/${semanticRoute(j?'bankolar':'kahve')}" class="series"><div class="roomFrame">${img(room(i),title(i))}</div><div class="seriesInfo"><span class="eyebrow">0${j+1}　/　${j?6:8} ${t('MODEL','MODELS')}</span>
  <h2>${cat(P[i].category)}</h2><p>${!j?t('Ofis, klinik ve ortak kullanım alanları için.','For offices, clinics and shared spaces.'):t('Lobiler, danışma ve hasta kabul alanları için.','For lobbies, information desks and patient reception.')}</p>
  <span class="seeSeries">${t('Modelleri gör','View models')}${ico('next')}</span></div></a>`)}</div></section>`
 }

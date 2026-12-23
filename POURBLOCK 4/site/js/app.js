@@ -17,9 +17,20 @@ unitText=()=>['cm','mm','in'][unit],
 len=v=>unit===2?(v/2.54).toFixed(1):String(unit?v*10:v),width=(i,o=cfg[i])=>P[i].sizes[o.s],dim=(i,o=cfg[i])=>[width(i,o),P[i].d,P[i].h].map(len).join(' × ')+' '+unitText(),key=(i,o=cfg[i])=>[i,o.f,o.s].join('-'),id=(i,o=cfg[i])=>[sku(i),'SML'[o.s],F[o.f].code].join(' / '),
 src=(i,o=cfg[i])=>custom[key(i,o)]||asset(STUDIO[key(i,o)][0]),finish=o=>loc(F[o.f]),material=f=>asset(ASSETS[F[f].code]),room=i=>asset(ASSETS[sku(i)+'_2']),viewname=v=>[t('Ön görünüş','Front elevation'),t('Yan görünüş','Side elevation'),t('Üst görünüş','Plan')][v],gallery=v=>[t('Ürün','Studio'),t('Mekân','Interior'),t('Teknik çizim','Drawings'),t('Doku','Finish')][v],
 alt=(i,o=cfg[i])=>title(i)+' · '+finish(o)+' · '+dim(i,o),note=()=>t('Ön proje. Dış ölçüler katalog değerleridir. İç bölmeler, bağlantılar ve cihaz boşlukları imalattan önce atölyede teyit edilmelidir.','Preliminary design. Overall dimensions follow the catalogue. Verify partitions, connections and appliance clearances before fabrication.'),
+ROUTE_SLUGS={kahve:['kahve-koseleri','office-coffee-stations'],bankolar:['karsilama-bankolari','reception-desks'],katalog:['tum-modeller','all-models'],malzemeler:['mimari-yuzeyler','architectural-finishes'],paketler:['proje-paketleri','project-suites'],'bayi-portali':['mimar-ve-bayi-kutuphanesi','trade-and-cad-library'],arsiv:['teknik-cad-arsivi','technical-cad-archive'],'teklif-sepeti':['teklif-listesi','quote-list'],urun:['urunler','products'],sartname:['teknik-sartname','specification-sheet']},
+GROUP_SLUGS={coffee:['kahve-koseleri','office-coffee-stations'],reception:['karsilama-bankolari','reception-desks']},
+ROUTE_ALIASES={'':'',kahve:'kahve','kahve-kosesi':'kahve','kahve-koseleri':'kahve','ofis-kahve-kosesi':'kahve','ofis-kahve-koseleri':'kahve','kurumsal-kahve-istasyonlari':'kahve',coffee:'kahve','coffee-station':'kahve','coffee-stations':'kahve','office-coffee-station':'kahve','office-coffee-stations':'kahve',banko:'bankolar',bankolar:'bankolar','karsilama-bankosu':'bankolar','karsilama-bankolari':'bankolar','danisma-bankolari':'bankolar',reception:'bankolar','reception-desk':'bankolar','reception-desks':'bankolar',katalog:'katalog',koleksiyon:'katalog','tum-modeller':'katalog','urunler-katalogu':'katalog',catalog:'katalog',catalogue:'katalog',collection:'katalog','all-models':'katalog',malzemeler:'malzemeler',yuzeyler:'malzemeler','mimari-yuzeyler':'malzemeler','mobilya-yuzeyleri':'malzemeler',finishes:'malzemeler',materials:'malzemeler','architectural-finishes':'malzemeler',paketler:'paketler','proje-paketleri':'paketler',suites:'paketler','project-suites':'paketler','bayi-portali':'bayi-portali','mimar-ve-bayi':'bayi-portali','mimar-ve-bayi-kutuphanesi':'bayi-portali','mimar-cad':'bayi-portali',trade:'bayi-portali','trade-library':'bayi-portali','trade-and-cad-library':'bayi-portali',arsiv:'arsiv','teknik-arsiv':'arsiv','teknik-cad-arsivi':'arsiv',archive:'arsiv','technical-archive':'arsiv','technical-cad-archive':'arsiv','teklif-sepeti':'teklif-sepeti','teklif-listesi':'teklif-sepeti',teklif:'teklif-sepeti',quote:'teklif-sepeti','quote-list':'teklif-sepeti',rfq:'teklif-sepeti',urun:'urun',urunler:'urun',product:'urun',products:'urun',sartname:'sartname','teknik-sartname':'sartname',spec:'sartname','data-sheet':'sartname','specification-sheet':'sartname'},
+GROUP_ALIASES={coffee:'coffee',kahve:'coffee','kahve-kosesi':'coffee','kahve-koseleri':'coffee','ofis-kahve-koseleri':'coffee','coffee-stations':'coffee','office-coffee-stations':'coffee',reception:'reception',banko:'reception',bankolar:'reception','karsilama-bankosu':'reception','karsilama-bankolari':'reception','reception-desks':'reception'},
+foldSlug=s=>{try{s=decodeURIComponent(s)}catch{}return String(s||'').trim().toLocaleLowerCase('tr').replace(/ç/g,'c').replace(/ğ/g,'g').replace(/ı/g,'i').replace(/ö/g,'o').replace(/ş/g,'s').replace(/ü/g,'u').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9-]+/g,'-').replace(/^-+|-+$/g,'')},
+prodSlug=(i,isEn=en)=>P[i]?.[isEn?'enSlug':'trSlug']||P[i]?.sku?.toLowerCase()||'',
+finSlug=(fIdx,isEn=en)=>F[fIdx]?.[isEn?'enSlug':'trSlug']||F[fIdx]?.code?.toLowerCase()||'',
+resolveModel=seg=>{const f=foldSlug(seg);if(!f)return -1;const c=f.replace(/-/g,'');let i=P.findIndex(p=>p.sku.toLowerCase()===f||p.sku.toLowerCase().replace(/-/g,'')===c||p.trSlug===f||p.enSlug===f);if(i>=0)return i;return P.findIndex((p,k)=>{const nTr=foldSlug(Array.isArray(copy[k][0])?copy[k][0][0]:copy[k][0]),nEn=foldSlug(Array.isArray(copy[k][0])?copy[k][0][1]:copy[k][0]);return f===nTr||f===nEn||(f.length>=6&&(p.trSlug?.startsWith(f+'-')||p.enSlug?.startsWith(f+'-')))})},
+resolveFinish=seg=>{const f=foldSlug(seg);if(!f)return -1;const c=f.replace(/-/g,'');return F.findIndex(x=>x.code.toLowerCase()===f||x.code.toLowerCase().replace(/-/g,'')===c||x.trSlug===f||x.enSlug===f)},
+resolveSize=(mIdx,seg)=>{if(mIdx<0||!P[mIdx]||!seg)return -1;const f=foldSlug(seg),lIdx=['s','m','l'].indexOf(f);if(lIdx>=0)return lIdx;const wIdx=['small','medium','large'].indexOf(f);if(wIdx>=0)return wIdx;const mm=f.match(/^(\d{3,4})mm$/);if(mm)return P[mIdx].sizes.indexOf(Math.round(parseInt(mm[1],10)/10));const cm=f.match(/^(\d{2,3})(?:cm)?$/);return cm?P[mIdx].sizes.indexOf(parseInt(cm[1],10)):-1},
+semanticRoute=(raw,isEn=en)=>{if(!raw)return '';const [r0='',a,b,c]=String(raw).split('/'),r=ROUTE_ALIASES[foldSlug(r0)]??r0;if(r==='urun'){const m=resolveModel(a);if(m<0)return '';const base=ROUTE_SLUGS.urun[+isEn]+'/'+prodSlug(m,isEn);if(b&&c){const fi=resolveFinish(b),si=resolveSize(m,c);if(validChoice(m,fi,si))return base+'/'+finSlug(fi,isEn)+'/'+P[m].sizes[si]+'cm'}return base}if(r==='sartname'){const m=resolveModel(a);return m>=0?ROUTE_SLUGS.sartname[+isEn]+'/'+prodSlug(m,isEn):''}if(r==='paketler'){const g=GROUP_ALIASES[foldSlug(a)];return ROUTE_SLUGS.paketler[+isEn]+(g?'/'+GROUP_SLUGS[g][+isEn]:'')}return ROUTE_SLUGS[r]?ROUTE_SLUGS[r][+isEn]:raw},
 img=(url,label,cl='')=>`<img class="${cl}" src="${url}" alt="${esc(label)}" draggable="false">`,
 button=(fn,label,cl='',active)=>`<button type="button" class="${cl}" onclick="${fn}" ${active===undefined?'':'aria-pressed="'+!!active+'"'}>${label}</button>`,
-link=(url,label,cl='')=>`<a class="${cl}" href="#/${url}">${label}</a>`,
+link=(url,label,cl='')=>`<a class="${cl}" href="#/${semanticRoute(url)}">${label}</a>`,
 productLink=(i,label,cl='')=>link('urun/'+sku(i),label,cl),pill=(arr,fn,n)=>`<div class="seg">${each(arr,(v,j)=>button(fn+'('+j+')',v,'',n===j))}</div>`,
 mark=()=>`<span class="logo" translate="no">${PB_ICON}<span>POURBLOCK</span></span>`,
 homeLogo=()=>`<a class="wordmark" translate="no" href="#/" aria-label="POURBLOCK · ${t('Ana sayfa','Home')}">${PB_ICON}<span>POURBLOCK</span></a>`,
@@ -75,9 +86,9 @@ function syncGalleryMode(){
 }
 function pick(i,k,j){
  let o=cfg[i];if($("#model"+i))$("#model"+i).classList.remove("expanded");o[k]=j;o.v=0;saved();
- if(page==='urun'&&i===idx&&location.hash.startsWith('#/urun/')){
+ if(page==='urun'&&i===idx&&/^#\/(urun|urunler|product|products)\//i.test(location.hash)){
   try{
-   const next='#/urun/'+sku(i)+'/'+F[o.f].code+'/'+'SML'[o.s];
+   const next='#/'+semanticRoute('urun/'+sku(i)+'/'+F[o.f].code+'/'+'SML'[o.s]);
    const state=history.state;
    if(state?.listOrigin)state.listOrigin=next;
    history.replaceState(state,'',next)
@@ -191,7 +202,7 @@ function materials(){
  return `<section class="start"><h2>${t('Yüzey kütüphanesi','Finish library')}</h2><p>${t('Bir yüzey seçerek tüm modelleri aynı malzeme çiftiyle inceleyin. Teklif listeniz değişmez.','Choose one finish pair for the full collection. Your quote list is preserved.')}</p><div class="matgrid">${each(F,(m,j)=>`<article>${img(material(j),loc(m))}<small>${m.code}</small><h3>${loc(m)}</h3>${button('applyFinish('+j+')',t('Tüm modellere uygula','Apply to all models')+' <svg class="ne" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M3 3h10v10" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>','dark')}</article>`)}</div>
  <div class="titlebar"><h2>${t('Üretim detayları','Construction details')}</h2>${button('applyFinish(-1)',t('Standart yüzeylere dön','Restore original finishes'),'light')}</div><div class="cards">${each([6,11,0],i=>productLink(i,img(src(i),title(i))+'<h3>'+title(i)+'</h3><p>'+txt(i,5)+'</p>'))}</div></section>`
 }
-function applyFinish(f){cfg.forEach((o,i)=>{o.f=f<0?defaults[i].f:f;o.v=0});globalMode=0;saved();if(location.hash==='#/katalog')route();else location.hash='#/katalog'}
+function applyFinish(f){cfg.forEach((o,i)=>{o.f=f<0?defaults[i].f:f;o.v=0});globalMode=0;saved();const h='#/'+semanticRoute('katalog');if(location.hash===h)route();else location.hash=h}
 function variantLink(i,o,label,cls=''){return link('urun/'+sku(i)+'/'+F[o.f].code+'/'+'SML'[o.s],label,cls)}
 function suiteItems(b){return b.items.map(x=>({i:find(x.sku),q:x.qty,s:1,f:F.findIndex(m=>m.code===b.finish)}))}
 function suites(){return `<section class="start"><div class="titlebar"><h2>${t('Proje paketleri','Project suites')}</h2><div class="seg">${each(['all',...cats],c=>button("group='"+c+"';refresh()",c==='all'?t('Tümü','All'):cat(c),'',group===c))}</div></div>
@@ -227,7 +238,7 @@ function add(i,q=cfg[i].q,personal=true){
  if(!insert({i,s,f,q,brand:personal&&brand?{...brand,name:brand.name.trim()}:null}))return overLimit();
  added(title(i));return true
 }
-function addAndGo(i){if(add(i))location.hash='#/teklif-sepeti'}
+function addAndGo(i){if(add(i))location.hash='#/'+semanticRoute('teklif-sepeti')}
 function addSuite(j){
  const items=suiteItems(B[j]);
  if(items.some(o=>(cart.find(x=>sameRow(x,o))?.q||0)+o.q>9999))return overLimit();
@@ -288,19 +299,31 @@ function rfq(){
  return `<section class="start"><div class="titlebar"><h2>${t('Teklif listesi','Quote list')} <sup>${total()}</sup></h2><div class="row">${undo?button('cart=undo;undo=null;refresh()',t('Geri al','Undo'),'light'):''}${cart.length?button('cartRemove(-1)',t('Listeyi temizle','Clear list')):''}</div></div>${cart.length?`<div class="columns"><div>${grouped(cart,true)}${link('katalog',t('+ Ürün ekle','+ Add a product'),'light')}</div>${form(false)}</div>`:`<div class="empty"><p>${t('Henüz ürün seçmediniz.','No products selected yet.')}</p>${link('katalog',t('Koleksiyona dön','Browse collection'),'dark')}</div>`}</section>`
 }
 function summary(){saveFile('POURBLOCK-Catalogue.html',printable('POURBLOCK',`<div class="document">${mark()}<h2>${t('Koleksiyon','Collection')}</h2>${grouped(cfg.map(({f,s},i)=>({f,s,i,q:1})))}</div>`))}
-function trade(){return `<section class="start"><div class="titlebar"><h2>${t('Mimar & bayi','Trade library')}</h2><a class="light" href="#/arsiv">${t('Teknik arşivi aç','Open technical library')} ↗</a>${button('summary()',t('Katalog özeti','Catalogue summary')+' ↓','dark')}</div><div class="columns"><div><p class="fine">${note()}</p>${each(cats,c=>groupTitle(c,P.filter(p=>p.category===c).length)+each(P,(p,i)=>p.category!==c?'':`<div class="tradeitem">${productLink(i,img(src(i),title(i))+'<span>'+title(i)+'<small>'+dim(i)+'</small></span>','mini')}${link('sartname/'+sku(i),'A4 <svg class="ne" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M3 3h10v10" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>')}${button('downloadCAD('+i+')','DXF ↓')}</div>`))}</div>${form(true)}</div></section>`}
-const HUB_PATHS={kahve:['/tr/kahve-koseleri.html','/coffee-stations.html'],bankolar:['/tr/karsilama-bankolari.html','/reception-desks.html'],malzemeler:['/tr/yuzeyler.html','/finishes.html'],paketler:['/tr/proje-paketleri.html','/project-suites.html'],'bayi-portali':['/tr/mimar-ve-bayi.html','/trade-library.html']};
+function trade(){return `<section class="start"><div class="titlebar"><h2>${t('Mimar & bayi','Trade library')}</h2><a class="light" href="#/${semanticRoute('arsiv')}">${t('Teknik arşivi aç','Open technical library')} ↗</a>${button('summary()',t('Katalog özeti','Catalogue summary')+' ↓','dark')}</div><div class="columns"><div><p class="fine">${note()}</p>${each(cats,c=>groupTitle(c,P.filter(p=>p.category===c).length)+each(P,(p,i)=>p.category!==c?'':`<div class="tradeitem">${productLink(i,img(src(i),title(i))+'<span>'+title(i)+'<small>'+dim(i)+'</small></span>','mini')}${link('sartname/'+sku(i),'A4 <svg class="ne" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M3 3h10v10" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>')}${button('downloadCAD('+i+')','DXF ↓')}</div>`))}</div>${form(true)}</div></section>`}
+const HUB_PATHS={kahve:['/tr/kahve-koseleri.html','/office-coffee-stations.html'],bankolar:['/tr/karsilama-bankolari.html','/reception-desks.html'],malzemeler:['/tr/mimari-yuzeyler.html','/architectural-finishes.html'],paketler:['/tr/proje-paketleri.html','/project-suites.html'],'bayi-portali':['/tr/mimar-ve-bayi-kutuphanesi.html','/trade-and-cad-library.html']};
+function currentSemanticHash(isEn=en,withVariant=false){
+ if(!page)return '#/';
+ if(page==='urun'&&P[idx])return '#/'+semanticRoute('urun/'+sku(idx)+(withVariant?'/'+F[cfg[idx].f].code+'/'+'SML'[cfg[idx].s]:''),isEn);
+ if(page==='sartname'&&P[idx])return '#/'+semanticRoute('sartname/'+sku(idx),isEn);
+ if(page==='paketler')return '#/'+semanticRoute(group!=='all'?'paketler/'+group:'paketler',isEn);
+ return '#/'+semanticRoute(page,isEn);
+}
 function switchLocale(nextEn){
  try{document.cookie='pb_lang='+(nextEn?'en':'tr')+'; path=/; max-age=31536000; SameSite=Lax'}catch{}
+ const hasVariant=/^#\/[^/]+\/[^/]+\/[^/]+\/[^/]+/.test(location.hash);
  if(location.protocol.startsWith('http')&&!/^(127\.0\.0\.1|localhost)$/.test(location.hostname)){
   const prefix=nextEn?'/':'/tr/';
   let dest=prefix;
-  if(page==='urun'&&P[idx])dest=prefix+sku(idx).toLowerCase()+'.html'+(location.hash.startsWith('#/urun/')?location.hash:'');
+  if(page==='urun'&&P[idx])dest=prefix+prodSlug(idx,nextEn)+'.html'+(location.hash?currentSemanticHash(nextEn,hasVariant):'');
   else if(HUB_PATHS[page]&&(page!=='paketler'||group==='all'))dest=HUB_PATHS[page][+!!nextEn];
-  else if(page)dest=prefix+'#/'+page+(page==='paketler'&&group!=='all'?'/'+group:'')+(page==='sartname'&&P[idx]?'/'+sku(idx):'');
+  else if(page)dest=prefix+currentSemanticHash(nextEn,hasVariant);
   location.href=dest;return;
  }
- en=!!nextEn;refresh();
+ en=!!nextEn;
+ if(location.hash){
+  try{history.replaceState(history.state,'',currentSemanticHash(en,hasVariant))}catch{}
+ }
+ refresh();
 }
 function refresh(){
  const ok=saved();draw();
@@ -338,18 +361,37 @@ function route(e){
  }
  if((!location.hash||!$('#head').children.length)&&document.body.dataset.lang)en=document.body.dataset.lang==='en';
  $("#status").textContent="";
- let [,r='',s,finishCode,letter]=(location.hash||document.body.dataset.route||'#/').split('/');page=r;idx=home;if(r==='paketler')group=cats.includes(s)?s:'all';
+ let [,r0='',s,finishCode,letter]=(location.hash||document.body.dataset.route||'#/').split('/');
+ const rFold=foldSlug(r0);
+ let r=ROUTE_ALIASES[rFold];
+ let directModel=-1;
+ if(r===undefined){
+  directModel=resolveModel(r0);
+  if(directModel>=0){r='urun';letter=finishCode;finishCode=s;s=r0}else r='';
+ }
+ page=r;idx=home;if(r==='paketler')group=GROUP_ALIASES[foldSlug(s)]||'all';
  if(!['','urun','sartname','bankolar','kahve','katalog','paketler','arsiv','malzemeler','teklif-sepeti','bayi-portali'].includes(r)){r='';page=''}
  if(!page){slide=0;idx=home=6}
- if(r==='urun'||r==='sartname'){idx=find(s);if(idx<0){idx=home=6;page=r='';slide=0}else{
-  const f=F.findIndex(x=>x.code===finishCode),sz=['S','M','L'].indexOf(letter);
-  if(validChoice(idx,f,sz))Object.assign(cfg[idx],{f,s:sz});
+ let hasValidVariant=false;
+ if(r==='urun'||r==='sartname'){idx=directModel>=0?directModel:resolveModel(s);if(idx<0){idx=home=6;page=r='';slide=0}else{
+  const f=resolveFinish(finishCode),sz=resolveSize(idx,letter);
+  if(validChoice(idx,f,sz)){Object.assign(cfg[idx],{f,s:sz});hasValidVariant=r==='urun'}
   if(visit&&'brand' in visit){
    cfg[idx].brand=visit.brand?{...visit.brand}:null;
    cfg[idx].brandMode=visit.brand?.mode||0
   }
   cfg[idx].v=0
  }}
+ if(location.hash){
+  const canon=currentSemanticHash(en,hasValidVariant);
+  if(location.hash!==canon){
+   try{
+    const st=history.state;
+    if(st?.listOrigin===location.hash)st.listOrigin=canon;
+    history.replaceState(st,'',canon);
+   }catch{}
+  }
+ }
  if(['bankolar','kahve','katalog',''].includes(page)){catFilter=r==='bankolar'?'reception':r==='kahve'?'coffee':'all';query='';filter='all';cfg.forEach(o=>o.v=0);globalMode=0}
  let y=0;
  const restore=e?.type==='hashchange'&&history.state?.pbList;

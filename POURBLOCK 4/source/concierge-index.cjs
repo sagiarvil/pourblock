@@ -499,7 +499,9 @@ function buildConciergeAssets({ DATA, names, modelName, HUBS, llmsEn, llmsTr, ou
     return {
       index: i,
       sku: p.sku,
-      slug: p.sku.toLowerCase(),
+      slug: p.enSlug || p.sku.toLowerCase(),
+      enSlug: p.enSlug || p.sku.toLowerCase(),
+      trSlug: p.trSlug || p.sku.toLowerCase(),
       nameEn: modelName(i, true),
       nameTr: modelName(i, false),
       subEn: names[i][2],
@@ -542,6 +544,8 @@ function buildConciergeAssets({ DATA, names, modelName, HUBS, llmsEn, llmsTr, ou
     en: f.en,
     nameTr: f.tr,
     nameEn: f.en,
+    trSlug: f.trSlug || f.code.toLowerCase(),
+    enSlug: f.enSlug || f.code.toLowerCase(),
     ...(FINISH_PALETTE[f.code] || { primary: '#C9B99F', secondary: '#6F533B', tokens: [] })
   }));
 

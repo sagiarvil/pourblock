@@ -5,7 +5,9 @@ const HUBS = [
   {
     key: 'kahve',
     route: 'kahve',
-    enSlug: 'coffee-stations.html',
+    enRoute: 'office-coffee-stations',
+    trRoute: 'kahve-koseleri',
+    enSlug: 'office-coffee-stations.html',
     trSlug: 'tr/kahve-koseleri.html',
     visual: 'media/rooms/PB-IS-01_2.webp',
     imgW: 1920,
@@ -38,6 +40,8 @@ const HUBS = [
   {
     key: 'bankolar',
     route: 'bankolar',
+    enRoute: 'reception-desks',
+    trRoute: 'karsilama-bankolari',
     enSlug: 'reception-desks.html',
     trSlug: 'tr/karsilama-bankolari.html',
     visual: 'media/film/monolith.webp',
@@ -71,8 +75,10 @@ const HUBS = [
   {
     key: 'malzemeler',
     route: 'malzemeler',
-    enSlug: 'finishes.html',
-    trSlug: 'tr/yuzeyler.html',
+    enRoute: 'architectural-finishes',
+    trRoute: 'mimari-yuzeyler',
+    enSlug: 'architectural-finishes.html',
+    trSlug: 'tr/mimari-yuzeyler.html',
     visual: 'media/finishes/FIN-04.webp',
     imgW: 1200,
     imgH: 800,
@@ -104,6 +110,8 @@ const HUBS = [
   {
     key: 'paketler',
     route: 'paketler',
+    enRoute: 'project-suites',
+    trRoute: 'proje-paketleri',
     enSlug: 'project-suites.html',
     trSlug: 'tr/proje-paketleri.html',
     visual: 'media/rooms/PB-RX-01_2.webp',
@@ -137,8 +145,10 @@ const HUBS = [
   {
     key: 'bayi-portali',
     route: 'bayi-portali',
-    enSlug: 'trade-library.html',
-    trSlug: 'tr/mimar-ve-bayi.html',
+    enRoute: 'trade-and-cad-library',
+    trRoute: 'mimar-ve-bayi-kutuphanesi',
+    enSlug: 'trade-and-cad-library.html',
+    trSlug: 'tr/mimar-ve-bayi-kutuphanesi.html',
     visual: 'media/rooms/PB-TP-01_2.webp',
     imgW: 1920,
     imgH: 1080,
@@ -184,16 +194,17 @@ function buildHubStatic(hub, { en, domain, base, DATA, STUDIO, ASSETS, names, mo
   let listItems = [];
   let extraImages = [{ loc: domain + hub.visual, title: (en ? hub.enTitle : hub.trTitle) + ' — POURBLOCK' }];
 
+  const pFile = p => (en ? p.enSlug : p.trSlug) + '.html';
   if (hub.key === 'kahve' || hub.key === 'bankolar') {
     const catName = hub.key === 'kahve' ? 'coffee' : 'reception';
     const indices = displayOrder.filter(i => P[i].category === catName);
     listItems = indices.map((i, pos) => {
-      const p = P[i], fName = p.sku.toLowerCase() + '.html';
+      const p = P[i], fName = pFile(p);
       const fImg = STUDIO[[i, F.findIndex(x => x.code === p.defaultFinish), 1].join('-')][0];
       return { '@type': 'ListItem', position: pos + 1, name: modelName(i, en) + ' — ' + names[i][en ? 2 : 1], url: homeUrl + fName, image: domain + fImg };
     });
     const rows = indices.map(i => {
-      const p = P[i], u = p.sku.toLowerCase() + '.html';
+      const p = P[i], u = pFile(p);
       return `<tr><td><a href="${u}">${escXml(modelName(i, en))}</a></td><td>${p.sku}</td><td>${escXml(names[i][en ? 2 : 1])}</td><td>${p.sizes.join(' / ')} cm</td><td>${p.d} × ${p.h} cm</td><td>${p.defaultFinish}</td></tr>`;
     }).join('');
     bodyHtml = `<h2>${en ? (catName === 'coffee' ? '8 Commercial Coffee Station Models' : '6 Architectural Reception Desk Models') : (catName === 'coffee' ? '8 Kurumsal Kahve Köşesi Modeli' : '6 Mimari Karşılama Bankosu Modeli')}</h2>`
@@ -204,26 +215,26 @@ function buildHubStatic(hub, { en, domain, base, DATA, STUDIO, ASSETS, names, mo
       title: `${f.code} — ${en ? f.en : f.tr} | POURBLOCK`
     }));
     listItems = displayOrder.slice(0, 8).map((i, pos) => {
-      const p = P[i], fName = p.sku.toLowerCase() + '.html';
+      const p = P[i], fName = pFile(p);
       const fImg = STUDIO[[i, F.findIndex(x => x.code === p.defaultFinish), 1].join('-')][0];
       return { '@type': 'ListItem', position: pos + 1, name: modelName(i, en), url: homeUrl + fName, image: domain + fImg };
     });
     const fRows = F.map(f => {
-      const modelsUsing = displayOrder.filter(i => P[i].defaultFinish === f.code).map(i => `<a href="${P[i].sku.toLowerCase()}.html">${escXml(modelName(i, en))}</a>`).join(', ');
+      const modelsUsing = displayOrder.filter(i => P[i].defaultFinish === f.code).map(i => `<a href="${pFile(P[i])}">${escXml(modelName(i, en))}</a>`).join(', ');
       return `<tr><td><strong>${f.code}</strong></td><td>${escXml(en ? f.en : f.tr)}</td><td>${en ? '18 mm Grade-1 MDFLAM + 2 mm ABS + 38 mm HPL' : '%100 18 mm 1. Sınıf MDFLAM + 2 mm ABS + 38 mm HPL'}</td><td>${modelsUsing}</td></tr>`;
     }).join('');
     bodyHtml = `<h2>${en ? 'FIN-01 to FIN-04 Architectural Material Matrix' : 'FIN-01 – FIN-04 Mimari Yüzey ve Karkas Matrisi'}</h2>`
       + `<div class="table-wrap" style="overflow-x:auto"><table><thead><tr><th>${en ? 'Code' : 'Kod'}</th><th>${en ? 'Finish Combination' : 'Yüzey Kombinasyonu'}</th><th>${en ? 'Core Specification' : 'Gövde ve Tezgâh Standardı'}</th><th>${en ? 'Default On Models' : 'Varsayılan Modeller'}</th></tr></thead><tbody>${fRows}</tbody></table></div>`;
   } else if (hub.key === 'paketler') {
     listItems = displayOrder.slice(0, 8).map((i, pos) => {
-      const p = P[i], fName = p.sku.toLowerCase() + '.html';
+      const p = P[i], fName = pFile(p);
       const fImg = STUDIO[[i, F.findIndex(x => x.code === p.defaultFinish), 1].join('-')][0];
       return { '@type': 'ListItem', position: pos + 1, name: modelName(i, en), url: homeUrl + fName, image: domain + fImg };
     });
     const bRows = B.map(b => {
       const itemsHtml = b.items.map(it => {
         const idx = P.findIndex(x => x.sku === it.sku);
-        return `${it.qty} × <a href="${it.sku.toLowerCase()}.html">${escXml(modelName(idx, en))}</a> (${it.sku})`;
+        return `${it.qty} × <a href="${pFile(P[idx])}">${escXml(modelName(idx, en))}</a> (${it.sku})`;
       }).join(' + ');
       return `<tr><td><strong>${escXml(b.code.split(' ')[0])}</strong></td><td>${escXml(en ? b.enTitle : b.trTitle)}</td><td>${b.finish}</td><td>${itemsHtml}</td><td>${escXml(en ? b.enDesc : b.trDesc)}</td></tr>`;
     }).join('');
@@ -231,12 +242,12 @@ function buildHubStatic(hub, { en, domain, base, DATA, STUDIO, ASSETS, names, mo
       + `<div class="table-wrap" style="overflow-x:auto"><table><thead><tr><th>${en ? 'Suite' : 'Paket'}</th><th>${en ? 'Program' : 'Kapsam'}</th><th>${en ? 'Finish' : 'Yüzey'}</th><th>${en ? 'Included Models' : 'Paketteki Modeller'}</th><th>${en ? 'Architectural Focus' : 'Mimari Odak'}</th></tr></thead><tbody>${bRows}</tbody></table></div>`;
   } else {
     listItems = [displayOrder[0], displayOrder[5], displayOrder[8], displayOrder[9]].map((i, pos) => {
-      const p = P[i], fName = p.sku.toLowerCase() + '.html';
+      const p = P[i], fName = pFile(p);
       const fImg = STUDIO[[i, F.findIndex(x => x.code === p.defaultFinish), 1].join('-')][0];
       return { '@type': 'ListItem', position: pos + 1, name: modelName(i, en) + ' (' + p.sku + ')', url: homeUrl + fName, image: domain + fImg };
     });
     const cadRows = displayOrder.map(i => {
-      const p = P[i], u = p.sku.toLowerCase() + '.html', mW = p.sizes[1];
+      const p = P[i], u = pFile(p), mW = p.sizes[1];
       return `<tr><td><a href="${u}">${escXml(modelName(i, en))}</a></td><td>${p.sku}</td><td>${p.sizes.map(w => w * 10).join('/')}</td><td>${p.d * 10}×${p.h * 10}</td><td><a href="${base}technical/dxf/${p.sku}-${mW}cm.dxf">${mW}cm DXF</a></td></tr>`;
     }).join('');
     bodyHtml = `<h2>${en ? '1:1 Millimeter AutoCAD DXF & Specification Schedule (14 Models)' : '1:1 Milimetre AutoCAD DXF ve Teknik Şartname Cetveli (14 Model)'}</h2>`
