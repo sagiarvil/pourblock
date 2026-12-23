@@ -45,11 +45,12 @@ function syncCorpWa(){
   document.body.append(el);
  }
  const href=waUrl();
- const sub=t('PROJE MASASI','PROJECT DESK');
- const label=t('Kurumsal WhatsApp Proje Masası','Corporate WhatsApp Project Desk');
+ const lead=t('Projenizi konuşalım.','Let’s discuss your project.');
+ const meta=t('WhatsApp · Proje masası','WhatsApp · Project desk');
+ const label=t('POURBLOCK · Projenizi konuşalım · WhatsApp Proje Masası','POURBLOCK · Let’s discuss your project · WhatsApp Project Desk');
  el.href=href;
  el.setAttribute('aria-label',label);
- el.innerHTML=`<span class="corpWaEmblem">${corpWaIcon()}<i class="corpWaDot" aria-hidden="true"></i></span><span class="corpWaCopy"><span class="corpWaTitle">WHATSAPP</span><span class="corpWaSub">${sub}</span></span>`;
+ el.innerHTML=`<span class="corpWaEmblem">${corpWaIcon()}</span><span class="corpWaCopy"><span class="corpWaBrand">POURBLOCK</span><span class="corpWaLead">${lead}</span><span class="corpWaMeta"><i class="corpWaStatusDot" aria-hidden="true"></i><span>${meta}</span></span></span><span class="corpWaArrow" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" fill="none"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.65" stroke-linecap="square"/></svg></span>`;
  document.querySelectorAll('.footWa,.menuWa').forEach(a=>{a.href=href});
 }
 function setLang(n){if(+en!==n){const i=activeMenu;switchLocale(!!n);if(!location.protocol.startsWith('http')||/^(127\.0\.0\.1|localhost)$/.test(location.hostname)){activeMenu=i;menuToggle(true)}}}

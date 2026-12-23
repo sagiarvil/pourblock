@@ -160,115 +160,70 @@ html{scroll-padding:24px}body{margin:0;background:#fff;color:var(--ink);font:14p
  .sheet>.row:first-child{gap:12px}
 }
 
-/* Corporate Architectural WhatsApp & Direct Project Desk System (POURBLOCK Angular Monolith DNA) */
-.waMark{flex:none;width:24px;height:24px;display:block;border-radius:0;overflow:visible}
-.waMark .waPortal{fill:#e5b45b;transform-box:fill-box;transform-origin:left top}
-.waMark .waMonolith{fill:#f6f5f1;transform-box:fill-box;transform-origin:right bottom}
-.waMark .waHandset{fill:#2ce682}
+/* Corporate Architectural WhatsApp & Project Desk System (Quiet-Luxury Obsidian & Champagne Brass) */
+.waMark{flex:none;width:24px;height:24px;display:block}
 
 .corpWaDock{
  position:fixed;z-index:12;
  right:max(22px,env(safe-area-inset-right,0px));
  bottom:max(22px,env(safe-area-inset-bottom,0px));
  display:inline-flex;align-items:stretch;gap:0;
- min-height:52px;border-radius:0;overflow:hidden;
- background:#151513;color:#f6f5f1;
- border:1px solid rgba(255,255,255,.16);
- box-shadow:0 14px 36px rgba(10,9,8,.38);
- transition:transform .26s cubic-bezier(.22,.7,.26,1),border-color .22s,background-color .22s,box-shadow .26s,bottom .24s ease,opacity .2s
-}
-/* Two animated sliding illuminated slats (top left->right, bottom right->left) — zero protruding corner cuts */
-.corpWaDock::before,.corpWaDock::after{
- content:'';position:absolute;pointer-events:none;z-index:2;
- width:58%;height:2.5px;border-radius:0;will-change:transform
-}
-.corpWaDock::before{
- top:0;left:0;
- background:linear-gradient(90deg,transparent,#25d366 28%,#f5be4f 62%,#38bdf8 86%,transparent);
- animation:pbWaSlatTop 3.2s cubic-bezier(.4,0,.2,1) infinite
-}
-.corpWaDock::after{
- bottom:0;left:0;
- background:linear-gradient(90deg,transparent,#f07c49 20%,#f5be4f 52%,#25d366 82%,transparent);
- animation:pbWaSlatBot 3.2s cubic-bezier(.4,0,.2,1) infinite
-}
-@keyframes pbWaSlatTop{
- 0%{transform:translateX(-115%)}
- 100%{transform:translateX(215%)}
-}
-@keyframes pbWaSlatBot{
- 0%{transform:translateX(215%)}
- 100%{transform:translateX(-115%)}
-}
-@keyframes pbWaPortalColors{
- 0%,100%{fill:#f5be4f;transform:translate(0,0)}
- 20%{fill:#25d366;transform:translate(.6px,.4px)}
- 40%{fill:#38bdf8;transform:translate(0,0)}
- 60%{fill:#f07c49;transform:translate(-.4px,-.4px)}
- 80%{fill:#a78bfa;transform:translate(.4px,0)}
-}
-@keyframes pbWaHandsetColors{
- 0%,100%{fill:#25d366}
- 25%{fill:#ffd166}
- 50%{fill:#2ce6c8}
- 75%{fill:#ff7b54}
-}
-@keyframes pbWaMonolithColors{
- 0%,100%{fill:#ffffff}
- 33%{fill:#ffe8b3}
- 66%{fill:#c9ffdf}
-}
-@keyframes pbWaSubBarSlide{
- 0%,100%{background-position:0 50%;background-size:1.35em 2px}
- 50%{background-position:.38em 50%;background-size:1.65em 2px}
-}
-@keyframes pbWaDotColors{
- 0%,100%{background-color:#25d366;box-shadow:0 0 7px rgba(37,211,102,.8)}
- 25%{background-color:#ffd166;box-shadow:0 0 7px rgba(255,209,102,.8)}
- 50%{background-color:#2ce6c8;box-shadow:0 0 7px rgba(44,230,200,.8)}
- 75%{background-color:#ff7b54;box-shadow:0 0 7px rgba(255,123,84,.8)}
-}
-@media screen and (prefers-reduced-motion:no-preference){
- .corpWaDock .waMark .waPortal{animation:pbWaPortalColors 5.4s ease-in-out infinite}
- .corpWaDock .waMark .waHandset{animation:pbWaHandsetColors 4.2s ease-in-out infinite}
- .corpWaDock .waMark .waMonolith{animation:pbWaMonolithColors 6s ease-in-out infinite}
- .corpWaDock .corpWaDot{animation:pbWaDotColors 4.2s ease-in-out infinite}
- .corpWaDock .corpWaSub{animation:pbWaSubBarSlide 2.6s ease-in-out infinite}
+ min-height:78px;border-radius:7px;overflow:hidden;
+ background:#12110f;color:#f4f1ea;
+ border:1px solid rgba(196,168,119,.46);
+ box-shadow:0 18px 42px rgba(8,7,6,.44);
+ transition:transform .26s cubic-bezier(.22,.7,.26,1),border-color .22s ease,background-color .22s ease,box-shadow .26s ease,bottom .24s ease,opacity .2s ease
 }
 .corpWaDock:hover,.corpWaDock:focus-visible{
- color:#fff;background:#1d1b18;border-color:#f5be4f;
+ color:#ffffff;background:#161512;
+ border-color:rgba(214,186,136,.78);
  transform:translateY(-2px);
- box-shadow:0 18px 44px rgba(10,9,8,.48),0 0 22px rgba(37,211,102,.18)
+ box-shadow:0 22px 52px rgba(8,7,6,.56)
 }
-.corpWaDock:focus-visible{outline:2px solid #f5be4f;outline-offset:4px}
+.corpWaDock:focus-visible{outline:2px solid #c4a877;outline-offset:4px}
 
 .corpWaEmblem{
- position:relative;display:grid;place-items:center;width:52px;min-height:50px;flex:none;
- background:radial-gradient(circle at 38% 38%,rgba(37,211,102,.18),rgba(245,190,79,.1) 52%,transparent 78%);
- border-right:1px solid rgba(255,255,255,.12)
+ position:relative;display:grid;place-items:center;
+ width:74px;min-height:76px;flex:none;
+ background:#22201b;
+ border-right:1px solid rgba(196,168,119,.15);
+ transition:background-color .22s ease
 }
-.corpWaEmblem .waMark{width:26px;height:26px;filter:drop-shadow(0 0 6px rgba(37,211,102,.28))}
-.corpWaDot{
- position:absolute;top:7px;right:7px;width:5px;height:5px;border-radius:0;
- background:#25d366;box-shadow:0 0 6px rgba(37,211,102,.65)
-}
-/* Two-tier POURBLOCK wordmark lockup architecture: WHATSAPP + sliding colored bar + PROJE MASASI */
+.corpWaDock:hover .corpWaEmblem{background:#27241e}
+.corpWaEmblem .waMark{width:38px;height:38px}
+
 .corpWaCopy{
- display:flex;flex-direction:column;justify-content:center;gap:5px;
- padding:8px 17px 8px 14px;white-space:nowrap
+ display:flex;flex-direction:column;justify-content:center;
+ padding:12px 10px 12px 18px;white-space:nowrap
 }
-.corpWaTitle{
- font:600 12.5px/1 Inter,Arial,sans-serif;letter-spacing:.18em;color:#ffffff
+.corpWaBrand{
+ font:500 10px/1 Inter,Arial,sans-serif;
+ letter-spacing:.34em;color:#c4a877;text-transform:uppercase
 }
-.corpWaSub{
- display:block;
- font:500 8.5px/1 var(--mono);letter-spacing:.2em;color:rgba(246,245,241,.86);
- padding-left:2.1em;
- background:linear-gradient(90deg,#25d366,#f5be4f) 0 50%/1.35em 2px no-repeat
+.corpWaLead{
+ font:600 17px/1.22 Inter,Arial,sans-serif;
+ letter-spacing:-.022em;color:#f4f1ea;
+ margin:5px 0 6px
 }
-html.locked .corpWaDock{opacity:0;pointer-events:none}
+.corpWaMeta{
+ display:inline-flex;align-items:center;gap:7px;
+ font:400 12px/1.2 Inter,Arial,sans-serif;
+ letter-spacing:-.005em;color:#9e9a8f
+}
+.corpWaStatusDot{
+ width:6.5px;height:6.5px;border-radius:50%;
+ background:#7fb996;flex:none;display:inline-block
+}
+.corpWaArrow{
+ display:grid;place-items:center;
+ padding:0 18px 0 10px;color:#c4a877;flex:none;
+ transition:transform .24s cubic-bezier(.22,.7,.26,1),color .22s ease
+}
+.corpWaDock:hover .corpWaArrow{transform:translate(2px,-2px);color:#dfc391}
+
+html.locked .corpWaDock,body.pbDeskOpen .corpWaDock{opacity:0;pointer-events:none;transform:translateY(8px)}
 body:has(.orderDock:not([hidden])) .corpWaDock{
- bottom:calc(84px + env(safe-area-inset-bottom,0px))
+ bottom:calc(86px + env(safe-area-inset-bottom,0px))
 }
 body.landing #head:not(.pinned)~#corpWa,
 body.landing:has(#head:not(.pinned)) .corpWaDock{
@@ -277,35 +232,44 @@ body.landing:has(#head:not(.pinned)) .corpWaDock{
 }
 @media screen and (max-width:768px){
  .corpWaDock{
-  min-height:48px;
-  right:max(16px,env(safe-area-inset-right,0px));
-  bottom:max(16px,env(safe-area-inset-bottom,0px))
+  min-height:62px;border-radius:6px;
+  right:max(14px,env(safe-area-inset-right,0px));
+  bottom:max(14px,env(safe-area-inset-bottom,0px))
  }
- .corpWaEmblem{width:48px;min-height:46px}
- .corpWaEmblem .waMark{width:24px;height:24px}
- .corpWaCopy{padding:6px 13px 6px 11px;gap:4px}
- .corpWaTitle{font-size:11px;letter-spacing:.16em}
- .corpWaSub{font-size:7.6px;letter-spacing:.16em}
+ .corpWaEmblem{width:56px;min-height:60px}
+ .corpWaEmblem .waMark{width:30px;height:30px}
+ .corpWaCopy{padding:9px 6px 9px 13px}
+ .corpWaBrand{font-size:8.5px;letter-spacing:.28em}
+ .corpWaLead{font-size:14px;margin:3px 0 4px}
+ .corpWaMeta{font-size:10.5px;gap:5px}
+ .corpWaStatusDot{width:5.5px;height:5.5px}
+ .corpWaArrow{padding:0 13px 0 6px}
+ .corpWaArrow svg{width:14px;height:14px}
+ body.landing #head:not(.pinned)~#corpWa,
+ body.landing:has(#head:not(.pinned)) .corpWaDock{min-height:52px}
  body.landing #head:not(.pinned)~#corpWa .corpWaCopy,
- body.landing:has(#head:not(.pinned)) .corpWaDock .corpWaCopy{display:none}
+ body.landing #head:not(.pinned)~#corpWa .corpWaArrow,
+ body.landing:has(#head:not(.pinned)) .corpWaDock .corpWaCopy,
+ body.landing:has(#head:not(.pinned)) .corpWaDock .corpWaArrow{display:none}
  body.landing #head:not(.pinned)~#corpWa .corpWaEmblem,
- body.landing:has(#head:not(.pinned)) .corpWaDock .corpWaEmblem{border-right:0}
+ body.landing:has(#head:not(.pinned)) .corpWaDock .corpWaEmblem{width:52px;min-height:52px;border-right:0}
 }
-@media screen and (max-width:380px){
- .corpWaCopy{display:none}
- .corpWaEmblem{border-right:0}
+@media screen and (max-width:370px){
+ .corpWaCopy,.corpWaArrow{display:none}
+ .corpWaDock{min-height:52px}
+ .corpWaEmblem{width:52px;min-height:52px;border-right:0}
 }
 
 .corpWaBtn,.corpWaInline{
  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:11px;
- min-height:48px;padding:10px 18px;border-radius:0;
- background:#161614;color:#f6f5f1;
- border:1px solid #9c7447;border-left:3px solid #c89a5b;
- font:500 13px/1.3 Inter,Arial,sans-serif;letter-spacing:.04em;text-align:center
+ min-height:48px;padding:10px 18px;border-radius:5px;
+ background:#141311;color:#f4f1ea;
+ border:1px solid rgba(196,168,119,.45);
+ font:500 13px/1.3 Inter,Arial,sans-serif;letter-spacing:.01em;text-align:center
 }
 .corpWaBtn{width:100%;margin-top:8px}
-.corpWaInline{min-height:54px;background:#1d1b18;border-color:#b58952}
-.corpWaBtn:hover,.corpWaInline:hover{background:#26221c;color:#fff;border-color:#e0b777}
+.corpWaInline{min-height:54px;background:#191815}
+.corpWaBtn:hover,.corpWaInline:hover{background:#1f1d19;color:#fff;border-color:rgba(214,186,136,.78)}
 .formDirect{
  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;
  margin-top:12px;padding-top:12px;border-top:1px solid var(--line);
@@ -320,10 +284,10 @@ body.landing:has(#head:not(.pinned)) .corpWaDock{
 .menuContact a{
  display:flex;align-items:center;gap:12px;min-height:46px;padding:6px 0
 }
-.menuContact svg{width:22px;height:22px;flex:none;color:#8c643d}
-.menuContact .waMark .waPortal{fill:#9c7447}
-.menuContact .waMark .waMonolith{fill:#191917}
-.menuContact .waMark .waHandset{fill:#2f855a}
+.menuContact svg{width:24px;height:24px;flex:none;color:#8c643d}
+.menuContact .waL1,.menuContact .waL2,.menuContact .waFrame{stroke:#8c6d43}
+.menuContact .waHandset{fill:#8c6d43}
+.menuContact .waJewel{fill:#5f9e77}
 .menuContact span{display:flex;flex-direction:column;min-width:0}
 .menuContact b{font:500 13px/1.25 Inter,Arial,sans-serif;color:var(--ink)}
 .menuContact small{margin:2px 0 0;font:12px/1.3 var(--mono);color:var(--sub);text-transform:none;letter-spacing:.01em}
@@ -337,10 +301,11 @@ body.landing:has(#head:not(.pinned)) .corpWaDock{
  display:inline-flex;align-items:center;gap:10px;min-height:44px;max-width:100%;overflow-wrap:anywhere
 }
 .footContact .footWa{
- padding:0 15px;border-radius:0;background:rgba(200,154,91,.12);
- border:1px solid rgba(213,171,107,.45);border-left:3px solid #d5ab6b;color:#fff
+ padding:0 16px;border-radius:5px;background:#1e1c18;
+ border:1px solid rgba(196,168,119,.42);color:#f4f1ea;
+ font-family:Inter,Arial,sans-serif;font-size:13px
 }
-.footContact .footWa:hover{background:rgba(200,154,91,.25);color:#fff;border-color:#e8c488}
+.footContact .footWa:hover{background:#26241e;color:#fff;border-color:rgba(214,186,136,.75)}
 @media screen and (max-width:800px){
  .briefBar .corpWaInline{width:100%}
 }

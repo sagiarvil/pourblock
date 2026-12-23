@@ -825,11 +825,13 @@
     if (!deskEl) return;
     const tr = activeLang === 'tr';
     const titleNode = deskEl.querySelector('.pbDeskTitle');
+    const subNode = deskEl.querySelector('.pbDeskSubText');
     const waNode = deskEl.querySelector('.pbDeskWaDirect');
     const sendNode = deskEl.querySelector('.pbDeskSend');
-    if (titleNode) titleNode.textContent = tr ? 'POURBLOCK · PROJE MASASI' : 'POURBLOCK · PROJECT DESK';
+    if (titleNode) titleNode.textContent = tr ? 'Projenizi konuşalım.' : 'Let’s discuss your project.';
+    if (subNode) subNode.textContent = tr ? 'Proje masası · 1:1 CAD & Şartname' : 'Project desk · 1:1 CAD & Specs';
     if (waNode) {
-      waNode.textContent = tr ? 'WHATSAPP ↗' : 'WHATSAPP ↗';
+      waNode.textContent = 'WhatsApp ↗';
       waNode.href = buildWhatsAppHandoffUrl(activeLang);
     }
     if (inputEl) {
@@ -837,7 +839,7 @@
         ? 'Ölçü (ör. 185 cm), mekân veya teknik sorunuzu yazın...'
         : 'Enter space width (e.g. 185 cm), room type, or question...';
     }
-    if (sendNode) sendNode.textContent = tr ? 'SOR' : 'ASK';
+    if (sendNode) sendNode.textContent = tr ? 'Gönder' : 'Send';
     renderContextBar();
     renderChips();
   }
@@ -860,15 +862,14 @@
 
     deskEl.innerHTML = `
       <div class="pbDeskHead">
-        <div class="pbDeskBrand">
-          ${iconSvg}
-          <div class="pbDeskTitles">
-            <div class="pbDeskTitle">POURBLOCK · PROJE MASASI</div>
-            <div class="pbDeskSession"><i class="pbDeskLiveDot" aria-hidden="true"></i><span>1:1 CAD &amp; SPEC ENGINE · ${escHtml(sessionId)}</span></div>
-          </div>
+        <div class="pbDeskEmblemCell">${iconSvg}</div>
+        <div class="pbDeskTitles">
+          <div class="pbDeskEyebrow">POURBLOCK</div>
+          <div class="pbDeskTitle">Projenizi konuşalım.</div>
+          <div class="pbDeskSession"><i class="pbDeskLiveDot" aria-hidden="true"></i><span class="pbDeskSubText">Proje masası · 1:1 CAD &amp; Şartname</span></div>
         </div>
         <div class="pbDeskHeadTools">
-          <a class="pbDeskWaDirect" href="https://wa.me/${kb.waNumber}" target="_blank" rel="noopener noreferrer">WHATSAPP ↗</a>
+          <a class="pbDeskWaDirect" href="https://wa.me/${kb.waNumber}" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
           <button type="button" class="pbDeskClose" aria-label="Close">×</button>
         </div>
       </div>
@@ -878,7 +879,7 @@
       <div class="pbDeskFoot">
         <form class="pbDeskCompose">
           <input type="text" class="pbDeskInput" maxlength="600" autocomplete="off">
-          <button type="submit" class="pbDeskSend">SOR</button>
+          <button type="submit" class="pbDeskSend">Gönder</button>
         </form>
       </div>`;
 
@@ -1008,6 +1009,7 @@
 
     backdropEl.hidden = false;
     deskEl.hidden = false;
+    document.body.classList.add('pbDeskOpen');
     requestAnimationFrame(() => {
       backdropEl.classList.add('open');
       deskEl.classList.add('open');
@@ -1017,6 +1019,7 @@
 
   function closeDesk() {
     if (!deskEl || deskEl.hidden) return;
+    document.body.classList.remove('pbDeskOpen');
     backdropEl.classList.remove('open');
     deskEl.classList.remove('open');
     const finishClose = () => {
