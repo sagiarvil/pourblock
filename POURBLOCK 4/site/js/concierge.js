@@ -1,1075 +1,1322 @@
 // POURBLOCK 4/site/js/concierge.js
-// Zero-dependency Hybrid Local Constraint Solver + Server Grounded Reasoning & Escalation Concierge.
-// Hooks onto #corpWa while preserving its DOM/href for SEO, accessibility, and Playwright tests.
+// POURBLOCK — PROJECT TERMINAL // 01
+// Zero-dependency local Fuzzy Levenshtein NLP + Wall Niche & Appliance Bay Clearance Solver
+// + Real /media/studio/ Photo & Live 1:1 CAD SVG Toggle + Real DXF/A4 & Fallback Generator
+// + app.js Quote Cart Integration + Zero-Cost Dual Dispatch (/api/lead & /api/concierge/escalate + WhatsApp).
+// Preserves #corpWa DOM/href and keeps #pbProjectTerminal as <aside role="dialog"> for Playwright compatibility.
 
 (function () {
-  const kb = window.PB_CONCIERGE_KB;
+  'use strict';
+
+  var kb = window.PB_CONCIERGE_KB;
   if (!kb || typeof document === 'undefined') return;
 
-  const SIZE_KEYS = ['S', 'M', 'L'];
-  const sessionId = 'PB-' + Math.random().toString(36).slice(2, 6).toUpperCase();
-  const transcript = [];
-  let deskEl = null;
-  let backdropEl = null;
-  let streamEl = null;
-  let inputEl = null;
-  let chipsEl = null;
-  let ctxEl = null;
-  let waDirectEl = null;
-  let activeLang = (document.body?.dataset?.lang === 'tr' || (typeof en !== 'undefined' && !en)) ? 'tr' : 'en';
-  let lastModelSku = null;
-  let busy = false;
+  var dock = document.getElementById('corpWa');
+  var SIZE_KEYS = ['S', 'M', 'L'];
+  var activeLang = document.body?.getAttribute('data-lang') === 'en' ? 'en' : 'tr';
+  var basePath = document.body?.getAttribute('data-base') || '';
+  var sessionId = 'PT-' + Math.random().toString(36).slice(2, 6).toUpperCase();
 
-  function escHtml(s) {
-    return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  }
+  var state = {
+    contextKey: 'home',
+    lockedSku: null,
+    activeMode: '01',
+    variants: {},
+    viewMode: {}, // 'photo' | 'cad'
+    displayedSkus: ['PB-TP-01'],
+    nicheCm: null,
+    lastQuery: '',
+    lastReadout: '',
+    correctionLog: '',
+    needsEscalation: false,
+    transcript: []
+  };
 
-  // Diacritic-folding normalizer for typo-tolerant TR + EN matching
-  function norm(str) {
-    return String(str || '')
-      .toLocaleLowerCase('tr')
-      .replace(/ğ/g, 'g')
-      .replace(/ü/g, 'u')
-      .replace(/ş/g, 's')
-      .replace(/ı/g, 'i')
-      .replace(/ö/g, 'o')
-      .replace(/ç/g, 'c')
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
+  var UI = {
+    tr: {
+      dockSub: 'WhatsApp · Proje masası',
+      cmdLabel: 'MİMARİ SORGU · ÖLÇÜ · CİHAZ · CAD',
+      cmdHint: 'Yerel AI · 0 TL',
+      cmdPlaceholder: 'Ölçü veya sorunuzu yazın...',
+      cmdRun: 'ÇÖZÜMLE',
+      readoutTitle: 'MÜHENDİSLİK ÇIKTISI',
+      engineBadge: 'YEREL · <2ms',
+      correctedPrefix: 'Algılanan terimler: ',
+      modes: [
+        { id: '01', label: 'Ölçüye Göre Bul', q: '185 cm duvar boşluğuna uygun tesisatsız kahve istasyonu' },
+        { id: '02', label: '1:1 DXF & A4 Föy', q: '1:1 AutoCAD DXF çizimleri ve A4 teknik şartname föyleri' },
+        { id: '03', label: 'Numune & Yüzey', q: 'FIN-01..FIN-04 malzeme detayı ve fiziksel numune kutusu talebi' },
+        { id: '04', label: 'Fiyat & Teklif', q: 'Kurumsal proje fiyat teklifi, toplu iskonto ve teslim süresi' }
+      ],
+      chips: [
+        ['≤ 180 cm Klinik Ünite', '175 cm boslugum var klinige khve kosesi su tesısatı lazm mı'],
+        ['58 cm Makine Nişi', '58 cm yuksekliginde Franke kahve makinemiz ust nise sigar mi'],
+        ['Bir Boy Büyüğü?', 'Bir boy büyüğü kaç cm?'],
+        ['Traverten Yüzey', 'Traverten yüzey uygula']
+      ],
+      actOpen: 'Modeli Aç',
+      actDxf: '1:1 DXF ↓',
+      actA4: 'A4 Şartname ↗',
+      actRfq: '+ Teklife Ekle',
+      actRfqDone: '✓ Teklifte (Aç)',
+      viewPhoto: 'FOTO',
+      viewCad: 'CAD',
+      footerTitle: 'PROJE MASASI & AKTARIM',
+      footerRight: 'Sıfır API maliyeti',
+      btnLeaveContact: 'Bize Yazın (Dönüş)',
+      btnWaDispatch: 'WhatsApp ile Gönder ↗',
+      fldName: 'Ad Soyad / Firma *',
+      fldContact: 'E-posta veya Telefon *',
+      fldNote: 'Adet, şehir veya özel ölçü notu',
+      btnSendLead: 'Proje Masasına İlet →',
+      leadSentOk: 'Talebiniz POURBLOCK Proje Masası’na kaydedildi. Dilerseniz aynı özeti WhatsApp üzerinden de iletebilirsiniz.',
+      nicheFitLabel: 'NİŞ',
+      marginLabel: 'L/R PAY'
+    },
+    en: {
+      dockSub: 'WhatsApp · Project desk',
+      cmdLabel: 'QUERY · SIZE · APPLIANCE · CAD',
+      cmdHint: 'Local AI · $0 API',
+      cmdPlaceholder: 'Enter size or question...',
+      cmdRun: 'SOLVE',
+      readoutTitle: 'ENGINEERING READOUT',
+      engineBadge: 'LOCAL · <2ms',
+      correctedPrefix: 'Normalized intent: ',
+      modes: [
+        { id: '01', label: 'Match by Size', q: 'Plumbing-free coffee station for 185 cm wall niche' },
+        { id: '02', label: '1:1 DXF & A4 Spec', q: '1:1 AutoCAD DXF drawings and A4 specification sheets' },
+        { id: '03', label: 'Surface Samples', q: 'FIN-01..FIN-04 architectural material specs and sample box request' },
+        { id: '04', label: 'Quote & Lead Time', q: 'Commercial unit pricing, bulk trade discount and delivery lead time' }
+      ],
+      chips: [
+        ['≤ 180 cm Clinic Unit', '175 cm niche plumbing-free clinic coffee unit'],
+        ['58 cm Machine Bay', 'Does a 58 cm tall Franke coffee machine fit inside upper bay?'],
+        ['Next Larger Size?', 'Switch to next larger width'],
+        ['Travertine Finish', 'Apply Travertine finish']
+      ],
+      actOpen: 'Open Model',
+      actDxf: '1:1 DXF ↓',
+      actA4: 'A4 Spec ↗',
+      actRfq: '+ Add to Quote',
+      actRfqDone: '✓ In Quote (Open)',
+      viewPhoto: 'PHOTO',
+      viewCad: 'CAD',
+      footerTitle: 'PROJECT DESK DISPATCH',
+      footerRight: 'Zero API cost',
+      btnLeaveContact: 'Request Callback',
+      btnWaDispatch: 'Send via WhatsApp ↗',
+      fldName: 'Name / Company *',
+      fldContact: 'Email or WhatsApp Phone *',
+      fldNote: 'Quantity, city or custom size note',
+      btnSendLead: 'Send to Project Desk →',
+      leadSentOk: 'Your brief has been logged with the POURBLOCK Project Desk. You may also share it via WhatsApp.',
+      nicheFitLabel: 'NICHE',
+      marginLabel: 'L/R GAP'
+    }
+  };
+
+  /* =========================================================================
+   * STAGE 1: ZERO-COST TR/EN FUZZY LEVENSHTEIN & PHONETIC NLP ENGINE
+   * ========================================================================= */
+  var TR_CHAR_MAP = {
+    'ç': 'c', 'Ç': 'c', 'ğ': 'g', 'Ğ': 'g', 'ı': 'i', 'I': 'i', 'İ': 'i',
+    'ö': 'o', 'Ö': 'o', 'ş': 's', 'Ş': 's', 'ü': 'u', 'Ü': 'u'
+  };
+
+  function foldText(raw) {
+    var s = String(raw || '');
+    var out = '';
+    for (var i = 0; i < s.length; i++) {
+      var ch = s[i];
+      out += TR_CHAR_MAP[ch] || ch.toLowerCase();
+    }
+    return out
+      .replace(/(.)\1{2,}/g, '$1')
       .replace(/[^a-z0-9.,+\-\s]/g, ' ')
       .replace(/\s+/g, ' ')
       .trim();
   }
 
-  function currentUiLang() {
-    if (typeof en === 'boolean') return en ? 'en' : 'tr';
-    return document.documentElement.lang === 'tr' || document.body?.dataset?.lang === 'tr' ? 'tr' : 'en';
-  }
-
-  function detectLang(text) {
-    const raw = String(text || '');
-    if (/[çğıöşüÇĞİÖŞÜ]/.test(raw)) return 'tr';
-    const n = ' ' + norm(raw) + ' ';
-    const trHits = (n.match(/\b(merhaba|selam|olcu|fiyat|kahve|banko|karsilama|klinik|ofis|kac|varmi|var mi|cizim|teklif|sogutucu|buzdolabi|tesisat|damacana|toplanti|duvar|bosluk|teslim|ozel|tesekkur|nedir|nasil|icin|uygun|lazim|istiyorum)\b/g) || []).length;
-    const enHits = (n.match(/\b(hello|hi|width|depth|coffee|desk|reception|office|clinic|price|pricing|shipping|cad|quote|cooler|fridge|plumbing|island|need|looking|space|wall|under|custom|finish|how|what|which)\b/g) || []).length;
-    if (trHits > enHits) return 'tr';
-    if (enHits > trHits) return 'en';
-    return currentUiLang();
-  }
-
-  function getBasePrefix() {
-    return (typeof BASE === 'string' ? BASE : (document.body?.dataset?.base || ''));
-  }
-
-  // Inspect live app.js state to know which product/variant the visitor is currently viewing
-  function getPageContext() {
-    if (typeof page === 'string' && page === 'urun' && typeof idx === 'number' && kb.models[idx]) {
-      const m = kb.models[idx];
-      const c = (typeof cfg !== 'undefined' && cfg[idx]) ? cfg[idx] : { s: 1, f: m.defaultFinishIdx };
-      const sizeKey = SIZE_KEYS[c.s] || 'M';
-      const fin = kb.finishes[c.f]?.code || m.defaultFinish;
-      return { model: m, sizeKey, sizeIdx: c.s || 1, finishCode: fin, finishIdx: c.f ?? m.defaultFinishIdx };
-    }
-    if (lastModelSku) {
-      const m = kb.models.find(x => x.sku === lastModelSku);
-      if (m) return { model: m, sizeKey: 'M', sizeIdx: 1, finishCode: m.defaultFinish, finishIdx: m.defaultFinishIdx };
-    }
-    return null;
-  }
-
-  // Parse spatial dimensions (mm, cm, m, inch) and distinguish width vs depth constraints
-  function parseSpatialConstraints(rawText) {
-    const n = norm(rawText);
-    const valuesCm = [];
-
-    const rx = /(\d+(?:[.,]\d+)?)\s*(mm|milimetre|millimeter|cm|santim|santimetre|m|metre|meter|in|inch|inc)\b/g;
-    let match;
-    while ((match = rx.exec(n)) !== null) {
-      const num = parseFloat(match[1].replace(',', '.'));
-      const unit = match[2];
-      if (!Number.isFinite(num) || num <= 0) continue;
-      let cm = num;
-      if (unit.startsWith('mm') || unit.startsWith('mili') || unit.startsWith('milli')) cm = Math.round(num / 10);
-      else if (unit === 'm' || unit.startsWith('met')) cm = Math.round(num * 100);
-      else if (unit.startsWith('in')) cm = Math.round(num * 2.54);
-      else cm = Math.round(num);
-      if (cm >= 25 && cm <= 1500) {
-        const around = n.slice(Math.max(0, match.index - 24), Math.min(n.length, match.index + match[0].length + 24));
-        const isDepth = /(derinlik|derin|koridor|depth|deep|projection)/.test(around);
-        valuesCm.push({ cm, isDepth, around });
+  function applyPhoneticFixes(folded) {
+    var fixes = [];
+    var table = kb.phoneticFixes || {};
+    var words = folded.split(' ').map(function (w) {
+      if (table[w]) {
+        fixes.push(w + '→' + table[w]);
+        return table[w];
       }
-    }
-
-    // Bare 3-digit numbers near spatial keywords e.g. "180 lik banko", "240 bosluk"
-    if (!valuesCm.length) {
-      const bare = n.match(/\b(1[0-9]{2}|2[0-9]{2}|3[0-9]{2}|4[0-5][0-9])\b/);
-      if (bare && /(bosluk|duvar|alan|nis|yer|olcu|genislik|banko|kahve|unite|model|width|space|niche|wall|lik|luk)/.test(n)) {
-        valuesCm.push({ cm: parseInt(bare[1], 10), isDepth: false, around: n });
-      }
-    }
-
-    let maxWidthCm = null;
-    let minWidthCm = null;
-    let targetWidthCm = null;
-    let maxDepthCm = null;
-
-    for (const v of valuesCm) {
-      if (v.isDepth || v.cm <= 78) {
-        if (v.isDepth || /(dar|sig|koridor|shallow|narrow)/.test(n)) {
-          maxDepthCm = maxDepthCm ? Math.min(maxDepthCm, v.cm) : v.cm;
-          continue;
+      for (var len = w.length - 1; len >= 4; len--) {
+        var sub = w.slice(0, len);
+        if (table[sub]) {
+          fixes.push(w + '→' + table[sub]);
+          return table[sub];
         }
       }
-      if (/(en az|minimum|min |den buyuk|ustu|uzeri|at least|over |more than)/.test(v.around)) {
-        minWidthCm = v.cm;
-      } else if (/(en fazla|maksimum|max |bosluk|nis|sigar|altinda|kadar|under |less than|up to|niche|wall|fit)/.test(v.around) || valuesCm.length === 1) {
-        maxWidthCm = v.cm;
-        targetWidthCm = v.cm;
-      } else {
-        targetWidthCm = v.cm;
-      }
-    }
-
-    if (!maxDepthCm && /(dar koridor|cok sig|50 cm alti|sandalye arkasi|ultra shallow|narrow corridor|under 50)/.test(n)) {
-      maxDepthCm = 50;
-    }
-
-    return { maxWidthCm, minWidthCm, targetWidthCm, maxDepthCm };
+      return w;
+    });
+    return { text: words.join(' '), fixes: fixes };
   }
 
-  function detectFinishOverride(n) {
-    if (/(fin 04|fin-04|fin04|traverten|travertine|fume mese|smoked oak)/.test(n)) return 'FIN-04';
-    if (/(fin 03|fin-03|fin03|alabaster|beyaz|iskandinav mese|nordic oak|white)/.test(n)) return 'FIN-03';
-    if (/(fin 02|fin-02|fin02|antrasit|anthracite|amerikan ceviz|american walnut|koyu|dark)/.test(n)) return 'FIN-02';
-    if (/(fin 01|fin-01|fin01|kum beji|sand matte|dogal ceviz|natural walnut|bej|beige)/.test(n)) return 'FIN-01';
-    return null;
+  function editDistance(a, b) {
+    if (a === b) return 0;
+    var la = a.length;
+    var lb = b.length;
+    if (Math.abs(la - lb) > 2) return 3;
+    var prev = [];
+    for (var j = 0; j <= lb; j++) prev[j] = j;
+    for (var i = 1; i <= la; i++) {
+      var curr = [i];
+      var minRow = i;
+      for (var k = 1; k <= lb; k++) {
+        var cost = a[i - 1] === b[k - 1] ? 0 : 1;
+        var val = Math.min(prev[k] + 1, curr[k - 1] + 1, prev[k - 1] + cost);
+        curr[k] = val;
+        if (val < minRow) minRow = val;
+      }
+      if (minRow > 2) return 3;
+      prev = curr;
+    }
+    return prev[lb];
   }
 
-  function hasConcept(n, key) {
-    const list = kb.concepts[key] || [];
-    const padded = ' ' + n + ' ';
-    return list.some(term => padded.includes(norm(term)));
+  function fuzzyWordMatch(queryWords, targetWord) {
+    if (!targetWord) return 0;
+    for (var i = 0; i < queryWords.length; i++) {
+      var qw = queryWords[i];
+      if (qw === targetWord) return 1.0;
+      if (targetWord.length >= 4 && qw.length >= 4) {
+        if (qw.indexOf(targetWord) === 0 || targetWord.indexOf(qw) === 0) return 0.92;
+      }
+      var maxEd = targetWord.length >= 6 ? 2 : (targetWord.length >= 4 ? 1 : 0);
+      if (maxEd > 0 && qw.length >= 3) {
+        var dist = editDistance(qw, targetWord);
+        if (dist === 1) return 0.86;
+        if (dist === 2 && maxEd >= 2) return 0.74;
+        if (qw.length >= 6 && targetWord.length >= 5) {
+          var stemDist = editDistance(qw.slice(0, targetWord.length), targetWord);
+          if (stemDist <= 1) return 0.82;
+        }
+      }
+    }
+    return 0;
   }
 
-  function pickOptimalSize(model, spatial) {
-    const entries = SIZE_KEYS.map((k, idx) => ({ key: k, idx, w: model.widthsCm[k] }));
-    if (spatial.maxWidthCm) {
-      const fitting = entries.filter(e => e.w <= spatial.maxWidthCm).sort((a, b) => b.w - a.w);
-      if (fitting.length) return { ...fitting[0], exactFit: true };
-      return { ...entries[0], exactFit: false };
+  function fuzzyPhraseScore(normalizedQuery, queryWords, phrase) {
+    var normPhrase = foldText(phrase);
+    if (!normPhrase) return 0;
+    if (normalizedQuery.indexOf(normPhrase) !== -1) return 1.0;
+    var pWords = normPhrase.split(' ');
+    var total = 0;
+    for (var i = 0; i < pWords.length; i++) {
+      total += fuzzyWordMatch(queryWords, pWords[i]);
     }
-    if (spatial.minWidthCm) {
-      const above = entries.filter(e => e.w >= spatial.minWidthCm).sort((a, b) => a.w - b.w);
-      if (above.length) return { ...above[0], exactFit: true };
-      return { ...entries[2], exactFit: false };
-    }
-    if (spatial.targetWidthCm) {
-      const closest = entries.slice().sort((a, b) => Math.abs(a.w - spatial.targetWidthCm) - Math.abs(b.w - spatial.targetWidthCm));
-      return { ...closest[0], exactFit: true };
-    }
-    return { key: 'M', idx: 1, w: model.widthsCm.M, exactFit: true };
+    return total / pWords.length;
   }
 
-  // Local 0ms architectural constraint & intent evaluation
-  function evaluateLocally(rawQuery, lang) {
-    const n = norm(rawQuery);
-    const padded = ' ' + n + ' ';
-    const spatial = parseSpatialConstraints(rawQuery);
-    const finishPref = detectFinishOverride(n);
-    const ctx = getPageContext();
+  function detectLanguage(rawText) {
+    var raw = String(rawText || '');
+    if (/[çğıöşüÇĞİÖŞÜ]/.test(raw)) return 'tr';
+    var f = foldText(raw);
+    var trHits = (f.match(/\b(merhaba|selam|olcu|bosluk|yerim|kahve|khve|banko|bnksu|karsilama|karsilma|klinik|ofis|fiyat|numune|cizim|otoket|tesisat|lazim|lazm|sigar|sigarmi|kac|boy|renk|almanya|sevkiyat|uygula|takim)\b/g) || []).length;
+    var enHits = (f.match(/\b(hello|width|niche|coffee|reception|desk|clinic|office|lobby|price|sample|shipping|plumbing|drawing|spec|quote|munich|germany|frankfurt|larger|smaller|finish|apply|switch)\b/g) || []).length;
+    if (trHits > enHits) return 'tr';
+    if (enHits > trHits) return 'en';
+    return activeLang;
+  }
 
-    // 0. Pure greeting / capability intro
-    if (/^(merhaba|selam|selamlar|iyi gunler|hello|hi|hey|good morning|good afternoon|yardim|help)$/.test(n)) {
-      const ctxNote = ctx
-        ? (lang === 'tr'
-          ? `Şu an incelediğiniz **${ctx.model.nameTr} (${ctx.model.sku})** veya diğer 13 kurumsal modelimiz için ölçü, tesisat, yüzey, 1:1 DXF çizim ve teklif konularında yardımcı olabilirim.`
-          : `I can assist with dimensions, MEP/plumbing clearances, finishes, 1:1 AutoCAD DXF files, or quotations for **${ctx.model.nameEn} (${ctx.model.sku})** or any of our 14 architectural models.`)
-        : (lang === 'tr'
-          ? 'POURBLOCK Mimari Proje Masası’na hoş geldiniz. Duvar boşluğunuzu (ör. **185 cm**), kullanım alanını (**klinik, plaza, toplantı odası, otel, AVM**) veya teknik sorunuzu yazarsanız en uygun modülü, 1:1 DXF çizimini ve A4 şartnamesini anında çıkarabilirim.'
-          : 'Welcome to POURBLOCK Project Desk. Share your clear wall dimension (e.g. **185 cm / 72 in**), space type (**clinic, HQ lobby, boardroom, hotel, mall**), or MEP question to get instant model matching, 1:1 DXF CAD blocks, and A4 specifications.');
-      return {
-        handledLocally: true,
-        confidence: 0.98,
-        reply: ctxNote,
-        cards: ctx ? [{ model: ctx.model, sizeKey: ctx.sizeKey, finishCode: finishPref || ctx.finishCode }] : [],
-        needsEscalation: false
-      };
-    }
+  function extractDimensions(normText) {
+    var numCm = null;
+    var mmM = normText.match(/(\d{3,4})\s*mm\b/);
+    var cmM = normText.match(/(\d{2,3})\s*cm\b/);
+    var mtM = normText.match(/(\d(?:[.,]\d{1,2}))\s*(?:m|metre|meter)\b/);
 
-    // 1. Check explicit model name or SKU match first
-    let explicitModel = null;
-    for (const m of kb.models) {
-      const skuN = norm(m.sku);
-      const skuCompact = skuN.replace(/\s+/g, '');
-      const nCompact = n.replace(/\s+/g, '');
-      if (
-        nCompact.includes(skuCompact) ||
-        padded.includes(' ' + norm(m.nameEn) + ' ') ||
-        padded.includes(' ' + norm(m.nameTr) + ' ')
-      ) {
-        explicitModel = m;
-        break;
-      }
-    }
+    if (mmM) numCm = Math.round(parseInt(mmM[1], 10) / 10);
+    else if (cmM) numCm = parseInt(cmM[1], 10);
+    else if (mtM) numCm = Math.round(parseFloat(mtM[1].replace(',', '.')) * 100);
 
-    // Contextual pronoun follow-up ("bu model", "bunun ölçüsü", "this desk", "dxf indir")
-    const isContextualFollowUp = !explicitModel && ctx && (
-      /\b(bu|bunun|buna|bu model|bu urun|aktif model|secili|this|this model|this unit|its|it)\b/.test(n) ||
-      (n.split(' ').length <= 4 && (hasConcept(n, 'cad_spec') || hasConcept(n, 'material_mdf') || hasConcept(n, 'plumbing_free') || hasConcept(n, 'cooler') || hasConcept(n, 'branding_logo')))
-    );
-    const targetModel = explicitModel || (isContextualFollowUp ? ctx.model : null);
+    var isAppliance = /\b(makine|makinesi|makinemiz|franke|wmf|nespresso|jura|espresso|otomat|brewer|machine|appliance|ust nis|yuksekliginde|tall)\b/.test(normText);
+    var isDepth = /\b(derinlik|derinligi|depth|deep|koridor|corridor)\b/.test(normText);
+    var isMin = /\b(en az|minimum|at least|uzeri|over)\b/.test(normText);
 
-    // Commercial / bespoke / export check
-    const isCommercialOrCustom = hasConcept(n, 'custom_escalate');
-
-    // If asking about a specific model AND NOT commercial/pricing, answer with deep model engineering specs!
-    if (targetModel && !isCommercialOrCustom) {
-      const sz = explicitModel ? pickOptimalSize(targetModel, spatial) : { key: ctx?.sizeKey || 'M', idx: ctx?.sizeIdx ?? 1, w: targetModel.widthsCm[ctx?.sizeKey || 'M'], exactFit: true };
-      const finCode = finishPref || (isContextualFollowUp && ctx ? ctx.finishCode : targetModel.defaultFinish);
-      const bullets = [];
-
-      if (hasConcept(n, 'plumbing_free') || /(su|tesisat|gider|aritma|damacana|water|plumb)/.test(n)) {
-        bullets.push(lang === 'tr'
-          ? (targetModel.plumbingFree
-            ? `**Tesisat Gereksinimi:** Sabit bina su/gider tesisatı zorunlu değildir (${targetModel.infraTr}).`
-            : `**Tesisat Gereksinimi:** 360° ada kurgusu nedeniyle zemin buatından gizli elektrik ve su beslemesiyle çalışır (${targetModel.infraTr}).`)
-          : (targetModel.plumbingFree
-            ? `**Plumbing:** Does not require fixed building plumbing (${targetModel.infraEn}).`
-            : `**Plumbing:** Uses concealed floor-box power/water feed (${targetModel.infraEn}).`));
-      }
-      if (hasConcept(n, 'cooler') || /(buzdolab|sogutucu|fridge|cooler)/.test(n)) {
-        bullets.push(lang === 'tr'
-          ? (targetModel.hasCooler
-            ? '**Soğutucu Yuvası:** Sağ alt modülde arka havalandırma menfezli 60 cm standart tezgâh altı mini soğutucu bölmesi mevcuttur (cihaz hariçtir).'
-            : '**Soğutucu Yuvası:** Bu modelde açık soğutucu nişi bulunmaz; 60 cm soğutucu yuvalı alternatifler için **Nova Portal (PB-TP-01)** veya **Monte Linea (PB-TP-02)** incelenebilir.')
-          : (targetModel.hasCooler
-            ? '**Cooler Bay:** Includes a ventilated 600 mm under-counter commercial mini-cooler bay (appliance excluded).'
-            : '**Cooler Bay:** This model does not house an open cooler niche; consider **Nova Portal (PB-TP-01)** or **Monte Linea (PB-TP-02)** for a 600 mm cooler bay.'));
-      }
-      if (hasConcept(n, 'material_mdf') || /(malzeme|mdf|suntalam|tezgah|govde|donanim|material|carcass|worktop)/.test(n)) {
-        bullets.push(lang === 'tr'
-          ? `**Gövde & Donanım:** ${targetModel.carcassTr} · ${targetModel.hardwareTr}`
-          : `**Carcass & Hardware:** ${targetModel.carcassEn} · ${targetModel.hardwareEn}`);
-      }
-      if (hasConcept(n, 'branding_logo')) {
-        bullets.push(lang === 'tr'
-          ? '**Kurumsal Kimlik:** Model sayfasındaki “Firma adı ve logo seçenekleri” bölümünden şube/kurum adı ve logo tercihinizi satır bazında teklife ekleyebilirsiniz.'
-          : '**Corporate Branding:** Use "Company name and logo options" on the model page to attach per-branch signage instructions directly to your quote line.');
-      }
-
-      if (!bullets.length) {
-        bullets.push(lang === 'tr'
-          ? `**Modüler Ölçüler (S / M / L):** ${targetModel.sizesArr.join(' / ')} cm genişlik × ${targetModel.depthCm} cm derinlik × ${targetModel.heightCm} cm yükseklik${targetModel.returnCm ? ' (180 cm sabit L-dönüş kolu)' : ''}.`
-          : `**Modular Sizes (S / M / L):** ${targetModel.sizesArr.join(' / ')} cm width × ${targetModel.depthCm} cm depth × ${targetModel.heightCm} cm height${targetModel.returnCm ? ' (180 cm fixed L-return)' : ''}.`);
-        bullets.push(lang === 'tr' ? `**Yapı & Altyapı:** ${targetModel.carcassTr} · ${targetModel.infraTr}` : `**Structure & MEP:** ${targetModel.carcassEn} · ${targetModel.infraEn}`);
-      }
-
-      let fitWarning = '';
-      if (spatial.maxWidthCm && !sz.exactFit) {
-        fitWarning = lang === 'tr'
-          ? ` Belirttiğiniz **${spatial.maxWidthCm} cm** alan, bu modelin en küçük standart genişliği olan **${targetModel.widthsCm.S} cm (S)** ölçüsünün altındadır; özel ölçü fizibilitesi için aşağıdan Proje Masası dönüşü isteyebilirsiniz.`
-          : ` Your **${spatial.maxWidthCm} cm** clearance is narrower than this model's smallest standard **${targetModel.widthsCm.S} cm (S)** module; request an engineering review below for custom sizing.`;
-      }
-
-      const intro = lang === 'tr'
-        ? `**${targetModel.nameTr} (${targetModel.sku})** — ${targetModel.subTr}. ${targetModel.summaryTr}${fitWarning}`
-        : `**${targetModel.nameEn} (${targetModel.sku})** — ${targetModel.subEn}. ${targetModel.summaryEn}${fitWarning}`;
-
-      return {
-        handledLocally: true,
-        confidence: 0.95,
-        reply: intro,
-        bullets,
-        cards: [{ model: targetModel, sizeKey: sz.key, finishCode: finCode }],
-        needsEscalation: Boolean(spatial.maxWidthCm && !sz.exactFit),
-        escalationTopic: `${targetModel.sku} (${spatial.maxWidthCm || sz.w} cm)`
-      };
-    }
-
-    // 2. If commercial/pricing/bespoke/freight question, let Layer 2 (/api/concierge) or grounded commercial handler respond + escalate
-    if (isCommercialOrCustom) {
-      return {
-        handledLocally: false,
-        reason: 'commercial_or_custom',
-        topCandidates: targetModel ? [targetModel.sku] : (ctx ? [ctx.model.sku] : []),
-        spatial
-      };
-    }
-
-    // 3. Multi-zone / Turnkey Suite intent ("hem banko hem kahve", "proje paketi", "klinik paketi")
-    const wantReception = /(banko|karsilama|danisma|resepsiyon|hasta kabul|lobi giris|reception|front desk|concierge|check in|check-in)/.test(n);
-    const wantCoffee = /(kahve|ikram|cay|mutfak|pantry|kiosk|otomat|vitrin|konsol|coffee|refreshment|tea|beverage|breakroom)/.test(n);
-    const wantSuite = /(paket|komple|anahtar teslim|hem banko hem|giris ve bekleme|suite|package|turnkey|both reception and)/.test(n) || (wantReception && wantCoffee);
-
-    if (wantSuite) {
-      const isClinic = hasConcept(n, 'clinic');
-      const isHotelShowroom = hasConcept(n, 'travertine') || /(showroom|otel|hotel)/.test(n);
-      let pairModels = [];
-      let unifiedFin = finishPref || 'FIN-02';
-      let suiteExplanation = '';
-
-      if (isClinic) {
-        unifiedFin = finishPref || 'FIN-03';
-        pairModels = ['PB-RX-02', 'PB-TP-03'];
-        suiteExplanation = lang === 'tr'
-          ? 'Sağlık ve klinik projelerinde girişte 75 cm oturarak hasta kayıt kanatlı **Clinica Pure (PB-RX-02)** banko ile bekleme salonunda toz tutan açık raf barındırmayan kapalı hijyenik **Zenith (PB-TP-03)** ikram ünitesini aynı **FIN-03 (Alabaster Beyaz & İskandinav Meşe)** yüzey kodunda eşleştiriyoruz.'
-          : 'For medical and dental clinics, we pair the dual-height seated check-in **Clinica Pure (PB-RX-02)** reception desk with the zero-open-shelf hygienic **Zenith (PB-TP-03)** refreshment unit in unified **FIN-03 (Alabaster White & Nordic Oak)**.';
-      } else if (isHotelShowroom) {
-        unifiedFin = finishPref || 'FIN-04';
-        pairModels = ['PB-RX-05', 'PB-IS-01'];
-        suiteExplanation = lang === 'tr'
-          ? 'Otel lobisi ve showroom projelerinde 3 kenar COB LED çerçeveli **Monolith (PB-RX-05)** karşılama bankosu ile 360° serbest duran **Atrium (PB-IS-01)** ada kahve barını **FIN-04 (Traverten Dokulu & Füme Meşe)** yüzey sisteminde eşleştiriyoruz.'
-          : 'For hotel lobbies and showrooms, we pair the halo-lit **Monolith (PB-RX-05)** reception monolith with the 360° freestanding **Atrium (PB-IS-01)** coffee island in unified **FIN-04 (Roman Travertine & Smoked Oak)**.';
-      } else {
-        unifiedFin = finishPref || 'FIN-02';
-        pairModels = [hasConcept(n, 'dual_staff') ? 'PB-RX-06' : 'PB-RX-01', hasConcept(n, 'bookcase') ? 'PB-CR-01' : 'PB-TP-01'];
-        suiteExplanation = lang === 'tr'
-          ? 'Kurumsal genel merkez ve çok katlı ofislerde giriş lobisi karşılama bankosu ile kat kahve istasyonunu tek **' + unifiedFin + '** kartelasında eşleştirerek tam mimari bütünlük sağlıyoruz:'
-          : 'For corporate headquarters and office floors, we unify entrance reception joinery and floor coffee stations under a single **' + unifiedFin + '** finish specification:';
-      }
-
-      const cards = pairModels.map(skuCode => {
-        const m = kb.models.find(x => x.sku === skuCode);
-        const sz = pickOptimalSize(m, spatial);
-        return { model: m, sizeKey: sz.key, finishCode: unifiedFin };
-      });
-      return {
-        handledLocally: true,
-        confidence: 0.92,
-        reply: suiteExplanation,
-        cards,
-        needsEscalation: false
-      };
-    }
-
-    // 4. General Material / CAD / Corporate Branding FAQ match (when no specific product constraint)
-    if (!wantReception && !wantCoffee && !spatial.maxWidthCm && !spatial.minWidthCm && !spatial.maxDepthCm) {
-      if (hasConcept(n, 'cad_spec')) {
-        const cModel = ctx ? ctx.model : kb.models[6];
-        return {
-          handledLocally: true,
-          confidence: 0.93,
-          reply: lang === 'tr'
-            ? '14 modelimizin tamamı için **42 adet gerçek 1:1 milimetre ölçekli AutoCAD R2000 DXF**, **126 adet ortografik SVG** (ön, yan, plan) ve **336 adet tek sayfa A4 teknik şartname föyü** herhangi bir üyelik gerektirmeden ücretsiz indirilebilir.'
-            : 'All 14 models include **42 true-scale 1:1 mm AutoCAD R2000 DXF blocks**, **126 orthographic SVGs** (front, side, plan), and **336 printable A4 data sheets** available immediately without registration.',
-          bullets: [
-            lang === 'tr'
-              ? '• Tüm arşive tek tabloda **Teknik Arşiv (504 Dosya)** sayfasından ulaşabilir veya aşağıdaki karttan doğrudan örnek DXF / A4 indirebilirsiniz.'
-              : '• Access the complete 504-file matrix in our **Technical Archive** or download a direct 1:1 DXF & A4 sheet below.'
-          ],
-          cards: [{ model: cModel, sizeKey: ctx?.sizeKey || 'M', finishCode: finishPref || ctx?.finishCode || cModel.defaultFinish }],
-          needsEscalation: false
-        };
-      }
-      if (hasConcept(n, 'material_mdf')) {
-        return {
-          handledLocally: true,
-          confidence: 0.92,
-          reply: lang === 'tr'
-            ? 'POURBLOCK üretiminde **kesinlikle suntalam kullanılmaz**. Tüm gövdeler **%100 18 mm (ve gönye birleşimlerde 36 mm) 1. sınıf yüksek yoğunluklu MDFLAM**, kenarlar poliüretan tutkallı **2 mm darbe/nem dayanımlı ABS bant**, ıslak hazırlık yüzeyleri ise **38 mm neme ve ısıya dayanıklı HPL tezgâh** ile üretilir. Mekanizmalarda **Samet Master** frenli menteşe ve raylar standarttır.'
-            : 'POURBLOCK **never uses particleboard**. Every carcass is fabricated from **100% 18 mm (and 36 mm mitred) Grade-1 MDFLAM** sealed with polyurethane-bonded **2 mm impact-resistant ABS edging**, paired with **38 mm moisture-resistant HPL worktops** and **Samet** soft-close hardware.',
-          bullets: kb.finishes.map(f => `• **${f.code}:** ${lang === 'tr' ? f.tr : f.en}`),
-          cards: ctx ? [{ model: ctx.model, sizeKey: ctx.sizeKey, finishCode: finishPref || ctx.finishCode }] : [],
-          needsEscalation: false
-        };
-      }
-    }
-
-    // 5. Multi-Constraint Model Scoring & Elimination Engine
-    const flags = {
-      clinic: hasConcept(n, 'clinic'),
-      plumbingFree: hasConcept(n, 'plumbing_free'),
-      cooler: hasConcept(n, 'cooler'),
-      dualStaff: hasConcept(n, 'dual_staff'),
-      island: hasConcept(n, 'island'),
-      cornerL: hasConcept(n, 'corner_l'),
-      shallow: hasConcept(n, 'shallow') || Boolean(spatial.maxDepthCm && spatial.maxDepthCm <= 55),
-      kiosk: hasConcept(n, 'kiosk'),
-      bookcase: hasConcept(n, 'bookcase'),
-      industrial: hasConcept(n, 'industrial'),
-      travertine: hasConcept(n, 'travertine'),
-      cantilever: hasConcept(n, 'cantilever'),
-      glassVitrine: hasConcept(n, 'glass_vitrine')
+    return {
+      cm: numCm,
+      isAppliance: isAppliance,
+      axis: isDepth ? 'depth' : 'width',
+      mode: isMin ? 'min' : 'max'
     };
+  }
 
-    let pool = kb.models.filter(m => {
-      if (wantReception && !wantCoffee && m.collection !== 'reception') return false;
-      if (wantCoffee && !wantReception && m.collection !== 'coffee') return false;
-      if (spatial.maxDepthCm && m.depthCm > spatial.maxDepthCm + 2) return false;
+  function findModel(sku) {
+    return (kb.models || []).find(function (m) { return m.sku === sku; }) || null;
+  }
+
+  function getVariant(sku, prefSize, prefFin) {
+    var m = findModel(sku);
+    if (!m) return { size: 'M', finish: 'FIN-01' };
+    if (!state.variants[sku]) {
+      state.variants[sku] = { size: prefSize || 'M', finish: prefFin || m.defaultFinish };
+    } else {
+      if (prefSize) state.variants[sku].size = prefSize;
+      if (prefFin) state.variants[sku].finish = prefFin;
+    }
+    return state.variants[sku];
+  }
+
+  /* =========================================================================
+   * STAGE 2: LIVE ORTHOGRAPHIC CAD SVG + REAL STUDIO ASSET RESOLUTION
+   * ========================================================================= */
+  function buildOrthographicCadSvg(model, sizeKey, finishCode, nicheCm, compactMode) {
+    var fin = kb.finishes.find(function (f) { return f.code === finishCode; }) || kb.finishes[0];
+    var widths = model.widths || model.widthsCm;
+    var wCm = widths[sizeKey] || widths.M;
+    var hCm = model.height || model.heightCm;
+    var dCm = model.depth || model.depthCm;
+
+    var maxSceneCm = Math.max(wCm, nicheCm && nicheCm >= wCm ? nicheCm : wCm, 260) + 40;
+    var maxHSceneCm = Math.max(hCm, 235) + 45;
+    var vw = 420;
+    var vh = compactMode ? 140 : 184;
+    var scale = Math.min((vw - 64) / maxSceneCm, (vh - 40) / maxHSceneCm);
+
+    var drawW = Math.round(wCm * scale);
+    var drawH = Math.round(hCm * scale);
+    var floorY = vh - 22;
+    var x0 = Math.round((vw - drawW) / 2);
+    var y0 = floorY - drawH;
+
+    var svg = '<svg viewBox="0 0 ' + vw + ' ' + vh + '" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + model.sku + ' 1:1 CAD">';
+    svg += '<line x1="16" y1="' + floorY + '" x2="' + (vw - 16) + '" y2="' + floorY + '" stroke="#32362e" stroke-width="1"/>';
+
+    if (nicheCm && nicheCm >= wCm) {
+      var nW = Math.round(nicheCm * scale);
+      var nx0 = Math.round((vw - nW) / 2);
+      var marginMm = Math.round(((nicheCm - wCm) * 10) / 2);
+      svg += '<rect x="' + nx0 + '" y="' + (y0 - 6) + '" width="' + nW + '" height="' + (drawH + 6) + '" fill="none" stroke="#7fb996" stroke-width="1" stroke-dasharray="4 3"/>';
+      svg += '<text x="' + (nx0 + 4) + '" y="' + (y0 - 9) + '" fill="#7fb996" font-family="JetBrains Mono, monospace" font-size="8.5">' + UI[activeLang].nicheFitLabel + ': ' + (nicheCm * 10) + 'mm (L/R +' + marginMm + 'mm)</text>';
+    }
+
+    svg += '<rect x="' + x0 + '" y="' + y0 + '" width="' + drawW + '" height="' + drawH + '" fill="' + fin.primary + '" fill-opacity="0.22" stroke="#c4a877" stroke-width="1.4"/>';
+
+    if (model.collection === 'coffee') {
+      var counterH = Math.round(90 * scale);
+      var counterY = floorY - counterH;
+      var cols = sizeKey === 'S' ? 3 : 4;
+      var colW = drawW / cols;
+      for (var c = 1; c < cols; c++) {
+        var cx = Math.round(x0 + c * colW);
+        svg += '<line x1="' + cx + '" y1="' + counterY + '" x2="' + cx + '" y2="' + floorY + '" stroke="#c4a877" stroke-opacity="0.55" stroke-width="0.9"/>';
+      }
+      svg += '<line x1="' + x0 + '" y1="' + counterY + '" x2="' + (x0 + drawW) + '" y2="' + counterY + '" stroke="#f4f1ea" stroke-width="1.5"/>';
+
+      if (model.cadStyle !== 'low_counter') {
+        var portalPad = Math.max(8, Math.round(drawW * 0.11));
+        var nicheTop = y0 + Math.max(10, Math.round(drawH * 0.18));
+        svg += '<rect x="' + (x0 + portalPad) + '" y="' + nicheTop + '" width="' + (drawW - portalPad * 2) + '" height="' + (counterY - nicheTop) + '" fill="' + fin.secondary + '" fill-opacity="0.34" stroke="#c4a877" stroke-width="1"/>';
+        svg += '<line x1="' + (x0 + portalPad + 3) + '" y1="' + (nicheTop + 2) + '" x2="' + (x0 + drawW - portalPad - 3) + '" y2="' + (nicheTop + 2) + '" stroke="#ffe3a3" stroke-width="1.8"/>';
+      }
+      if (model.cadStyle === 'island_bridge') {
+        svg += '<rect x="' + (x0 + 6) + '" y="' + y0 + '" width="' + (drawW - 12) + '" height="6" fill="#c4a877" fill-opacity="0.5"/>';
+      }
+      if (model.coolerBayMm && model.coolerBayMm !== '-') {
+        var lx = Math.round(x0 + drawW - colW + 5);
+        var lw = Math.max(8, Math.round(colW - 10));
+        svg += '<line x1="' + lx + '" y1="' + (floorY - 6) + '" x2="' + (lx + lw) + '" y2="' + (floorY - 6) + '" stroke="#c4a877" stroke-width="1"/>';
+        svg += '<line x1="' + lx + '" y1="' + (floorY - 10) + '" x2="' + (lx + lw) + '" y2="' + (floorY - 10) + '" stroke="#c4a877" stroke-width="1"/>';
+      }
+    } else {
+      if (model.cadStyle === 'rx_clinica') {
+        var splitX = Math.round(x0 + drawW * 0.58);
+        var lowY = floorY - Math.round(76 * scale);
+        svg += '<rect x="' + splitX + '" y="' + y0 + '" width="' + (x0 + drawW - splitX) + '" height="' + (lowY - y0) + '" fill="#0f0e0c"/>';
+        svg += '<line x1="' + splitX + '" y1="' + lowY + '" x2="' + (x0 + drawW) + '" y2="' + lowY + '" stroke="#c4a877" stroke-width="1.4"/>';
+      } else if (model.cadStyle === 'rx_monolith') {
+        svg += '<rect x="' + (x0 + 10) + '" y="' + (y0 + 8) + '" width="' + (drawW - 20) + '" height="' + (drawH - 10) + '" fill="' + fin.secondary + '" fill-opacity="0.28" stroke="#ffe3a3" stroke-width="1.3"/>';
+      } else if (model.cadStyle === 'rx_strata') {
+        for (var fx = x0 + 8; fx < x0 + drawW - 6; fx += 7) {
+          svg += '<line x1="' + fx + '" y1="' + (y0 + 4) + '" x2="' + fx + '" y2="' + (floorY - 4) + '" stroke="#c4a877" stroke-opacity="0.45" stroke-width="0.8"/>';
+        }
+      } else if (model.cadStyle === 'rx_dual_plaza') {
+        svg += '<rect x="' + (x0 + 8) + '" y="' + (y0 - 4) + '" width="' + (drawW - 16) + '" height="4" fill="#d9eef7" fill-opacity="0.45" stroke="#f4f1ea" stroke-width="0.8"/>';
+        svg += '<line x1="' + Math.round(x0 + drawW / 2) + '" y1="' + y0 + '" x2="' + Math.round(x0 + drawW / 2) + '" y2="' + floorY + '" stroke="#c4a877" stroke-opacity="0.5" stroke-width="1"/>';
+      } else if (model.cadStyle === 'rx_cantilever') {
+        var cSplit = Math.round(x0 + drawW * 0.65);
+        var floatBottom = floorY - Math.round(28 * scale);
+        svg += '<rect x="' + cSplit + '" y="' + floatBottom + '" width="' + (x0 + drawW - cSplit + 1) + '" height="' + (floorY - floatBottom) + '" fill="#0f0e0c"/>';
+        svg += '<line x1="' + cSplit + '" y1="' + floatBottom + '" x2="' + (x0 + drawW) + '" y2="' + floatBottom + '" stroke="#c4a877" stroke-width="1.3"/>';
+      }
+    }
+
+    svg += '<text x="' + Math.round(vw / 2) + '" y="' + (vh - 6) + '" text-anchor="middle" fill="#c4a877" font-family="JetBrains Mono, monospace" font-size="9">W:' + (wCm * 10) + ' · D:' + (dCm * 10) + ' · H:' + (hCm * 10) + ' mm [' + sizeKey + ' · ' + finishCode + ']</text>';
+    svg += '</svg>';
+    return svg;
+  }
+
+  function studioImgUrl(model, sizeKey, finishCode) {
+    return basePath + 'media/studio/' + model.sku + '-' + finishCode + '-' + sizeKey + '.webp';
+  }
+  function realDxfUrl(model, sizeKey) {
+    var w = (model.widths || model.widthsCm)[sizeKey] || model.widths.M;
+    return basePath + 'technical/dxf/' + model.sku + '-' + w + 'cm.dxf';
+  }
+  function realSheetUrl(model, sizeKey, finishCode) {
+    var w = (model.widths || model.widthsCm)[sizeKey] || model.widths.M;
+    return basePath + 'technical/sheets/' + activeLang + '-' + model.sku + '-' + w + 'cm-' + finishCode + '.html';
+  }
+
+  // Fallback client-side AutoCAD R2000 1:1 DXF generator (used when offline or direct trigger)
+  function downloadClientDxf(model, sizeKey, finishCode) {
+    var wMm = ((model.widths || model.widthsCm)[sizeKey] || model.widths.M) * 10;
+    var hMm = (model.height || model.heightCm) * 10;
+    var dMm = (model.depth || model.depthCm) * 10;
+    function rect(layer, x1, y1, x2, y2) {
+      return [
+        '0', 'LINE', '8', layer, '10', x1, '20', y1, '30', '0', '11', x2, '21', y1, '31', '0',
+        '0', 'LINE', '8', layer, '10', x2, '20', y1, '30', '0', '11', x2, '21', y2, '31', '0',
+        '0', 'LINE', '8', layer, '10', x2, '20', y2, '30', '0', '11', x1, '21', y2, '31', '0',
+        '0', 'LINE', '8', layer, '10', x1, '20', y2, '30', '0', '11', x1, '21', y1, '31', '0'
+      ].join('\n');
+    }
+    var entities = [rect('PB_FRONT_ELEVATION_MM', 0, 0, wMm, hMm), rect('PB_PLAN_FOOTPRINT_MM', 0, -dMm - 400, wMm, -400)];
+    if (model.collection === 'coffee') entities.push(rect('PB_COUNTER_900MM', 0, 0, wMm, 900));
+    var content = ['0', 'SECTION', '2', 'HEADER', '9', '$INSUNITS', '70', '4', '0', 'ENDSEC', '0', 'SECTION', '2', 'ENTITIES', entities.join('\n'), '0', 'TEXT', '8', 'PB_ANNOTATION', '10', '40', '20', String(hMm + 120), '30', '0', '40', '65', '1', 'POURBLOCK ' + model.sku + ' ' + model.nameEn + ' (' + wMm + 'x' + dMm + 'x' + hMm + ' mm - ' + finishCode + ')', '0', 'ENDSEC', '0', 'EOF'].join('\n');
+    var blob = new Blob([content], { type: 'application/dxf' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = model.sku + '-' + (wMm / 10) + 'cm.dxf';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+  }
+
+  /* =========================================================================
+   * STAGE 3: MULTI-TURN & COMPOUND QUERY BRAIN (100% LOCAL, ZERO COST)
+   * ========================================================================= */
+  function solveUserQuery(rawQuery) {
+    var lang = detectLanguage(rawQuery);
+    activeLang = lang;
+
+    var folded = foldText(rawQuery);
+    var ph = applyPhoneticFixes(folded);
+    var norm = ph.text;
+    var qWords = norm.split(' ').filter(Boolean);
+    var dim = extractDimensions(norm);
+
+    state.correctionLog = ph.fixes.length ? ph.fixes.join(', ') : '';
+
+    var activeSku = state.displayedSkus[0] || state.lockedSku || 'PB-TP-01';
+    var activeModel = findModel(activeSku) || kb.models[0];
+    var activeVar = getVariant(activeModel.sku);
+
+    var matchedFinish = null;
+    kb.finishes.forEach(function (f) {
+      (f.tokens || []).forEach(function (tok) {
+        if (fuzzyPhraseScore(norm, qWords, tok) >= 0.85) matchedFinish = f;
+      });
+    });
+
+    var asksLarger = /\b(buyuk|buyugu|genis|genisi|larger|wider|bigger|next size)\b/.test(norm);
+    var asksSmaller = /\b(kucuk|kucugu|dar|dari|smaller|narrower|compact size)\b/.test(norm) && !dim.cm && qWords.length <= 6;
+    var asksPair = /\b(takim|eslestir|uyumlu banko|uyumlu kahve|kombin|pair|matching desk|suite)\b/.test(norm);
+    var asksDirectDxf = /\b(indir|download)\b/.test(norm) && /\b(dxf|autocad|cad|cizim)\b/.test(norm);
+
+    if (asksDirectDxf) {
+      if (typeof location !== 'undefined' && location.protocol?.startsWith('http')) {
+        var dlA = document.createElement('a');
+        dlA.href = realDxfUrl(activeModel, activeVar.size);
+        dlA.download = activeModel.sku + '-' + activeModel.widths[activeVar.size] + 'cm.dxf';
+        document.body.appendChild(dlA);
+        dlA.click();
+        dlA.remove();
+      } else {
+        downloadClientDxf(activeModel, activeVar.size, activeVar.finish);
+      }
+      return {
+        readout: lang === 'tr'
+          ? '**' + activeModel.nameTr + ' (' + activeModel.sku + ' · ' + activeModel.widths[activeVar.size] + ' cm)** için 1:1 milimetrik AutoCAD R2000 `.dxf` çizim dosyası indirildi.'
+          : '1:1 millimeter AutoCAD R2000 `.dxf` drawing triggered for **' + activeModel.nameEn + ' (' + activeModel.sku + ' · ' + activeModel.widths[activeVar.size] + ' cm)**.',
+        skus: [activeModel.sku],
+        escalate: false
+      };
+    }
+
+    if (asksLarger && !dim.cm) {
+      var nextMap = { S: 'M', M: 'L', L: 'L' };
+      var newSz = nextMap[activeVar.size] || 'L';
+      getVariant(activeModel.sku, newSz, matchedFinish ? matchedFinish.code : null);
+      var wNew = activeModel.widths[newSz];
+      return {
+        readout: lang === 'tr'
+          ? '**' + activeModel.nameTr + ' (' + activeModel.sku + ')** bir üst genişlik olan **' + newSz + ': ' + wNew + ' cm (' + (wNew * 10) + ' mm)** varyantına geçirildi. (Standart aralık: S:' + activeModel.widths.S + ' / M:' + activeModel.widths.M + ' / L:' + activeModel.widths.L + ' cm).'
+          : 'Switched **' + activeModel.nameEn + ' (' + activeModel.sku + ')** to size **' + newSz + ': ' + wNew + ' cm (' + (wNew * 10) + ' mm)**. (Standard range: S:' + activeModel.widths.S + ' / M:' + activeModel.widths.M + ' / L:' + activeModel.widths.L + ' cm).',
+        skus: [activeModel.sku],
+        escalate: false
+      };
+    }
+
+    if (asksSmaller) {
+      var prevMap = { L: 'M', M: 'S', S: 'S' };
+      var smSz = prevMap[activeVar.size] || 'S';
+      getVariant(activeModel.sku, smSz, matchedFinish ? matchedFinish.code : null);
+      var wSm = activeModel.widths[smSz];
+      return {
+        readout: lang === 'tr'
+          ? '**' + activeModel.nameTr + ' (' + activeModel.sku + ')** kompakt **' + smSz + ': ' + wSm + ' cm (' + (wSm * 10) + ' mm)** varyantına alındı. Daha dar bir ünite için **Vitrina Gola (106 cm)** veya **Coffee Point (120 cm)** incelenebilir.'
+          : 'Switched **' + activeModel.nameEn + ' (' + activeModel.sku + ')** to compact size **' + smSz + ': ' + wSm + ' cm (' + (wSm * 10) + ' mm)**. For tighter niches, consider **Vitrina Gola (106 cm)** or **Coffee Point (120 cm)**.',
+        skus: [activeModel.sku],
+        escalate: false
+      };
+    }
+
+    if (matchedFinish && qWords.length <= 5) {
+      getVariant(activeModel.sku, null, matchedFinish.code);
+      return {
+        readout: lang === 'tr'
+          ? '**' + activeModel.nameTr + ' (' + activeModel.sku + ')** üzerine **' + matchedFinish.code + ' — ' + matchedFinish.nameTr + '** mimari yüzeyi uygulandı. Stüdyo görseli, A4 föy ve CAD bağlantıları güncellendi.'
+          : 'Applied **' + matchedFinish.code + ' — ' + matchedFinish.nameEn + '** surface palette to **' + activeModel.nameEn + ' (' + activeModel.sku + ')**.',
+        skus: [activeModel.sku],
+        escalate: false
+      };
+    }
+
+    if (asksPair && !dim.cm) {
+      var partner = findModel(activeModel.pairSku) || findModel('PB-RX-05');
+      var sharedFin = matchedFinish ? matchedFinish.code : activeVar.finish;
+      getVariant(activeModel.sku, null, sharedFin);
+      getVariant(partner.sku, 'M', sharedFin);
+      return {
+        readout: lang === 'tr'
+          ? 'MİMARİ TAKIM EŞLEŞMESİ: **' + activeModel.nameTr + ' (' + activeModel.sku + ')** ile uyumlu **' + partner.nameTr + ' (' + partner.sku + ')** **' + sharedFin + '** paletinde eşleştirildi.'
+          : 'ARCHITECTURAL SUITE PAIRING: Matched **' + activeModel.nameEn + ' (' + activeModel.sku + ')** with **' + partner.nameEn + ' (' + partner.sku + ')** in unified **' + sharedFin + '** finish.',
+        skus: [activeModel.sku, partner.sku],
+        escalate: false
+      };
+    }
+
+    // Appliance / Coffee Machine Internal Niche Height Calculation
+    if (dim.cm && dim.isAppliance) {
+      var machineMm = dim.cm * 10;
+      state.nicheCm = null;
+      var fittingCoffee = kb.models.filter(function (m) {
+        return m.collection === 'coffee' && (m.applianceBayHeightMm || 0) >= machineMm + 25;
+      }).sort(function (a, b) { return a.applianceBayHeightMm - b.applianceBayHeightMm; });
+
+      if (fittingCoffee.length) {
+        var bestApp = fittingCoffee[0];
+        var spareMm = bestApp.applianceBayHeightMm - machineMm;
+        getVariant(bestApp.sku, 'M', matchedFinish ? matchedFinish.code : null);
+        state.viewMode[bestApp.sku] = 'cad';
+        var secondApp = fittingCoffee.length > 1 ? fittingCoffee[1] : null;
+        var skusOut = secondApp ? [bestApp.sku, secondApp.sku] : [bestApp.sku];
+        return {
+          readout: lang === 'tr'
+            ? 'CİHAZ NİŞİ KONTROLÜ: **' + machineMm + ' mm (' + dim.cm + ' cm)** yüksekliğindeki kahve makineniz **' + bestApp.nameTr + ' (' + bestApp.sku + ')** modelinin **' + bestApp.applianceBayHeightMm + ' mm** iç cihaz nişine rahatça sığar (**+' + spareMm + ' mm** üst havalandırma/servis payı kalır). Üstü tamamen açık kurulum isterseniz **Endüstri (PB-HT-01)** tercih edilebilir.'
+            : 'APPLIANCE BAY CHECK: Your **' + machineMm + ' mm (' + dim.cm + ' cm)** machine fits cleanly inside **' + bestApp.nameEn + ' (' + bestApp.sku + ')** (**' + bestApp.applianceBayHeightMm + ' mm** internal bay height, leaving **+' + spareMm + ' mm** top service clearance).',
+          skus: skusOut,
+          escalate: false
+        };
+      }
+      getVariant('PB-HT-01', 'M', null);
+      state.viewMode['PB-HT-01'] = 'cad';
+      return {
+        readout: lang === 'tr'
+          ? 'CİHAZ NİŞİ KONTROLÜ: **' + machineMm + ' mm** yüksekliğindeki ekipman kapalı portal nişlerinden (maks. 680 mm) daha yüksektir. Üst kotu tamamen açık olan **Endüstri (PB-HT-01)** veya ışık köprülü **Atrium (PB-IS-01 · 950 mm)** tam uyumludur.'
+          : 'APPLIANCE BAY CHECK: At **' + machineMm + ' mm** tall, your equipment exceeds enclosed portal bays (max 680 mm). Open-top **Industry (PB-HT-01)** or **Atrium (PB-IS-01 · 950 mm)** accommodates it directly.',
+        skus: ['PB-HT-01', 'PB-IS-01'],
+        escalate: false
+      };
+    }
+
+    // Score Knowledge Topics
+    var matchedTopics = [];
+    (kb.knowledgeTopics || []).forEach(function (topic) {
+      var bestTopicScore = 0;
+      topic.keywords.forEach(function (kw) {
+        var sc = fuzzyPhraseScore(norm, qWords, kw);
+        if (sc > bestTopicScore) bestTopicScore = sc;
+      });
+      if (bestTopicScore >= 0.78) matchedTopics.push({ topic: topic, score: bestTopicScore });
+    });
+    matchedTopics.sort(function (a, b) { return b.score - a.score; });
+
+    // Score Models
+    var wantsReception = fuzzyPhraseScore(norm, qWords, 'karsilama') >= 0.78 ||
+      fuzzyPhraseScore(norm, qWords, 'banko') >= 0.78 ||
+      fuzzyPhraseScore(norm, qWords, 'bankosu') >= 0.78 ||
+      fuzzyPhraseScore(norm, qWords, 'danisma') >= 0.8 ||
+      fuzzyPhraseScore(norm, qWords, 'resepsiyon') >= 0.78 ||
+      fuzzyPhraseScore(norm, qWords, 'hasta kabul') >= 0.78 ||
+      fuzzyPhraseScore(norm, qWords, 'reception') >= 0.78 ||
+      fuzzyPhraseScore(norm, qWords, 'desk') >= 0.82;
+
+    var wantsCoffee = fuzzyPhraseScore(norm, qWords, 'kahve') >= 0.78 ||
+      fuzzyPhraseScore(norm, qWords, 'kosesi') >= 0.78 ||
+      fuzzyPhraseScore(norm, qWords, 'ikram') >= 0.8 ||
+      fuzzyPhraseScore(norm, qWords, 'kiosk') >= 0.8 ||
+      fuzzyPhraseScore(norm, qWords, 'ada') >= 0.86 ||
+      fuzzyPhraseScore(norm, qWords, 'konsol') >= 0.82 ||
+      fuzzyPhraseScore(norm, qWords, 'coffee') >= 0.78 ||
+      fuzzyPhraseScore(norm, qWords, 'refreshment') >= 0.78;
+
+    var wantsClinic = fuzzyPhraseScore(norm, qWords, 'klinik') >= 0.78 ||
+      fuzzyPhraseScore(norm, qWords, 'hastane') >= 0.78 ||
+      fuzzyPhraseScore(norm, qWords, 'muayenehane') >= 0.78 ||
+      fuzzyPhraseScore(norm, qWords, 'clinic') >= 0.78 ||
+      fuzzyPhraseScore(norm, qWords, 'medical') >= 0.78;
+
+    var wantsDual = fuzzyPhraseScore(norm, qWords, 'iki kisilik') >= 0.8 ||
+      fuzzyPhraseScore(norm, qWords, '2 kisilik') >= 0.8 ||
+      fuzzyPhraseScore(norm, qWords, 'cift kisilik') >= 0.8 ||
+      fuzzyPhraseScore(norm, qWords, 'two receptionist') >= 0.8 ||
+      fuzzyPhraseScore(norm, qWords, 'dual staff') >= 0.8;
+
+    state.nicheCm = (dim.cm && !dim.isAppliance && dim.axis === 'width' && dim.mode === 'max') ? dim.cm : null;
+
+    var candidateModels = kb.models.filter(function (m) {
+      if (wantsReception && !wantsCoffee && m.collection !== 'reception') return false;
+      if (wantsCoffee && !wantsReception && m.collection !== 'coffee') return false;
+      if (dim.cm && !dim.isAppliance) {
+        if (dim.axis === 'depth') {
+          if (dim.mode === 'max' && m.depth > dim.cm) return false;
+          if (dim.mode === 'min' && m.depth < dim.cm) return false;
+        } else {
+          var ws = [m.widths.S, m.widths.M, m.widths.L];
+          var minW = Math.min.apply(null, ws);
+          var maxW = Math.max.apply(null, ws);
+          if (dim.mode === 'max' && minW > dim.cm) return false;
+          if (dim.mode === 'min' && maxW < dim.cm) return false;
+        }
+      }
       return true;
     });
 
-    // Check if width constraint eliminates everything in the requested collection
-    const fittingWidthPool = spatial.maxWidthCm
-      ? pool.filter(m => m.widthsCm.S <= spatial.maxWidthCm)
-      : (spatial.minWidthCm ? pool.filter(m => m.widthsCm.L >= spatial.minWidthCm) : pool);
-
-    let widthOutOfBounds = false;
-    if ((spatial.maxWidthCm || spatial.minWidthCm) && fittingWidthPool.length === 0 && pool.length > 0) {
-      widthOutOfBounds = true;
-    } else if (fittingWidthPool.length > 0) {
-      pool = fittingWidthPool;
-    }
-
-    const tokens = n.split(' ').filter(t => t.length >= 3);
-    const scored = pool.map(m => {
-      let score = 0.42;
-      const hay = norm([
-        m.sku, m.nameEn, m.nameTr, m.subEn, m.subTr,
-        m.summaryEn, m.summaryTr, m.contextEn, m.contextTr,
-        (m.tags || []).join(' ')
-      ].join(' '));
-
-      if (flags.clinic) {
-        if (m.sku === 'PB-TP-03' || m.sku === 'PB-RX-02') score += 0.46;
-        else if (m.sector === 'clinic') score += 0.3;
-      }
-      if (flags.cooler && m.hasCooler) score += 0.42;
-      if (flags.cooler && !m.hasCooler && m.collection === 'coffee') score -= 0.18;
-      if (flags.plumbingFree && m.plumbingFree) score += 0.24;
-      if (flags.plumbingFree && m.hasCarboyBay) score += 0.22;
-      if (flags.plumbingFree && !m.plumbingFree) score -= 0.4;
-      if (flags.dualStaff && m.operators?.[1] >= 2) score += (m.sku === 'PB-RX-06' ? 0.48 : (m.sku === 'PB-RX-01' ? 0.36 : 0.28));
-      if (flags.island && m.isIsland) score += 0.55;
-      if (flags.cornerL && m.isCornerL) score += 0.55;
-      if (flags.shallow && m.depthCm <= 55) score += (m.depthCm <= 48 ? 0.44 : 0.28);
-      if (flags.kiosk && m.sku === 'PB-KS-01') score += 0.52;
-      if (flags.bookcase && m.sku === 'PB-CR-01') score += 0.52;
-      if (flags.industrial && m.sku === 'PB-HT-01') score += 0.52;
-      if (flags.travertine && m.sku === 'PB-RX-05') score += 0.48;
-      if (flags.cantilever && m.sku === 'PB-RX-01') score += 0.48;
-      if (flags.glassVitrine && (m.sku === 'PB-KS-02' || m.sku === 'PB-RX-06')) score += 0.44;
-
-      if (spatial.maxWidthCm || spatial.minWidthCm || spatial.targetWidthCm) {
-        score += 0.24;
-        const opt = pickOptimalSize(m, spatial);
-        if (spatial.maxWidthCm && opt.exactFit) {
-          const margin = spatial.maxWidthCm - opt.w;
-          if (margin >= 0 && margin <= 35) score += 0.14;
-        }
-      }
-
-      if (wantReception || wantCoffee) score += 0.16;
-
-      for (const tok of tokens) {
-        if (hay.includes(tok)) score += 0.07;
-      }
-
-      return { model: m, score };
-    }).sort((a, b) => b.score - a.score);
-
-    if (!scored.length || (scored[0].score < 0.76 && !widthOutOfBounds)) {
+    if (dim.cm && !dim.isAppliance && candidateModels.length === 0) {
+      state.nicheCm = null;
+      var minRef = wantsReception ? 'Strata (PB-RX-04 · min. 160 cm)' : 'Vitrina Gola (PB-KS-02 · min. 106 cm)';
       return {
-        handledLocally: false,
-        reason: 'low_confidence',
-        topCandidates: scored.slice(0, 3).map(s => s.model.sku),
-        spatial
+        readout: lang === 'tr'
+          ? 'ÖLÇÜ TOLERANS UYARISI: Belirttiğiniz **' + dim.cm + ' cm (' + (dim.cm * 10) + ' mm)** alan, standart modüler koleksiyonumuzun en dar modülünden (**' + minRef + '**) daha küçüktür. Özel ölçü revizyon uygunluğu için iletişim bilginizi aşağıdan Proje Masamıza iletin.'
+          : 'DIMENSIONAL ALERT: Your **' + dim.cm + ' cm (' + (dim.cm * 10) + ' mm)** clearance is narrower than our most compact standard unit (**' + minRef + '**). Submit your contact below for bespoke millwork evaluation.',
+        skus: [],
+        escalate: true
       };
     }
 
-    const primary = scored[0].model;
-    const optSize = pickOptimalSize(primary, spatial);
-    const chosenFinish = finishPref || (flags.clinic ? 'FIN-03' : primary.defaultFinish);
-    const cards = [{ model: primary, sizeKey: optSize.key, finishCode: chosenFinish }];
+    var scoredModels = candidateModels.map(function (m) {
+      var sc = 0.35;
+      (m.tokens || []).forEach(function (tok) {
+        var fz = fuzzyPhraseScore(norm, qWords, tok);
+        if (fz >= 0.78) sc += 0.34 * fz;
+      });
+      if (wantsClinic && (m.sku === 'PB-TP-03' || m.sku === 'PB-RX-02')) sc += 0.42;
+      if (wantsDual && m.sku === 'PB-RX-06') sc += 0.46;
+      if (dim.cm) {
+        var fitWidths = [m.widths.S, m.widths.M, m.widths.L].filter(function (w) {
+          return dim.mode === 'max' ? w <= dim.cm : w >= dim.cm;
+        });
+        if (fitWidths.length) {
+          var bestFitW = dim.mode === 'max' ? Math.max.apply(null, fitWidths) : Math.min.apply(null, fitWidths);
+          var ratio = dim.mode === 'max' ? (bestFitW / dim.cm) : (dim.cm / bestFitW);
+          sc += 0.32 * ratio;
+        }
+      }
+      if (wantsReception || wantsCoffee) sc += 0.16;
+      return { model: m, score: sc };
+    }).sort(function (a, b) { return b.score - a.score; });
 
-    // Include strong runner-up alternative if close in score and distinct
-    if (!widthOutOfBounds && scored[1] && scored[1].score >= scored[0].score - 0.12 && scored[1].score >= 0.8) {
-      const alt = scored[1].model;
-      const altSz = pickOptimalSize(alt, spatial);
-      cards.push({ model: alt, sizeKey: altSz.key, finishCode: finishPref || alt.defaultFinish });
+    // Coordinated Reception + Coffee Suite Pairing when both requested
+    if (wantsReception && wantsCoffee) {
+      var rxPick = scoredModels.find(function (x) { return x.model.collection === 'reception'; });
+      var cfPick = scoredModels.find(function (x) { return x.model.collection === 'coffee'; });
+      if (rxPick && cfPick) {
+        var suiteFin = matchedFinish ? matchedFinish.code : (wantsClinic ? 'FIN-03' : rxPick.model.defaultFinish);
+        var chooseSz = function (mdl) {
+          if (!dim.cm) return 'M';
+          var opts = [['S', mdl.widths.S], ['M', mdl.widths.M], ['L', mdl.widths.L]].filter(function (o) { return o[1] <= dim.cm; });
+          return opts.length ? opts[opts.length - 1][0] : 'S';
+        };
+        getVariant(rxPick.model.sku, chooseSz(rxPick.model), suiteFin);
+        getVariant(cfPick.model.sku, chooseSz(cfPick.model), suiteFin);
+
+        var pairText = lang === 'tr'
+          ? 'BÜTÜNLEŞİK PROJE TAKIMI: Giriş için **' + rxPick.model.nameTr + ' (' + rxPick.model.sku + ')** karşılama bankosu ile ikram alanı için **' + cfPick.model.nameTr + ' (' + cfPick.model.sku + ')** ünitesi **' + suiteFin + '** yüzeyde eşleştirildi.'
+          : 'COORDINATED ARCHITECTURAL SUITE: Paired **' + rxPick.model.nameEn + ' (' + rxPick.model.sku + ')** reception with **' + cfPick.model.nameEn + ' (' + cfPick.model.sku + ')** in **' + suiteFin + '**.';
+        if (matchedTopics.length) pairText += ' ' + (lang === 'tr' ? matchedTopics[0].topic.answerTr : matchedTopics[0].topic.answerEn);
+        return {
+          readout: pairText,
+          skus: [rxPick.model.sku, cfPick.model.sku],
+          escalate: matchedTopics.some(function (t) { return t.topic.escalate; })
+        };
+      }
     }
 
-    // Compose crisp architectural rationale
-    const reasons = [];
-    if (widthOutOfBounds && spatial.maxWidthCm) {
-      reasons.push(lang === 'tr'
-        ? `Belirttiğiniz **${spatial.maxWidthCm} cm** boşluk, bu kategorideki en kompakt standart modülümüz olan **${primary.nameTr} (${primary.widthsCm.S} cm · S)** ölçüsünden dardır. En yakın standart modülü ve özel üretim dönüş kartını aşağıda paylaşıyorum.`
-        : `Your **${spatial.maxWidthCm} cm** space is narrower than our most compact standard module in this category, **${primary.nameEn} (${primary.widthsCm.S} cm · S)**. Below is the closest standard configuration along with direct custom-sizing escalation.`);
-    } else if (spatial.maxWidthCm && optSize.exactFit) {
-      const rem = spatial.maxWidthCm - optSize.w;
-      const eliminated = kb.models
-        .filter(m => m.collection === primary.collection && m.widthsCm.S > spatial.maxWidthCm)
-        .slice(0, 2)
-        .map(m => `${lang === 'tr' ? m.nameTr : m.nameEn} (min. ${m.widthsCm.S} cm)`);
-      const elimTxt = eliminated.length
-        ? (lang === 'tr' ? ` (${eliminated.join(' ve ')} bu boşluğa sığmadığı için elendi.)` : ` (${eliminated.join(' and ')} exceed your clearance and were filtered out.)`)
-        : '';
-      reasons.push(lang === 'tr'
-        ? `**${spatial.maxWidthCm} cm** alan kısıtınıza göre **${primary.nameTr} (${primary.sku})** modelinin **${optSize.key} (${optSize.w} × ${primary.depthCm} × ${primary.heightCm} cm)** varyantı toplam **${rem} cm** yan montaj/süpürgelik payı bırakarak yerleşir.${elimTxt}`
-        : `For your **${spatial.maxWidthCm} cm** space constraint, the **${optSize.key} (${optSize.w} × ${primary.depthCm} × ${primary.heightCm} cm)** configuration of **${primary.nameEn} (${primary.sku})** fits cleanly with **${rem} cm** lateral installation clearance.${elimTxt}`);
-    } else {
-      reasons.push(lang === 'tr'
-        ? `Kriterlerinize en uygun mimari çözüm **${primary.nameTr} (${primary.sku})** — ${primary.subTr}. ${primary.summaryTr}`
-        : `Top architectural match for your brief: **${primary.nameEn} (${primary.sku})** — ${primary.subEn}. ${primary.summaryEn}`);
+    var hasStrongModel = scoredModels.length > 0 && (scoredModels[0].score >= 0.68 || dim.cm !== null);
+    var hasTopic = matchedTopics.length > 0;
+
+    if (hasStrongModel || hasTopic) {
+      var parts = [];
+      var chosenSkus = [];
+      var shouldEscalate = false;
+
+      if (hasStrongModel && (dim.cm || scoredModels[0].score >= 0.72 || !hasTopic)) {
+        var topM = scoredModels[0].model;
+        var optSz = 'M';
+        if (dim.cm && dim.axis === 'width') {
+          var sList = [['S', topM.widths.S], ['M', topM.widths.M], ['L', topM.widths.L]];
+          if (dim.mode === 'max') {
+            var under = sList.filter(function (o) { return o[1] <= dim.cm; });
+            if (under.length) optSz = under[under.length - 1][0];
+          } else {
+            var over = sList.filter(function (o) { return o[1] >= dim.cm; });
+            if (over.length) optSz = over[0][0];
+          }
+        }
+        var chosenFin = matchedFinish ? matchedFinish.code : (wantsClinic ? 'FIN-03' : topM.defaultFinish);
+        getVariant(topM.sku, optSz, chosenFin);
+        // Auto-show CAD envelope view when user gives a wall niche dimension!
+        if (state.nicheCm) state.viewMode[topM.sku] = 'cad';
+        chosenSkus.push(topM.sku);
+
+        if (scoredModels.length > 1 && scoredModels[1].score >= 0.74 && chosenSkus.length < 2) {
+          var secM = scoredModels[1].model;
+          var secSz = 'M';
+          if (dim.cm && dim.axis === 'width') {
+            var s2 = [['S', secM.widths.S], ['M', secM.widths.M], ['L', secM.widths.L]].filter(function (o) { return o[1] <= dim.cm; });
+            if (s2.length) secSz = s2[s2.length - 1][0];
+          }
+          getVariant(secM.sku, secSz, chosenFin);
+          chosenSkus.push(secM.sku);
+        }
+
+        var wChosen = topM.widths[optSz];
+        if (dim.cm && dim.axis === 'width' && dim.mode === 'max') {
+          var lrPayMm = Math.round(((dim.cm - wChosen) * 10) / 2);
+          parts.push(lang === 'tr'
+            ? '**' + dim.cm + ' cm (' + (dim.cm * 10) + ' mm)** duvar boşluğunuza en uygun model: **' + topM.nameTr + ' (' + topM.sku + ')** — **' + optSz + ': ' + wChosen + ' × ' + topM.depth + ' × ' + topM.height + ' cm** (Sağ/sol **+' + lrPayMm + ' mm** temiz montaj payı). ' + topM.summaryTr
+            : 'Optimal fit for your **' + dim.cm + ' cm (' + (dim.cm * 10) + ' mm)** niche: **' + topM.nameEn + ' (' + topM.sku + ')** in **' + optSz + ': ' + wChosen + ' × ' + topM.depth + ' × ' + topM.height + ' cm** (**+' + lrPayMm + ' mm** L/R clearance). ' + topM.summaryEn
+          );
+        } else {
+          parts.push(lang === 'tr'
+            ? '**' + topM.nameTr + ' (' + topM.sku + ')** — ' + topM.summaryTr + ' Standart genişlikler: **S:' + topM.widths.S + ' / M:' + topM.widths.M + ' / L:' + topM.widths.L + ' cm**.'
+            : '**' + topM.nameEn + ' (' + topM.sku + ')** — ' + topM.summaryEn + ' Standard widths: **S:' + topM.widths.S + ' / M:' + topM.widths.M + ' / L:' + topM.widths.L + ' cm**.'
+          );
+        }
+      }
+
+      if (hasTopic) {
+        matchedTopics.slice(0, 2).forEach(function (mt) {
+          parts.push(lang === 'tr' ? mt.topic.answerTr : mt.topic.answerEn);
+          if (mt.topic.escalate) shouldEscalate = true;
+          if (!chosenSkus.length && mt.topic.suggestSkus && mt.topic.suggestSkus.length) {
+            chosenSkus = mt.topic.suggestSkus.slice(0, 2);
+            chosenSkus.forEach(function (s) { getVariant(s); });
+          }
+        });
+      }
+
+      if (!chosenSkus.length && state.lockedSku) chosenSkus = [state.lockedSku];
+
+      return { readout: parts.join('\n\n'), skus: chosenSkus, escalate: shouldEscalate };
     }
 
-    const bullets = [
-      lang === 'tr'
-        ? `• **Önerilen Konfigürasyon:** ${primary.sku} / ${optSize.key} (${optSize.w} × ${primary.depthCm} × ${primary.heightCm} cm) · ${chosenFinish}`
-        : `• **Recommended Spec:** ${primary.sku} / ${optSize.key} (${optSize.w} × ${primary.depthCm} × ${primary.heightCm} cm) · ${chosenFinish}`,
-      lang === 'tr'
-        ? `• **Karkas & Altyapı:** ${primary.carcassTr} · ${primary.infraTr}`
-        : `• **Carcass & MEP:** ${primary.carcassEn} · ${primary.infraEn}`
-    ];
-
+    // Zero hallucination fallback + local gap logger
+    logKnowledgeGap(rawQuery, lang);
     return {
-      handledLocally: true,
-      confidence: Math.min(0.97, scored[0].score),
-      reply: reasons.join(' '),
-      bullets,
-      cards,
-      needsEscalation: widthOutOfBounds,
-      escalationTopic: widthOutOfBounds ? `${spatial.maxWidthCm} cm özel ölçü talebi (${primary.sku})` : ''
+      readout: lang === 'tr'
+        ? 'PROJE MÜHENDİSLİĞİ İNCELEMESİ: Sorduğunuz detay standart katalog kurallarının dışında özel bir değerlendirme gerektiriyor. Yanlış bilgi üretmemek adına sorunuz özetlendi; **tek tıkla WhatsApp Proje Masamıza aktarabilir** veya iletişim bilginizi bırakabilirsiniz.'
+        : 'ENGINEERING DESK ESCALATION: Your query involves project-specific parameters outside standard catalogue rules. Transmit the brief via **WhatsApp** or leave your contact below for direct engineering review.',
+      skus: state.lockedSku ? [state.lockedSku] : [activeModel.sku],
+      escalate: true
     };
   }
 
-  // Format **bold** markdown tokens cleanly into safe HTML
-  function formatInlineMd(text) {
-    return escHtml(text).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  function logKnowledgeGap(queryText, lang) {
+    try {
+      var gaps = JSON.parse(localStorage.getItem('pb_concierge_gaps') || '[]');
+      gaps.push({ ts: new Date().toISOString(), lang: lang, query: queryText, page: location.pathname });
+      localStorage.setItem('pb_concierge_gaps', JSON.stringify(gaps.slice(-50)));
+    } catch (_) {}
   }
 
-  function buildCardHtml(item, lang) {
-    const m = item.model;
-    const sizeKey = SIZE_KEYS.includes(item.sizeKey) ? item.sizeKey : 'M';
-    const sizeIdx = SIZE_KEYS.indexOf(sizeKey);
-    const widthCm = m.widthsCm[sizeKey];
-    const finObj = kb.finishes.find(f => f.code === item.finishCode) || kb.finishes[m.defaultFinishIdx] || kb.finishes[0];
-    const finishCode = finObj.code;
-    const base = getBasePrefix();
+  /* =========================================================================
+   * STAGE 4: TERMINAL DOM (<aside role="dialog">), CONTEXTUAL #corpWa & DISPATCH
+   * ========================================================================= */
+  var deskEl = null;
+  var backdropEl = null;
 
-    lastModelSku = m.sku;
-
-    const imgUrl = `${base}media/studio/${m.sku}-${finishCode}-${sizeKey}.webp`;
-    const dxfUrl = `${base}technical/dxf/${m.sku}-${widthCm}cm.dxf`;
-    const sheetUrl = `${base}technical/sheets/${lang}-${m.sku}-${widthCm}cm-${finishCode}.html`;
-    const pagePrefix = lang === 'tr' ? (base === '../' ? '' : 'tr/') : base;
-    const canonicalHref = `${pagePrefix}${m.slug}.html#/urun/${m.sku}/${finishCode}/${sizeKey}`;
-
-    const lbl = lang === 'tr'
-      ? { open: 'Modeli Aç', add: '+ Teklife Ekle', dxf: '1:1 DXF ↓', sheet: 'A4 Şartname ↗' }
-      : { open: 'Open Studio', add: '+ Add to Quote', dxf: '1:1 DXF ↓', sheet: 'A4 Spec ↗' };
-
-    const finLabel = lang === 'tr' ? finObj.tr : finObj.en;
-    const displayName = lang === 'tr' ? m.nameTr : m.nameEn;
-    const subTitle = lang === 'tr' ? m.subTr : m.subEn;
-
-    return `<div class="pbConciergeCard" data-sku="${escHtml(m.sku)}">
-      <div class="pbConciergeVisual">
-        <img src="${escHtml(imgUrl)}" alt="${escHtml(displayName + ' · ' + finishCode)}" width="118" height="67" loading="lazy">
-        <div class="pbConciergeMeta">
-          <div class="pbConciergeSku" translate="no">${escHtml(m.sku)} · ${escHtml(sizeKey)} · ${escHtml(finishCode)}</div>
-          <div class="pbConciergeName" translate="no">${escHtml(displayName)}</div>
-          <div class="pbConciergeDim" translate="no"><span>${widthCm} × ${m.depthCm} × ${m.heightCm} cm</span><span class="pbDimMm">${widthCm * 10} × ${m.depthCm * 10} × ${m.heightCm * 10} mm</span></div>
-        </div>
-      </div>
-      <div class="pbConciergeNote">${escHtml(subTitle)} · ${escHtml(finLabel)}</div>
-      <div class="pbConciergeActions">
-        <a class="pbActPrimary" href="${escHtml(canonicalHref)}" data-open-sku="${escHtml(m.sku)}" data-open-fin="${escHtml(finishCode)}" data-open-sz="${escHtml(sizeKey)}">${lbl.open}</a>
-        <button type="button" class="pbActQuote" data-add-idx="${m.index}" data-add-sz="${sizeIdx}" data-add-fin="${finObj.index}">${lbl.add}</button>
-        <a href="${escHtml(dxfUrl)}" download translate="no">${lbl.dxf}</a>
-        <a href="${escHtml(sheetUrl)}" target="_blank" rel="noopener">${lbl.sheet}</a>
-      </div>
-    </div>`;
-  }
-
-  function buildWhatsAppHandoffUrl(lang, topicHint) {
-    const ctx = getPageContext();
-    const ctxPart = ctx ? ` [${ctx.model.sku}/${ctx.sizeKey}/${ctx.finishCode}]` : '';
-    const lastQ = topicHint || [...transcript].reverse().find(t => t.role === 'user')?.text || '';
-    const msg = lang === 'tr'
-      ? `Merhaba POURBLOCK Proje Masası (${sessionId})${ctxPart}, sitedeki teknik görüşmemize WhatsApp üzerinden devam etmek istiyorum.${lastQ ? ' Konu: ' + lastQ.slice(0, 180) : ''}`
-      : `Hello POURBLOCK Project Desk (${sessionId})${ctxPart}, I would like to continue our specification enquiry via WhatsApp.${lastQ ? ' Topic: ' + lastQ.slice(0, 180) : ''}`;
-    return `https://wa.me/${kb.waNumber}?text=${encodeURIComponent(msg)}`;
-  }
-
-  function buildEscalationCardHtml(lang, topic) {
-    const waHref = buildWhatsAppHandoffUrl(lang, topic);
-    const copy = lang === 'tr'
-      ? {
-          title: 'PROJE MASASI TEKNİK & FİYAT DÖNÜŞ KARTI',
-          desc: 'Özel ölçü, proje bazlı B2B fiyatlandırma, termin veya ihracat/lojistik kapsamı için iletişim bilginizi bırakın; mimari ekibimiz görüşme özetinizle birlikte doğrudan dönüş yapsın.',
-          contactPh: 'Kurumsal e-posta veya telefon *',
-          companyPh: 'Firma / Şehir (opsiyonel)',
-          submit: 'Proje Masasına İlet →',
-          wa: 'WhatsApp ↗'
-        }
-      : {
-          title: 'PROJECT DESK ENGINEERING & QUOTATION CALLBACK',
-          desc: 'For custom dimensions, B2B project pricing, lead times, or European export freight, leave your contact below — our project engineering team will respond with your full session brief.',
-          contactPh: 'Corporate email or phone / WhatsApp *',
-          companyPh: 'Company / City (optional)',
-          submit: 'Send to Project Desk →',
-          wa: 'WhatsApp ↗'
-        };
-
-    return `<div class="pbEscCard" data-topic="${escHtml(topic || '')}">
-      <div class="pbEscTitle">${copy.title}</div>
-      <div class="pbEscDesc">${copy.desc}</div>
-      <form class="pbEscForm">
-        <div class="pbEscRow">
-          <input type="text" name="contact" required maxlength="150" placeholder="${escHtml(copy.contactPh)}" aria-label="${escHtml(copy.contactPh)}">
-          <input type="text" name="company" maxlength="120" placeholder="${escHtml(copy.companyPh)}" aria-label="${escHtml(copy.companyPh)}">
-        </div>
-        <div class="pbEscBtns">
-          <button type="submit" class="pbEscSubmit">${copy.submit}</button>
-          <a class="pbEscWa" href="${escHtml(waHref)}" target="_blank" rel="noopener noreferrer">${copy.wa}</a>
-        </div>
-      </form>
-    </div>`;
-  }
-
-  function appendMessage({ role, text, bullets = [], cards = [], needsEscalation = false, escalationTopic = '', lang = activeLang }) {
-    if (!streamEl) return;
-    const wrap = document.createElement('div');
-    wrap.className = `pbMsg ${role === 'user' ? 'user' : 'bot'}`;
-
-    const kicker = role === 'user'
-      ? (lang === 'tr' ? 'SİZ' : 'YOU')
-      : (lang === 'tr' ? 'POURBLOCK · PROJE MASASI' : 'POURBLOCK · PROJECT DESK');
-
-    let bodyInner = `<div>${formatInlineMd(text)}</div>`;
-    if (bullets && bullets.length) {
-      bodyInner += `<div class="pbMsgBullets">${bullets.map(b => `<div>${formatInlineMd(b)}</div>`).join('')}</div>`;
-    }
-
-    let extraHtml = '';
-    if (cards && cards.length) {
-      extraHtml += cards.map(c => buildCardHtml(c, lang)).join('');
-    }
-    if (needsEscalation) {
-      extraHtml += buildEscalationCardHtml(lang, escalationTopic);
-    }
-
-    wrap.innerHTML = `<div class="pbMsgKicker" translate="no">${escHtml(kicker)}</div><div class="pbMsgBody">${bodyInner}</div>${extraHtml}`;
-    streamEl.appendChild(wrap);
-    if (role === 'user') {
-      streamEl.scrollTop = streamEl.scrollHeight;
-    } else if (streamEl.children.length <= 1) {
-      streamEl.scrollTop = 0;
-    } else {
-      requestAnimationFrame(() => {
-        const sRect = streamEl.getBoundingClientRect();
-        const wRect = wrap.getBoundingClientRect();
-        const targetTop = Math.max(0, streamEl.scrollTop + (wRect.top - sRect.top) - 12);
-        streamEl.scrollTo({ top: targetTop, behavior: 'smooth' });
-      });
-    }
-
-    if (waDirectEl) waDirectEl.href = buildWhatsAppHandoffUrl(lang, escalationTopic);
-  }
-
-  function showTyping() {
-    const el = document.createElement('div');
-    el.className = 'pbMsg bot pbTypingMsg';
-    el.innerHTML = `<div class="pbMsgBody"><span class="pbTyping" aria-label="Loading"><i></i><i></i><i></i></span></div>`;
-    streamEl.appendChild(el);
-    streamEl.scrollTop = streamEl.scrollHeight;
-    return el;
-  }
-
-  async function askServerConcierge(query, lang, candidateSkus) {
-    const ctx = getPageContext();
-    const res = await fetch('/api/concierge', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        session_id: sessionId,
-        lang,
-        page_url: location.pathname + location.hash,
-        active_sku: ctx?.model?.sku || null,
-        active_size: ctx?.sizeKey || null,
-        active_finish: ctx?.finishCode || null,
-        candidate_skus: candidateSkus || [],
-        query,
-        history: transcript.slice(-6)
-      })
+  function escHtml(s) {
+    return String(s || '').replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
-    if (!res.ok) throw new Error('HTTP_' + res.status);
-    return res.json();
   }
 
-  async function handleUserQuery(rawText) {
-    const text = String(rawText || '').trim();
-    if (!text || busy) return;
+  function formatRich(s) {
+    return escHtml(s)
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\n\n/g, '<br><br>')
+      .replace(/\n/g, '<br>');
+  }
 
-    activeLang = detectLang(text);
-    syncChromeLabels();
-    transcript.push({ role: 'user', text });
-    appendMessage({ role: 'user', text, lang: activeLang });
-    if (inputEl) inputEl.value = '';
+  function compileBriefString(extraNote) {
+    var chunks = ['[' + sessionId + ']'];
+    if (state.displayedSkus.length) {
+      chunks.push(state.displayedSkus.map(function (sku) {
+        var m = findModel(sku);
+        var v = getVariant(sku);
+        var w = m ? m.widths[v.size] : '';
+        return sku + ' (' + v.size + ':' + w + 'cm · ' + v.finish + ')';
+      }).join(' + '));
+    }
+    if (state.nicheCm) chunks.push('Niş:' + state.nicheCm + 'cm');
+    if (state.lastQuery) chunks.push('Soru:"' + state.lastQuery.slice(0, 100) + '"');
+    if (extraNote) chunks.push('Not:' + extraNote);
+    return chunks.join(' | ');
+  }
 
-    // Layer 1: Try 0ms Local Engineering & Constraint Engine
-    const localRes = evaluateLocally(text, activeLang);
-    if (localRes.handledLocally) {
-      transcript.push({ role: 'assistant', text: localRes.reply });
-      appendMessage({
-        role: 'bot',
-        text: localRes.reply,
-        bullets: localRes.bullets,
-        cards: localRes.cards,
-        needsEscalation: localRes.needsEscalation,
-        escalationTopic: localRes.escalationTopic,
-        lang: activeLang
-      });
+  function buildWhatsAppUrl(extraNote) {
+    var brief = compileBriefString(extraNote);
+    var prefix = activeLang === 'tr'
+      ? 'Merhaba POURBLOCK Proje Masası, Mimari Terminal Özeti: '
+      : 'Hello POURBLOCK Project Desk, Terminal Specification Brief: ';
+    return 'https://wa.me/' + kb.waNumber + '?text=' + encodeURIComponent(prefix + brief);
+  }
+
+  function detectSiteContext() {
+    if (typeof page === 'string') {
+      if (page === 'urun' && typeof idx === 'number' && kb.models[idx]) {
+        state.contextKey = 'product';
+        state.lockedSku = kb.models[idx].sku;
+        var c = (typeof cfg !== 'undefined' && cfg[idx]) ? cfg[idx] : { s: 1, f: kb.models[idx].defaultFinishIdx };
+        var sz = SIZE_KEYS[c.s] || 'M';
+        var fn = kb.finishes[c.f]?.code || kb.models[idx].defaultFinish;
+        getVariant(state.lockedSku, sz, fn);
+        state.displayedSkus = [state.lockedSku];
+        return;
+      }
+      if (page === 'kahve') { state.contextKey = 'coffee'; state.lockedSku = null; return; }
+      if (page === 'bankolar') { state.contextKey = 'reception'; state.lockedSku = null; state.displayedSkus = ['PB-RX-05']; return; }
+      if (page === 'malzemeler') { state.contextKey = 'finishes'; state.lockedSku = null; return; }
+      if (page === 'arsiv' || page === 'bayi-portali') { state.contextKey = 'technical'; state.lockedSku = null; return; }
+    }
+    var pMatch = (location.pathname || '').match(/pb-(?:tp|ks|is|cr|ht|rx)-0[1-6]/i);
+    if (pMatch) {
+      state.contextKey = 'product';
+      state.lockedSku = pMatch[0].toUpperCase();
+      state.displayedSkus = [state.lockedSku];
+      return;
+    }
+    state.contextKey = 'home';
+    state.lockedSku = null;
+  }
+
+  function syncDockButton() {
+    if (!dock) return;
+    var prof = (kb.contextProfiles && kb.contextProfiles[state.contextKey]) || {
+      overTr: 'POURBLOCK', ctaTr: 'Projenizi konuşalım.', overEn: 'POURBLOCK', ctaEn: 'Let’s discuss your project.'
+    };
+    var brandText = activeLang === 'tr' ? (state.contextKey === 'product' && state.lockedSku ? state.lockedSku : 'POURBLOCK') : (state.contextKey === 'product' && state.lockedSku ? state.lockedSku : 'POURBLOCK');
+    var leadText = activeLang === 'tr' ? prof.ctaTr : prof.ctaEn;
+    if (state.contextKey === 'product' && state.lockedSku) {
+      var m = findModel(state.lockedSku);
+      if (m) leadText = activeLang === 'tr' ? (m.nameTr + ' · Teklif & CAD.') : ('Specify ' + m.nameEn + '.');
+    }
+    var bEl = dock.querySelector('.corpWaBrand');
+    var lEl = dock.querySelector('.corpWaLead');
+    var mEl = dock.querySelector('.corpWaMeta span');
+    if (bEl) { bEl.textContent = brandText; bEl.setAttribute('translate', 'no'); }
+    if (lEl) lEl.textContent = leadText;
+    if (mEl) mEl.textContent = UI[activeLang].dockSub;
+    dock.href = buildWhatsAppUrl('');
+  }
+
+  function addRfqItem(sku, btn) {
+    var m = findModel(sku);
+    if (!m) return;
+    var v = getVariant(sku);
+    var sIdx = SIZE_KEYS.indexOf(v.size);
+    var fObj = kb.finishes.find(function (f) { return f.code === v.finish; }) || kb.finishes[0];
+
+    if (btn.classList.contains('is-done')) {
+      closeTerminal();
+      if (typeof page === 'string') location.hash = '#/teklif-sepeti';
+      else location.href = (activeLang === 'en' ? basePath + 'index.html#/teklif-sepeti' : 'index.html#/teklif-sepeti');
       return;
     }
 
-    // Layer 2: Server Reasoning Engine (/api/concierge) with offline/local deterministic fallback
-    busy = true;
-    const sendBtn = deskEl?.querySelector('.pbDeskSend');
-    if (sendBtn) sendBtn.disabled = true;
-    const typingNode = showTyping();
+    if (typeof insert === 'function' && typeof added === 'function' && typeof P !== 'undefined') {
+      var ok = insert({ i: m.index, s: sIdx >= 0 ? sIdx : 1, f: fObj.index, q: 1, brand: null });
+      if (ok) {
+        added(activeLang === 'tr' ? m.nameTr : m.nameEn);
+        if (typeof page === 'string' && page === 'teklif-sepeti' && typeof refresh === 'function') refresh();
+      }
+    } else {
+      try {
+        var items = JSON.parse(localStorage.getItem('pb_rfq_items') || '[]');
+        items.push({ sku: sku, size: v.size, widthCm: m.widths[v.size], finish: v.finish, qty: 1, ts: Date.now() });
+        localStorage.setItem('pb_rfq_items', JSON.stringify(items));
+      } catch (_) {}
+    }
+    btn.classList.add('is-done');
+    btn.textContent = UI[activeLang].actRfqDone;
+  }
+
+  function renderUnitCardsHtml() {
+    var copy = UI[activeLang];
+    return state.displayedSkus.map(function (sku) {
+      var m = findModel(sku);
+      if (!m) return '';
+      var v = getVariant(sku);
+      var wCm = m.widths[v.size] || m.widths.M;
+      var curView = state.viewMode[m.sku] || 'photo';
+
+      var szHtml = SIZE_KEYS.map(function (sz) {
+        return '<button type="button" class="pbtSzBtn' + (v.size === sz ? ' is-on' : '') + '" data-unit-sz="' + sz + '" data-unit-sku="' + m.sku + '" translate="no">' + sz + '·' + m.widths[sz] + '</button>';
+      }).join('');
+
+      var finHtml = kb.finishes.map(function (f) {
+        var label = f.code + ' ' + (activeLang === 'tr' ? f.nameTr : f.nameEn);
+        var bg = 'linear-gradient(135deg,' + f.primary + ' 52%,' + f.secondary + ' 52%)';
+        return '<button type="button" class="pbtFinBtn' + (v.finish === f.code ? ' is-on' : '') + '" title="' + escHtml(label) + '" aria-label="' + escHtml(label) + '" data-unit-fin="' + f.code + '" data-unit-sku="' + m.sku + '"><span class="pbtFinChip" style="background:' + bg + '"></span></button>';
+      }).join('');
+
+      var cadSvg = buildOrthographicCadSvg(m, v.size, v.finish, state.nicheCm, true);
+      var stageInner = curView === 'photo'
+        ? '<img src="' + escHtml(studioImgUrl(m, v.size, v.finish)) + '" alt="' + escHtml((activeLang === 'tr' ? m.nameTr : m.nameEn) + ' · ' + v.finish) + '" width="320" height="180" loading="lazy">'
+        : cadSvg;
+
+      var pagePrefix = activeLang === 'tr' ? (basePath === '../' ? '' : 'tr/') : basePath;
+      var modelHref = pagePrefix + m.slug + '.html#/urun/' + m.sku + '/' + v.finish + '/' + v.size;
+      var dxfHref = realDxfUrl(m, v.size);
+      var a4Href = realSheetUrl(m, v.size, v.finish);
+
+      return (
+        '<article class="pbtUnit" data-card-sku="' + m.sku + '">' +
+          '<div class="pbtVisualStage' + (curView === 'photo' ? ' is-photo' : '') + '">' +
+            '<div class="pbtViewToggle" translate="no">' +
+              '<button type="button" class="' + (curView === 'photo' ? 'is-on' : '') + '" data-set-view="photo" data-view-sku="' + m.sku + '">' + copy.viewPhoto + '</button>' +
+              '<button type="button" class="' + (curView === 'cad' ? 'is-on' : '') + '" data-set-view="cad" data-view-sku="' + m.sku + '">' + copy.viewCad + '</button>' +
+            '</div>' +
+            stageInner +
+            '<div class="pbtLaser"></div>' +
+          '</div>' +
+          '<div class="pbtUnitInfo">' +
+            '<h4 class="pbtUnitName" translate="no">' + escHtml(activeLang === 'tr' ? m.nameTr : m.nameEn) + ' <span class="pbtUnitSku">// ' + m.sku + '</span></h4>' +
+            '<div class="pbtUnitDim" translate="no"><span>' + wCm + ' × ' + m.depth + ' × ' + m.height + ' cm</span><span>' + (wCm * 10) + ' × ' + (m.depth * 10) + ' × ' + (m.height * 10) + ' mm</span></div>' +
+          '</div>' +
+          '<div class="pbtHwSwitchBar">' +
+            '<div class="pbtSizes">' + szHtml + '</div>' +
+            '<div class="pbtSwatches">' + finHtml + '</div>' +
+          '</div>' +
+          '<div class="pbtUnitActions">' +
+            '<a class="pbtUAct is-primary" href="' + escHtml(modelHref) + '" data-open-sku="' + m.sku + '" data-open-fin="' + v.finish + '" data-open-sz="' + v.size + '">' + escHtml(copy.actOpen) + '</a>' +
+            '<button type="button" class="pbtUAct" data-add-rfq="' + m.sku + '">' + escHtml(copy.actRfq) + '</button>' +
+            '<a class="pbtUAct" href="' + escHtml(dxfHref) + '" download data-dl-dxf="' + m.sku + '" translate="no">' + escHtml(copy.actDxf) + '</a>' +
+            '<a class="pbtUAct" href="' + escHtml(a4Href) + '" target="_blank" rel="noopener">' + escHtml(copy.actA4) + '</a>' +
+          '</div>' +
+        '</article>'
+      );
+    }).join('');
+  }
+
+  function renderTerminalState(triggerScan) {
+    if (!deskEl) return;
+    var copy = UI[activeLang];
+    var prof = (kb.contextProfiles && kb.contextProfiles[state.contextKey]) || kb.contextProfiles.home;
+
+    deskEl.querySelector('[data-term-lang="tr"]').setAttribute('data-active', activeLang === 'tr' ? 'true' : 'false');
+    deskEl.querySelector('[data-term-lang="en"]').setAttribute('data-active', activeLang === 'en' ? 'true' : 'false');
+
+    var headText = activeLang === 'tr' ? prof.ctaTr : prof.ctaEn;
+    if (state.lockedSku) {
+      var lm = findModel(state.lockedSku);
+      if (lm) headText = (activeLang === 'tr' ? lm.nameTr : lm.nameEn) + ' // ' + lm.sku;
+    }
+    deskEl.querySelector('[data-t-heading]').textContent = headText;
+    deskEl.querySelector('[data-t-session]').textContent = 'CTX:' + (state.lockedSku || state.contextKey.toUpperCase()) + ' · ' + sessionId;
+
+    deskEl.querySelector('[data-t-modes]').innerHTML = copy.modes.map(function (md) {
+      return '<button type="button" class="pbtMode' + (state.activeMode === md.id ? ' is-active' : '') + '" data-mode-btn="' + md.id + '" data-mode-q="' + escHtml(md.q) + '">' +
+        '<span class="pbtModeNum">' + md.id + '</span>' +
+        '<span class="pbtModeTxt">' + escHtml(md.label) + '</span></button>';
+    }).join('');
+
+    deskEl.querySelector('[data-t-cmdlabel]').textContent = copy.cmdLabel;
+    deskEl.querySelector('[data-t-cmdhint]').textContent = copy.cmdHint;
+    deskEl.querySelector('.pbtInput').placeholder = copy.cmdPlaceholder;
+    deskEl.querySelector('.pbtRunBtn').textContent = copy.cmdRun;
+
+    deskEl.querySelector('[data-t-chips]').innerHTML = copy.chips.map(function (pair) {
+      return '<button type="button" class="pbtChip" data-chip-q="' + escHtml(pair[1]) + '">' + escHtml(pair[0]) + '</button>';
+    }).join('');
+
+    deskEl.querySelector('[data-t-rtitle]').textContent = copy.readoutTitle;
+    deskEl.querySelector('[data-t-rbadge]').textContent = copy.engineBadge;
+
+    var corrEl = deskEl.querySelector('[data-t-corr]');
+    if (state.correctionLog) {
+      corrEl.style.display = 'block';
+      corrEl.textContent = copy.correctedPrefix + state.correctionLog;
+    } else {
+      corrEl.style.display = 'none';
+    }
+
+    var welcomeFallback = activeLang === 'tr' ? prof.welcomeTr : prof.welcomeEn;
+    deskEl.querySelector('[data-t-rtext]').innerHTML = formatRich(state.lastReadout || welcomeFallback);
+
+    var unitsBox = deskEl.querySelector('[data-t-units]');
+    unitsBox.innerHTML = renderUnitCardsHtml();
+    if (triggerScan) {
+      unitsBox.querySelectorAll('.pbtVisualStage').forEach(function (vp) {
+        vp.classList.add('is-scanning');
+        setTimeout(function () { vp.classList.remove('is-scanning'); }, 440);
+      });
+      var readoutEl = deskEl.querySelector('.pbtReadout');
+      var bodyEl = deskEl.querySelector('.pbtBody');
+      if (readoutEl && bodyEl) {
+        requestAnimationFrame(function () {
+          var bRect = bodyEl.getBoundingClientRect();
+          var rRect = readoutEl.getBoundingClientRect();
+          var top = Math.max(0, bodyEl.scrollTop + (rRect.top - bRect.top) - 10);
+          bodyEl.scrollTo({ top: top, behavior: 'smooth' });
+        });
+      }
+    }
+
+    deskEl.querySelector('[data-t-ftitle]').textContent = copy.footerTitle;
+    deskEl.querySelector('[data-t-fright]').textContent = copy.footerRight;
+    deskEl.querySelector('[data-t-cb-toggle]').textContent = copy.btnLeaveContact;
+    var waEl = deskEl.querySelector('[data-t-wa]');
+    waEl.textContent = copy.btnWaDispatch;
+    waEl.href = buildWhatsAppUrl('');
+
+    var formEl = deskEl.querySelector('.pbtLeadForm');
+    formEl.classList.toggle('is-open', !!state.formOpen);
+    formEl.querySelector('[name="name"]').placeholder = copy.fldName;
+    formEl.querySelector('[name="contact"]').placeholder = copy.fldContact;
+    formEl.querySelector('[name="note"]').placeholder = copy.fldNote;
+    formEl.querySelector('[type="submit"]').textContent = copy.btnSendLead;
+  }
+
+  function runTerminalQuery(queryStr, modeId) {
+    var clean = String(queryStr || '').trim();
+    if (!clean) return;
+    if (modeId) state.activeMode = modeId;
+    state.lastQuery = clean;
+    state.transcript.push({ role: 'user', text: clean });
+
+    var res = solveUserQuery(clean);
+    state.lastReadout = res.readout;
+    if (res.skus && res.skus.length) state.displayedSkus = res.skus;
+    state.needsEscalation = !!res.escalate;
+    state.formOpen = !!res.escalate;
+    state.transcript.push({ role: 'assistant', text: res.readout });
+
+    renderTerminalState(true);
+    syncDockButton();
+  }
+
+  async function submitZeroCostLead(formEl) {
+    var name = (formEl.elements.name.value || '').trim();
+    var contact = (formEl.elements.contact.value || '').trim();
+    var note = (formEl.elements.note.value || '').trim();
+    if (!name || !contact) return;
+
+    var brief = compileBriefString(note);
+    var isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
 
     try {
-      if (!location.protocol.startsWith('http')) throw new Error('OFFLINE_FILE');
-      const srv = await askServerConcierge(text, activeLang, localRes.topCandidates);
-      typingNode.remove();
+      if (typeof location !== 'undefined' && location.protocol?.startsWith('http')) {
+        // Always send structured escalation with full transcript (accepts email OR phone!)
+        await fetch('/api/concierge/escalate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          keepalive: true,
+          body: JSON.stringify({
+            session_id: sessionId,
+            lang: activeLang,
+            contact: contact,
+            company: name,
+            topic: state.lastQuery ? state.lastQuery.slice(0, 140) : 'Project Terminal 01 Brief',
+            active_sku: state.displayedSkus[0] || '',
+            page_url: location.href,
+            transcript: state.transcript.slice(-10)
+          })
+        });
 
-      const cards = [];
-      if (srv.recommended_sku) {
-        const m = kb.models.find(x => x.sku === srv.recommended_sku);
-        if (m) {
-          cards.push({
-            model: m,
-            sizeKey: SIZE_KEYS.includes(srv.recommended_size) ? srv.recommended_size : 'M',
-            finishCode: srv.recommended_finish || m.defaultFinish
-          });
+        // Also mirror into /api/lead when a real email address is provided
+        if (isEmail) {
+          fetch('/api/lead', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            keepalive: true,
+            body: JSON.stringify({
+              kind: 'rfq',
+              lang: activeLang,
+              company: name,
+              name: name,
+              email: contact,
+              phone: '',
+              city: '',
+              notes: '[PROJECT-TERMINAL-01] ' + brief,
+              items: state.displayedSkus.map(function (sku) {
+                var m = findModel(sku);
+                var v = getVariant(sku);
+                return { sku: sku, model: m ? (activeLang === 'tr' ? m.nameTr : m.nameEn) : sku, size: v.size, widthCm: m ? m.widths[v.size] : 0, depthCm: m ? m.depth : 0, heightCm: m ? m.height : 0, finish: v.finish, finishLabel: v.finish, qty: 1, branding: '' };
+              }),
+              pageUrl: location.href,
+              referrer: document.referrer || ''
+            })
+          }).catch(function () {});
         }
       }
-      const replyText = srv.reply || (activeLang === 'tr'
-        ? 'Talebiniz proje mühendisliği incelemesi gerektiriyor. İletişim bilginizi bırakırsanız ekibimiz doğrudan dönüş yapacaktır.'
-        : 'Your request requires direct project engineering review. Leave your contact below for a tailored response.');
-      transcript.push({ role: 'assistant', text: replyText });
-      appendMessage({
-        role: 'bot',
-        text: replyText,
-        bullets: Array.isArray(srv.bullets) ? srv.bullets : [],
-        cards,
-        needsEscalation: Boolean(srv.needs_escalation),
-        escalationTopic: srv.escalation_topic || text.slice(0, 140),
-        lang: activeLang
-      });
-    } catch {
-      typingNode.remove();
-      const ctx = getPageContext();
-      const fallbackModel = (localRes.topCandidates?.[0] && kb.models.find(x => x.sku === localRes.topCandidates[0])) || ctx?.model || null;
-      const isComm = localRes.reason === 'commercial_or_custom';
-      const msg = activeLang === 'tr'
-        ? (isComm
-          ? 'POURBLOCK projelerinde fiyatlandırma, özel ölçü ve sevkiyat/ihracat planlaması; seçilen modül genişliği (S/M/L), yüzey kodu (FIN-01..04), adet, kurumsal logo kapsamı ve teslim şehrine göre B2B proje teklifi olarak hazırlanır. Bilgilerinizi aşağıdan iletebilir veya tek tıkla WhatsApp Proje Masası’na geçebilirsiniz.'
-          : 'Bu teknik detayı mimari proje ekibimizin doğrudan teyit etmesi en doğru sonucu verecektir. İletişim bilginizi aşağıya bırakabilir veya doğrudan WhatsApp Proje Masası’na bağlanabilirsiniz.')
-        : (isComm
-          ? 'POURBLOCK operates on project-based B2B quotation tailored to selected module width (S/M/L), finish code (FIN-01..04), unit quantity, corporate signage scope, and delivery city/country. Leave your contact below or continue directly on WhatsApp Project Desk.'
-          : 'This technical detail is best confirmed directly by our architectural project desk. Leave your contact below or connect immediately via WhatsApp Project Desk.');
-
-      transcript.push({ role: 'assistant', text: msg });
-      appendMessage({
-        role: 'bot',
-        text: msg,
-        cards: fallbackModel ? [{ model: fallbackModel, sizeKey: ctx?.sizeKey || 'M', finishCode: ctx?.finishCode || fallbackModel.defaultFinish }] : [],
-        needsEscalation: true,
-        escalationTopic: text.slice(0, 140),
-        lang: activeLang
-      });
-    } finally {
-      busy = false;
-      if (sendBtn) sendBtn.disabled = false;
+    } catch (_) {
+      try {
+        var saved = JSON.parse(localStorage.getItem('pb_offline_leads') || '[]');
+        saved.push({ sessionId: sessionId, name: name, contact: contact, note: note, brief: brief });
+        localStorage.setItem('pb_offline_leads', JSON.stringify(saved));
+      } catch (_e) {}
     }
-  }
 
-  function renderChips() {
-    if (!chipsEl) return;
-    const ctx = getPageContext();
-    const tr = activeLang === 'tr';
-    const pairs = (typeof page === 'string' && page === 'urun' && ctx)
-      ? (tr
-        ? [
-            [`${ctx.model.sku} Ölçü & Yapı`, `${ctx.model.nameTr} (${ctx.model.sku}) ölçüleri ve altyapısı nedir?`],
-            [`${ctx.model.sku} DXF & A4`, `${ctx.model.sku} 1:1 DXF çizimi ve A4 şartnamesi`],
-            ['≤ 180 cm Alana Uyum', `${ctx.model.sku} 180 cm boşluğa sığar mı?`],
-            ['Proje Fiyatı & Termin', `${ctx.model.sku} proje fiyatı ve teslim süresi nedir?`]
-          ]
-        : [
-            [`${ctx.model.sku} Specs & MEP`, `${ctx.model.nameEn} (${ctx.model.sku}) dimensions and MEP specs`],
-            [`${ctx.model.sku} DXF & A4`, `${ctx.model.sku} 1:1 DXF and A4 specification sheet`],
-            ['Fits in 180 cm?', `Does ${ctx.model.sku} fit in a 180 cm space?`],
-            ['Quote & Lead Time', `${ctx.model.sku} B2B project pricing and lead time`]
-          ])
-      : (tr
-        ? [
-            ['≤ 180 cm Kahve Köşesi', '180 cm alana soğutuculu kahve köşesi'],
-            ['Klinik Banko & İkram', 'Klinik oturarak kayıt bankosu ve kapalı ikram ünitesi'],
-            ['Tesisatsız Ofis Kahve', 'Su tesisatsız ofis kahve ünitesi'],
-            ['Özel Ölçü & Fiyat', 'Özel ölçü ve B2B proje fiyatı almak istiyorum']
-          ]
-        : [
-            ['≤ 180 cm Coffee Unit', 'Office coffee station under 180 cm with cooler'],
-            ['Clinic Desk & Pantry', 'Clinic seated reception desk and hygienic pantry'],
-            ['No-Plumbing Coffee', 'No-plumbing office coffee station'],
-            ['Custom Size & Quote', 'Custom dimensions and B2B project quotation']
-          ]);
-
-    chipsEl.innerHTML = pairs.map(([shortLabel, fullQuery]) => `<button type="button" class="pbChip" data-chip="${escHtml(fullQuery)}">${escHtml(shortLabel)}</button>`).join('');
-  }
-
-  function renderContextBar() {
-    if (!ctxEl) return;
-    const tr = activeLang === 'tr';
-    const ctx = getPageContext();
-    const cartTotal = typeof total === 'function' ? total() : 0;
-    if (typeof page === 'string' && page === 'urun' && ctx) {
-      ctxEl.hidden = false;
-      const w = ctx.model.widthsCm[ctx.sizeKey];
-      ctxEl.innerHTML = `<span>${tr ? 'İNCELEDİĞİNİZ:' : 'VIEWING:'} <strong>${escHtml(tr ? ctx.model.nameTr : ctx.model.nameEn)} · ${escHtml(ctx.model.sku)} (${w} cm · ${escHtml(ctx.finishCode)})</strong></span>` +
-        (cartTotal > 0 ? `<button type="button" data-goto-quote="1">${tr ? 'Teklif' : 'Quote'} (${cartTotal}) →</button>` : '');
-    } else if (cartTotal > 0) {
-      ctxEl.hidden = false;
-      ctxEl.innerHTML = `<span>${tr ? 'TEKLİF SEPETİNİZDE' : 'IN YOUR QUOTE LIST'}: <strong>${cartTotal} ${tr ? 'Ünite' : 'Units'}</strong></span><button type="button" data-goto-quote="1">${tr ? 'Sepeti Aç →' : 'Open Quote →'}</button>`;
-    } else {
-      ctxEl.hidden = true;
-    }
-  }
-
-  function syncChromeLabels() {
-    if (!deskEl) return;
-    const tr = activeLang === 'tr';
-    const titleNode = deskEl.querySelector('.pbDeskTitle');
-    const subNode = deskEl.querySelector('.pbDeskSubText');
-    const waNode = deskEl.querySelector('.pbDeskWaDirect');
-    const sendNode = deskEl.querySelector('.pbDeskSend');
-    if (titleNode) titleNode.textContent = tr ? 'Projenizi konuşalım.' : 'Let’s discuss your project.';
-    if (subNode) subNode.textContent = tr ? 'WhatsApp · Proje masası' : 'WhatsApp · Project desk';
-    if (waNode) {
-      waNode.textContent = 'WhatsApp ↗';
-      waNode.href = buildWhatsAppHandoffUrl(activeLang);
-    }
-    if (inputEl) {
-      inputEl.placeholder = tr
-        ? 'Ölçü veya sorunuzu yazın...'
-        : 'Enter size or question...';
-    }
-    if (sendNode) sendNode.textContent = tr ? 'Gönder' : 'Send';
-    renderContextBar();
-    renderChips();
+    var toastBox = deskEl.querySelector('[data-t-toast]');
+    toastBox.innerHTML = '<div class="pbtToast">' + escHtml(UI[activeLang].leadSentOk) + '<br><strong>' + escHtml(sessionId) + ':</strong> ' + escHtml(brief) + '</div>';
+    formEl.reset();
+    formEl.classList.remove('is-open');
+    state.needsEscalation = false;
   }
 
   function ensureDeskDom() {
     if (deskEl) return;
     backdropEl = document.createElement('div');
-    backdropEl.className = 'pbDeskBackdrop';
+    backdropEl.className = 'pbtBackdrop';
     backdropEl.hidden = true;
-    backdropEl.addEventListener('click', closeDesk);
+    backdropEl.addEventListener('click', closeTerminal);
 
-    const iconSvg = typeof corpWaIcon === 'function' ? corpWaIcon() : '';
     deskEl = document.createElement('aside');
-    deskEl.id = 'conciergeDesk';
-    deskEl.className = 'pbDesk';
+    deskEl.id = 'pbProjectTerminal';
+    deskEl.className = 'pbtTerminal';
     deskEl.setAttribute('role', 'dialog');
     deskEl.setAttribute('aria-modal', 'true');
-    deskEl.setAttribute('aria-label', 'POURBLOCK Project Desk');
+    deskEl.setAttribute('aria-label', 'POURBLOCK Project Terminal 01');
     deskEl.hidden = true;
 
-    deskEl.innerHTML = `
-      <div class="pbDeskHead">
-        <div class="pbDeskEmblemCell">${iconSvg}</div>
-        <div class="pbDeskTitles">
-          <div class="pbDeskEyebrow" translate="no">POURBLOCK</div>
-          <div class="pbDeskTitle">Projenizi konuşalım.</div>
-          <div class="pbDeskSession"><i class="pbDeskLiveDot" aria-hidden="true"></i><span class="pbDeskSubText">WhatsApp · Proje masası</span></div>
-        </div>
-        <div class="pbDeskHeadTools">
-          <a class="pbDeskWaDirect" translate="no" href="https://wa.me/${kb.waNumber}" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
-          <button type="button" class="pbDeskClose" aria-label="Close">×</button>
-        </div>
-      </div>
-      <div class="pbDeskCtx" hidden></div>
-      <div class="pbDeskStream" aria-live="polite"></div>
-      <div class="pbDeskChips"></div>
-      <div class="pbDeskFoot">
-        <form class="pbDeskCompose">
-          <input type="text" class="pbDeskInput" maxlength="600" autocomplete="off">
-          <button type="submit" class="pbDeskSend">Gönder</button>
-        </form>
-      </div>`;
+    deskEl.innerHTML =
+      '<div class="pbtBrassBar"></div>' +
+      '<header class="pbtHead">' +
+        '<div class="pbtHeadLeft">' +
+          '<i class="pbtSignal" aria-hidden="true"></i>' +
+          '<span class="pbtCodeTitle" translate="no">POURBLOCK <span>// TERMINAL 01</span></span>' +
+        '</div>' +
+        '<div class="pbtHeadControls">' +
+          '<button type="button" class="pbtMiniBtn" data-term-lang="tr" translate="no">TR</button>' +
+          '<button type="button" class="pbtMiniBtn" data-term-lang="en" translate="no">EN</button>' +
+          '<button type="button" class="pbtMiniBtn" data-term-close aria-label="Close">×</button>' +
+        '</div>' +
+      '</header>' +
+      '<div class="pbtBody">' +
+        '<div class="pbtCtxRow">' +
+          '<h3 class="pbtCtxHeading" data-t-heading></h3>' +
+          '<span class="pbtCtxSession" data-t-session translate="no"></span>' +
+        '</div>' +
+        '<div class="pbtModes" data-t-modes></div>' +
+        '<form class="pbtCmdBox">' +
+          '<div class="pbtCmdTop"><span data-t-cmdlabel></span><span data-t-cmdhint></span></div>' +
+          '<div class="pbtCmdRow">' +
+            '<span class="pbtPromptMark" translate="no">&gt;_</span>' +
+            '<input class="pbtInput" type="text" autocomplete="off">' +
+            '<button class="pbtRunBtn" type="submit"></button>' +
+          '</div>' +
+          '<div class="pbtChips" data-t-chips></div>' +
+        '</form>' +
+        '<section class="pbtReadout" aria-live="polite">' +
+          '<div class="pbtReadoutHead"><span data-t-rtitle></span><span data-t-rbadge translate="no"></span></div>' +
+          '<div class="pbtCorrectionNote" data-t-corr style="display:none"></div>' +
+          '<div class="pbtReadoutText" data-t-rtext></div>' +
+        '</section>' +
+        '<div class="pbtUnits" data-t-units></div>' +
+        '<div data-t-toast></div>' +
+      '</div>' +
+      '<footer class="pbtFooter">' +
+        '<div class="pbtFooterMeta"><span data-t-ftitle></span><span data-t-fright></span></div>' +
+        '<form class="pbtLeadForm">' +
+          '<div class="pbtLeadGrid">' +
+            '<input class="pbtField" type="text" name="name" required>' +
+            '<input class="pbtField" type="text" name="contact" required>' +
+          '</div>' +
+          '<input class="pbtField" type="text" name="note">' +
+          '<button type="submit" class="pbtBtnBrass"></button>' +
+        '</form>' +
+        '<div class="pbtFooterBtns">' +
+          '<button type="button" class="pbtBtnGhost" data-t-cb-toggle></button>' +
+          '<a class="pbtBtnBrass" data-t-wa href="#" target="_blank" rel="noopener noreferrer"></a>' +
+        '</div>' +
+      '</footer>';
 
     document.body.append(backdropEl, deskEl);
 
-    streamEl = deskEl.querySelector('.pbDeskStream');
-    inputEl = deskEl.querySelector('.pbDeskInput');
-    chipsEl = deskEl.querySelector('.pbDeskChips');
-    ctxEl = deskEl.querySelector('.pbDeskCtx');
-    waDirectEl = deskEl.querySelector('.pbDeskWaDirect');
-
-    deskEl.querySelector('.pbDeskClose').addEventListener('click', closeDesk);
-    deskEl.querySelector('.pbDeskCompose').addEventListener('submit', e => {
-      e.preventDefault();
-      handleUserQuery(inputEl.value);
-    });
-
-    chipsEl.addEventListener('click', e => {
-      const btn = e.target.closest('[data-chip]');
-      if (btn) handleUserQuery(btn.dataset.chip);
-    });
-
-    ctxEl.addEventListener('click', e => {
-      if (e.target.closest('[data-goto-quote]')) {
-        closeDesk();
-        location.hash = '#/teklif-sepeti';
+    deskEl.addEventListener('click', function (ev) {
+      if (ev.target.closest('[data-term-close]')) {
+        closeTerminal();
+        return;
       }
-    });
-
-    // Delegated actions inside stream (Open Variant, Add to Quote, Submit Escalation)
-    streamEl.addEventListener('click', e => {
-      const openLink = e.target.closest('[data-open-sku]');
-      if (openLink && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
-        e.preventDefault();
-        const targetHash = `#/urun/${openLink.dataset.openSku}/${openLink.dataset.openFin}/${openLink.dataset.openSz}`;
-        closeDesk();
-        if (location.hash === targetHash && typeof route === 'function') route();
+      var lBtn = ev.target.closest('[data-term-lang]');
+      if (lBtn) {
+        activeLang = lBtn.getAttribute('data-term-lang');
+        state.lastReadout = '';
+        renderTerminalState(false);
+        syncDockButton();
+        return;
+      }
+      var mBtn = ev.target.closest('[data-mode-btn]');
+      if (mBtn) {
+        runTerminalQuery(mBtn.getAttribute('data-mode-q'), mBtn.getAttribute('data-mode-btn'));
+        return;
+      }
+      var cBtn = ev.target.closest('[data-chip-q]');
+      if (cBtn) {
+        runTerminalQuery(cBtn.getAttribute('data-chip-q'));
+        return;
+      }
+      var vBtn = ev.target.closest('[data-set-view]');
+      if (vBtn) {
+        state.viewMode[vBtn.getAttribute('data-view-sku')] = vBtn.getAttribute('data-set-view');
+        renderTerminalState(false);
+        return;
+      }
+      var szBtn = ev.target.closest('[data-unit-sz]');
+      if (szBtn) {
+        getVariant(szBtn.getAttribute('data-unit-sku'), szBtn.getAttribute('data-unit-sz'), null);
+        renderTerminalState(true);
+        syncDockButton();
+        return;
+      }
+      var finBtn = ev.target.closest('[data-unit-fin]');
+      if (finBtn) {
+        getVariant(finBtn.getAttribute('data-unit-sku'), null, finBtn.getAttribute('data-unit-fin'));
+        renderTerminalState(true);
+        syncDockButton();
+        return;
+      }
+      var dxfLink = ev.target.closest('[data-dl-dxf]');
+      if (dxfLink && !location.protocol?.startsWith('http')) {
+        ev.preventDefault();
+        var dm = findModel(dxfLink.getAttribute('data-dl-dxf'));
+        var dv = getVariant(dm.sku);
+        downloadClientDxf(dm, dv.size, dv.finish);
+        return;
+      }
+      var openLink = ev.target.closest('[data-open-sku]');
+      if (openLink && !ev.metaKey && !ev.ctrlKey && !ev.shiftKey && typeof route === 'function') {
+        ev.preventDefault();
+        var targetHash = '#/urun/' + openLink.dataset.openSku + '/' + openLink.dataset.openFin + '/' + openLink.dataset.openSz;
+        closeTerminal();
+        if (location.hash === targetHash) route();
         else location.hash = targetHash;
         return;
       }
-
-      const addBtn = e.target.closest('[data-add-idx]');
-      if (addBtn) {
-        const mIdx = parseInt(addBtn.dataset.addIdx, 10);
-        const sIdx = parseInt(addBtn.dataset.addSz, 10);
-        const fIdx = parseInt(addBtn.dataset.addFin, 10);
-        if (addBtn.classList.contains('added')) {
-          closeDesk();
-          location.hash = '#/teklif-sepeti';
-          return;
-        }
-        if (typeof insert === 'function' && typeof added === 'function' && kb.models[mIdx]) {
-          const ok = insert({ i: mIdx, s: sIdx, f: fIdx, q: 1, brand: null });
-          if (ok) {
-            const name = activeLang === 'tr' ? kb.models[mIdx].nameTr : kb.models[mIdx].nameEn;
-            added(name);
-            if (typeof page === 'string' && page === 'teklif-sepeti' && typeof refresh === 'function') refresh();
-            addBtn.classList.add('added');
-            addBtn.textContent = activeLang === 'tr' ? '✓ Teklifte (Aç)' : '✓ In Quote (Open)';
-            renderContextBar();
-          }
-        }
+      var rfqBtn = ev.target.closest('[data-add-rfq]');
+      if (rfqBtn) {
+        addRfqItem(rfqBtn.getAttribute('data-add-rfq'), rfqBtn);
+        return;
+      }
+      var cbBtn = ev.target.closest('[data-t-cb-toggle]');
+      if (cbBtn) {
+        state.formOpen = !state.formOpen;
+        var lf = deskEl.querySelector('.pbtLeadForm');
+        lf.classList.toggle('is-open', state.formOpen);
+        if (state.formOpen) lf.querySelector('input').focus();
       }
     });
 
-    streamEl.addEventListener('submit', async e => {
-      const form = e.target.closest('.pbEscForm');
-      if (!form) return;
-      e.preventDefault();
-      const card = form.closest('.pbEscCard');
-      const contactInput = form.elements.contact;
-      const companyInput = form.elements.company;
-      const contact = (contactInput?.value || '').trim();
-      const company = (companyInput?.value || '').trim();
-      if (contact.length < 5) {
-        contactInput?.focus();
-        return;
-      }
-      const btn = form.querySelector('.pbEscSubmit');
-      if (btn) btn.disabled = true;
+    deskEl.querySelector('.pbtCmdBox').addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var inp = deskEl.querySelector('.pbtInput');
+      var v = inp.value;
+      inp.value = '';
+      runTerminalQuery(v);
+    });
 
-      const ctx = getPageContext();
-      const payload = {
-        session_id: sessionId,
-        lang: activeLang,
-        contact,
-        company,
-        topic: card?.dataset?.topic || transcript.filter(t => t.role === 'user').slice(-1)[0]?.text || 'Proje Masası Teknik Dönüş',
-        active_sku: ctx?.model?.sku || '',
-        page_url: location.href,
-        transcript: transcript.slice(-10)
-      };
-
-      try {
-        if (location.protocol.startsWith('http')) {
-          await fetch('/api/concierge/escalate', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload),
-            keepalive: true
-          });
-        }
-      } catch {}
-
-      const doneMsg = activeLang === 'tr'
-        ? `✓ Talebiniz [${sessionId}] koduyla POURBLOCK Proje Masası’na iletildi. Mimari ekibimiz en kısa sürede dönüş yapacaktır.`
-        : `✓ Your brief [${sessionId}] has been logged with the POURBLOCK Project Desk. Our engineering team will follow up shortly.`;
-      form.outerHTML = `<div class="pbEscDone">${escHtml(doneMsg)}</div>`;
+    deskEl.querySelector('.pbtLeadForm').addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      submitZeroCostLead(ev.target);
     });
   }
 
-  function openDesk() {
+  function openTerminal(optionalQuery) {
     ensureDeskDom();
-    activeLang = currentUiLang();
-    syncChromeLabels();
-
-    if (!transcript.length) {
-      const welcome = evaluateLocally(activeLang === 'tr' ? 'merhaba' : 'hello', activeLang);
-      transcript.push({ role: 'assistant', text: welcome.reply });
-      appendMessage({
-        role: 'bot',
-        text: welcome.reply,
-        cards: welcome.cards,
-        lang: activeLang
-      });
-    }
+    detectSiteContext();
+    activeLang = document.body?.getAttribute('data-lang') === 'en' ? 'en' : (typeof en === 'boolean' ? (en ? 'en' : 'tr') : activeLang);
+    renderTerminalState(false);
 
     backdropEl.hidden = false;
     deskEl.hidden = false;
     document.body.classList.add('pbDeskOpen');
-    requestAnimationFrame(() => {
+    requestAnimationFrame(function () {
       backdropEl.classList.add('open');
       deskEl.classList.add('open');
-      inputEl?.focus({ preventScroll: true });
+      if (optionalQuery) runTerminalQuery(optionalQuery);
+      else deskEl.querySelector('.pbtInput')?.focus({ preventScroll: true });
     });
   }
 
-  function closeDesk() {
+  function closeTerminal() {
     if (!deskEl || deskEl.hidden) return;
     document.body.classList.remove('pbDeskOpen');
     backdropEl.classList.remove('open');
     deskEl.classList.remove('open');
-    const finishClose = () => {
+    setTimeout(function () {
       if (!deskEl.classList.contains('open')) {
         deskEl.hidden = true;
         backdropEl.hidden = true;
       }
-    };
-    setTimeout(finishClose, 220);
+    }, 220);
     document.getElementById('corpWa')?.focus({ preventScroll: true });
   }
 
-  // Intercept #corpWa left-clicks to launch the architectural Project Desk Concierge
-  document.addEventListener('click', e => {
-    const waAnchor = e.target.closest('#corpWa');
-    if (!waAnchor || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    e.preventDefault();
-    if (deskEl && !deskEl.hidden) closeDesk();
-    else openDesk();
+  detectSiteContext();
+  syncDockButton();
+
+  // Smart scroll collapse (keeps compact emblem while deep-scrolling)
+  var prevScroll = window.scrollY || 0;
+  window.addEventListener?.('scroll', function () {
+    if (!dock) return;
+    var cur = window.scrollY || 0;
+    if (cur > 180 && cur > prevScroll + 14) dock.classList.add('pbtCollapsed');
+    else if (cur < prevScroll - 10 || cur < 90) dock.classList.remove('pbtCollapsed');
+    prevScroll = cur;
+  }, { passive: true });
+
+  document.addEventListener('click', function (ev) {
+    var waAnchor = ev.target.closest('#corpWa');
+    if (!waAnchor || ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+    ev.preventDefault();
+    if (deskEl && !deskEl.hidden) closeTerminal();
+    else openTerminal();
   });
 
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && deskEl && !deskEl.hidden) {
-      e.preventDefault();
-      closeDesk();
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' && deskEl && !deskEl.hidden) {
+      ev.preventDefault();
+      closeTerminal();
     }
   });
 
-  window.addEventListener?.('hashchange', () => {
-    if (deskEl && !deskEl.hidden) {
-      activeLang = currentUiLang();
-      syncChromeLabels();
-    }
+  window.addEventListener?.('hashchange', function () {
+    detectSiteContext();
+    syncDockButton();
+    if (deskEl && !deskEl.hidden) renderTerminalState(false);
   });
 
-  window.PBConcierge = {
-    sessionId,
-    open: openDesk,
-    close: closeDesk,
-    evaluateLocally,
-    detectLang,
-    parseSpatialConstraints
+  // Expose both modern and legacy handles for compatibility
+  window.PBProjectTerminal = {
+    sessionId: sessionId,
+    open: openTerminal,
+    close: closeTerminal,
+    runQuery: function (q) { openTerminal(q); },
+    solveUserQuery: solveUserQuery,
+    renderCadSvg: buildOrthographicCadSvg,
+    detectLanguage: detectLanguage,
+    extractDimensions: extractDimensions
   };
+  window.PBConcierge = window.PBProjectTerminal;
 })();

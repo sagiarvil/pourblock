@@ -935,4 +935,16 @@
       <image:title>Dual Plaza (PB-RX-06) — Mimari mekân uygulaması (95 × 112 cm) | POURBLOCK</image:title>
     </image:image>
   </url>
+  <!-- 02. COMMERCIAL CATEGORY & CAD SPECIFICATION HUBS -->
+  <url>
+    <loc>https://pourblock.com/tr/iletisim.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/iletisim.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/contact.html"/>
+    <image:image>
+      <image:loc>https://pourblock.com/media/film/nova.webp</image:loc>
+      <image:title>POURBLOCK İletişim — POURBLOCK</image:title>
+    </image:image>
+  </url>
 </urlset>

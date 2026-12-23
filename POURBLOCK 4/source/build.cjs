@@ -3,6 +3,7 @@ const buildAllLlms=require('./llms-100.cjs');
 const {HUBS,buildHubStatic}=require('./hubs.cjs');
 const buildSitemapCss=require('./sitemap-css.cjs');
 const {buildConciergeAssets}=require('./concierge-index.cjs');
+const {buildContactPage}=require('./contact-page.cjs');
 process.chdir(__dirname+'/../site');
 const {STUDIO,ASSETS}=require('./manifest.json'),DATA=require('./data.json'),P=DATA.PRODUCTS,F=Object.values(DATA.FINISHES),save=(p,b)=>{fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,b)},read=p=>fs.readFileSync(p,'utf8'),cad=read('js/cad.js'),viewname=v=>['Front','Side','Plan'][v];
 const {dxf,projection}=Function('P','viewname',cad+';return {dxf,projection}')(P,viewname);
@@ -291,7 +292,7 @@ function make(file,route,title,desc,visual,lang='en',imgW=1536,imgH=864,opts={})
  const staticFootDocs=(en?[['sitemap.xml','Sitemap'],['sitemap-en.xml','Sitemap (EN)'],['sitemap-tr.xml','Sitemap (TR)'],['llms.txt','LLMs.txt'],['llms-en.txt','LLMs (EN)'],['llms-tr.txt','LLMs (TR)']]:[['sitemap.xml','Site Haritası'],['sitemap-tr.xml','Site Haritası (TR)'],['sitemap-en.xml','Site Haritası (EN)'],['llms.txt','LLMs.txt'],['llms-tr.txt','LLM Külliyatı (TR)'],['llms-en.txt','LLM Külliyatı (EN)']]).map(([f,l])=>`<a href="${base}${f}">${l}</a>`).join('');
  const staticWaIcon='<svg class="waMark" aria-hidden="true" focusable="false" viewBox="0 0 36 36" width="34" height="34" fill="none"><path class="waL1" d="M5 19.5V6h14" stroke="#c4a877" stroke-width="2.15" stroke-linecap="butt" stroke-linejoin="miter"/><rect class="waJewel" x="23.2" y="4.6" width="3.3" height="3.3" fill="#84bc98"/><path class="waL2" d="M9.8 24V10.8h14" stroke="#c4a877" stroke-width="2.15" stroke-linecap="butt" stroke-linejoin="miter"/><path class="waFrame" d="M14.5 15.4h16v11.3H21l-3.8 3.6v-3.6h-2.7Z" stroke="#d6be94" stroke-width="1.8" stroke-linejoin="miter"/><path class="waHandset" d="M19.8 17.8h1.15l.78 1.7-.68.72c.52.85 1.26 1.5 2.18 1.95l.72-.65 1.85.78v1.04c0 .67-.56 1.16-1.28 1.16-2.78 0-5.24-2.18-5.24-5.45 0-.69.54-1.25 1.27-1.25Z" fill="#d6be94"/></svg>';
  const staticWaHref='https://wa.me/905393333303?text='+encodeURIComponent(en?'Hello POURBLOCK Project Desk, I would like to enquire about your architectural furniture collection.':'Merhaba POURBLOCK Proje Ekibi, kurumsal mimari mobilya koleksiyonunuz hakkında bilgi ve proje teklifi almak istiyorum.');
- const staticContact=`<div class="footContact"><a class="footWa" href="${staticWaHref}" target="_blank" rel="noopener noreferrer">${staticWaIcon}<span>${en?'Corporate WhatsApp · Project Desk':'Kurumsal WhatsApp · Proje Masası'}</span></a><a href="mailto:info@pourblock.com">info@pourblock.com</a></div>`;
+ const staticContact=`<div class="footContact"><a class="footWa" href="${staticWaHref}" target="_blank" rel="noopener noreferrer">${staticWaIcon}<span>${en?'Corporate WhatsApp · Project Desk':'Kurumsal WhatsApp · Proje Masası'}</span></a><a href="mailto:info@pourblock.com">info@pourblock.com</a><a href="${en?'contact.html':'iletisim.html'}">${en?'Contact':'İletişim'}</a></div>`;
  const staticFoot=`<div class="wrap"><div class="endlinks">${hubFootLinks}</div>${staticContact}<div class="footIndex">${staticFootDocs}</div><div class="row spread"><span>${en?'Izmir · Turkey':'İzmir · Türkiye'}</span><span>${en?'Images are design visualisations.':'Görseller tasarım amaçlıdır.'}</span></div></div>`;
  const staticWaDock=`<a id="corpWa" class="corpWaDock" href="${staticWaHref}" target="_blank" rel="noopener noreferrer" aria-label="${en?'POURBLOCK · Let’s discuss your project · WhatsApp Project Desk':'POURBLOCK · Projenizi konuşalım · WhatsApp Proje Masası'}"><span class="corpWaEmblem">${staticWaIcon}</span><span class="corpWaCopy"><span class="corpWaBrand" translate="no">POURBLOCK</span><span class="corpWaLead">${en?'Let’s discuss your project.':'Projenizi konuşalım.'}</span><span class="corpWaMeta"><i class="corpWaStatusDot" aria-hidden="true"></i><span>${en?'WhatsApp · Project desk':'WhatsApp · Proje masası'}</span></span></span><span class="corpWaArrow" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" fill="none"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.65" stroke-linecap="square"/></svg></span></a>`;
  const ogType=model<0?'website':'article';
@@ -334,6 +335,10 @@ for(let lang of ['en','tr']){
   make((en?'':'tr/')+p.sku.toLowerCase()+'.html','urun/'+p.sku,modelName(i,en)+' — '+names[i][en?2:1],names[i][en?4:3],visual,lang,1536,864);
   if(en)for(let s=0;s<3;s++){let name=p.sku+'-'+p.sizes[s]+'cm';save('technical/dxf/'+name+'.dxf',dxf(i,s));for(let v=0;v<3;v++)save('technical/svg/'+name+'-'+viewname(v)+'.svg',projection(i,s,v))}
  }
+ const cp=buildContactPage({lang,domain,base:en?'':'../',assetVer,icon,DATA,names,modelName,displayOrder,orgNode,websiteNode,escXml});
+ save(cp.relPath,cp.html);
+ const cpEntry={url:cp.url,enUrl:cp.enUrl,trUrl:cp.trUrl,images:[{loc:domain+'media/film/nova.webp',title:(en?'Contact POURBLOCK':'POURBLOCK İletişim')+' — POURBLOCK'}],videos:[],tier:'02-hub'};
+ if(en)enEntries.push(cpEntry);else trEntries.push(cpEntry);
 }
 
 const lastmodDate=new Date(Math.max(...['../source/data.json','../source/build.cjs','../source/hubs.cjs','../source/llms-100.cjs','js/copy.js','js/stories.js'].map(f=>fs.statSync(f).mtimeMs))).toISOString().slice(0,10);
