@@ -2,6 +2,7 @@ const fs=require('fs'),path=require('path'),crypto=require('crypto');
 const buildAllLlms=require('./llms-100.cjs');
 const {HUBS,buildHubStatic}=require('./hubs.cjs');
 const buildSitemapCss=require('./sitemap-css.cjs');
+const {buildConciergeAssets}=require('./concierge-index.cjs');
 process.chdir(__dirname+'/../site');
 const {STUDIO,ASSETS}=require('./manifest.json'),DATA=require('./data.json'),P=DATA.PRODUCTS,F=Object.values(DATA.FINISHES),save=(p,b)=>{fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,b)},read=p=>fs.readFileSync(p,'utf8'),cad=read('js/cad.js'),viewname=v=>['Front','Side','Plan'][v];
 const {dxf,projection}=Function('P','viewname',cad+';return {dxf,projection}')(P,viewname);
@@ -211,7 +212,16 @@ function staticHome(en,visual,url,title,desc,base){
  return '<p class="logo">'+identity+'</p><h1>'+h1Text+'</h1><img src="'+base+visual+'" width="1672" height="941" loading="eager" fetchpriority="high" alt="'+escXml(imgAlt)+'"><h2>'+(en?'Coffee stations and reception desks':'Kahve köşeleri ve karşılama bankoları')+'</h2><p>'+intro+'</p><p>'+hubBarHtml(en)+' · <a href="'+switchHref+'">'+switchLabel+'</a> · <a href="'+base+'technical/index.html">'+(en?'Technical Library (DXF / SVG / A4)':'Teknik Arşiv (DXF / SVG / A4)')+'</a></p><ul>'+displayOrder.map(i=>'<li><a href="'+P[i].sku.toLowerCase()+'.html">'+modelName(i,en)+' · '+names[i][en?2:1]+'</a></li>').join('')+'</ul><div class="table-wrap" style="overflow-x:auto"><table><thead><tr><th>Model</th><th>SKU</th><th>'+(en?'Collection':'Koleksiyon')+'</th><th>'+(en?'Widths (S / M / L)':'Genişlik (S / M / L)')+'</th><th>'+(en?'D × H':'D × Y')+'</th><th>'+(en?'Default finish':'Varsayılan yüzey')+'</th></tr></thead><tbody>'+tableRows+'</tbody></table></div><dl>'+finishList+'</dl><script type="application/ld+json">'+JSON.stringify(schema)+'</script>';
 }
 
-const assetVer=crypto.createHash('sha1').update(['data','copy','cad','editorial','motion','stories','photos','app'].map(x=>read('js/'+x+'.js')).join('')+['fonts','style','editorial','motion','stage','story','responsive'].map(x=>read('css/'+x+'.css')).join('')).digest('hex').slice(0,8);
+const {llmsRoot,llmsEn,llmsTr}=buildAllLlms({
+ DATA,STUDIO,names,modelName,displayOrder,domain,chapters,finishNotes,projectChecks,HUBS
+});
+buildConciergeAssets({
+ DATA,names,modelName,HUBS,llmsEn,llmsTr,
+ outSiteDir:process.cwd(),
+ outSourceDir:path.resolve(__dirname)
+});
+
+const assetVer=crypto.createHash('sha1').update(['data','copy','cad','editorial','motion','stories','photos','app','concierge-kb','concierge'].map(x=>read('js/'+x+'.js')).join('')+['fonts','style','editorial','motion','stage','story','responsive','concierge'].map(x=>read('css/'+x+'.css')).join('')).digest('hex').slice(0,8);
 
 function make(file,route,title,desc,visual,lang='en',imgW=1536,imgH=864,opts={}){
  const en=lang==='en';
@@ -288,9 +298,9 @@ function make(file,route,title,desc,visual,lang='en',imgW=1536,imgH=864,opts={})
  save(relPath,`<!doctype html><html lang="${lang}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="google-site-verification" content="uGcvre4dyxpJmFQjl3gcetkcrfPaijpKz-3wXg6DZCc">
 <title>${escXml(title)} | POURBLOCK</title><meta name="description" content="${escXml(desc)}"><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"><link rel="canonical" href="${url}"><link rel="alternate" hreflang="en" href="${enUrl}"><link rel="alternate" hreflang="tr" href="${trUrl}"><link rel="alternate" hreflang="x-default" href="${enUrl}"><link rel="sitemap" type="application/xml" title="Sitemap" href="${domain}${smFile}"><link rel="llms-txt" href="${domain}${primaryLlm}"><link rel="llms-txt" hreflang="en" href="${domain}llms-en.txt"><link rel="llms-txt" hreflang="tr" href="${domain}llms-tr.txt"><meta property="og:type" content="${ogType}"><meta property="og:locale" content="${en?'en_US':'tr_TR'}"><meta property="og:locale:alternate" content="${en?'tr_TR':'en_US'}"><meta property="og:url" content="${url}"><meta property="og:image" content="${domain+visual}"><meta property="og:image:width" content="${imgW}"><meta property="og:image:height" content="${imgH}"><meta property="og:image:alt" content="${escXml(title)}"><meta property="og:title" content="${escXml(title)} | POURBLOCK"><meta property="og:description" content="${escXml(desc)}"><meta property="og:site_name" content="POURBLOCK"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escXml(title)} | POURBLOCK"><meta name="twitter:description" content="${escXml(desc)}"><meta name="twitter:image" content="${domain+visual}"><link rel="icon" type="image/svg+xml" href="${base}media/logo.svg">
-<link rel="stylesheet" href="${base}css/fonts.css?v=${assetVer}"><link rel="stylesheet" href="${base}css/style.css?v=${assetVer}"><link rel="stylesheet" href="${base}css/editorial.css?v=${assetVer}"><link rel="stylesheet" href="${base}css/motion.css?v=${assetVer}"><link rel="stylesheet" href="${base}css/stage.css?v=${assetVer}"><link rel="stylesheet" href="${base}css/story.css?v=${assetVer}"><link rel="stylesheet" href="${base}css/responsive.css?v=${assetVer}">${markup}</head>
+<link rel="stylesheet" href="${base}css/fonts.css?v=${assetVer}"><link rel="stylesheet" href="${base}css/style.css?v=${assetVer}"><link rel="stylesheet" href="${base}css/editorial.css?v=${assetVer}"><link rel="stylesheet" href="${base}css/motion.css?v=${assetVer}"><link rel="stylesheet" href="${base}css/stage.css?v=${assetVer}"><link rel="stylesheet" href="${base}css/story.css?v=${assetVer}"><link rel="stylesheet" href="${base}css/responsive.css?v=${assetVer}"><link rel="stylesheet" href="${base}css/concierge.css?v=${assetVer}">${markup}</head>
 <body data-route="#/${route}" data-lang="${lang}" data-base="${base}"><header id="head">${model<0?'':`<noscript><div class="top"><a class="wordmark" href="index.html">${identity}</a></div></noscript>`}</header><main class="wrap" id="app">${fallback.replace(markup,'')}<noscript>${en?'Enable JavaScript for finish selection and quotes.':'Renk seçimi ve teklif listesi için JavaScript’i açın.'}</noscript></main><footer id="foot">${staticFoot}</footer>${staticWaDock}<div id="status" role="status" aria-live="polite"></div>
-${['data','copy','cad','editorial','motion','stories','photos','app'].map(x=>'<script src="'+base+'js/'+x+'.js?v='+assetVer+'"></script>').join('\n')}</body></html>`);
+${['data','copy','cad','editorial','motion','stories','photos','app','concierge-kb','concierge'].map(x=>'<script src="'+base+'js/'+x+'.js?v='+assetVer+'"></script>').join('\n')}</body></html>`);
 }
 
 for(let lang of ['en','tr']){
@@ -421,9 +431,6 @@ save('robots.txt',[
  'Sitemap: '+domain+'sitemap-tr.xml',''
 ].join('\n'));
 
-const {llmsRoot,llmsEn,llmsTr}=buildAllLlms({
- DATA,STUDIO,names,modelName,displayOrder,domain,chapters,finishNotes,projectChecks,HUBS
-});
 save('llms.txt',llmsRoot);
 save('llms-en.txt',llmsEn);
 save('llms-tr.txt',llmsTr);

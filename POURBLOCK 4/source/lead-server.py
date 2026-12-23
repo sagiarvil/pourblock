@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""POURBLOCK B2B RFQ & Trade Enquiry Lead Capture & Mail Daemon (127.0.0.1:9091)."""
+"""POURBLOCK B2B Lead, Grounded Specification Concierge & Escalation Daemon (127.0.0.1:9091)."""
 from __future__ import annotations
 
+import collections
 import datetime as dt
 import fcntl
 import html
@@ -11,6 +12,8 @@ import re
 import smtplib
 import subprocess
 import threading
+import time
+import unicodedata
 import urllib.request
 from email.message import EmailMessage
 from email.utils import formataddr, formatdate, make_msgid
@@ -18,7 +21,9 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
 
+BASE_DIR = Path(__file__).resolve().parent
 STORE_PATH = Path(os.environ.get("PB_LEADS_FILE", "/var/lib/pourblock/leads.jsonl"))
+GROUNDING_PATH = Path(os.environ.get("PB_GROUNDING_FILE", str(BASE_DIR / "concierge-grounding.json")))
 WEBHOOK_URL = os.environ.get("PB_LEAD_WEBHOOK_URL", "").strip()
 SENDMAIL_BIN = Path(os.environ.get("PB_SENDMAIL_BIN", "/usr/sbin/sendmail"))
 SMTP_HOST = os.environ.get("PB_SMTP_HOST", "127.0.0.1").strip()
@@ -26,12 +31,51 @@ SMTP_PORT = int(os.environ.get("PB_SMTP_PORT", "25"))
 MAIL_TO = os.environ.get("PB_LEAD_MAIL_TO", "info@pourblock.com").strip()
 MAIL_FROM = os.environ.get("PB_LEAD_MAIL_FROM", "info@pourblock.com").strip()
 DISABLE_MAIL = os.environ.get("PB_DISABLE_MAIL", "0").strip() == "1"
+
+GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash").strip()
+RATE_LIMIT_PER_MIN = int(os.environ.get("CONCIERGE_RATE_LIMIT_PER_MIN", "15"))
+TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+
 HOST = "127.0.0.1"
 PORT = int(os.environ.get("PB_LEAD_PORT", "9091"))
-MAX_BYTES = 32768
+MAX_BYTES = 49152
 EMAIL_RE = re.compile(r"^[^@\s<>()]{1,64}@[^@\s<>()]+\.[^@\s<>()]{2,24}$")
 CTRL_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
 HDR_CLEAN_RE = re.compile(r"[\r\n\x00-\x1f\x7f]+")
+
+_RATE_LOCK = threading.Lock()
+_IP_HITS: dict[str, collections.deque[float]] = {}
+_CACHE_LOCK = threading.Lock()
+_LLM_CACHE: collections.OrderedDict[str, dict[str, Any]] = collections.OrderedDict()
+_GROUNDING_DB: dict[str, Any] | None = None
+
+
+def load_grounding() -> dict[str, Any]:
+    global _GROUNDING_DB
+    if _GROUNDING_DB is not None:
+        return _GROUNDING_DB
+    if GROUNDING_PATH.exists():
+        try:
+            _GROUNDING_DB = json.loads(GROUNDING_PATH.read_text(encoding="utf-8"))
+            return _GROUNDING_DB
+        except Exception:
+            pass
+    _GROUNDING_DB = {"models": [], "finishes": [], "suites": [], "faqs": [], "topicsEn": [], "topicsTr": []}
+    return _GROUNDING_DB
+
+
+def check_rate_limit(ip: str) -> bool:
+    now = time.monotonic()
+    with _RATE_LOCK:
+        dq = _IP_HITS.setdefault(ip, collections.deque())
+        while dq and now - dq[0] > 60.0:
+            dq.popleft()
+        if len(dq) >= RATE_LIMIT_PER_MIN:
+            return False
+        dq.append(now)
+        return True
 
 
 def clean_str(val: Any, max_len: int = 200) -> str:
@@ -42,6 +86,22 @@ def clean_str(val: Any, max_len: int = 200) -> str:
 
 def clean_hdr(val: str, max_len: int = 150) -> str:
     return HDR_CLEAN_RE.sub(" ", val).strip()[:max_len]
+
+
+def norm_text(val: str) -> str:
+    folded = (
+        val.lower()
+        .replace("ğ", "g")
+        .replace("ü", "u")
+        .replace("ş", "s")
+        .replace("ı", "i")
+        .replace("İ", "i")
+        .replace("ö", "o")
+        .replace("ç", "c")
+    )
+    decomposed = unicodedata.normalize("NFD", folded)
+    stripped = "".join(ch for ch in decomposed if unicodedata.category(ch) != "Mn")
+    return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9.,+\-\s]", " ", stripped)).strip()
 
 
 def classify_source(referrer: str, ai_header: str) -> str:
@@ -62,6 +122,53 @@ def classify_source(referrer: str, ai_header: str) -> str:
         if dom in r:
             return key
     return "direct_or_referral" if r else "direct"
+
+
+def append_jsonl(record: dict[str, Any]) -> None:
+    STORE_PATH.parent.mkdir(parents=True, exist_ok=True)
+    line = (json.dumps(record, ensure_ascii=False) + "\n").encode("utf-8")
+    fd = os.open(str(STORE_PATH), os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX)
+        os.write(fd, line)
+    finally:
+        fcntl.flock(fd, fcntl.LOCK_UN)
+        os.close(fd)
+
+
+def send_email_message(msg: EmailMessage) -> None:
+    if DISABLE_MAIL or not MAIL_TO:
+        return
+    try:
+        with smtplib.SMTP(SMTP_HOST, SMTP_PORT, timeout=8) as smtp:
+            smtp.send_message(msg, from_addr=MAIL_FROM, to_addrs=[MAIL_TO])
+        return
+    except Exception:
+        pass
+    if SENDMAIL_BIN.exists():
+        try:
+            subprocess.run(
+                [str(SENDMAIL_BIN), "-t", "-i", "-f", MAIL_FROM],
+                input=msg.as_bytes(),
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                timeout=8,
+                check=False,
+            )
+        except Exception:
+            pass
+
+
+def send_telegram_alert(text: str) -> None:
+    if not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHAT_ID:
+        return
+    try:
+        url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage"
+        payload = json.dumps({"chat_id": TELEGRAM_CHAT_ID, "text": text[:3900]}).encode("utf-8")
+        req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"}, method="POST")
+        urllib.request.urlopen(req, timeout=4).close()
+    except Exception:
+        pass
 
 
 def build_email_message(record: dict[str, Any]) -> EmailMessage:
@@ -191,42 +298,303 @@ def build_email_message(record: dict[str, Any]) -> EmailMessage:
     msg["Subject"] = subject
     msg["Date"] = formatdate(localtime=True)
     msg["Message-ID"] = make_msgid(domain="pourblock.com")
-    msg["X-Mailer"] = "POURBLOCK-LeadEngine/2.0"
+    msg["X-Mailer"] = "POURBLOCK-LeadEngine/3.0"
     msg.set_content(text_body)
     msg.add_alternative(html_body, subtype="html")
     return msg
 
 
-def dispatch_email_async(record: dict[str, Any]) -> None:
-    if DISABLE_MAIL or not MAIL_TO:
-        return
+def build_escalation_email(record: dict[str, Any]) -> EmailMessage:
+    sid = clean_hdr(str(record.get("session_id", "PB-DESK")), 20)
+    contact = clean_hdr(str(record.get("contact", "")), 150)
+    company = clean_hdr(str(record.get("company", "")), 120)
+    topic = clean_hdr(str(record.get("topic", "Proje Masası Teknik Dönüş")), 140)
+    country = clean_hdr(str(record.get("country") or "-"), 12)
+    active_sku = clean_hdr(str(record.get("active_sku") or "-"), 32)
+    page_url = clean_hdr(str(record.get("page_url") or "-"), 300)
+    transcript: list[dict[str, str]] = list(record.get("transcript") or [])
 
-    def _worker() -> None:
-        msg = build_email_message(record)
+    subject = f"[POURBLOCK PROJECT DESK · {sid}] {country} — {topic[:72]}"
+
+    t_lines = [
+        f"{'MÜŞTERİ' if row.get('role') == 'user' else 'ASİSTAN'}: {row.get('text', '')}"
+        for row in transcript
+    ]
+    text_body = "\n".join([
+        f"POURBLOCK PROJECT DESK ESKALASYON BİLDİRİMİ [{sid}]",
+        "=" * 58,
+        f"Tarih (UTC)   : {record.get('ts', '-')}",
+        f"İletişim      : {contact}",
+        f"Firma / Şehir : {company or '-'}",
+        f"Ülke / Dil    : {country} / {str(record.get('lang', 'tr')).upper()}",
+        f"Aktif Model   : {active_sku}",
+        f"Konu / Soru   : {topic}",
+        f"Sayfa URL     : {page_url}",
+        "",
+        "SOHBET GEÇMİŞİ:",
+        "-" * 58,
+        *(t_lines or ["-"]),
+        "",
+        "-" * 58,
+        "POURBLOCK Architectural Modules · https://pourblock.com",
+    ])
+
+    esc = html.escape
+    contact_cell = (
+        f'<a href="mailto:{esc(contact)}" style="color:#8c643d;font-weight:600">{esc(contact)}</a>'
+        if EMAIL_RE.match(contact)
+        else esc(contact)
+    )
+    meta_rows = "".join(
+        f'<tr><td style="padding:8px 12px;border-bottom:1px solid #dfdfd9;color:#63635f;width:140px;font-size:13px">{esc(k)}</td>'
+        f'<td style="padding:8px 12px;border-bottom:1px solid #dfdfd9;color:#191917;font-size:13px;font-weight:500">{v}</td></tr>'
+        for k, v in (
+            ("Oturum Kodu", f"<code>{esc(sid)}</code>"),
+            ("İletişim", contact_cell),
+            ("Firma / Şehir", esc(company or "-")),
+            ("Ülke / Dil", esc(f"{country} · {str(record.get('lang', 'tr')).upper()}")),
+            ("İncelenen SKU", esc(active_sku)),
+            ("Konu / Talep", esc(topic)),
+            ("Sayfa", esc(page_url)),
+            ("Tarih (UTC)", esc(str(record.get("ts", "-")))),
+        )
+    )
+    chat_html = "".join(
+        f'<div style="margin-bottom:10px;padding:10px 12px;background:{"#191917" if row.get("role") == "user" else "#f6f5f1"};'
+        f'color:{"#f6f5f1" if row.get("role") == "user" else "#191917"};border-left:3px solid {"#d5ab6b" if row.get("role") == "user" else "#8c643d"};font-size:13px;line-height:1.5">'
+        f'<div style="font-size:10px;letter-spacing:0.1em;opacity:0.75;margin-bottom:4px">{"MÜŞTERİ" if row.get("role") == "user" else "PROJE MASASI ASİSTANI"}</div>'
+        f'{esc(str(row.get("text", "")))}</div>'
+        for row in transcript
+    )
+
+    html_body = (
+        '<!doctype html><html lang="tr"><body style="margin:0;padding:24px;background:#f6f5f1;font-family:Inter,-apple-system,Segoe UI,Arial,sans-serif;color:#191917">'
+        '<div style="max-width:680px;margin:0 auto;background:#ffffff;border:1px solid #dfdfd9;padding:28px 32px">'
+        '<div style="border-bottom:2px solid #191917;padding-bottom:14px;margin-bottom:20px">'
+        '<div style="font-size:11px;letter-spacing:0.18em;color:#8c643d;font-weight:600">POURBLOCK · PROJECT DESK CONCIERGE</div>'
+        f'<h2 style="margin:6px 0 0;font-size:19px;font-weight:600;color:#191917">Teknik / Ticari Dönüş Talebi ({esc(sid)})</h2>'
+        '</div>'
+        f'<table style="width:100%;border-collapse:collapse">{meta_rows}</table>'
+        '<h3 style="margin:22px 0 10px;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#63635f">Görüşme Özeti</h3>'
+        f'{chat_html or "<p>-</p>"}'
+        '</div></body></html>'
+    )
+
+    msg = EmailMessage()
+    msg["From"] = formataddr(("POURBLOCK Project Desk", MAIL_FROM))
+    msg["To"] = MAIL_TO
+    if EMAIL_RE.match(contact):
+        msg["Reply-To"] = formataddr((company or f"Visitor {sid}", contact))
+    msg["Subject"] = subject
+    msg["Date"] = formatdate(localtime=True)
+    msg["Message-ID"] = make_msgid(domain="pourblock.com")
+    msg["X-Mailer"] = "POURBLOCK-Concierge/3.0"
+    msg.set_content(text_body)
+    msg.add_alternative(html_body, subtype="html")
+    return msg
+
+
+def synthesize_grounded_concierge(payload: dict[str, Any], country: str) -> dict[str, Any]:
+    """Zero-dependency grounded concierge reasoning: optional Gemini JSON + deterministic 100-topic synthesis."""
+    db = load_grounding()
+    lang = "en" if clean_str(payload.get("lang"), 5) == "en" else "tr"
+    query = clean_str(payload.get("query"), 800)
+    active_sku = clean_str(payload.get("active_sku"), 24)
+    active_size = clean_str(payload.get("active_size"), 4) or "M"
+    active_finish = clean_str(payload.get("active_finish"), 12)
+    candidates = [clean_str(x, 24) for x in (payload.get("candidate_skus") or [])[:4] if isinstance(x, str)]
+    history = payload.get("history") if isinstance(payload.get("history"), list) else []
+
+    cache_key = f"{lang}:{active_sku}:{norm_text(query)}"
+    with _CACHE_LOCK:
+        if cache_key in _LLM_CACHE:
+            _LLM_CACHE.move_to_end(cache_key)
+            return _LLM_CACHE[cache_key]
+
+    models_by_sku = {m["sku"]: m for m in db.get("models", [])}
+    picked_model = (
+        models_by_sku.get(candidates[0])
+        if candidates and candidates[0] in models_by_sku
+        else models_by_sku.get(active_sku)
+    )
+
+    # 1. Optional Gemini 2.5 Flash grounded JSON synthesis when GEMINI_API_KEY is configured
+    if GEMINI_API_KEY:
         try:
-            with smtplib.SMTP(SMTP_HOST, SMTP_PORT, timeout=8) as smtp:
-                smtp.send_message(msg, from_addr=MAIL_FROM, to_addrs=[MAIL_TO])
-            return
+            topics = db.get("topicsTr" if lang == "tr" else "topicsEn", [])
+            q_tokens = [t for t in norm_text(query).split() if len(t) >= 3]
+            scored_topics = sorted(
+                topics,
+                key=lambda tp: sum(2 if tok in norm_text(tp.get("title", "")) else (1 if tok in norm_text(tp.get("body", "")) else 0) for tok in q_tokens),
+                reverse=True,
+            )[:6]
+            topic_context = "\n\n".join(f"[{tp['id']}] {tp['title']}\n{tp['body'][:2200]}" for tp in scored_topics)
+            compact_models = [
+                {
+                    "sku": m["sku"],
+                    "name": m["nameTr"] if lang == "tr" else m["nameEn"],
+                    "collection": m["collection"],
+                    "widthsCm": m["widthsCm"],
+                    "depthCm": m["depthCm"],
+                    "heightCm": m["heightCm"],
+                    "defaultFinish": m["defaultFinish"],
+                    "plumbingFree": m.get("plumbingFree"),
+                    "hasCooler": m.get("hasCooler"),
+                    "summary": m["summaryTr"] if lang == "tr" else m["summaryEn"],
+                }
+                for m in db.get("models", [])
+            ]
+            sys_prompt = (
+                "You are POURBLOCK Project Desk, the B2B architectural specification concierge for POURBLOCK (Izmir, Turkey; serving TR & Europe). "
+                "STRICT RULES: "
+                "1) Use ONLY the provided catalogue JSON and engineering corpus. NEVER invent numerical prices, discounts, lead-time days, or non-catalogue dimensions. "
+                f"2) Reply strictly in {'Turkish' if lang == 'tr' else 'English'}, concise B2B architectural tone. "
+                "3) If the visitor asks for prices, discounts, custom non-standard sizes (outside S/M/L), custom RAL/natural stone slabs, export freight/customs quotes, or dealership terms, set needs_escalation=true. "
+                "4) Return strict JSON: "
+                '{"reply":"string","bullets":["string"],"recommended_sku":"PB-.. or null","recommended_size":"S|M|L","recommended_finish":"FIN-01..04","needs_escalation":true|false,"escalation_topic":"string"}'
+            )
+            api_url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent?key={GEMINI_API_KEY}"
+            req_body = {
+                "system_instruction": {"parts": [{"text": f"{sys_prompt}\n\nMODELS:\n{json.dumps(compact_models, ensure_ascii=False)}\n\nENGINEERING CORPUS:\n{topic_context}"}]},
+                "contents": [{"role": "user", "parts": [{"text": f"Country: {country}\nActive SKU: {active_sku}\nHistory: {json.dumps(history[-4:], ensure_ascii=False)}\nQuestion: {query}"}]}],
+                "generationConfig": {"temperature": 0.15, "responseMimeType": "application/json"},
+            }
+            req = urllib.request.Request(
+                api_url,
+                data=json.dumps(req_body).encode("utf-8"),
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
+            with urllib.request.urlopen(req, timeout=8) as resp:
+                raw = json.loads(resp.read().decode("utf-8"))
+                parsed = json.loads(raw["candidates"][0]["content"]["parts"][0]["text"])
+                if isinstance(parsed, dict) and parsed.get("reply"):
+                    with _CACHE_LOCK:
+                        _LLM_CACHE[cache_key] = parsed
+                        if len(_LLM_CACHE) > 256:
+                            _LLM_CACHE.popitem(last=False)
+                    return parsed
         except Exception:
             pass
-        if SENDMAIL_BIN.exists():
-            try:
-                subprocess.run(
-                    [str(SENDMAIL_BIN), "-t", "-i", "-f", MAIL_FROM],
-                    input=msg.as_bytes(),
-                    stdout=subprocess.DEVNULL,
-                    stderr=subprocess.DEVNULL,
-                    timeout=8,
-                    check=False,
-                )
-            except Exception:
-                pass
 
-    threading.Thread(target=_worker, daemon=True).start()
+    # 2. Deterministic Zero-Cost Grounded Synthesis over 100 Topics + FAQs + Catalogue
+    nq = norm_text(query)
+    if not picked_model:
+        for m in db.get("models", []):
+            if norm_text(m["sku"]).replace(" ", "") in nq.replace(" ", "") or norm_text(m["nameEn"]) in nq or norm_text(m["nameTr"]) in nq:
+                picked_model = m
+                break
+
+    is_price = bool(re.search(r"\b(fiyat|maliyet|butce|kac tl|lira|iskonto|indirim|odeme|price|pricing|cost|how much|budget|discount)\b", nq))
+    is_export_or_lead = bool(re.search(r"\b(teslim|termin|kac gun|nakliye|kargo|ihracat|gumruk|avrupa|almanya|yurtdisi|sandik|montaj|lead time|delivery|ship|shipping|freight|customs|export|europe|germany|frankfurt|london|uk|abroad|international|crating)\b", nq))
+    is_custom = bool(re.search(r"\b(ozel olcu|duvardan duvara|ozel renk|ral|dogal mermer|masif tas|bayilik|custom size|bespoke|wall to wall|custom ral|natural stone|marble|dealership)\b", nq))
+
+    rec_sku = picked_model["sku"] if picked_model else None
+    rec_size = active_size if active_size in {"S", "M", "L"} else "M"
+    rec_fin = active_finish if active_finish in {"FIN-01", "FIN-02", "FIN-03", "FIN-04"} else (picked_model["defaultFinish"] if picked_model else "FIN-01")
+
+    bullets: list[str] = []
+    if is_price:
+        reply = (
+            "POURBLOCK’ta standart perakende fiyat listesi uygulanmaz; her sipariş seçilen modül genişliği (S / M / L), yüzey kodu (FIN-01..FIN-04), ünite adedi, kurumsal logo/isimlik kapsamı ve teslim şehrine göre **B2B proje teklifi** olarak fiyatlandırılır."
+            if lang == "tr"
+            else "POURBLOCK operates strictly on **project-based B2B quotation** determined by selected modular width (S / M / L), finish pair (FIN-01..FIN-04), unit quantity, custom corporate signage scope, and delivery destination."
+        )
+        bullets = (
+            [
+                "• Modülleri **+ Teklife Ekle** ile sepetinize ekleyip tek seferde resmi proje teklifi oluşturabilir veya aşağıdaki karttan doğrudan fiyat dönüşü isteyebilirsiniz.",
+                "• Kahve makinesi, mini soğutucu ve su arıtma gibi elektrikli cihazlar ayrıca talep edilmedikçe mobilya kapsamı dışındadır.",
+            ]
+            if lang == "tr"
+            else [
+                "• Add units via **+ Add to Quote** to submit a multi-item RFQ schedule, or leave your contact below for direct B2B pricing.",
+                "• Appliances (espresso machines, mini-coolers, filtration units) are excluded unless explicitly itemized in your RFQ.",
+            ]
+        )
+        return {
+            "reply": reply,
+            "bullets": bullets,
+            "recommended_sku": rec_sku,
+            "recommended_size": rec_size,
+            "recommended_finish": rec_fin,
+            "needs_escalation": True,
+            "escalation_topic": f"B2B Fiyat Teklifi ({rec_sku or 'Genel Koleksiyon'}) — {query[:90]}",
+        }
+
+    if is_export_or_lead:
+        reply = (
+            "POURBLOCK İzmir üretim merkezinden **Türkiye geneli ve Avrupa** kurumsal projelerine sevkiyat yapar. Büyük banko ve kahve üniteleri bina yük asansörlerine ve koridor dönüşlerine sığacak şekilde **kilitli modüler alt gruplar (knock-down)** hâlinde sandıklanarak sevk edilir; üretim ve teslim takvimi sipariş adedi ile teslim ülkesine/şehrine göre kesinleştirilir."
+            if lang == "tr"
+            else "POURBLOCK manufactures in Izmir, Turkey and ships commercial millwork across **Turkey and Europe**. Large reception desks and coffee stations ship in **modular knock-down sub-assemblies** engineered for standard freight elevators, with crating and production schedules confirmed per order volume and destination city."
+        )
+        return {
+            "reply": reply,
+            "bullets": [],
+            "recommended_sku": rec_sku,
+            "recommended_size": rec_size,
+            "recommended_finish": rec_fin,
+            "needs_escalation": True,
+            "escalation_topic": f"Sevkiyat / Termin ({country or 'Global'}) — {query[:90]}",
+        }
+
+    if is_custom:
+        reply = (
+            "Standart koleksiyonumuz 14 model × 3 genişlik (S / M / L) × 4 yüzey (FIN-01..FIN-04) = 168 konfigürasyondan oluşur. Standart dışı duvardan duvara özel kapama, özel RAL/kaplama, masif doğal taş statik etüdü veya kurumsal bayilik talepleri doğrudan **POURBLOCK Proje Mühendisliği** tarafından değerlendirilir."
+            if lang == "tr"
+            else "Our standard system covers 14 models × 3 widths (S / M / L) × 4 finishes (FIN-01..FIN-04) = 168 configurations. Wall-to-wall custom infill, bespoke RAL/veneer finishes, solid quarry stone structural engineering, and trade partnerships are reviewed directly by **POURBLOCK Project Engineering**."
+        )
+        return {
+            "reply": reply,
+            "bullets": [],
+            "recommended_sku": rec_sku,
+            "recommended_size": rec_size,
+            "recommended_finish": rec_fin,
+            "needs_escalation": True,
+            "escalation_topic": f"Özel Üretim / Mimari Revizyon — {query[:90]}",
+        }
+
+    # Match against verified B2B FAQs first
+    q_tokens = [t for t in nq.split() if len(t) >= 3]
+    best_faq = None
+    best_faq_hits = 0
+    for faq in db.get("faqs", []):
+        fq_txt = norm_text((faq["qTr"] + " " + faq["aTr"]) if lang == "tr" else (faq["qEn"] + " " + faq["aEn"]))
+        hits = sum(1 for tok in q_tokens if tok in fq_txt)
+        if hits > best_faq_hits:
+            best_faq_hits = hits
+            best_faq = faq
+
+    if best_faq and best_faq_hits >= 2:
+        ans = best_faq["aTr"] if lang == "tr" else best_faq["aEn"]
+        return {
+            "reply": ans,
+            "bullets": [],
+            "recommended_sku": rec_sku,
+            "recommended_size": rec_size,
+            "recommended_finish": rec_fin,
+            "needs_escalation": False,
+            "escalation_topic": "",
+        }
+
+    # Fallback: escalate gracefully to Project Director so no technical question goes unanswered
+    fallback_reply = (
+        "Bu proje detayının şantiye ve atölye standartlarımıza tam uyumu için mimari ekibimizin doğrudan incelemesi en sağlıklı sonucu verecektir. İletişim bilginizi aşağıya bırakırsanız görüşme özetinizle birlikte size dönüş yapalım."
+        if lang == "tr"
+        else "For accurate workshop and site verification on this project detail, our architectural engineering desk should review your brief directly. Leave your contact below so we can follow up with your full session context."
+    )
+    return {
+        "reply": fallback_reply,
+        "bullets": [],
+        "recommended_sku": rec_sku,
+        "recommended_size": rec_size,
+        "recommended_finish": rec_fin,
+        "needs_escalation": True,
+        "escalation_topic": query[:120],
+    }
 
 
 class LeadHandler(BaseHTTPRequestHandler):
-    server_version = "POURBLOCKLead/2.0"
+    server_version = "POURBLOCKLead/3.0"
 
     def log_message(self, fmt: str, *args: Any) -> None:
         return
@@ -240,24 +608,110 @@ class LeadHandler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(raw)
 
-    def do_POST(self) -> None:
-        if self.path.split("?", 1)[0] != "/api/lead":
-            self._reply(404, {"ok": False, "error": "not_found"})
-            return
+    def _read_json(self) -> dict[str, Any] | None:
         try:
             length = int(self.headers.get("Content-Length", "0"))
         except ValueError:
             length = -1
         if length <= 0 or length > MAX_BYTES:
             self._reply(413, {"ok": False, "error": "invalid_payload_size"})
-            return
+            return None
         try:
             data = json.loads(self.rfile.read(length).decode("utf-8"))
         except Exception:
             self._reply(400, {"ok": False, "error": "invalid_json"})
-            return
+            return None
         if not isinstance(data, dict):
             self._reply(400, {"ok": False, "error": "invalid_object"})
+            return None
+        return data
+
+    def _client_ip(self) -> str:
+        return (
+            clean_str(self.headers.get("X-Real-IP", ""), 64)
+            or clean_str(self.headers.get("CF-Connecting-IP", ""), 64)
+            or self.client_address[0]
+        )
+
+    def _client_country(self) -> str:
+        return (
+            clean_str(self.headers.get("X-Country", ""), 8)
+            or clean_str(self.headers.get("CF-IPCountry", ""), 8)
+        )
+
+    def do_POST(self) -> None:
+        route_path = self.path.split("?", 1)[0]
+
+        if route_path == "/api/concierge":
+            if not check_rate_limit(self._client_ip()):
+                self._reply(429, {"ok": False, "error": "rate_limited"})
+                return
+            data = self._read_json()
+            if data is None:
+                return
+            query = clean_str(data.get("query"), 800)
+            if not query:
+                self._reply(422, {"ok": False, "error": "empty_query"})
+                return
+            result = synthesize_grounded_concierge(data, self._client_country())
+            self._reply(200, {"ok": True, **result})
+            return
+
+        if route_path == "/api/concierge/escalate":
+            if not check_rate_limit(self._client_ip()):
+                self._reply(429, {"ok": False, "error": "rate_limited"})
+                return
+            data = self._read_json()
+            if data is None:
+                return
+            contact = clean_str(data.get("contact"), 150)
+            if len(contact) < 5:
+                self._reply(422, {"ok": False, "error": "invalid_contact"})
+                return
+            raw_tr = data.get("transcript")
+            clean_tr: list[dict[str, str]] = []
+            if isinstance(raw_tr, list):
+                for row in raw_tr[:16]:
+                    if isinstance(row, dict):
+                        clean_tr.append({
+                            "role": "user" if row.get("role") == "user" else "assistant",
+                            "text": clean_str(row.get("text"), 900),
+                        })
+            record = {
+                "ts": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+                "kind": "concierge_escalation",
+                "session_id": clean_str(data.get("session_id"), 24) or "PB-DESK",
+                "lang": "en" if clean_str(data.get("lang"), 5) == "en" else "tr",
+                "country": self._client_country(),
+                "contact": contact,
+                "company": clean_str(data.get("company"), 120),
+                "topic": clean_str(data.get("topic"), 200) or "Proje Masası Teknik Dönüş",
+                "active_sku": clean_str(data.get("active_sku"), 24),
+                "page_url": clean_str(data.get("page_url"), 400),
+                "transcript": clean_tr,
+            }
+            append_jsonl(record)
+            threading.Thread(
+                target=lambda: (
+                    send_email_message(build_escalation_email(record)),
+                    send_telegram_alert(
+                        f"⬛ POURBLOCK PROJECT DESK [{record['session_id']}]\n"
+                        f"🌍 Ülke: {record['country'] or '-'} | SKU: {record['active_sku'] or '-'}\n"
+                        f"📌 Konu: {record['topic']}\n"
+                        f"👤 İletişim: {record['contact']} ({record['company'] or '-'})"
+                    ),
+                ),
+                daemon=True,
+            ).start()
+            self._reply(200, {"ok": True})
+            return
+
+        if route_path != "/api/lead":
+            self._reply(404, {"ok": False, "error": "not_found"})
+            return
+
+        data = self._read_json()
+        if data is None:
             return
 
         kind = clean_str(data.get("kind"), 16)
@@ -301,7 +755,7 @@ class LeadHandler(BaseHTTPRequestHandler):
                 )
 
         ai_hdr = clean_str(self.headers.get("X-AI-Referral", ""), 32)
-        country = clean_str(self.headers.get("X-Country", ""), 8)
+        country = self._client_country()
         record = {
             "ts": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
             "kind": kind,
@@ -320,17 +774,8 @@ class LeadHandler(BaseHTTPRequestHandler):
             "referrer": referrer,
         }
 
-        STORE_PATH.parent.mkdir(parents=True, exist_ok=True)
-        line = (json.dumps(record, ensure_ascii=False) + "\n").encode("utf-8")
-        fd = os.open(str(STORE_PATH), os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600)
-        try:
-            fcntl.flock(fd, os.LOCK_EX if hasattr(os, "LOCK_EX") else fcntl.LOCK_EX)
-            os.write(fd, line)
-        finally:
-            fcntl.flock(fd, os.LOCK_UN if hasattr(os, "LOCK_UN") else fcntl.LOCK_UN)
-            os.close(fd)
-
-        dispatch_email_async(record)
+        append_jsonl(record)
+        threading.Thread(target=lambda: send_email_message(build_email_message(record)), daemon=True).start()
 
         if WEBHOOK_URL.startswith("https://"):
             try:
@@ -349,6 +794,7 @@ class LeadHandler(BaseHTTPRequestHandler):
 
 def main() -> None:
     STORE_PATH.parent.mkdir(parents=True, exist_ok=True)
+    load_grounding()
     srv = ThreadingHTTPServer((HOST, PORT), LeadHandler)
     srv.serve_forever()
 
