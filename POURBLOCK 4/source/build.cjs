@@ -1,13 +1,15 @@
-const fs=require('fs'),path=require('path'),crypto=require('crypto');process.chdir(__dirname+'/../site');
+const fs=require('fs'),path=require('path'),crypto=require('crypto');
+const buildAllLlms=require('./llms-100.cjs');
+process.chdir(__dirname+'/../site');
 const {STUDIO,ASSETS}=require('./manifest.json'),DATA=require('./data.json'),P=DATA.PRODUCTS,save=(p,b)=>{fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,b)},read=p=>fs.readFileSync(p,'utf8'),cad=read('js/cad.js'),viewname=v=>['Front','Side','Plan'][v];
 const {dxf,projection}=Function('P','viewname',cad+';return {dxf,projection}')(P,viewname);
 const names=Function(read('js/copy.js')+';return copy')();
 const modelName=(i,en)=>Array.isArray(names[i][0])?names[i][0][+en]:names[i][0];
 const escXml=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');
 
-// Clean legacy en*.html / llms-en.txt from earlier structure
+// Clean legacy en*.html from earlier structure
 for(const f of fs.readdirSync('.')){
- if(/^en(-pb-[a-z0-9-]+)?\.html$/.test(f)||f==='llms-en.txt')fs.unlinkSync(f);
+ if(/^en(-pb-[a-z0-9-]+)?\.html$/.test(f))fs.unlinkSync(f);
 }
 
 // The favicon is the single source for every use of the emblem.
@@ -19,13 +21,16 @@ for(let file of [...Object.values(STUDIO).map(r=>r[0]),...Object.values(ASSETS)]
 save('js/print-assets.js','window.PB_EXPORT='+JSON.stringify(maps));
 
 const indexNowKey=crypto.createHash('sha256').update('pourblock.com:indexnow:v1').digest('hex').slice(0,32);
-let urlEntries=[];const domain='https://pourblock.com/',rasterLogo=domain+'media/logo.png';
+let enEntries=[],trEntries=[];
+const domain='https://pourblock.com/',rasterLogo=domain+'media/logo.png';
+
 // Keep a readable copy in every product HTML document for search and no-script visitors.
 const vm=require('vm');
 const sandbox=vm.createContext({window:{},document:{addEventListener(){}},matchMedia:()=>({matches:true})});
 const core=['data','copy','cad','editorial','motion','stories','photos','app'].map(k=>read('js/'+k+'.js')).join('\n').split("window.addEventListener('hashchange'")[0];
 vm.runInContext(core,sandbox);
 const displayOrder=vm.runInContext('modelOrder',sandbox);
+const [chapters,finishNotes,projectChecks]=vm.runInContext('[chapters,finishNotes,projectChecks]',sandbox);
 
 const orgNode=en=>({
  '@type':'Organization',
@@ -49,15 +54,38 @@ const websiteNode={
 };
 
 function staticProduct(i,en,visual,url,base){
+ const p=P[i];
  const body=vm.runInContext('en='+en+';story('+i+')',sandbox);
  const sections=[...body.matchAll(/<section class="storyPart[^"]*">([\s\S]*?)<\/section>/g)].map(([,chunk])=>{
   const title=chunk.match(/<h2>(.*?)<\/h2>/)[1];
   return '<section class="storyPart"><h2>'+title+'</h2><div>'+[...chunk.matchAll(/<p>.*?<\/p>/g)].map(m=>m[0]).join('')+'</div></section>'
  }).join('\n');
  const mName=modelName(i,en),subTitle=names[i][en?2:1],desc=names[i][en?4:3];
- const homeFile=en?'index.html':'index.html';
+ const homeFile='index.html';
  const homeUrl=domain+(en?'':'tr/');
- const otherHref=(en?'tr/':'../')+P[i].sku.toLowerCase()+'.html';
+ const otherHref=(en?'tr/':'../')+p.sku.toLowerCase()+'.html';
+ const specPairs=en?[
+  ['Model & SKU',`${mName} (${p.sku})`],
+  ['Sector Context',p.sectorContextEN],
+  ['Modular Widths (S / M / L)',p.sizes.map(w=>`${w} cm (${w*10} mm)`).join(' / ')],
+  ['Depth × Height',`${p.d} × ${p.h} cm (${p.d*10} × ${p.h*10} mm)`],
+  ['Default Finish',`${p.defaultFinish} — ${DATA.FINISHES[p.defaultFinish].en}`],
+  ['Carcass & Structure',p.carcassEN],
+  ['Hardware & Joinery',p.hardwareEN],
+  ['Illumination',p.ledEN],
+  ['MEP & Infrastructure',p.infraEN]
+ ]:[
+  ['Model ve Kod',`${mName} (${p.sku})`],
+  ['Kullanım Alanı',p.sectorContextTR],
+  ['Modüler Genişlikler (S / M / L)',p.sizes.map(w=>`${w} cm (${w*10} mm)`).join(' / ')],
+  ['Derinlik × Yükseklik',`${p.d} × ${p.h} cm (${p.d*10} × ${p.h*10} mm)`],
+  ['Varsayılan Yüzey',`${p.defaultFinish} — ${DATA.FINISHES[p.defaultFinish].tr}`],
+  ['Gövde ve Karkas',p.carcassTR],
+  ['Donanım ve Birleşim',p.hardwareTR],
+  ['Aydınlatma',p.ledTR],
+  ['Altyapı ve Tesisat',p.infraTR]
+ ];
+ const specDl='<dl>'+specPairs.map(([k,v])=>'<div><dt>'+escXml(k)+'</dt><dd>'+escXml(v)+'</dd></div>').join('')+'</dl>';
  const schema={
   '@context':'https://schema.org',
   '@graph':[
@@ -69,6 +97,7 @@ function staticProduct(i,en,visual,url,base){
     name:mName+' — '+subTitle+' | POURBLOCK',
     description:desc,
     inLanguage:en?'en':'tr',
+    isPartOf:{'@id':domain+'#website'},
     primaryImageOfPage:domain+visual,
     mainEntity:{'@id':url+'#service'}
    },
@@ -77,8 +106,8 @@ function staticProduct(i,en,visual,url,base){
     '@id':url+'#service',
     name:mName+' — '+subTitle,
     serviceType:subTitle,
-    category:P[i].category==='coffee'?(en?'Coffee stations':'Kahve köşeleri'):(en?'Reception desks':'Karşılama bankoları'),
-    description:desc,
+    category:p.category==='coffee'?(en?'Coffee stations':'Kahve köşeleri'):(en?'Reception desks':'Karşılama bankoları'),
+    description:en?p.enDesc:p.trDesc,
     provider:{'@id':domain+'#organization'},
     image:domain+visual,
     url,
@@ -93,7 +122,7 @@ function staticProduct(i,en,visual,url,base){
    }
   ]
  };
- return '<h1>'+mName+' — '+subTitle+'</h1><img src="'+base+visual+'" width="1536" height="864" alt="'+escXml(mName+' — '+subTitle)+'">'+sections+'<p><a href="'+homeFile+'">← POURBLOCK</a> · <a href="'+otherHref+'">'+(en?'Turkish (TR)':'English (EN)')+'</a></p><script type="application/ld+json">'+JSON.stringify(schema)+'</script>';
+ return '<h1>'+mName+' — '+subTitle+'</h1><img src="'+base+visual+'" width="1536" height="864" loading="eager" fetchpriority="high" alt="'+escXml(mName+' — '+subTitle)+'">'+specDl+sections+'<p><a href="'+homeFile+'">← POURBLOCK</a> · <a href="'+otherHref+'">'+(en?'Turkish (TR)':'English (EN)')+'</a></p><script type="application/ld+json">'+JSON.stringify(schema)+'</script>';
 }
 
 function staticHome(en,visual,url,title,desc,base){
@@ -132,15 +161,17 @@ function staticHome(en,visual,url,title,desc,base){
  const switchHref=en?'tr/index.html':'../index.html';
  const switchLabel=en?'Turkish (TR)':'English (EN)';
  const intro=en
-  ?'POURBLOCK manufactures 14 architectural furniture models across two commercial collections: 8 modular coffee stations and 6 reception desks, each offered in three widths (S/M/L) and four material finishes (FIN-01 to FIN-04) with 1:1 mm DXF and orthographic SVG documentation.'
-  :'POURBLOCK iki kurumsal koleksiyonda 14 mimari mobilya modeli üretir: her biri üç standart genişlikte (S/M/L) ve dört yüzey seçeneğinde (FIN-01–FIN-04) sunulan 8 modüler kahve köşesi ve 6 karşılama bankosu, 1:1 mm DXF ve SVG teknik çizimlerle projelendirilir.';
+  ?'POURBLOCK is an Izmir-based B2B architectural furniture manufacturer producing 14 commercial models across two collections: 8 modular coffee stations and 6 reception desks, each configurable in three widths (S/M/L) and four finishes (FIN-01 to FIN-04) with 1:1 mm DXF and orthographic SVG drawings.'
+  :'POURBLOCK, İzmir merkezli B2B mimari mobilya üreticisidir; iki kurumsal koleksiyonda her biri üç standart genişlikte (S/M/L) ve dört yüzey seçeneğinde (FIN-01–FIN-04) sunulan 8 modüler kahve köşesi ve 6 karşılama bankosunu 1:1 mm DXF ve SVG teknik çizimlerle üretir.';
  const tableRows=displayOrder.map(i=>{
-  const p=P[i],u=P[i].sku.toLowerCase()+'.html',catLabel=p.category==='coffee'?(en?'Coffee station':'Kahve köşesi'):(en?'Reception desk':'Karşılama bankosu');
+  const p=P[i],u=p.sku.toLowerCase()+'.html',catLabel=p.category==='coffee'?(en?'Coffee station':'Kahve köşesi'):(en?'Reception desk':'Karşılama bankosu');
   return `<tr><td><a href="${u}">${modelName(i,en)}</a></td><td>${p.sku}</td><td>${catLabel}</td><td>${p.sizes.join(' / ')} cm</td><td>${p.d} × ${p.h} cm</td><td>${p.defaultFinish}</td></tr>`;
  }).join('');
  const finishList=Object.values(DATA.FINISHES).map(f=>`<dt>${f.code}</dt><dd>${en?f.en:f.tr}</dd>`).join('');
- return '<p class="logo">'+identity+'</p><h1>'+h1Text+'</h1><img src="'+base+visual+'" width="1672" height="941" alt="'+escXml(imgAlt)+'"><h2>'+(en?'Coffee stations and reception desks':'Kahve köşeleri ve karşılama bankoları')+'</h2><p>'+intro+'</p><p><a href="'+switchHref+'">'+switchLabel+'</a> · <a href="'+base+'technical/index.html">'+(en?'Technical Library (DXF / SVG / A4)':'Teknik Arşiv (DXF / SVG / A4)')+'</a></p><ul>'+displayOrder.map(i=>'<li><a href="'+P[i].sku.toLowerCase()+'.html">'+modelName(i,en)+' · '+names[i][en?2:1]+'</a></li>').join('')+'</ul><div class="table-wrap" style="overflow-x:auto"><table><thead><tr><th>'+(en?'Model':'Model')+'</th><th>SKU</th><th>'+(en?'Collection':'Koleksiyon')+'</th><th>'+(en?'Widths (S / M / L)':'Genişlik (S / M / L)')+'</th><th>'+(en?'D × H':'D × Y')+'</th><th>'+(en?'Default finish':'Varsayılan yüzey')+'</th></tr></thead><tbody>'+tableRows+'</tbody></table></div><dl>'+finishList+'</dl><script type="application/ld+json">'+JSON.stringify(schema)+'</script>';
+ return '<p class="logo">'+identity+'</p><h1>'+h1Text+'</h1><img src="'+base+visual+'" width="1672" height="941" loading="eager" fetchpriority="high" alt="'+escXml(imgAlt)+'"><h2>'+(en?'Coffee stations and reception desks':'Kahve köşeleri ve karşılama bankoları')+'</h2><p>'+intro+'</p><p><a href="'+switchHref+'">'+switchLabel+'</a> · <a href="'+base+'technical/index.html">'+(en?'Technical Library (DXF / SVG / A4)':'Teknik Arşiv (DXF / SVG / A4)')+'</a></p><ul>'+displayOrder.map(i=>'<li><a href="'+P[i].sku.toLowerCase()+'.html">'+modelName(i,en)+' · '+names[i][en?2:1]+'</a></li>').join('')+'</ul><div class="table-wrap" style="overflow-x:auto"><table><thead><tr><th>Model</th><th>SKU</th><th>'+(en?'Collection':'Koleksiyon')+'</th><th>'+(en?'Widths (S / M / L)':'Genişlik (S / M / L)')+'</th><th>'+(en?'D × H':'D × Y')+'</th><th>'+(en?'Default finish':'Varsayılan yüzey')+'</th></tr></thead><tbody>'+tableRows+'</tbody></table></div><dl>'+finishList+'</dl><script type="application/ld+json">'+JSON.stringify(schema)+'</script>';
 }
+
+const assetVer=crypto.createHash('sha1').update(['data','copy','cad','editorial','motion','stories','photos','app'].map(x=>read('js/'+x+'.js')).join('')+['fonts','style','editorial','motion','stage','story','responsive'].map(x=>read('css/'+x+'.css')).join('')).digest('hex').slice(0,8);
 
 function make(file,route,title,desc,visual,lang='en',imgW=1536,imgH=864){
  const en=lang==='en';
@@ -151,15 +182,16 @@ function make(file,route,title,desc,visual,lang='en',imgW=1536,imgH=864){
  const enPath=relPath.startsWith('tr/')?relPath.slice(3):relPath;
  const enUrl=domain+(enPath==='index.html'?'':enPath);
  const trUrl=domain+'tr/'+(enPath==='index.html'?'':enPath);
- urlEntries.push({url,enUrl,trUrl,img:domain+visual,imgTitle:title+' — POURBLOCK'});
+ const entry={url,enUrl,trUrl,img:domain+visual,imgTitle:title+' — POURBLOCK'};
+ if(en)enEntries.push(entry);else trEntries.push(entry);
  const model=P.findIndex(m=>route==='urun/'+m.sku);
  const fallback=model<0?staticHome(en,visual,url,title,desc,base):staticProduct(model,en,visual,url,base);
  const markup=fallback.match(/<script type="application\/ld\+json">.*?<\/script>/)?.[0]||'';
- const altHref=en?trUrl:enUrl;
-const assetVer=crypto.createHash('sha1').update(['data','copy','cad','editorial','motion','stories','photos','app'].map(x=>read('js/'+x+'.js')).join('')+['fonts','style','editorial','motion','stage','story','responsive'].map(x=>read('css/'+x+'.css')).join('')).digest('hex').slice(0,8);
+ const smFile=en?'sitemap-en.xml':'sitemap-tr.txt'.replace('.txt','.xml');
+ const primaryLlm=en?'llms-en.txt':'llms-tr.txt';
  save(relPath,`<!doctype html><html lang="${lang}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="google-site-verification" content="uGcvre4dyxpJmFQjl3gcetkcrfPaijpKz-3wXg6DZCc">
-<title>${escXml(title)} | POURBLOCK</title><meta name="description" content="${escXml(desc)}"><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"><link rel="canonical" href="${url}"><link rel="alternate" hreflang="en" href="${enUrl}"><link rel="alternate" hreflang="tr" href="${trUrl}"><link rel="alternate" hreflang="x-default" href="${enUrl}"><link rel="sitemap" type="application/xml" title="Sitemap" href="${domain}sitemap.xml"><link rel="llms-txt" href="${domain}llms.txt"><link rel="llms-txt" hreflang="tr" href="${domain}llms-tr.txt"><meta property="og:type" content="${model<0?'website':'article'}"><meta property="og:locale" content="${en?'en_US':'tr_TR'}"><meta property="og:locale:alternate" content="${en?'tr_TR':'en_US'}"><meta property="og:url" content="${url}"><meta property="og:image" content="${domain+visual}"><meta property="og:image:width" content="${imgW}"><meta property="og:image:height" content="${imgH}"><meta property="og:image:alt" content="${escXml(title)}"><meta property="og:title" content="${escXml(title)} | POURBLOCK"><meta property="og:description" content="${escXml(desc)}"><meta property="og:site_name" content="POURBLOCK"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escXml(title)} | POURBLOCK"><meta name="twitter:description" content="${escXml(desc)}"><meta name="twitter:image" content="${domain+visual}"><link rel="icon" type="image/svg+xml" href="${base}media/logo.svg">
+<title>${escXml(title)} | POURBLOCK</title><meta name="description" content="${escXml(desc)}"><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"><link rel="canonical" href="${url}"><link rel="alternate" hreflang="en" href="${enUrl}"><link rel="alternate" hreflang="tr" href="${trUrl}"><link rel="alternate" hreflang="x-default" href="${enUrl}"><link rel="sitemap" type="application/xml" title="Sitemap" href="${domain}${smFile}"><link rel="llms-txt" href="${domain}${primaryLlm}"><link rel="llms-txt" hreflang="en" href="${domain}llms-en.txt"><link rel="llms-txt" hreflang="tr" href="${domain}llms-tr.txt"><meta property="og:type" content="${model<0?'website':'article'}"><meta property="og:locale" content="${en?'en_US':'tr_TR'}"><meta property="og:locale:alternate" content="${en?'tr_TR':'en_US'}"><meta property="og:url" content="${url}"><meta property="og:image" content="${domain+visual}"><meta property="og:image:width" content="${imgW}"><meta property="og:image:height" content="${imgH}"><meta property="og:image:alt" content="${escXml(title)}"><meta property="og:title" content="${escXml(title)} | POURBLOCK"><meta property="og:description" content="${escXml(desc)}"><meta property="og:site_name" content="POURBLOCK"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escXml(title)} | POURBLOCK"><meta name="twitter:description" content="${escXml(desc)}"><meta name="twitter:image" content="${domain+visual}"><link rel="icon" type="image/svg+xml" href="${base}media/logo.svg">
 <link rel="stylesheet" href="${base}css/fonts.css?v=${assetVer}"><link rel="stylesheet" href="${base}css/style.css?v=${assetVer}"><link rel="stylesheet" href="${base}css/editorial.css?v=${assetVer}"><link rel="stylesheet" href="${base}css/motion.css?v=${assetVer}"><link rel="stylesheet" href="${base}css/stage.css?v=${assetVer}"><link rel="stylesheet" href="${base}css/story.css?v=${assetVer}"><link rel="stylesheet" href="${base}css/responsive.css?v=${assetVer}">${markup}</head>
 <body data-route="#/${route}" data-lang="${lang}" data-base="${base}"><header id="head">${model<0?'':`<noscript><div class="top"><a class="wordmark" href="index.html">${identity}</a></div></noscript>`}</header><main class="wrap" id="app">${fallback.replace(markup,'')}<noscript>${en?'Enable JavaScript for finish selection and quotes.':'Renk seçimi ve teklif listesi için JavaScript’i açın.'}</noscript></main><footer id="foot"></footer><div id="status" role="status" aria-live="polite"></div>
 ${['data','copy','cad','editorial','motion','stories','photos','app'].map(x=>'<script src="'+base+'js/'+x+'.js?v='+assetVer+'"></script>').join('\n')}</body></html>`);
@@ -185,7 +217,18 @@ for(let lang of ['en','tr']){
  }
 }
 
-save('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'+urlEntries.map(u=>`  <url>\n    <loc>${escXml(u.url)}</loc>\n    <xhtml:link rel="alternate" hreflang="en" href="${escXml(u.enUrl)}"/>\n    <xhtml:link rel="alternate" hreflang="tr" href="${escXml(u.trUrl)}"/>\n    <xhtml:link rel="alternate" hreflang="x-default" href="${escXml(u.enUrl)}"/>\n    <image:image><image:loc>${escXml(u.img)}</image:loc><image:title>${escXml(u.imgTitle)}</image:title></image:image>\n  </url>`).join('\n')+'\n</urlset>\n');
+const renderUrlset=entries=>'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'+entries.map(u=>`  <url>\n    <loc>${escXml(u.url)}</loc>\n    <xhtml:link rel="alternate" hreflang="en" href="${escXml(u.enUrl)}"/>\n    <xhtml:link rel="alternate" hreflang="tr" href="${escXml(u.trUrl)}"/>\n    <xhtml:link rel="alternate" hreflang="x-default" href="${escXml(u.enUrl)}"/>\n    <image:image><image:loc>${escXml(u.img)}</image:loc><image:title>${escXml(u.imgTitle)}</image:title></image:image>\n  </url>`).join('\n')+'\n</urlset>\n';
+
+save('sitemap-en.xml',renderUrlset(enEntries));
+save('sitemap-tr.xml',renderUrlset(trEntries));
+save('sitemap.xml',[
+ '<?xml version="1.0" encoding="UTF-8"?>',
+ '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+ `  <sitemap><loc>${domain}sitemap-en.xml</loc></sitemap>`,
+ `  <sitemap><loc>${domain}sitemap-tr.xml</loc></sitemap>`,
+ '</sitemapindex>',
+ ''
+].join('\n'));
 
 save('robots.txt',[
  'User-agent: Googlebot','Allow: /','',
@@ -195,91 +238,21 @@ save('robots.txt',[
  'User-agent: GPTBot','Allow: /','',
  'User-agent: ChatGPT-User','Allow: /','',
  'User-agent: PerplexityBot','Allow: /','',
+ 'User-agent: Perplexity-User','Allow: /','',
  'User-agent: ClaudeBot','Allow: /','',
+ 'User-agent: Claude-SearchBot','Allow: /','',
+ 'User-agent: Claude-User','Allow: /','',
  'User-agent: Applebot-Extended','Allow: /','',
  'User-agent: *','Allow: /','',
- 'Sitemap: '+domain+'sitemap.xml',''
+ 'Sitemap: '+domain+'sitemap.xml',
+ 'Sitemap: '+domain+'sitemap-en.xml',
+ 'Sitemap: '+domain+'sitemap-tr.xml',''
 ].join('\n'));
 
-function buildLlms(en){
- const lines=[];
- lines.push('# POURBLOCK');
- lines.push('');
- lines.push(en
-  ? '> Architectural furniture manufacturer based in Izmir, Turkey producing bespoke commercial coffee stations (8 models) and reception desks (6 models) in three modular widths (S/M/L) and four material finishes (FIN-01 to FIN-04).'
-  : '> İzmir merkezli mimari mobilya üreticisi; kurumsal mekânlar, ofisler, klinikler ve lobiler için üç standart genişlikte (S/M/L) ve dört yüzey seçeneğinde (FIN-01–FIN-04) 8 kahve köşesi ve 6 karşılama bankosu üretir.');
- lines.push('');
- lines.push(en?'## Entity Clarification':'## Varlık ve İş Modeli Tanımı');
- lines.push(en
-  ? '- POURBLOCK is a B2B commercial architectural millwork and joinery manufacturer — NOT a retail coffee shop or cafe chain.'
-  : '- POURBLOCK perakende kafe zinciri değil; kurumsal ofis, klinik, showroom, otel ve tesis projelerine yönelik proje bazlı mimari mobilya üreticisidir.');
- lines.push(en
-  ? '- All units are produced to order via project quotation; there is no retail e-commerce checkout or fixed retail pricing.'
-  : '- Tüm modeller proje teklifi ile üretilir; sabit perakende e-ticaret fiyatı yayımlanmaz, teklif listesi ve teknik föyler üzerinden projelendirilir.');
- lines.push('');
- lines.push(en?'## Surface Finishes (FIN-01 – FIN-04)':'## Yüzey Kütüphanesi (FIN-01 – FIN-04)');
- for(const f of Object.values(DATA.FINISHES)){
-  lines.push(`- **${f.code}**: ${en?f.en:f.tr}`);
- }
- lines.push('');
- lines.push(en?'## Collection & Canonical Product URLs':'## Koleksiyon ve Kanonik Ürün Adresleri');
- lines.push(en
-  ? `- Global English Catalogue (Default): ${domain}`
-  : `- Türkçe Katalog (/tr/): ${domain}tr/`);
- lines.push(en
-  ? `- Turkish Catalogue (/tr/): ${domain}tr/`
-  : `- İngilizce Katalog (Global): ${domain}`);
- lines.push(en
-  ? `- Technical Library (336 A4 Sheets, 42 DXF 1:1 mm, 126 SVG): ${domain}technical/index.html`
-  : `- Teknik Arşiv (336 A4 Föy, 42 DXF 1:1 mm, 126 SVG): ${domain}technical/index.html`);
- lines.push('');
- for(const c of ['coffee','reception']){
-  lines.push(en?(c==='coffee'?'### Coffee Stations (8 Models)':'### Reception Desks (6 Models)'):(c==='coffee'?'### Kahve Köşeleri (8 Model)':'### Karşılama Bankoları (6 Model)'));
-  for(const i of displayOrder){
-   const p=P[i];
-   if(p.category!==c)continue;
-   const u=domain+(en?'':'tr/')+p.sku.toLowerCase()+'.html';
-   const sizes=p.sizes.map(w=>`${w} cm (${w*10} mm)`).join(' / ');
-   lines.push(`- **${modelName(i,en)}** (\`${p.sku}\`) — ${names[i][en?2:1]} | ${en?'Widths':'Genişlikler'}: ${sizes} | ${en?'Depth × Height':'Derinlik × Yükseklik'}: ${p.d} × ${p.h} cm | ${en?'Default':'Varsayılan'}: ${p.defaultFinish} | ${u}`);
-   lines.push(`  - ${names[i][en?4:3]}`);
-   lines.push(`  - ${en?'Construction':'Yapı'}: ${names[i][en?6:5]} | ${en?'Fittings':'Donanım'}: ${names[i][en?8:7]}`);
-  }
-  lines.push('');
- }
- lines.push(en?'## Project Suites':'## Proje Paketleri');
- for(const b of DATA.BUNDLES){
-  const items=b.items.map(x=>`${x.qty} × ${x.sku}`).join(' + ');
-  const suiteCode=en?b.code.split(' ')[0]:b.code;
-  lines.push(`- **${suiteCode}** (${b.finish}): ${en?b.enTitle:b.trTitle} — ${items}`);
- }
- lines.push('');
- lines.push(en?'## Specification Matrix (14 Models)':'## Ölçü ve Model Matrisi (14 Model)');
- lines.push(en?'| Model | SKU | Collection | Widths (S/M/L) | D × H (cm) | Default | Canonical URL |':'| Model | SKU | Koleksiyon | Genişlik (S/M/L) | D × Y (cm) | Varsayılan | Kanonik Adres |');
- lines.push('| --- | --- | --- | --- | --- | --- | --- |');
- for(const i of displayOrder){
-  const p=P[i],u=domain+(en?'':'tr/')+p.sku.toLowerCase()+'.html',cName=p.category==='coffee'?(en?'Coffee station':'Kahve köşesi'):(en?'Reception desk':'Karşılama bankosu');
-  lines.push(`| ${modelName(i,en)} | ${p.sku} | ${cName} | ${p.sizes.join(' / ')} cm | ${p.d} × ${p.h} | ${p.defaultFinish} | ${u} |`);
- }
- lines.push('');
- lines.push(en?'## Technical Drawings & Manufacturing Scope':'## Teknik Çizimler ve İmalat Kapsamı');
- lines.push(en
-  ? '- Preliminary 1:1 mm DXF drawings (42 files) and Front/Side/Plan orthographic SVGs (126 views) are available for space planning. Final internal partitions, appliance clearances and site connections require workshop verification prior to fabrication.'
-  : '- Yerleşim planlaması için 42 adet 1:1 mm DXF ve 126 adet Ön/Yan/Üst SVG görünüşü sunulur. İç bölmeler, cihaz boşlukları ve tesisat bağlantıları imalat öncesinde atölye çiziminde kesinleştirilir.');
- lines.push('');
- lines.push(en?'## Frequently Asked Questions (FAQ)':'## Sıkça Sorulan Sorular (SSS)');
- lines.push(en
-  ? '- **What width options are available?** Every model is configured in three modular widths (S / M / L, ranging from 106 cm to 380 cm depending on the model) while depth and height remain fixed per model.'
-  : '- **Hangi ölçü seçenekleri sunuluyor?** Her model kendi içinde üç standart genişlikte (S / M / L, modele göre 106 cm ile 380 cm aralığında) üretilir; derinlik ve toplam yükseklik model bazında sabittir.');
- lines.push(en
-  ? '- **Can units be customised with corporate branding?** Yes. Company name, logo or branch signage options (company name only, logo only, or company name and logo) can be specified in the quote list and confirmed against finish samples and workshop drawings.'
-  : '- **Kuruma özel firma adı ve logo uygulanabiliyor mu?** Evet. Yalnızca firma adı, yalnızca logo veya firma adı ve logo seçenekleri teklif listesine eklenebilir; harf boyutu ve yerleşim imalat öncesi çizim ve numune ile onaylanır.');
- lines.push(en
-  ? '- **Are CAD files ready for CNC cutting?** No. The 42 DXF and 126 SVG files represent preliminary overall external dimensions for architectural space planning; internal partitions and appliance clearances require workshop drawing approval.'
-  : '- **DXF çizimleri doğrudan CNC kesim için kullanılabilir mi?** Hayır. 42 DXF ve 126 SVG dosyası mimari yerleşim planlaması için dış ölçüleri gösterir; iç bölmeler, cihaz payları ve bağlantılar atölye çiziminde kesinleştirilir.');
- lines.push('');
- return lines.join('\n');
-}
-
-save('llms.txt',buildLlms(true));
-save('llms-tr.txt',buildLlms(false));
+const {llmsRoot,llmsEn,llmsTr}=buildAllLlms({
+ DATA,STUDIO,names,modelName,displayOrder,domain,chapters,finishNotes,projectChecks
+});
+save('llms.txt',llmsRoot);
+save('llms-en.txt',llmsEn);
+save('llms-tr.txt',llmsTr);
 save(indexNowKey+'.txt',indexNowKey+'\n');

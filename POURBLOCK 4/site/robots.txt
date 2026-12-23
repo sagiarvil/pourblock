@@ -19,7 +19,16 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
+User-agent: Perplexity-User
+Allow: /
+
 User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
 Allow: /
 
 User-agent: Applebot-Extended
@@ -29,3 +38,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://pourblock.com/sitemap.xml
+Sitemap: https://pourblock.com/sitemap-en.xml
+Sitemap: https://pourblock.com/sitemap-tr.xml
