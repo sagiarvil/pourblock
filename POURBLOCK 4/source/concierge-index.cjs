@@ -326,8 +326,120 @@ const PHONETIC_FIXES = {
   travertn: 'traverten', trverten: 'traverten', monolit: 'monolith',
   tesisad: 'tesisat', lazm: 'lazim', buzdolbi: 'buzdolabi', damacna: 'damacana',
   fiat: 'fiyat', fyat: 'fiyat', ucret: 'fiyat', naklye: 'nakliye',
-  montj: 'montaj', sartnme: 'sartname', sigarmi: 'sigar', buzdolb: 'buzdolabi'
+  montj: 'montaj', sartnme: 'sartname', sigarmi: 'sigar', buzdolb: 'buzdolabi',
+  akrlik: 'akrilik', kompkt: 'kompakt', lamnat: 'laminat', baylik: 'bayilik',
+  distrubutor: 'distributor', ihracd: 'ihracat', ihracatci: 'ihracat',
+  gumrk: 'gumruk', isknto: 'iskonto', indrm: 'indirim', proframa: 'proforma',
+  efatra: 'efatura', katlog: 'katalog', asansr: 'asansor', engeli: 'engelli',
+  mikrodolga: 'mikrodalga', bulask: 'bulasik', frnke: 'franke', nespreso: 'nespresso'
 };
+
+const TR_FOLD_MAP = {
+  'ç': 'c', 'Ç': 'c', 'ğ': 'g', 'Ğ': 'g', 'ı': 'i', 'I': 'i', 'İ': 'i',
+  'ö': 'o', 'Ö': 'o', 'ş': 's', 'Ş': 's', 'ü': 'u', 'Ü': 'u'
+};
+
+function foldCompilerText(raw) {
+  const s = String(raw || '');
+  let out = '';
+  for (let i = 0; i < s.length; i++) out += TR_FOLD_MAP[s[i]] || s[i].toLowerCase();
+  return out.replace(/[^a-z0-9+\-\s]/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+const QA_MACROS = [
+  ['$0', 'https://wa.me/905393333303'],
+  ['$1', 'https://pourblock.com/tr/kahve-koseleri.html'],
+  ['$2', 'https://pourblock.com/tr/karsilama-bankolari.html'],
+  ['$3', 'https://pourblock.com/tr/mimari-yuzeyler.html'],
+  ['$4', 'https://pourblock.com/tr/#/tum-modeller'],
+  ['$5', 'https://pourblock.com/tr/proje-paketleri.html'],
+  ['$6', 'https://pourblock.com/tr/mimar-ve-bayi-kutuphanesi.html'],
+  ['$7', 'https://pourblock.com/office-coffee-stations.html'],
+  ['$8', 'https://pourblock.com/reception-desks.html'],
+  ['$9', 'https://pourblock.com/architectural-finishes.html'],
+  ['$A', 'https://pourblock.com/#/all-models'],
+  ['$B', 'https://pourblock.com/project-suites.html'],
+  ['$C', 'https://pourblock.com/trade-and-cad-library.html'],
+  ['$D', 'POURBLOCK Kurumsal Proje Masası'],
+  ['$E', 'the POURBLOCK Corporate Project Desk'],
+  ['$F', 'Modellerimizi `$1` adresinden inceleyebilir, '],
+  ['$G', 'Modellerimizi `$1` sayfasında inceleyebilir, '],
+  ['$H', 'Modellerimizi `$2` sayfasında inceleyebilir, '],
+  ['$I', 'Modellerimizi `$2` adresinde görebilir, '],
+  ['$J', 'Güncel modellerimizi `$2` adresinde görebilir, '],
+  ['$K', 'Malzeme alternatiflerimizi `$3` bölümünde inceleyebilir, '],
+  ['$L', 'Paket seçeneklerimizi `$5` adresinden inceleyebilir, '],
+  ['$M', 'Başvuru için `$6` sayfasını inceleyebilir veya doğrudan $D ile görüşmek için mesaj atabilirsiniz: $0'],
+  ['$N', 'Projenize özel ihracat planlaması ve fiyat teklifi için doğrudan $D ile iletişime geçebilirsiniz: $0'],
+  ['$O', 'Explore modular base designs at `$7` or message us directly for a B2B quote in this exact footprint and specification: $0'],
+  ['$P', 'Browse our architectural desk collection at `$8` or message us directly for a tailored B2B project quote: $0'],
+  ['$Q', 'Compare our architectural finish palettes at `$9` or message us to select the optimal surface grade for your project: $0'],
+  ['$R', 'Inspect curated bundles at `$B` or message us directly for consolidated suite pricing: $0'],
+  ['$S', 'Review our partnership resources at `$C` or message $E directly to connect: $0'],
+  ['$T', 'Contact $E directly for tailored export logistics planning and a formal EUR/USD quotation: $0']
+];
+
+function compressWithMacros(str) {
+  let out = String(str || '');
+  // Apply URL/entity macros first ($0..$E), then compound sentence macros ($F..$T)
+  for (let i = 0; i < 15; i++) {
+    out = out.split(QA_MACROS[i][1]).join(QA_MACROS[i][0]);
+  }
+  for (let i = 15; i < QA_MACROS.length; i++) {
+    out = out.split(QA_MACROS[i][1]).join(QA_MACROS[i][0]);
+  }
+  return out;
+}
+
+function extractExtraSearchTokens(primaryQ, variants, keywords) {
+  const baseSet = new Set(foldCompilerText(primaryQ).split(' ').filter(Boolean));
+  const extra = [];
+  const seen = new Set(baseSet);
+  const combined = [...(variants || []), ...(keywords || [])].join(' ');
+  for (const tok of foldCompilerText(combined).split(' ')) {
+    if (tok.length >= 2 && !seen.has(tok)) {
+      seen.add(tok);
+      extra.push(tok);
+    }
+  }
+  return extra.join(' ');
+}
+
+function loadCompiledB2bQa(outSourceDir, finishes) {
+  const libPath = path.join(outSourceDir, 'b2b-qa-library.json');
+  if (!fs.existsSync(libPath)) {
+    return { categories: [], macros: QA_MACROS, compactEntries: [], fullEntries: [] };
+  }
+  const raw = JSON.parse(fs.readFileSync(libPath, 'utf8'));
+  const finCodes = finishes.map((f) => f.code);
+  const sizeMap = { S: 0, M: 1, L: 2 };
+
+  const compactEntries = (raw.entries || []).map((e) => {
+    const escBit = e.escalate ? 1 : 0;
+    const szBits = (sizeMap[e.preferSize] !== undefined ? sizeMap[e.preferSize] : 1) << 1;
+    const finIdx = e.preferFinish ? finCodes.indexOf(e.preferFinish) : -1;
+    return [
+      e.id,
+      e.section,
+      compressWithMacros(e.qTr),
+      compressWithMacros(e.qEn),
+      extractExtraSearchTokens(e.qTr, e.variantsTr, e.keywordsTr),
+      extractExtraSearchTokens(e.qEn, e.variantsEn, e.keywordsEn),
+      compressWithMacros(e.aTr),
+      compressWithMacros(e.aEn),
+      (e.suggestSkus || []).join(','),
+      escBit | szBits,
+      finIdx
+    ];
+  });
+
+  return {
+    categories: raw.categories || [],
+    macros: QA_MACROS,
+    compactEntries,
+    fullEntries: raw.entries || []
+  };
+}
 
 const KNOWLEDGE_TOPICS = [
   {
@@ -585,8 +697,10 @@ function buildConciergeAssets({ DATA, names, modelName, HUBS, llmsEn, llmsTr, ou
     }
   }
 
+  const b2bQaBundle = loadCompiledB2bQa(outSourceDir, finishes);
+
   const clientPayload = {
-    version: '3.0',
+    version: '4.0',
     meta: {
       brand: 'POURBLOCK',
       terminalCode: 'PROJECT TERMINAL // 01',
@@ -594,7 +708,8 @@ function buildConciergeAssets({ DATA, names, modelName, HUBS, llmsEn, llmsTr, ou
       originEn: 'Izmir, Turkey',
       whatsapp: '905393333303',
       email: 'info@pourblock.com',
-      siteRoot: 'https://pourblock.com/'
+      siteRoot: 'https://pourblock.com/',
+      b2bQaCount: b2bQaBundle.compactEntries.length
     },
     contactEmail: 'info@pourblock.com',
     waNumber: '905393333303',
@@ -604,7 +719,10 @@ function buildConciergeAssets({ DATA, names, modelName, HUBS, llmsEn, llmsTr, ou
     suites,
     faqs,
     phoneticFixes: PHONETIC_FIXES,
-    knowledgeTopics: KNOWLEDGE_TOPICS
+    knowledgeTopics: KNOWLEDGE_TOPICS,
+    qaCategories: b2bQaBundle.categories,
+    qaMacros: b2bQaBundle.macros,
+    b2bQa: b2bQaBundle.compactEntries
   };
 
   fs.mkdirSync(path.join(outSiteDir, 'js'), { recursive: true });
@@ -614,8 +732,10 @@ function buildConciergeAssets({ DATA, names, modelName, HUBS, llmsEn, llmsTr, ou
     'utf8'
   );
 
+  const { b2bQa: _omitCompact, qaMacros: _omitMacros, ...groundingBase } = clientPayload;
   const groundingPayload = {
-    ...clientPayload,
+    ...groundingBase,
+    b2bQaFull: b2bQaBundle.fullEntries,
     topicsEn: parseTopicSections(llmsEn),
     topicsTr: parseTopicSections(llmsTr)
   };

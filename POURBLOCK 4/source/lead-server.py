@@ -50,6 +50,7 @@ _IP_HITS: dict[str, collections.deque[float]] = {}
 _CACHE_LOCK = threading.Lock()
 _LLM_CACHE: collections.OrderedDict[str, dict[str, Any]] = collections.OrderedDict()
 _GROUNDING_DB: dict[str, Any] | None = None
+_B2B_QA_INDEX: dict[str, list[tuple[set[str], str, dict[str, Any]]]] = {}
 
 
 def load_grounding() -> dict[str, Any]:
@@ -59,11 +60,46 @@ def load_grounding() -> dict[str, Any]:
     if GROUNDING_PATH.exists():
         try:
             _GROUNDING_DB = json.loads(GROUNDING_PATH.read_text(encoding="utf-8"))
+            for lg in ("tr", "en"):
+                idx_rows: list[tuple[set[str], str, dict[str, Any]]] = []
+                for entry in _GROUNDING_DB.get("b2bQaFull", []):
+                    q_s = entry.get("qTr" if lg == "tr" else "qEn", "")
+                    v_s = " ".join(entry.get("variantsTr" if lg == "tr" else "variantsEn", []))
+                    k_s = " ".join(entry.get("keywordsTr" if lg == "tr" else "keywordsEn", []))
+                    full_norm = norm_text(f"{q_s} {v_s} {k_s}")
+                    toks = {t for t in full_norm.split() if len(t) >= 2}
+                    idx_rows.append((toks, norm_text(q_s), entry))
+                _B2B_QA_INDEX[lg] = idx_rows
             return _GROUNDING_DB
         except Exception:
             pass
-    _GROUNDING_DB = {"models": [], "finishes": [], "suites": [], "faqs": [], "topicsEn": [], "topicsTr": []}
+    _GROUNDING_DB = {"models": [], "finishes": [], "suites": [], "faqs": [], "b2bQaFull": [], "topicsEn": [], "topicsTr": []}
     return _GROUNDING_DB
+
+
+def match_b2b_qa_server(nq: str, lang: str) -> dict[str, Any] | None:
+    load_grounding()
+    rows = _B2B_QA_INDEX.get(lang) or []
+    if not rows or not nq:
+        return None
+    q_toks = [t for t in nq.split() if len(t) >= 2]
+    if not q_toks:
+        return None
+    best_entry: dict[str, Any] | None = None
+    best_score = 0.0
+    for toks, q_norm, entry in rows:
+        if nq == q_norm:
+            return entry
+        hits = sum(1.35 if t in q_norm else (1.0 if t in toks else 0.0) for t in q_toks)
+        if hits <= 0:
+            continue
+        coverage = hits / max(len(q_toks), 2)
+        if nq in q_norm or q_norm in nq:
+            coverage += 0.65
+        if coverage > best_score:
+            best_score = coverage
+            best_entry = entry
+    return best_entry if best_score >= 0.72 else None
 
 
 def check_rate_limit(ip: str) -> bool:
@@ -477,7 +513,7 @@ def synthesize_grounded_concierge(payload: dict[str, Any], country: str) -> dict
         except Exception:
             pass
 
-    # 2. Deterministic Zero-Cost Grounded Synthesis over 100 Topics + FAQs + Catalogue
+    # 2. Deterministic Zero-Cost Grounded Synthesis over 1,130 B2B Q&As + 100 Topics + FAQs + Catalogue
     nq = norm_text(query)
     if not picked_model:
         for m in db.get("models", []):
@@ -485,13 +521,32 @@ def synthesize_grounded_concierge(payload: dict[str, Any], country: str) -> dict
                 picked_model = m
                 break
 
-    is_price = bool(re.search(r"\b(fiyat|maliyet|butce|kac tl|lira|iskonto|indirim|odeme|price|pricing|cost|how much|budget|discount)\b", nq))
-    is_export_or_lead = bool(re.search(r"\b(teslim|termin|kac gun|nakliye|kargo|ihracat|gumruk|avrupa|almanya|yurtdisi|sandik|montaj|lead time|delivery|ship|shipping|freight|customs|export|europe|germany|frankfurt|london|uk|abroad|international|crating)\b", nq))
-    is_custom = bool(re.search(r"\b(ozel olcu|duvardan duvara|ozel renk|ral|dogal mermer|masif tas|bayilik|custom size|bespoke|wall to wall|custom ral|natural stone|marble|dealership)\b", nq))
-
     rec_sku = picked_model["sku"] if picked_model else None
     rec_size = active_size if active_size in {"S", "M", "L"} else "M"
     rec_fin = active_finish if active_finish in {"FIN-01", "FIN-02", "FIN-03", "FIN-04"} else (picked_model["defaultFinish"] if picked_model else "FIN-01")
+
+    # Match against 1,130-entry B2B Corporate Q&A Knowledge Base FIRST
+    b2b_hit = match_b2b_qa_server(nq, lang)
+    if b2b_hit:
+        ans = b2b_hit["aTr"] if lang == "tr" else b2b_hit["aEn"]
+        hit_skus = b2b_hit.get("suggestSkus") or []
+        hit_sku = rec_sku or (hit_skus[0] if hit_skus else None)
+        hit_size = b2b_hit.get("preferSize") if b2b_hit.get("preferSize") in {"S", "M", "L"} else rec_size
+        hit_fin = b2b_hit.get("preferFinish") if b2b_hit.get("preferFinish") in {"FIN-01", "FIN-02", "FIN-03", "FIN-04"} else rec_fin
+        hit_esc = bool(b2b_hit.get("escalate"))
+        return {
+            "reply": ans,
+            "bullets": [],
+            "recommended_sku": hit_sku,
+            "recommended_size": hit_size,
+            "recommended_finish": hit_fin,
+            "needs_escalation": hit_esc,
+            "escalation_topic": f"Q{b2b_hit['id']} — {query[:90]}" if hit_esc else "",
+        }
+
+    is_price = bool(re.search(r"\b(fiyat|maliyet|butce|kac tl|lira|iskonto|indirim|odeme|price|pricing|cost|how much|budget|discount)\b", nq))
+    is_export_or_lead = bool(re.search(r"\b(teslim|termin|kac gun|nakliye|kargo|ihracat|gumruk|avrupa|almanya|yurtdisi|sandik|montaj|lead time|delivery|ship|shipping|freight|customs|export|europe|germany|frankfurt|london|uk|abroad|international|crating)\b", nq))
+    is_custom = bool(re.search(r"\b(ozel olcu|duvardan duvara|ozel renk|ral|dogal mermer|masif tas|bayilik|custom size|bespoke|wall to wall|custom ral|natural stone|marble|dealership)\b", nq))
 
     bullets: list[str] = []
     if is_price:
@@ -553,7 +608,7 @@ def synthesize_grounded_concierge(payload: dict[str, Any], country: str) -> dict
             "escalation_topic": f"Özel Üretim / Mimari Revizyon — {query[:90]}",
         }
 
-    # Match against verified B2B FAQs first
+    # Match against verified B2B FAQs next
     q_tokens = [t for t in nq.split() if len(t) >= 3]
     best_faq = None
     best_faq_hits = 0

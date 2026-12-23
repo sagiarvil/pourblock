@@ -1,6 +1,7 @@
-# POURBLOCK — Kurumsal WhatsApp Butonu (`#corpWa`) & Proje Paneli (sadeleştirilmiş v3.1) Tam DNA, Mantık, Yetenekler ve Kaynak Kodları
+# POURBLOCK — Kurumsal WhatsApp Butonu (`#corpWa`) & Proje Paneli (`v4.0` · 1.130 TR + 1.130 EN Bilgi Bankası) Tam DNA, Mantık, Yetenekler ve Kaynak Kodları
 
-> **Sürüm:** `v3.0` (`PROJECT TERMINAL // 01` · Sıfır Bağımlılık · Sıfır API Maliyeti · Sıfır Taşma `320px–1920px`)  
+> **Sürüm:** `v4.0` (`PROJECT TERMINAL // 01` · 2.260 Çift Dilli Kurumsal Soru-Cevap · 9 Kategori Rehberi · Sıfır Bağımlılık · Sıfır API Maliyeti · Sıfır Taşma `320px–1920px`)  
+> **Bilgi Bankası Kaynağı:** `POURBLOCK 4/source/b2b-qa-library.json` ve `docs/POURBLOCK_KURUMSAL_WP_BILGI_BANKASI_TR_EN_1130.md` (`1.130 TR + 1.130 Super-Premium EN`)  
 > **Üretim Alan Adı:** `https://pourblock.com/` (EN kök) & `https://pourblock.com/tr/` (TR kanonik)  
 > **Kurumsal E-posta:** `info@pourblock.com` *(yönlendirme hedefi yalnızca sunucu `/etc/default/pourblock-lead-api` içinde `PB_LEAD_MAIL_TO` ortam değişkeniyle tutulur; açık kodda yer almaz)*  
 > **Kurumsal WhatsApp Hattı:** `https://wa.me/905393333303` *(tasarım kuralı gereği dock butonunun üzerinde telefon numarası gösterilmez)*
