@@ -45,65 +45,116 @@ html{scroll-padding:24px}body{margin:0;background:#fff;color:var(--ink);font:14p
 .logo span,.wordmark span{display:block;margin-right:-.155em}
 .wordmark{display:inline-flex;align-items:center;gap:.46em;white-space:nowrap;width:max-content}
 .wordmark svg{width:1.22em;height:1.22em;flex:none}
+
+@media screen{
+ .wordmark,.logo:not(.sheet .logo):not(.document .logo){
+  display:inline-grid;grid-template-columns:auto auto;align-items:center;align-content:center;
+  column-gap:.46em;row-gap:.24em;--sub-bar:#9c7447;--sub-ink:#686660
+ }
+ body.landing #head:not(.pinned):not(.open) .top .wordmark{
+  --sub-bar:#d5ab6b;--sub-ink:rgba(255,255,255,.8)
+ }
+ .wordmark::after,.logo:not(.sheet .logo):not(.document .logo)::after{
+  content:"ARCHITECTURAL MODULES";
+  grid-column:1/-1;display:block;
+  font:500 clamp(6px,.31em,9.5px)/1 var(--mono);
+  letter-spacing:.26em;color:var(--sub-ink);
+  padding-left:2.05em;
+  background:linear-gradient(var(--sub-bar) 0 0) 0 50%/1.45em 1.65px no-repeat;
+  white-space:nowrap
+ }
+ @media(max-width:550px){
+  .top .wordmark::after{
+   font-size:clamp(5px,1.52vw,6.8px);letter-spacing:.125em;
+   padding-left:1.62em;background-size:1.12em 1.4px
+  }
+ }
+ @media(max-width:365px){
+  .leftPane .wordmark::after{font-size:6.2px;letter-spacing:.13em}
+ }
+}
+
+@keyframes pbTextureStrip{
+ 0%,95%{background-position:0% 0%}
+ 8%{background-position:20% 0%}
+ 24%{background-position:40% 0%}
+ 41%{background-position:60% 0%}
+ 59%{background-position:80% 0%}
+ 77%{background-position:100% 0%}
+}
 @keyframes pbFinishCycle{
- 0%,100%{fill:#7a4b31}
- 4.17%{fill:#c8965a}
- 8.33%{fill:#c9a23f}
- 12.5%{fill:#d49b2a}
- 16.67%{fill:#b85d28}
- 20.83%{fill:#c4533a}
- 25%{fill:#7d2638}
- 29.17%{fill:#c47d87}
- 33.33%{fill:#8f3529}
- 37.5%{fill:#b89e82}
- 41.67%{fill:#6d9475}
- 45.83%{fill:#6a7b3f}
- 50%{fill:#1f6e58}
- 54.17%{fill:#1e6b7b}
- 58.33%{fill:#4e829e}
- 62.5%{fill:#274472}
- 66.67%{fill:#3b5ba5}
- 70.83%{fill:#6b3fa0}
- 75%{fill:#938274}
- 79.17%{fill:#b36748}
- 83.33%{fill:#b9a387}
- 87.5%{fill:#5f6872}
- 91.67%{fill:#35383d}
- 95.83%{fill:#4b382e}
+ 0%,3.5%,100%{fill:#32363e;fill-opacity:0}
+ 5.5%{fill:#7a4b31;fill-opacity:1}
+ 8%{fill:#c8965a;fill-opacity:1}
+ 10.5%{fill:#c9a23f;fill-opacity:1}
+ 13%{fill:#b85d28;fill-opacity:1}
+ 15%,19%{fill:#5e656e;fill-opacity:0}
+ 21%{fill:#c4533a;fill-opacity:1}
+ 24%{fill:#7d2638;fill-opacity:1}
+ 27%{fill:#c47d87;fill-opacity:1}
+ 30%{fill:#d49b2a;fill-opacity:1}
+ 32%,36%{fill:#f0ebe2;fill-opacity:0}
+ 38%{fill:#6d9475;fill-opacity:1}
+ 41%{fill:#6a7b3f;fill-opacity:1}
+ 44.5%{fill:#1f6e58;fill-opacity:1}
+ 48%{fill:#1e6b7b;fill-opacity:1}
+ 50%,54%{fill:#1e2127;fill-opacity:0}
+ 56%{fill:#4e829e;fill-opacity:1}
+ 59.5%{fill:#274472;fill-opacity:1}
+ 63%{fill:#3b5ba5;fill-opacity:1}
+ 66.5%{fill:#6b3fa0;fill-opacity:1}
+ 68.5%,72.5%{fill:#165240;fill-opacity:0}
+ 74.5%{fill:#b36748;fill-opacity:1}
+ 78%{fill:#8f3529;fill-opacity:1}
+ 81%{fill:#b89e82;fill-opacity:1}
+ 84%{fill:#938274;fill-opacity:1}
+ 86%,90%{fill:#cdb697;fill-opacity:0}
+ 92%{fill:#5f6872;fill-opacity:1}
+ 96%{fill:#4b382e;fill-opacity:1}
 }
 @keyframes pbFinishCycleHero{
- 0%,100%{fill:#b37450}
- 4.17%{fill:#e0ae72}
- 8.33%{fill:#e5be58}
- 12.5%{fill:#eeb540}
- 16.67%{fill:#dc7940}
- 20.83%{fill:#e26c52}
- 25%{fill:#c44d64}
- 29.17%{fill:#e59ca6}
- 33.33%{fill:#cc5b4c}
- 37.5%{fill:#e2ccb4}
- 41.67%{fill:#9abaa0}
- 45.83%{fill:#9ab064}
- 50%{fill:#37ab8b}
- 54.17%{fill:#3da2b8}
- 58.33%{fill:#7eb0cb}
- 62.5%{fill:#5682c4}
- 66.67%{fill:#698ce0}
- 70.83%{fill:#9e70d6}
- 75%{fill:#c2b4a7}
- 79.17%{fill:#d88968}
- 83.33%{fill:#efe2ce}
- 87.5%{fill:#95a1ae}
- 91.67%{fill:#787f8a}
- 95.83%{fill:#967767}
+ 0%,3.5%,100%{fill:#32363e;fill-opacity:0}
+ 5.5%{fill:#b37450;fill-opacity:1}
+ 8%{fill:#e0ae72;fill-opacity:1}
+ 10.5%{fill:#e5be58;fill-opacity:1}
+ 13%{fill:#dc7940;fill-opacity:1}
+ 15%,19%{fill:#5e656e;fill-opacity:0}
+ 21%{fill:#e26c52;fill-opacity:1}
+ 24%{fill:#c44d64;fill-opacity:1}
+ 27%{fill:#e59ca6;fill-opacity:1}
+ 30%{fill:#eeb540;fill-opacity:1}
+ 32%,36%{fill:#f0ebe2;fill-opacity:0}
+ 38%{fill:#9abaa0;fill-opacity:1}
+ 41%{fill:#9ab064;fill-opacity:1}
+ 44.5%{fill:#37ab8b;fill-opacity:1}
+ 48%{fill:#3da2b8;fill-opacity:1}
+ 50%,54%{fill:#1e2127;fill-opacity:0}
+ 56%{fill:#7eb0cb;fill-opacity:1}
+ 59.5%{fill:#5682c4;fill-opacity:1}
+ 63%{fill:#698ce0;fill-opacity:1}
+ 66.5%{fill:#9e70d6;fill-opacity:1}
+ 68.5%,72.5%{fill:#165240;fill-opacity:0}
+ 74.5%{fill:#d88968;fill-opacity:1}
+ 78%{fill:#cc5b4c;fill-opacity:1}
+ 81%{fill:#e2ccb4;fill-opacity:1}
+ 84%{fill:#c2b4a7;fill-opacity:1}
+ 86%,90%{fill:#cdb697;fill-opacity:0}
+ 92%{fill:#95a1ae;fill-opacity:1}
+ 96%{fill:#967767;fill-opacity:1}
 }
 @media screen and (prefers-reduced-motion:no-preference){
- .wordmark svg path,.logo svg path{animation:pbFinishCycle 26s linear infinite}
- body.landing #head:not(.pinned):not(.open) .top .wordmark svg{filter:drop-shadow(0 1px 5px rgba(0,0,0,.38))}
+ .wordmark svg,.logo svg{
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20192%2032%22%3E%3Cg%3E%3Crect%20x=%220%22%20y=%220%22%20width=%2232%22%20height=%2232%22%20fill=%22%2332363e%22/%3E%3Cpath%20d=%22M0%205L24%202M0%209L28%204M0%2014L32%208M0%2019L32%2013M0%2024L32%2018M0%2029L32%2023M6%2032L32%2027%22%20stroke=%22%235d6573%22%20stroke-width=%221.05%22/%3E%3Cpath%20d=%22M0%207L26%203M0%2016L32%2010M0%2026L32%2020M10%2031L32%2026%22%20stroke=%22%2396a0b0%22%20stroke-width=%220.65%22/%3E%3Cpath%20d=%22M0%2011L30%206M0%2021L32%2015M2%2031L32%2025%22%20stroke=%22%231d2026%22%20stroke-width=%220.85%22/%3E%3Cg%20fill=%22%23cfd7e3%22%3E%3Ccircle%20cx=%224%22%20cy=%226%22%20r=%22.7%22/%3E%3Ccircle%20cx=%2213%22%20cy=%225%22%20r=%22.6%22/%3E%3Ccircle%20cx=%2219%22%20cy=%227%22%20r=%22.7%22/%3E%3Ccircle%20cx=%224%22%20cy=%2215%22%20r=%22.65%22/%3E%3Ccircle%20cx=%223%22%20cy=%2224%22%20r=%22.7%22/%3E%3Ccircle%20cx=%2214%22%20cy=%2216%22%20r=%22.7%22/%3E%3Ccircle%20cx=%2227%22%20cy=%2215%22%20r=%22.65%22/%3E%3Ccircle%20cx=%2228%22%20cy=%2224%22%20r=%22.7%22/%3E%3Ccircle%20cx=%2216%22%20cy=%2227%22%20r=%22.65%22/%3E%3C/g%3E%3C/g%3E%3Cg%20transform=%22translate%2832,0%29%22%3E%3Crect%20x=%220%22%20y=%220%22%20width=%2232%22%20height=%2232%22%20fill=%22%235e656e%22/%3E%3Cg%20fill=%22%23181a1e%22%3E%3Ccircle%20cx=%223%22%20cy=%225%22%20r=%221.2%22/%3E%3Ccircle%20cx=%228%22%20cy=%227%22%20r=%221.0%22/%3E%3Ccircle%20cx=%2214%22%20cy=%224.5%22%20r=%221.25%22/%3E%3Ccircle%20cx=%2220%22%20cy=%226.5%22%20r=%221.1%22/%3E%3Ccircle%20cx=%224.5%22%20cy=%2212%22%20r=%221.15%22/%3E%3Ccircle%20cx=%222.5%22%20cy=%2218%22%20r=%221.2%22/%3E%3Ccircle%20cx=%225.5%22%20cy=%2225%22%20r=%221.25%22/%3E%3Ccircle%20cx=%2213%22%20cy=%2215%22%20r=%221.2%22/%3E%3Ccircle%20cx=%2219%22%20cy=%2214.5%22%20r=%221.05%22/%3E%3Ccircle%20cx=%2226%22%20cy=%2216%22%20r=%221.25%22/%3E%3Ccircle%20cx=%2229%22%20cy=%2221%22%20r=%221.15%22/%3E%3Ccircle%20cx=%2214%22%20cy=%2223%22%20r=%221.1%22/%3E%3Ccircle%20cx=%2221%22%20cy=%2227%22%20r=%221.25%22/%3E%3Ccircle%20cx=%2228%22%20cy=%2227.5%22%20r=%221.1%22/%3E%3C/g%3E%3Cg%20fill=%22%23f2f5f8%22%3E%3Ccircle%20cx=%225.5%22%20cy=%225.5%22%20r=%221.1%22/%3E%3Ccircle%20cx=%2211%22%20cy=%226%22%20r=%221.15%22/%3E%3Ccircle%20cx=%2217%22%20cy=%226%22%20r=%221.0%22/%3E%3Ccircle%20cx=%223%22%20cy=%229.5%22%20r=%221.05%22/%3E%3Ccircle%20cx=%225.5%22%20cy=%2215.5%22%20r=%221.15%22/%3E%3Ccircle%20cx=%223.5%22%20cy=%2222%22%20r=%221.1%22/%3E%3Ccircle%20cx=%223%22%20cy=%2227.5%22%20r=%221.0%22/%3E%3Ccircle%20cx=%2215.5%22%20cy=%2216%22%20r=%221.15%22/%3E%3Ccircle%20cx=%2223%22%20cy=%2215%22%20r=%221.2%22/%3E%3Ccircle%20cx=%2228.5%22%20cy=%2218%22%20r=%221.05%22/%3E%3Ccircle%20cx=%2212.5%22%20cy=%2226.5%22%20r=%221.15%22/%3E%3Ccircle%20cx=%2218%22%20cy=%2226%22%20r=%221.1%22/%3E%3Ccircle%20cx=%2226.5%22%20cy=%2225%22%20r=%221.2%22/%3E%3C/g%3E%3Cg%20fill=%22%23d1b094%22%3E%3Ccircle%20cx=%227%22%20cy=%224.5%22%20r=%22.95%22/%3E%3Ccircle%20cx=%2215.5%22%20cy=%227.5%22%20r=%22.9%22/%3E%3Ccircle%20cx=%224%22%20cy=%2219.5%22%20r=%22.95%22/%3E%3Ccircle%20cx=%2212.5%22%20cy=%2219.5%22%20r=%22.95%22/%3E%3Ccircle%20cx=%2229%22%20cy=%2214.5%22%20r=%22.9%22/%3E%3Ccircle%20cx=%2224%22%20cy=%2227%22%20r=%22.95%22/%3E%3Ccircle%20cx=%2215.5%22%20cy=%2227.5%22%20r=%22.85%22/%3E%3C/g%3E%3Cg%20fill=%22%23aeb6c2%22%3E%3Ccircle%20cx=%222%22%20cy=%226.5%22%20r=%22.9%22/%3E%3Ccircle%20cx=%2218.5%22%20cy=%224.5%22%20r=%22.9%22/%3E%3Ccircle%20cx=%226%22%20cy=%2222%22%20r=%22.9%22/%3E%3Ccircle%20cx=%2221%22%20cy=%2216.5%22%20r=%22.95%22/%3E%3Ccircle%20cx=%2227.5%22%20cy=%2222.5%22%20r=%22.9%22/%3E%3Ccircle%20cx=%2213.5%22%20cy=%2221%22%20r=%22.85%22/%3E%3C/g%3E%3C/g%3E%3Cg%20transform=%22translate%2864,0%29%22%3E%3Crect%20x=%220%22%20y=%220%22%20width=%2232%22%20height=%2232%22%20fill=%22%23f0ebe2%22/%3E%3Cpath%20d=%22M0%208C7%206%2013%209%2023%204M1%2024C6%2018%2014%2017%2031%2013M11%2029C19%2025%2025%2024%2032%2019%22%20stroke=%22%23d5cec2%22%20stroke-width=%222.4%22%20fill=%22none%22/%3E%3Cpath%20d=%22M1%207C6%205%2011%208%2018%204.5C20%203.5%2021%203%2023%203M2%2028C4%2021%205%2015%208%208M11%2016C17%2015%2022%2018%2030%2014M13%2028C18%2025%2024%2026%2030%2021%22%20stroke=%22%234d5562%22%20stroke-width=%221.35%22%20fill=%22none%22%20stroke-linecap=%22round%22/%3E%3Cpath%20d=%22M9%206.5C12%208%2015%207%2017%209M4.5%2018C6.5%2016%207%2014%209%2013M19%2016.2C22%2019%2026%2019%2029%2023%22%20stroke=%22%23b88435%22%20stroke-width=%220.95%22%20fill=%22none%22%20stroke-linecap=%22round%22/%3E%3C/g%3E%3Cg%20transform=%22translate%2896,0%29%22%3E%3Crect%20x=%220%22%20y=%220%22%20width=%2232%22%20height=%2232%22%20fill=%22%231e2127%22/%3E%3Cpath%20d=%22M0%206C8%208%2015%204%2023%207M2%2027C5%2020%204%2013%208%206M11%2015C18%2017%2024%2014%2031%2017M12%2027C19%2024%2025%2028%2031%2022%22%20stroke=%22%23373d48%22%20stroke-width=%222.1%22%20fill=%22none%22/%3E%3Cpath%20d=%22M1%205.5C7%207.5%2013%204%2021.5%206.5M2.5%2028C4.5%2021%204%2014%207.5%207M11.5%2015.5C17%2017.5%2023%2014.5%2030.5%2016.5M12.5%2027.5C19%2024.5%2024.5%2027.5%2030%2021.5%22%20stroke=%22%23ffffff%22%20stroke-width=%221.3%22%20fill=%22none%22%20stroke-linecap=%22round%22/%3E%3Cpath%20d=%22M11%206C13%208%2015%208%2017%209M4%2017C6%2015%207%2015%208%2013M21%2016C24%2019%2027%2019%2029.5%2022%22%20stroke=%22%23b7c0ce%22%20stroke-width=%220.75%22%20fill=%22none%22/%3E%3C/g%3E%3Cg%20transform=%22translate%28128,0%29%22%3E%3Crect%20x=%220%22%20y=%220%22%20width=%2232%22%20height=%2232%22%20fill=%22%23165240%22/%3E%3Cpath%20d=%22M0%207C9%204%2015%209%2023%205M2%2028C6%2019%205%2012%209%205M11%2016C18%2013%2024%2018%2031%2015M12%2028C20%2024%2025%2027%2031%2023%22%20stroke=%22%230c3025%22%20stroke-width=%222.2%22%20fill=%22none%22/%3E%3Cpath%20d=%22M1%206.5C8%204.5%2014%208.5%2022%205M3%2028C5.5%2020%205%2013%208%206.5M11.5%2015.5C18%2013.5%2023%2017.5%2030.5%2014.5M13%2027.5C20%2024.5%2025%2026.5%2030.5%2022.5%22%20stroke=%22%23e4f7ef%22%20stroke-width=%221.2%22%20fill=%22none%22%20stroke-linecap=%22round%22/%3E%3Cpath%20d=%22M16%2015C19%2018%2023%2018%2027%2021%22%20stroke=%22%237fd1b3%22%20stroke-width=%220.85%22%20fill=%22none%22/%3E%3C/g%3E%3Cg%20transform=%22translate%28160,0%29%22%3E%3Crect%20x=%220%22%20y=%220%22%20width=%2232%22%20height=%2232%22%20fill=%22%23cdb697%22/%3E%3Cpath%20d=%22M0%204.5H23M0%208H23M0%2014.5H32M0%2017.5H32M0%2025H32M0%2028H32%22%20stroke=%22%238c6d4b%22%20stroke-width=%221.25%22/%3E%3Cpath%20d=%22M0%206.2H23M0%2011.5H9M0%2016H32M0%2021.5H32M0%2026.5H32%22%20stroke=%22%23f3e8d6%22%20stroke-width=%221.05%22/%3E%3Cpath%20d=%22M3%204.5H8M14%208H20M2%2019.5H7M12%2014.5H19M24%2017.5H30M15%2025H22M25%2028H30%22%20stroke=%22%235e452c%22%20stroke-width=%221.15%22/%3E%3C/g%3E%3C/svg%3E");
+  background-size:600% 100%;
+  background-repeat:no-repeat;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2032%2032%22%3E%3Cpath%20fill=%22%23000%22%20fill-rule=%22evenodd%22%20d=%22M1%203h21v6H7v20H1zm10%2010h20v16H11zm6%205v6h8v-6z%22/%3E%3C/svg%3E") center/100% 100% no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2032%2032%22%3E%3Cpath%20fill=%22%23000%22%20fill-rule=%22evenodd%22%20d=%22M1%203h21v6H7v20H1zm10%2010h20v16H11zm6%205v6h8v-6z%22/%3E%3C/svg%3E") center/100% 100% no-repeat;
+  animation:pbTextureStrip 32s steps(1,end) infinite
+ }
+ .wordmark svg path,.logo svg path{animation:pbFinishCycle 32s linear infinite}
  body.landing #head:not(.pinned):not(.open) .top .wordmark svg path{animation-name:pbFinishCycleHero}
 }
 @media screen and (max-width:480px){
  .sheet .logo,.document .logo{font-size:15px}
  .sheet>.row:first-child{gap:12px}
 }
-

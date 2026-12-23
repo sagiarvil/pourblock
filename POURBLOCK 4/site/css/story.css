@@ -46,7 +46,7 @@
  .wordmark:focus-visible{outline-color:currentColor;outline-offset:5px}
  @media(max-width:550px){
   .top{display:grid;grid-template-columns:44px minmax(0,1fr) auto;column-gap:6px}
-  .top .wordmark{position:static;transform:none;justify-self:center;font-size:clamp(14px,4.08vw,19px);letter-spacing:.115em;gap:.4em}
+  .top .wordmark{position:static;transform:none;justify-self:center;font-size:clamp(14px,4.08vw,19px);letter-spacing:.115em;column-gap:.4em;row-gap:.2em}
 
   .top .wordmark svg{width:1.32em;height:1.32em}
   .top .tools{justify-self:end}
