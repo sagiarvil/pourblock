@@ -1,4 +1,4 @@
-# POURBLOCK — Kurumsal WhatsApp Butonu (`#corpWa`) & Project Terminal // 01 Tam DNA, Mantık, Yetenekler ve Kaynak Kodları
+# POURBLOCK — Kurumsal WhatsApp Butonu (`#corpWa`) & Proje Paneli (sadeleştirilmiş v3.1) Tam DNA, Mantık, Yetenekler ve Kaynak Kodları
 
 > **Sürüm:** `v3.0` (`PROJECT TERMINAL // 01` · Sıfır Bağımlılık · Sıfır API Maliyeti · Sıfır Taşma `320px–1920px`)  
 > **Üretim Alan Adı:** `https://pourblock.com/` (EN kök) & `https://pourblock.com/tr/` (TR kanonik)  
@@ -266,623 +266,188 @@ JavaScript kapalıyken doğrudan WhatsApp Proje Masası'nı açar; JavaScript a�
   }
 
   /* =====================================================================
-   * 02. BACKDROP & PROJECT TERMINAL // 01 (<aside role="dialog">)
+   * 02. SIMPLE PROJECT PANEL — light body, big buttons, one clear path
    * ===================================================================== */
   .pbtBackdrop {
-    position: fixed;
-    inset: 0;
-    z-index: 980;
-    background: rgba(10, 9, 8, 0.54);
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
-    opacity: 0;
-    transition: opacity 0.2s ease;
+    position: fixed; inset: 0; z-index: 980;
+    background: rgba(10, 9, 8, 0.5);
+    opacity: 0; transition: opacity 0.2s ease;
   }
   .pbtBackdrop.open { opacity: 1; }
-  .pbtBackdrop[hidden],
-  .pbtTerminal[hidden] { display: none !important; }
-
-  .pbtTerminal,
-  .pbtTerminal * { box-sizing: border-box; }
+  .pbtBackdrop[hidden], .pbtTerminal[hidden] { display: none !important; }
+  .pbtTerminal, .pbtTerminal * { box-sizing: border-box; }
 
   .pbtTerminal {
-    position: fixed;
-    z-index: 990;
+    position: fixed; z-index: 990;
     right: max(20px, env(safe-area-inset-right, 0px));
     bottom: max(20px, env(safe-area-inset-bottom, 0px));
-    width: min(480px, calc(100vw - 24px));
-    height: min(740px, calc(100vh - 32px));
-    height: min(740px, calc(100dvh - 32px));
-    display: flex;
-    flex-direction: column;
-    background: var(--pbt-carbon);
-    color: var(--pbt-stone);
-    border: 1px solid var(--pbt-brass);
-    border-radius: 6px;
-    box-shadow: 0 30px 84px rgba(0, 0, 0, 0.72);
+    width: min(420px, calc(100vw - 24px));
+    height: min(640px, calc(100vh - 32px));
+    height: min(640px, calc(100dvh - 32px));
+    display: flex; flex-direction: column;
+    background: var(--pbt-paper); color: #1b1b19;
+    border: 1px solid rgba(196, 168, 119, 0.6);
+    border-radius: 10px;
+    box-shadow: 0 28px 72px rgba(8, 7, 6, 0.5);
     font-family: var(--pbt-body);
     overflow: hidden;
-    transform: translateY(12px);
-    opacity: 0;
+    transform: translateY(12px); opacity: 0;
     transition: transform 0.22s var(--pbt-ease), opacity 0.2s ease;
   }
   .pbtTerminal.open { transform: none; opacity: 1; }
 
-  .pbtBrassBar {
-    height: 2px;
-    background: linear-gradient(90deg, var(--pbt-brass) 0%, rgba(196, 168, 119, 0.22) 75%, transparent 100%);
-    flex: none;
-  }
-
-  /* Header */
   .pbtHead {
-    flex: none;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding: 11px 14px;
+    flex: none; display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; padding: 14px 16px;
     background: var(--pbt-obsidian);
-    border-bottom: 1px solid var(--pbt-line);
-    min-width: 0;
+    border-bottom: 2px solid var(--pbt-brass);
   }
-  .pbtHeadLeft {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    min-width: 0;
-    flex: 1;
-  }
-  .pbtSignal {
-    width: 6px;
-    height: 6px;
-    background: var(--pbt-sage);
-    box-shadow: 0 0 8px rgba(127, 185, 150, 0.8);
-    flex: none;
-    display: inline-block;
-  }
-  .pbtCodeTitle {
-    font: 600 10.5px/1.2 var(--pbt-mono);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--pbt-stone);
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  .pbtCodeTitle span { color: var(--pbt-brass); }
-  .pbtHeadControls {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    flex: none;
-  }
+  .pbtBrand { font: 600 15px/1 var(--pbt-body); letter-spacing: 0.2em; color: var(--pbt-stone); }
+  .pbtHeadControls { display: flex; gap: 6px; }
   .pbtMiniBtn {
-    height: 30px;
-    min-width: 30px;
-    padding: 0 8px;
-    border: 1px solid var(--pbt-line);
-    border-radius: 3px;
-    background: var(--pbt-chamber);
-    color: var(--pbt-ash);
-    font: 600 10px/1 var(--pbt-mono);
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+    min-width: 38px; height: 38px; padding: 0 10px;
+    border: 1px solid rgba(196, 168, 119, 0.4); border-radius: 6px;
+    background: transparent; color: var(--pbt-stone);
+    font: 600 13px/1 var(--pbt-body); cursor: pointer;
   }
-  .pbtMiniBtn:hover,
-  .pbtMiniBtn[data-active="true"] {
-    border-color: var(--pbt-brass);
-    color: var(--pbt-brass);
-  }
+  .pbtMiniBtn:hover { background: rgba(196, 168, 119, 0.16); }
 
-  /* Scrollable Body */
   .pbtBody {
-    position: relative;
-    flex: 1 1 auto;
-    min-height: 0;
-    overflow-y: auto;
-    overflow-x: hidden;
-    overscroll-behavior: contain;
-    padding: 13px 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 11px;
+    position: relative; flex: 1 1 auto; min-height: 0;
+    overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain;
+    padding: 18px 16px; display: flex; flex-direction: column; gap: 14px;
     scrollbar-width: thin;
   }
+  .pbtHello h3 { margin: 0; font: 600 22px/1.2 var(--pbt-head); letter-spacing: -0.02em; color: #1b1b19; overflow-wrap: break-word; }
+  .pbtHello p { margin: 6px 0 0; font: 400 14.5px/1.5 var(--pbt-body); color: #5c5a52; }
 
-  .pbtCtxRow {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 4px 10px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid var(--pbt-line);
-    min-width: 0;
-  }
-  .pbtCtxHeading {
-    font: 500 16px/1.25 var(--pbt-head);
-    color: var(--pbt-stone);
-    margin: 0;
-    min-width: 0;
-    overflow-wrap: break-word;
-  }
-  .pbtCtxSession {
-    font: 500 9.5px/1.2 var(--pbt-mono);
-    color: var(--pbt-brass);
-    letter-spacing: 0.06em;
-    white-space: nowrap;
-  }
-
-  /* 2x2 Intent Modes Matrix */
-  .pbtModes {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 6px;
-  }
-  .pbtMode {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    min-height: 38px;
-    min-width: 0;
-    padding: 6px 9px;
-    border: 1px solid var(--pbt-line);
-    border-radius: 3px;
-    background: var(--pbt-graphite);
-    color: var(--pbt-stone);
-    text-align: left;
-    cursor: pointer;
+  .pbtQuick { display: flex; flex-direction: column; gap: 8px; }
+  .pbtQuickBtn {
+    width: 100%; min-height: 58px; padding: 10px 14px;
+    display: flex; flex-direction: column; justify-content: center; gap: 2px; text-align: left;
+    background: #ffffff; color: #1b1b19;
+    border: 1.5px solid #ddd8cb; border-radius: 10px; cursor: pointer;
     transition: border-color 0.15s ease, background-color 0.15s ease;
   }
-  .pbtMode:hover,
-  .pbtMode.is-active {
-    border-color: var(--pbt-brass);
-    background: var(--pbt-brass-soft);
-  }
-  .pbtModeNum {
-    font: 600 10px/1 var(--pbt-mono);
-    color: var(--pbt-brass);
-    flex: none;
-  }
-  .pbtModeTxt {
-    font: 500 11.5px/1.2 var(--pbt-body);
-    min-width: 0;
-    overflow-wrap: break-word;
-  }
+  .pbtQuickBtn:hover { border-color: var(--pbt-brass-deep); background: #fcfaf5; }
+  .pbtQuickTitle { font: 600 15.5px/1.3 var(--pbt-body); overflow-wrap: break-word; }
+  .pbtQuickHint { font: 400 12.5px/1.35 var(--pbt-body); color: #7a776d; }
 
-  /* Command Input */
-  .pbtCmdBox {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    margin: 0;
-    padding: 0;
-    background: transparent;
-  }
-  .pbtCmdTop {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 2px 8px;
-    font: 500 9.5px/1.2 var(--pbt-mono);
-    letter-spacing: 0.06em;
-    color: var(--pbt-ash);
-    text-transform: uppercase;
-  }
+  /* Neutralise the site-wide form{padding;background} and form input{height;margin} rules */
+  .pbtTerminal form.pbtCmdBox { margin: 0; padding: 0; background: transparent; }
+  .pbtTerminal form.pbtLeadForm { margin: 0; }
+  .pbtTerminal form input.pbtInput, .pbtTerminal form input.pbtField { height: auto; margin: 0; display: block; }
+  .pbtTerminal form button { margin: 0; width: auto; }
+  .pbtTerminal form .pbtBtn { width: 100%; }
   .pbtCmdRow {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    align-items: stretch;
-    border: 1px solid var(--pbt-brass-dim);
-    border-radius: 3px;
-    background: #0d0c0a;
+    display: grid; grid-template-columns: minmax(0, 1fr) auto;
+    border: 1.5px solid #cfc9ba; border-radius: 10px; background: #ffffff; overflow: hidden;
   }
-  .pbtCmdRow:focus-within { border-color: var(--pbt-brass); }
-  .pbtPromptMark {
-    display: inline-flex;
-    align-items: center;
-    padding: 0 9px;
-    font: 600 11px/1 var(--pbt-mono);
-    color: var(--pbt-brass);
-    border-right: 1px solid var(--pbt-line);
-    flex: none;
-  }
+  .pbtCmdRow:focus-within { border-color: var(--pbt-brass-deep); }
   .pbtInput {
-    width: 100%;
-    min-width: 0;
-    min-height: 42px;
-    height: auto;
-    margin: 0;
-    padding: 8px 10px;
-    border: 0;
-    background: transparent;
-    color: var(--pbt-stone);
-    font: 400 13.5px/1.3 var(--pbt-body);
+    width: 100%; min-width: 0; min-height: 50px; padding: 10px 14px;
+    border: 0; background: transparent; color: #1b1b19; font: 400 15px/1.3 var(--pbt-body);
   }
-  .pbtInput::placeholder { color: #7f7c72; }
+  .pbtInput::placeholder { color: #8d8a7f; }
   .pbtInput:focus { outline: none; }
   .pbtRunBtn {
-    width: auto;
-    min-height: 42px;
-    margin: 0;
-    padding: 0 13px;
-    border: 0;
-    background: var(--pbt-brass);
-    color: var(--pbt-obsidian);
-    font: 700 10.5px/1 var(--pbt-mono);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    cursor: pointer;
-    white-space: nowrap;
+    min-height: 50px; padding: 0 18px; border: 0; cursor: pointer;
+    background: var(--pbt-obsidian); color: var(--pbt-brass); font: 600 14.5px/1 var(--pbt-body);
   }
-  .pbtRunBtn:hover { background: #dac08f; color: #0e0d0b; }
+  .pbtRunBtn:hover { background: #26231d; }
 
-  .pbtChips {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 5px;
-  }
-  .pbtChip {
-    width: 100%;
-    min-width: 0;
-    min-height: 30px;
-    padding: 5px 7px;
-    border: 1px solid var(--pbt-line);
-    border-radius: 3px;
-    background: var(--pbt-graphite);
-    color: #c2beb4;
-    font: 500 10px/1.25 var(--pbt-mono);
-    text-align: center;
-    cursor: pointer;
-    overflow-wrap: break-word;
-  }
-  .pbtChip:hover { border-color: var(--pbt-brass-dim); color: var(--pbt-stone); }
-
-  /* Readout */
   .pbtReadout {
-    border: 1px solid var(--pbt-line);
-    border-left: 2.5px solid var(--pbt-brass);
-    border-radius: 3px;
-    background: var(--pbt-graphite);
-    padding: 10px 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    min-width: 0;
+    padding: 14px 16px; background: #ffffff;
+    border: 1px solid #e2ddd0; border-left: 4px solid var(--pbt-brass); border-radius: 8px;
   }
-  .pbtReadoutHead {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 4px 8px;
-    font: 600 9.5px/1.2 var(--pbt-mono);
-    letter-spacing: 0.07em;
-    color: var(--pbt-brass);
-    text-transform: uppercase;
+  .pbtReadout[hidden] { display: none; }
+  .pbtReadoutText { font: 400 15px/1.6 var(--pbt-body); color: #26241f; overflow-wrap: break-word; }
+  .pbtReadoutText strong { font-weight: 600; color: #000; }
+  .pbtTail[hidden] { display: none; }
+  .pbtMore {
+    padding: 0; border: 0; background: none; cursor: pointer;
+    color: var(--pbt-brass-deep); font: 600 14px/1.4 var(--pbt-body); text-decoration: underline; text-underline-offset: 3px;
   }
-  .pbtCorrectionNote {
-    font: 500 10px/1.35 var(--pbt-mono);
-    color: var(--pbt-sage);
-    overflow-wrap: anywhere;
-  }
-  .pbtReadoutText {
-    font: 400 12.8px/1.55 var(--pbt-body);
-    color: var(--pbt-stone);
-    overflow-wrap: break-word;
-  }
-  .pbtReadoutText strong { color: #ffffff; font-weight: 600; }
 
-  /* Unit Cards — Real Studio Photo OR Live 1:1 Orthographic CAD SVG */
-  .pbtUnits { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-  .pbtUnit {
-    border: 1px solid var(--pbt-brass-dim);
-    border-radius: 4px;
-    background: var(--pbt-graphite);
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    min-width: 0;
+  .pbtUnits { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .pbtUnit { background: #ffffff; border: 1px solid #ddd8cb; border-radius: 10px; overflow: hidden; min-width: 0; }
+  .pbtUnitPhoto {
+    height: 170px; background: #0f0e0c; padding: 8px;
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
   }
-  .pbtVisualStage {
-    position: relative;
-    height: 152px;
-    background: #0f0e0c;
-    border-bottom: 1px solid var(--pbt-line);
-    padding: 8px 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-  }
-  .pbtVisualStage.is-photo {
-    background: #f6f5f1;
-    padding: 6px;
-  }
-  .pbtVisualStage img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    display: block;
-  }
-  .pbtVisualStage svg {
-    width: 100%;
-    height: 100%;
-    display: block;
-  }
-  .pbtViewToggle {
-    position: absolute;
-    top: 7px;
-    right: 7px;
-    display: inline-flex;
-    border: 1px solid rgba(196, 168, 119, 0.55);
-    border-radius: 3px;
-    overflow: hidden;
-    background: rgba(18, 17, 15, 0.88);
-    z-index: 2;
-  }
-  .pbtViewToggle button {
-    padding: 4px 7px;
-    font: 600 9px/1 var(--pbt-mono);
-    letter-spacing: 0.05em;
-    color: var(--pbt-ash);
-    background: transparent;
-    border: 0;
-    cursor: pointer;
-    white-space: nowrap;
-  }
-  .pbtViewToggle button.is-on {
-    background: var(--pbt-brass);
-    color: var(--pbt-obsidian);
-  }
-  .pbtLaser {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, transparent 0%, rgba(196, 168, 119, 0.16) 50%, transparent 100%);
-    transform: translateX(-100%);
-    pointer-events: none;
-  }
-  .pbtVisualStage.is-scanning .pbtLaser { animation: pbtScan 0.42s ease-out; }
-  @keyframes pbtScan { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
-
-  .pbtUnitInfo {
-    padding: 10px 12px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 4px 8px;
-    min-width: 0;
-  }
-  .pbtUnitName {
-    font: 600 15px/1.2 var(--pbt-head);
-    color: #ffffff;
-    margin: 0;
-    overflow-wrap: break-word;
-  }
-  .pbtUnitSku {
-    font: 500 10.5px/1.2 var(--pbt-mono);
-    color: var(--pbt-ash);
-  }
-  .pbtUnitDim {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 2px 6px;
-    font: 500 10.5px/1.3 var(--pbt-mono);
-    color: var(--pbt-brass);
-    font-variant-numeric: tabular-nums;
-  }
+  .pbtUnitPhoto.is-photo { background: #f6f5f1; }
+  .pbtUnitPhoto img, .pbtUnitPhoto svg { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .pbtUnitBody { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .pbtUnitName { margin: 0; font: 600 19px/1.2 var(--pbt-head); color: #1b1b19; overflow-wrap: break-word; }
+  .pbtUnitSub { margin: 0; font: 400 14px/1.4 var(--pbt-body); color: #5c5a52; }
+  .pbtUnitDim { margin: 2px 0 8px; font: 500 13px/1.3 var(--pbt-mono); color: var(--pbt-brass-deep); }
   .pbtUnitDim span { white-space: nowrap; }
 
-  .pbtHwSwitchBar {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 6px 10px;
-    padding: 8px 12px;
-    background: var(--pbt-obsidian);
-    border-top: 1px solid var(--pbt-line);
-    border-bottom: 1px solid var(--pbt-line);
+  .pbtBtnRow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .pbtBtn {
+    min-height: 48px; min-width: 0; padding: 8px 10px; border-radius: 8px;
+    display: inline-flex; align-items: center; justify-content: center; text-align: center;
+    font: 600 14.5px/1.25 var(--pbt-body); cursor: pointer; text-decoration: none;
+    overflow-wrap: break-word; border: 1.5px solid transparent;
   }
-  .pbtSizes,
-  .pbtSwatches {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    flex-wrap: wrap;
-  }
-  .pbtSzBtn {
-    height: 28px;
-    padding: 0 8px;
-    border: 1px solid var(--pbt-line);
-    border-radius: 3px;
-    background: var(--pbt-graphite);
-    color: var(--pbt-ash);
-    font: 600 10px/1 var(--pbt-mono);
-    cursor: pointer;
-    white-space: nowrap;
-  }
-  .pbtSzBtn.is-on,
-  .pbtSzBtn:hover {
-    border-color: var(--pbt-brass);
-    color: var(--pbt-stone);
-    background: var(--pbt-brass-soft);
-  }
-  .pbtFinBtn {
-    width: 26px;
-    height: 26px;
-    padding: 2px;
-    border: 1px solid var(--pbt-line);
-    border-radius: 3px;
-    background: var(--pbt-graphite);
-    cursor: pointer;
-  }
-  .pbtFinBtn.is-on {
-    border-color: var(--pbt-brass);
-    box-shadow: 0 0 0 1px var(--pbt-brass);
-  }
-  .pbtFinChip { display: block; width: 100%; height: 100%; border-radius: 1px; }
+  .pbtBtn.is-dark { background: var(--pbt-obsidian); color: var(--pbt-stone); }
+  .pbtBtn.is-dark:hover { background: #2a261f; color: #fff; }
+  .pbtBtn.is-line { background: #fff; color: #1b1b19; border-color: #cfc9ba; }
+  .pbtBtn.is-line:hover { border-color: var(--pbt-brass-deep); color: var(--pbt-brass-deep); }
+  .pbtBtn.is-brass { background: var(--pbt-brass); color: var(--pbt-obsidian); }
+  .pbtBtn.is-brass:hover { background: #d6bc8a; color: #000; }
+  .pbtBtn.is-done { background: #e6f3ea; color: #1d5a35; border-color: #9fcfae; }
 
-  .pbtUnitActions {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1px;
-    background: var(--pbt-line);
+  .pbtDetails { margin-top: 12px; border-top: 1px solid #ece8dc; padding-top: 10px; }
+  .pbtDetails summary { cursor: pointer; font: 600 14px/1.4 var(--pbt-body); color: var(--pbt-brass-deep); }
+  .pbtDetailsBody { display: flex; flex-direction: column; gap: 12px; padding-top: 12px; }
+  .pbtRow { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .pbtLbl { font: 500 12.5px/1.2 var(--pbt-body); color: #7a776d; }
+  .pbtChoices { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pbtChoice {
+    min-height: 40px; padding: 0 12px; border: 1.5px solid #cfc9ba; border-radius: 8px;
+    background: #fff; color: #1b1b19; font: 500 13.5px/1 var(--pbt-body); cursor: pointer;
   }
-  .pbtUAct {
-    min-height: 38px;
-    min-width: 0;
-    padding: 6px 8px;
-    border: 0;
-    background: var(--pbt-graphite);
-    color: var(--pbt-stone);
-    font: 500 10.5px/1.2 var(--pbt-mono);
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    text-decoration: none;
-    overflow-wrap: break-word;
-  }
-  .pbtUAct:hover { background: #26231d; color: var(--pbt-brass); }
-  .pbtUAct.is-primary {
-    background: var(--pbt-brass-soft);
-    color: var(--pbt-brass);
-    font-weight: 700;
-  }
-  .pbtUAct.is-primary:hover { background: var(--pbt-brass); color: var(--pbt-obsidian); }
-  .pbtUAct.is-done { background: #1f392a; color: #d8f2e2; }
+  .pbtChoice.is-on { border-color: var(--pbt-brass-deep); background: #f6efe2; font-weight: 600; }
+  .pbtSwatch { width: 40px; height: 40px; padding: 3px; border: 1.5px solid #cfc9ba; border-radius: 8px; background: #fff; cursor: pointer; }
+  .pbtSwatch span { display: block; width: 100%; height: 100%; border-radius: 4px; }
+  .pbtSwatch.is-on { border-color: var(--pbt-brass-deep); box-shadow: 0 0 0 1px var(--pbt-brass-deep); }
 
-  /* Footer & Zero-Cost Dual Dispatch */
-  .pbtFooter {
-    flex: none;
-    border-top: 1px solid var(--pbt-line);
-    background: var(--pbt-obsidian);
-    padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .pbtFooterMeta {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 2px 8px;
-    font: 500 9px/1.2 var(--pbt-mono);
-    letter-spacing: 0.08em;
-    color: var(--pbt-ash);
-    text-transform: uppercase;
-  }
   .pbtLeadForm {
-    display: none;
-    flex-direction: column;
-    gap: 6px;
-    padding: 10px;
-    margin: 0;
-    border: 1px solid var(--pbt-brass-dim);
-    border-radius: 3px;
-    background: var(--pbt-graphite);
+    display: none; flex-direction: column; gap: 8px; padding: 14px;
+    background: #ffffff; border: 1.5px solid var(--pbt-brass); border-radius: 10px;
   }
   .pbtLeadForm.is-open { display: flex; }
-  .pbtLeadGrid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 6px;
-  }
+  .pbtLeadTitle { font: 600 16px/1.3 var(--pbt-body); color: #1b1b19; }
   .pbtField {
-    width: 100%;
-    min-width: 0;
-    min-height: 36px;
-    height: auto;
-    margin: 0;
-    padding: 6px 9px;
-    border: 1px solid var(--pbt-line);
-    border-radius: 3px;
-    background: var(--pbt-obsidian);
-    color: var(--pbt-stone);
-    font: 400 12.5px/1.3 var(--pbt-body);
+    width: 100%; min-width: 0; min-height: 48px; padding: 8px 12px;
+    border: 1.5px solid #cfc9ba; border-radius: 8px; background: #fff; color: #1b1b19;
+    font: 400 15px/1.3 var(--pbt-body);
   }
-  .pbtField::placeholder { color: #7e7b70; }
-  .pbtField:focus { outline: none; border-color: var(--pbt-brass); }
-  .pbtFooterBtns {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 7px;
-  }
-  .pbtBtnBrass {
-    min-height: 40px;
-    min-width: 0;
-    margin: 0;
-    padding: 6px 10px;
-    border: 1px solid var(--pbt-brass);
-    border-radius: 3px;
-    background: var(--pbt-brass);
-    color: var(--pbt-obsidian);
-    font: 700 10px/1.25 var(--pbt-mono);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    text-align: center;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    text-decoration: none;
-    overflow-wrap: break-word;
-  }
-  .pbtBtnBrass:hover { background: #dac08f; color: #0e0d0b; }
-  .pbtBtnGhost {
-    min-height: 40px;
-    min-width: 0;
-    margin: 0;
-    padding: 6px 10px;
-    border: 1px solid var(--pbt-line);
-    border-radius: 3px;
-    background: var(--pbt-chamber);
-    color: var(--pbt-stone);
-    font: 600 10px/1.25 var(--pbt-mono);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    text-align: center;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    text-decoration: none;
-    overflow-wrap: break-word;
-  }
-  .pbtBtnGhost:hover { border-color: var(--pbt-brass); color: var(--pbt-brass); }
-
+  .pbtField:focus { outline: none; border-color: var(--pbt-brass-deep); }
   .pbtToast {
-    padding: 9px 11px;
-    border: 1px solid var(--pbt-sage);
-    border-radius: 3px;
-    background: rgba(127, 185, 150, 0.12);
-    color: #d6efe0;
-    font: 500 11px/1.45 var(--pbt-mono);
-    overflow-wrap: anywhere;
+    padding: 12px 14px; border-radius: 8px; background: #e6f3ea; border: 1px solid #9fcfae;
+    color: #1d5a35; font: 500 14px/1.5 var(--pbt-body); overflow-wrap: anywhere;
   }
+
+  .pbtFooter {
+    flex: none; padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+    background: #fff; border-top: 1px solid #e2ddd0;
+    display: flex; flex-direction: column; align-items: stretch; gap: 8px;
+  }
+  .pbtWaBig { width: 100%; min-height: 52px; font-size: 16px; }
+  .pbtCallLink {
+    align-self: center; padding: 4px 8px; border: 0; background: none; cursor: pointer;
+    color: #5c5a52; font: 500 14px/1.3 var(--pbt-body); text-decoration: underline; text-underline-offset: 3px;
+  }
+  .pbtCallLink:hover { color: var(--pbt-brass-deep); }
 
   /* =====================================================================
-   * 03. RESPONSIVE ZERO-OVERFLOW BREAKPOINTS (320px .. 768px)
+   * 03. RESPONSIVE — zero overflow 320px .. 1920px
    * ===================================================================== */
   @media (max-width: 768px) {
-    a#corpWa.corpWaDock {
-      min-height: 60px;
-      border-radius: 6px;
-      right: max(14px, env(safe-area-inset-right, 0px));
-      bottom: max(14px, env(safe-area-inset-bottom, 0px));
-    }
-    body:has(.orderDock:not([hidden])) a#corpWa.corpWaDock {
-      bottom: calc(86px + env(safe-area-inset-bottom, 0px));
-    }
+    a#corpWa.corpWaDock { min-height: 60px; border-radius: 6px; right: max(14px, env(safe-area-inset-right, 0px)); bottom: max(14px, env(safe-area-inset-bottom, 0px)); }
+    body:has(.orderDock:not([hidden])) a#corpWa.corpWaDock { bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
     a#corpWa.corpWaDock .corpWaEmblem { width: 56px; min-height: 58px; }
     a#corpWa.corpWaDock .waMark { width: 30px; height: 30px; }
     a#corpWa.corpWaDock .corpWaCopy { padding: 8px 6px 8px 12px; }
@@ -893,61 +458,31 @@ JavaScript kapalıyken doğrudan WhatsApp Proje Masası'nı açar; JavaScript a�
     a#corpWa.corpWaDock .corpWaArrow { padding: 0 12px 0 6px; }
     a#corpWa.corpWaDock .corpWaArrow svg { width: 14px; height: 14px; }
   }
-
   @media (max-width: 560px) {
-    .pbtTerminal {
-      inset: 0;
-      width: 100%;
-      height: 100vh;
-      height: 100dvh;
-      right: 0;
-      bottom: 0;
-      border: 0;
-      border-radius: 0;
-    }
-    .pbtHead { padding-top: calc(10px + env(safe-area-inset-top, 0px)); }
+    .pbtTerminal { inset: 0; width: 100%; height: 100vh; height: 100dvh; right: 0; bottom: 0; border: 0; border-radius: 0; }
+    .pbtHead { padding-top: calc(14px + env(safe-area-inset-top, 0px)); }
     .pbtInput, .pbtField { font-size: 16px; }
-    .pbtLeadGrid, .pbtFooterBtns { grid-template-columns: minmax(0, 1fr); }
   }
-
   @media (max-width: 400px) {
-    .pbtCodeTitle { font-size: 9.5px; letter-spacing: 0.04em; }
-    .pbtMiniBtn { height: 28px; min-width: 28px; padding: 0 6px; font-size: 9.5px; }
-    .pbtMode { padding: 6px 7px; gap: 5px; }
-    .pbtModeTxt { font-size: 10.5px; }
-    .pbtChip { font-size: 9.5px; padding: 5px 5px; }
-    .pbtBody { padding: 10px 11px; gap: 9px; }
-    .pbtFooter { padding: 9px 11px calc(9px + env(safe-area-inset-bottom, 0px)); }
-    .pbtVisualStage { height: 132px; }
+    .pbtBody { padding: 14px 12px; }
+    .pbtHello h3 { font-size: 20px; }
+    .pbtUnitPhoto { height: 150px; }
   }
-
+  @media (max-width: 340px) {
+    .pbtBtnRow { grid-template-columns: minmax(0, 1fr); }
+  }
   @media (max-width: 370px) {
-    a#corpWa.corpWaDock .corpWaCopy,
-    a#corpWa.corpWaDock .corpWaArrow { display: none; }
+    a#corpWa.corpWaDock .corpWaCopy, a#corpWa.corpWaDock .corpWaArrow { display: none; }
     a#corpWa.corpWaDock { min-height: 52px; }
     a#corpWa.corpWaDock .corpWaEmblem { width: 52px; min-height: 52px; border-right: 0; }
   }
-
-  @media (max-height: 520px) {
-    .pbtChips { display: none; }
-    .pbtVisualStage { height: 112px; }
-  }
-
   @media (prefers-reduced-motion: reduce) {
-    a#corpWa.corpWaDock,
-    .pbtTerminal,
-    .pbtBackdrop,
-    .pbtLaser {
-      transition: none !important;
-      animation: none !important;
-    }
+    a#corpWa.corpWaDock, .pbtTerminal, .pbtBackdrop { transition: none !important; animation: none !important; }
   }
 }
 
 @media print {
-  a#corpWa.corpWaDock,
-  .pbtTerminal,
-  .pbtBackdrop { display: none !important; }
+  a#corpWa.corpWaDock, .pbtTerminal, .pbtBackdrop { display: none !important; }
 }
 
 ```
@@ -1073,6 +608,47 @@ JavaScript kapalıyken doğrudan WhatsApp Proje Masası'nı açar; JavaScript a�
       marginLabel: 'L/R GAP'
     }
   };
+
+  /* ---- Simplified, customer-friendly copy (overrides the technical labels above) ---- */
+  Object.assign(UI.tr, {
+    hello: 'Size nasıl yardımcı olalım?',
+    helloSub: 'Ürün seçimi, ölçü kontrolü ve teklif için buradayız.',
+    quick: [
+      { id: 'size', label: 'Ölçüme uygun ürün bul', hint: 'Duvar boşluğunuzu yazın' },
+      { id: 'quote', label: 'Fiyat / teklif almak istiyorum', hint: 'Size dönüş yapalım' },
+      { id: 'cad', label: 'Çizim (DXF) ve şartname indir', hint: 'Mimarlar için, ücretsiz' }
+    ],
+    sizePrompt: 'Duvar boşluğunuzun genişliğini yazın, size en uygun ürünü seçelim. Örnek: **185 cm**',
+    cmdPlaceholder: 'Sorunuzu yazın...',
+    cmdRun: 'Gönder',
+    more: 'Devamını oku', less: 'Kapat',
+    cardOpen: 'Ürünü Gör', cardAdd: '+ Teklife Ekle', cardAdded: '✓ Teklifte',
+    details: 'Boyut, yüzey ve çizim',
+    footWa: 'WhatsApp’tan yazın', footCall: 'Sizi arayalım',
+    fldName: 'Adınız / Firmanız', fldContact: 'Telefon veya e-posta', fldNote: 'Notunuz (isteğe bağlı)',
+    btnSendLead: 'Gönder', leadTitle: 'Size dönüş yapalım',
+    langBtn: 'EN', closeLbl: 'Kapat'
+  });
+  Object.assign(UI.en, {
+    hello: 'How can we help?',
+    helloSub: 'Product selection, size check and quotes, in one place.',
+    quick: [
+      { id: 'size', label: 'Find a product for my space', hint: 'Enter your wall width' },
+      { id: 'quote', label: 'Get a price / quotation', hint: 'We will get back to you' },
+      { id: 'cad', label: 'Download CAD (DXF) & spec', hint: 'For architects, free' }
+    ],
+    sizePrompt: 'Type the width of your wall niche and we will pick the best fit. Example: **185 cm**',
+    cmdPlaceholder: 'Type your question...',
+    cmdRun: 'Send',
+    more: 'Read more', less: 'Close',
+    cardOpen: 'View Product', cardAdd: '+ Add to Quote', cardAdded: '✓ In Quote',
+    details: 'Size, finish & drawings',
+    footWa: 'Chat on WhatsApp', footCall: 'Request a call back',
+    fldName: 'Your name / company', fldContact: 'Phone or email', fldNote: 'Note (optional)',
+    btnSendLead: 'Send', leadTitle: 'We will get back to you',
+    langBtn: 'TR', closeLbl: 'Close'
+  });
+  UI.tr.actRfqDone = '✓ Teklifte'; UI.en.actRfqDone = '✓ In Quote';
 
   /* =========================================================================
    * STAGE 1: ZERO-COST TR/EN FUZZY LEVENSHTEIN & PHONETIC NLP ENGINE
@@ -1465,7 +1041,6 @@ JavaScript kapalıyken doğrudan WhatsApp Proje Masası'nı açar; JavaScript a�
         var bestApp = fittingCoffee[0];
         var spareMm = bestApp.applianceBayHeightMm - machineMm;
         getVariant(bestApp.sku, 'M', matchedFinish ? matchedFinish.code : null);
-        state.viewMode[bestApp.sku] = 'cad';
         var secondApp = fittingCoffee.length > 1 ? fittingCoffee[1] : null;
         var skusOut = secondApp ? [bestApp.sku, secondApp.sku] : [bestApp.sku];
         return {
@@ -1477,7 +1052,6 @@ JavaScript kapalıyken doğrudan WhatsApp Proje Masası'nı açar; JavaScript a�
         };
       }
       getVariant('PB-HT-01', 'M', null);
-      state.viewMode['PB-HT-01'] = 'cad';
       return {
         readout: lang === 'tr'
           ? 'CİHAZ NİŞİ KONTROLÜ: **' + machineMm + ' mm** yüksekliğindeki ekipman kapalı portal nişlerinden (maks. 680 mm) daha yüksektir. Üst kotu tamamen açık olan **Endüstri (PB-HT-01)** veya ışık köprülü **Atrium (PB-IS-01 · 950 mm)** tam uyumludur.'
@@ -1633,8 +1207,6 @@ JavaScript kapalıyken doğrudan WhatsApp Proje Masası'nı açar; JavaScript a�
         }
         var chosenFin = matchedFinish ? matchedFinish.code : (wantsClinic ? 'FIN-03' : topM.defaultFinish);
         getVariant(topM.sku, optSz, chosenFin);
-        // Auto-show CAD envelope view when user gives a wall niche dimension!
-        if (state.nicheCm) state.viewMode[topM.sku] = 'cad';
         chosenSkus.push(topM.sku);
 
         if (scoredModels.length > 1 && scoredModels[1].score >= 0.74 && chosenSkus.length < 2) {
@@ -1864,141 +1436,124 @@ JavaScript kapalıyken doğrudan WhatsApp Proje Masası'nı açar; JavaScript a�
     btn.textContent = UI[activeLang].actRfqDone;
   }
 
+  function shortenReadout(text) {
+    var plain = String(text || '');
+    var sentences = plain.replace(/\n+/g, ' ¶ ').match(/.+?[.!?](?=\s|$)/g) || [plain];
+    var head = '';
+    var i = 0;
+    while (i < sentences.length && (head.length < 150 || i < 1)) { head += (head ? ' ' : '') + sentences[i]; i++; }
+    var tail = sentences.slice(i).join(' ');
+    return { head: head.replace(/ ¶ /g, ' '), tail: tail.replace(/ ¶ /g, '\n\n').trim() };
+  }
+
   function renderUnitCardsHtml() {
     var copy = UI[activeLang];
-    return state.displayedSkus.map(function (sku) {
+    return state.displayedSkus.slice(0, 2).map(function (sku) {
       var m = findModel(sku);
       if (!m) return '';
       var v = getVariant(sku);
       var wCm = m.widths[v.size] || m.widths.M;
       var curView = state.viewMode[m.sku] || 'photo';
+      var pagePrefix = activeLang === 'tr' ? (basePath === '../' ? '' : 'tr/') : basePath;
+      var modelHref = pagePrefix + m.slug + '.html#/urun/' + m.sku + '/' + v.finish + '/' + v.size;
 
       var szHtml = SIZE_KEYS.map(function (sz) {
-        return '<button type="button" class="pbtSzBtn' + (v.size === sz ? ' is-on' : '') + '" data-unit-sz="' + sz + '" data-unit-sku="' + m.sku + '" translate="no">' + sz + '·' + m.widths[sz] + '</button>';
+        return '<button type="button" class="pbtChoice' + (v.size === sz ? ' is-on' : '') + '" data-unit-sz="' + sz + '" data-unit-sku="' + m.sku + '" translate="no">' + m.widths[sz] + ' cm</button>';
       }).join('');
-
       var finHtml = kb.finishes.map(function (f) {
         var label = f.code + ' ' + (activeLang === 'tr' ? f.nameTr : f.nameEn);
         var bg = 'linear-gradient(135deg,' + f.primary + ' 52%,' + f.secondary + ' 52%)';
-        return '<button type="button" class="pbtFinBtn' + (v.finish === f.code ? ' is-on' : '') + '" title="' + escHtml(label) + '" aria-label="' + escHtml(label) + '" data-unit-fin="' + f.code + '" data-unit-sku="' + m.sku + '"><span class="pbtFinChip" style="background:' + bg + '"></span></button>';
+        return '<button type="button" class="pbtSwatch' + (v.finish === f.code ? ' is-on' : '') + '" title="' + escHtml(label) + '" aria-label="' + escHtml(label) + '" data-unit-fin="' + f.code + '" data-unit-sku="' + m.sku + '"><span style="background:' + bg + '"></span></button>';
       }).join('');
 
-      var cadSvg = buildOrthographicCadSvg(m, v.size, v.finish, state.nicheCm, true);
-      var stageInner = curView === 'photo'
+      var stage = curView === 'photo'
         ? '<img src="' + escHtml(studioImgUrl(m, v.size, v.finish)) + '" alt="' + escHtml((activeLang === 'tr' ? m.nameTr : m.nameEn) + ' · ' + v.finish) + '" width="320" height="180" loading="lazy">'
-        : cadSvg;
-
-      var pagePrefix = activeLang === 'tr' ? (basePath === '../' ? '' : 'tr/') : basePath;
-      var modelHref = pagePrefix + m.slug + '.html#/urun/' + m.sku + '/' + v.finish + '/' + v.size;
-      var dxfHref = realDxfUrl(m, v.size);
-      var a4Href = realSheetUrl(m, v.size, v.finish);
+        : buildOrthographicCadSvg(m, v.size, v.finish, state.nicheCm, true);
 
       return (
         '<article class="pbtUnit" data-card-sku="' + m.sku + '">' +
-          '<div class="pbtVisualStage' + (curView === 'photo' ? ' is-photo' : '') + '">' +
-            '<div class="pbtViewToggle" translate="no">' +
-              '<button type="button" class="' + (curView === 'photo' ? 'is-on' : '') + '" data-set-view="photo" data-view-sku="' + m.sku + '">' + copy.viewPhoto + '</button>' +
-              '<button type="button" class="' + (curView === 'cad' ? 'is-on' : '') + '" data-set-view="cad" data-view-sku="' + m.sku + '">' + copy.viewCad + '</button>' +
+          '<div class="pbtUnitPhoto' + (curView === 'photo' ? ' is-photo' : '') + '">' + stage + '</div>' +
+          '<div class="pbtUnitBody">' +
+            '<h4 class="pbtUnitName" translate="no">' + escHtml(activeLang === 'tr' ? m.nameTr : m.nameEn) + '</h4>' +
+            '<p class="pbtUnitSub">' + escHtml(activeLang === 'tr' ? m.subTr : m.subEn) + '</p>' +
+            '<p class="pbtUnitDim" translate="no"><span>' + wCm + ' × ' + m.depth + ' × ' + m.height + ' cm</span></p>' +
+            '<div class="pbtBtnRow">' +
+              '<a class="pbtBtn is-dark" href="' + escHtml(modelHref) + '" data-open-sku="' + m.sku + '" data-open-fin="' + v.finish + '" data-open-sz="' + v.size + '">' + escHtml(copy.cardOpen) + '</a>' +
+              '<button type="button" class="pbtBtn is-line" data-add-rfq="' + m.sku + '">' + escHtml(copy.cardAdd) + '</button>' +
             '</div>' +
-            stageInner +
-            '<div class="pbtLaser"></div>' +
-          '</div>' +
-          '<div class="pbtUnitInfo">' +
-            '<h4 class="pbtUnitName" translate="no">' + escHtml(activeLang === 'tr' ? m.nameTr : m.nameEn) + ' <span class="pbtUnitSku">// ' + m.sku + '</span></h4>' +
-            '<div class="pbtUnitDim" translate="no"><span>' + wCm + ' × ' + m.depth + ' × ' + m.height + ' cm</span><span>' + (wCm * 10) + ' × ' + (m.depth * 10) + ' × ' + (m.height * 10) + ' mm</span></div>' +
-          '</div>' +
-          '<div class="pbtHwSwitchBar">' +
-            '<div class="pbtSizes">' + szHtml + '</div>' +
-            '<div class="pbtSwatches">' + finHtml + '</div>' +
-          '</div>' +
-          '<div class="pbtUnitActions">' +
-            '<a class="pbtUAct is-primary" href="' + escHtml(modelHref) + '" data-open-sku="' + m.sku + '" data-open-fin="' + v.finish + '" data-open-sz="' + v.size + '">' + escHtml(copy.actOpen) + '</a>' +
-            '<button type="button" class="pbtUAct" data-add-rfq="' + m.sku + '">' + escHtml(copy.actRfq) + '</button>' +
-            '<a class="pbtUAct" href="' + escHtml(dxfHref) + '" download data-dl-dxf="' + m.sku + '" translate="no">' + escHtml(copy.actDxf) + '</a>' +
-            '<a class="pbtUAct" href="' + escHtml(a4Href) + '" target="_blank" rel="noopener">' + escHtml(copy.actA4) + '</a>' +
+            '<details class="pbtDetails"><summary>' + escHtml(copy.details) + '</summary>' +
+              '<div class="pbtDetailsBody">' +
+                '<div class="pbtRow"><span class="pbtLbl">' + (activeLang === 'tr' ? 'Genişlik' : 'Width') + '</span><div class="pbtChoices">' + szHtml + '</div></div>' +
+                '<div class="pbtRow"><span class="pbtLbl">' + (activeLang === 'tr' ? 'Yüzey' : 'Finish') + '</span><div class="pbtChoices">' + finHtml + '</div></div>' +
+                '<div class="pbtRow"><span class="pbtLbl">' + (activeLang === 'tr' ? 'Görünüm' : 'View') + '</span><div class="pbtChoices">' +
+                  '<button type="button" class="pbtChoice' + (curView === 'photo' ? ' is-on' : '') + '" data-set-view="photo" data-view-sku="' + m.sku + '">' + (activeLang === 'tr' ? 'Fotoğraf' : 'Photo') + '</button>' +
+                  '<button type="button" class="pbtChoice' + (curView === 'cad' ? ' is-on' : '') + '" data-set-view="cad" data-view-sku="' + m.sku + '">' + (activeLang === 'tr' ? 'Çizim' : 'Drawing') + '</button></div></div>' +
+                '<div class="pbtBtnRow">' +
+                  '<a class="pbtBtn is-line" href="' + escHtml(realDxfUrl(m, v.size)) + '" download data-dl-dxf="' + m.sku + '" translate="no">' + escHtml(copy.actDxf) + '</a>' +
+                  '<a class="pbtBtn is-line" href="' + escHtml(realSheetUrl(m, v.size, v.finish)) + '" target="_blank" rel="noopener">' + escHtml(copy.actA4) + '</a>' +
+                '</div>' +
+              '</div></details>' +
           '</div>' +
         '</article>'
       );
     }).join('');
   }
 
-  function renderTerminalState(triggerScan) {
+  function renderTerminalState(triggerScroll) {
     if (!deskEl) return;
     var copy = UI[activeLang];
-    var prof = (kb.contextProfiles && kb.contextProfiles[state.contextKey]) || kb.contextProfiles.home;
 
-    deskEl.querySelector('[data-term-lang="tr"]').setAttribute('data-active', activeLang === 'tr' ? 'true' : 'false');
-    deskEl.querySelector('[data-term-lang="en"]').setAttribute('data-active', activeLang === 'en' ? 'true' : 'false');
+    deskEl.querySelector('[data-t-hello]').textContent = copy.hello;
+    deskEl.querySelector('[data-t-hellosub]').textContent = copy.helloSub;
+    deskEl.querySelector('[data-term-lang-toggle]').textContent = copy.langBtn;
+    deskEl.querySelector('[data-term-close]').setAttribute('aria-label', copy.closeLbl);
 
-    var headText = activeLang === 'tr' ? prof.ctaTr : prof.ctaEn;
-    if (state.lockedSku) {
-      var lm = findModel(state.lockedSku);
-      if (lm) headText = (activeLang === 'tr' ? lm.nameTr : lm.nameEn) + ' // ' + lm.sku;
-    }
-    deskEl.querySelector('[data-t-heading]').textContent = headText;
-    deskEl.querySelector('[data-t-session]').textContent = 'CTX:' + (state.lockedSku || state.contextKey.toUpperCase()) + ' · ' + sessionId;
-
-    deskEl.querySelector('[data-t-modes]').innerHTML = copy.modes.map(function (md) {
-      return '<button type="button" class="pbtMode' + (state.activeMode === md.id ? ' is-active' : '') + '" data-mode-btn="' + md.id + '" data-mode-q="' + escHtml(md.q) + '">' +
-        '<span class="pbtModeNum">' + md.id + '</span>' +
-        '<span class="pbtModeTxt">' + escHtml(md.label) + '</span></button>';
+    deskEl.querySelector('[data-t-quick]').innerHTML = copy.quick.map(function (q) {
+      return '<button type="button" class="pbtQuickBtn" data-quick="' + q.id + '"><span class="pbtQuickTitle">' + escHtml(q.label) + '</span><span class="pbtQuickHint">' + escHtml(q.hint) + '</span></button>';
     }).join('');
 
-    deskEl.querySelector('[data-t-cmdlabel]').textContent = copy.cmdLabel;
-    deskEl.querySelector('[data-t-cmdhint]').textContent = copy.cmdHint;
     deskEl.querySelector('.pbtInput').placeholder = copy.cmdPlaceholder;
     deskEl.querySelector('.pbtRunBtn').textContent = copy.cmdRun;
 
-    deskEl.querySelector('[data-t-chips]').innerHTML = copy.chips.map(function (pair) {
-      return '<button type="button" class="pbtChip" data-chip-q="' + escHtml(pair[1]) + '">' + escHtml(pair[0]) + '</button>';
-    }).join('');
-
-    deskEl.querySelector('[data-t-rtitle]').textContent = copy.readoutTitle;
-    deskEl.querySelector('[data-t-rbadge]').textContent = copy.engineBadge;
-
-    var corrEl = deskEl.querySelector('[data-t-corr]');
-    if (state.correctionLog) {
-      corrEl.style.display = 'block';
-      corrEl.textContent = copy.correctedPrefix + state.correctionLog;
-    } else {
-      corrEl.style.display = 'none';
-    }
-
-    var welcomeFallback = activeLang === 'tr' ? prof.welcomeTr : prof.welcomeEn;
-    deskEl.querySelector('[data-t-rtext]').innerHTML = formatRich(state.lastReadout || welcomeFallback);
-
-    var unitsBox = deskEl.querySelector('[data-t-units]');
-    unitsBox.innerHTML = renderUnitCardsHtml();
-    if (triggerScan) {
-      unitsBox.querySelectorAll('.pbtVisualStage').forEach(function (vp) {
-        vp.classList.add('is-scanning');
-        setTimeout(function () { vp.classList.remove('is-scanning'); }, 440);
-      });
-      var readoutEl = deskEl.querySelector('.pbtReadout');
-      var bodyEl = deskEl.querySelector('.pbtBody');
-      if (readoutEl && bodyEl) {
-        requestAnimationFrame(function () {
-          var bRect = bodyEl.getBoundingClientRect();
-          var rRect = readoutEl.getBoundingClientRect();
-          var top = Math.max(0, bodyEl.scrollTop + (rRect.top - bRect.top) - 10);
-          bodyEl.scrollTo({ top: top, behavior: 'smooth' });
-        });
+    var answerBox = deskEl.querySelector('.pbtReadout');
+    var textEl = deskEl.querySelector('.pbtReadoutText');
+    if (state.lastReadout) {
+      var sh = shortenReadout(state.lastReadout);
+      var html = '<span>' + formatRich(sh.head) + '</span>';
+      if (sh.tail) {
+        html += ' <span class="pbtTail" hidden>' + formatRich(sh.tail) + '</span> <button type="button" class="pbtMore" data-more>' + escHtml(copy.more) + '</button>';
       }
+      textEl.innerHTML = html;
+      answerBox.hidden = false;
+    } else {
+      answerBox.hidden = true;
+      textEl.innerHTML = '';
     }
 
-    deskEl.querySelector('[data-t-ftitle]').textContent = copy.footerTitle;
-    deskEl.querySelector('[data-t-fright]').textContent = copy.footerRight;
-    deskEl.querySelector('[data-t-cb-toggle]').textContent = copy.btnLeaveContact;
+    deskEl.querySelector('[data-t-units]').innerHTML = state.lastReadout ? renderUnitCardsHtml() : '';
+
     var waEl = deskEl.querySelector('[data-t-wa]');
-    waEl.textContent = copy.btnWaDispatch;
+    waEl.textContent = copy.footWa;
     waEl.href = buildWhatsAppUrl('');
+    deskEl.querySelector('[data-t-cb-toggle]').textContent = copy.footCall;
 
     var formEl = deskEl.querySelector('.pbtLeadForm');
     formEl.classList.toggle('is-open', !!state.formOpen);
+    deskEl.querySelector('[data-t-leadtitle]').textContent = copy.leadTitle;
     formEl.querySelector('[name="name"]').placeholder = copy.fldName;
     formEl.querySelector('[name="contact"]').placeholder = copy.fldContact;
     formEl.querySelector('[name="note"]').placeholder = copy.fldNote;
     formEl.querySelector('[type="submit"]').textContent = copy.btnSendLead;
+
+    if (triggerScroll) {
+      var bodyEl = deskEl.querySelector('.pbtBody');
+      var target = state.formOpen ? formEl : answerBox;
+      requestAnimationFrame(function () {
+        var bRect = bodyEl.getBoundingClientRect();
+        var tRect = target.getBoundingClientRect();
+        bodyEl.scrollTo({ top: Math.max(0, bodyEl.scrollTop + (tRect.top - bRect.top) - 10), behavior: 'smooth' });
+      });
+    }
   }
 
   async function runTerminalQuery(queryStr, modeId) {
@@ -2113,6 +1668,7 @@ JavaScript kapalıyken doğrudan WhatsApp Proje Masası'nı açar; JavaScript a�
     toastBox.innerHTML = '<div class="pbtToast">' + escHtml(UI[activeLang].leadSentOk) + '<br><strong>' + escHtml(sessionId) + ':</strong> ' + escHtml(brief) + '</div>';
     formEl.reset();
     formEl.classList.remove('is-open');
+    state.formOpen = false;
     state.needsEscalation = false;
   }
 
@@ -2128,106 +1684,82 @@ JavaScript kapalıyken doğrudan WhatsApp Proje Masası'nı açar; JavaScript a�
     deskEl.className = 'pbtTerminal';
     deskEl.setAttribute('role', 'dialog');
     deskEl.setAttribute('aria-modal', 'true');
-    deskEl.setAttribute('aria-label', 'POURBLOCK Project Terminal 01');
+    deskEl.setAttribute('aria-label', 'POURBLOCK');
     deskEl.hidden = true;
 
     deskEl.innerHTML =
-      '<div class="pbtBrassBar"></div>' +
       '<header class="pbtHead">' +
-        '<div class="pbtHeadLeft">' +
-          '<i class="pbtSignal" aria-hidden="true"></i>' +
-          '<span class="pbtCodeTitle" translate="no">POURBLOCK <span>// TERMINAL 01</span></span>' +
-        '</div>' +
+        '<span class="pbtBrand" translate="no">POURBLOCK</span>' +
         '<div class="pbtHeadControls">' +
-          '<button type="button" class="pbtMiniBtn" data-term-lang="tr" translate="no">TR</button>' +
-          '<button type="button" class="pbtMiniBtn" data-term-lang="en" translate="no">EN</button>' +
-          '<button type="button" class="pbtMiniBtn" data-term-close aria-label="Close">×</button>' +
+          '<button type="button" class="pbtMiniBtn" data-term-lang-toggle translate="no"></button>' +
+          '<button type="button" class="pbtMiniBtn" data-term-close>×</button>' +
         '</div>' +
       '</header>' +
       '<div class="pbtBody">' +
-        '<div class="pbtCtxRow">' +
-          '<h3 class="pbtCtxHeading" data-t-heading></h3>' +
-          '<span class="pbtCtxSession" data-t-session translate="no"></span>' +
-        '</div>' +
-        '<div class="pbtModes" data-t-modes></div>' +
-        '<form class="pbtCmdBox">' +
-          '<div class="pbtCmdTop"><span data-t-cmdlabel></span><span data-t-cmdhint></span></div>' +
-          '<div class="pbtCmdRow">' +
-            '<span class="pbtPromptMark" translate="no">&gt;_</span>' +
-            '<input class="pbtInput" type="text" autocomplete="off">' +
-            '<button class="pbtRunBtn" type="submit"></button>' +
-          '</div>' +
-          '<div class="pbtChips" data-t-chips></div>' +
-        '</form>' +
-        '<section class="pbtReadout" aria-live="polite">' +
-          '<div class="pbtReadoutHead"><span data-t-rtitle></span><span data-t-rbadge translate="no"></span></div>' +
-          '<div class="pbtCorrectionNote" data-t-corr style="display:none"></div>' +
-          '<div class="pbtReadoutText" data-t-rtext></div>' +
-        '</section>' +
+        '<div class="pbtHello"><h3 data-t-hello></h3><p data-t-hellosub></p></div>' +
+        '<div class="pbtQuick" data-t-quick></div>' +
+        '<form class="pbtCmdBox"><div class="pbtCmdRow">' +
+          '<input class="pbtInput" type="text" autocomplete="off">' +
+          '<button class="pbtRunBtn" type="submit"></button>' +
+        '</div></form>' +
+        '<section class="pbtReadout" aria-live="polite" hidden><div class="pbtReadoutText"></div></section>' +
         '<div class="pbtUnits" data-t-units></div>' +
+        '<form class="pbtLeadForm">' +
+          '<strong class="pbtLeadTitle" data-t-leadtitle></strong>' +
+          '<input class="pbtField" type="text" name="name" required>' +
+          '<input class="pbtField" type="text" name="contact" required>' +
+          '<input class="pbtField" type="text" name="note">' +
+          '<button type="submit" class="pbtBtn is-brass"></button>' +
+        '</form>' +
         '<div data-t-toast></div>' +
       '</div>' +
       '<footer class="pbtFooter">' +
-        '<div class="pbtFooterMeta"><span data-t-ftitle></span><span data-t-fright></span></div>' +
-        '<form class="pbtLeadForm">' +
-          '<div class="pbtLeadGrid">' +
-            '<input class="pbtField" type="text" name="name" required>' +
-            '<input class="pbtField" type="text" name="contact" required>' +
-          '</div>' +
-          '<input class="pbtField" type="text" name="note">' +
-          '<button type="submit" class="pbtBtnBrass"></button>' +
-        '</form>' +
-        '<div class="pbtFooterBtns">' +
-          '<button type="button" class="pbtBtnGhost" data-t-cb-toggle></button>' +
-          '<a class="pbtBtnBrass" data-t-wa href="#" target="_blank" rel="noopener noreferrer"></a>' +
-        '</div>' +
+        '<a class="pbtBtn is-brass pbtWaBig" data-t-wa href="#" target="_blank" rel="noopener noreferrer"></a>' +
+        '<button type="button" class="pbtCallLink" data-t-cb-toggle></button>' +
       '</footer>';
 
     document.body.append(backdropEl, deskEl);
 
     deskEl.addEventListener('click', function (ev) {
-      if (ev.target.closest('[data-term-close]')) {
-        closeTerminal();
-        return;
-      }
-      var lBtn = ev.target.closest('[data-term-lang]');
-      if (lBtn) {
-        activeLang = lBtn.getAttribute('data-term-lang');
+      if (ev.target.closest('[data-term-close]')) { closeTerminal(); return; }
+      if (ev.target.closest('[data-term-lang-toggle]')) {
+        activeLang = activeLang === 'tr' ? 'en' : 'tr';
         state.lastReadout = '';
         renderTerminalState(false);
         syncDockButton();
         return;
       }
-      var mBtn = ev.target.closest('[data-mode-btn]');
-      if (mBtn) {
-        runTerminalQuery(mBtn.getAttribute('data-mode-q'), mBtn.getAttribute('data-mode-btn'));
+      var more = ev.target.closest('[data-more]');
+      if (more) {
+        var tail = deskEl.querySelector('.pbtTail');
+        tail.hidden = !tail.hidden;
+        more.textContent = tail.hidden ? UI[activeLang].more : UI[activeLang].less;
         return;
       }
-      var cBtn = ev.target.closest('[data-chip-q]');
-      if (cBtn) {
-        runTerminalQuery(cBtn.getAttribute('data-chip-q'));
+      var qBtn = ev.target.closest('[data-quick]');
+      if (qBtn) {
+        var kind = qBtn.getAttribute('data-quick');
+        if (kind === 'size') {
+          state.lastReadout = UI[activeLang].sizePrompt;
+          state.displayedSkus = [];
+          state.formOpen = false;
+          renderTerminalState(true);
+          deskEl.querySelector('.pbtInput').focus();
+        } else if (kind === 'quote') {
+          state.formOpen = true;
+          renderTerminalState(true);
+          deskEl.querySelector('.pbtLeadForm input').focus({ preventScroll: true });
+        } else {
+          runTerminalQuery(activeLang === 'tr' ? '1:1 AutoCAD DXF çizimleri ve A4 teknik şartname föyleri' : '1:1 AutoCAD DXF drawings and A4 specification sheets');
+        }
         return;
       }
       var vBtn = ev.target.closest('[data-set-view]');
-      if (vBtn) {
-        state.viewMode[vBtn.getAttribute('data-view-sku')] = vBtn.getAttribute('data-set-view');
-        renderTerminalState(false);
-        return;
-      }
+      if (vBtn) { state.viewMode[vBtn.getAttribute('data-view-sku')] = vBtn.getAttribute('data-set-view'); keepDetailsOpen(); return; }
       var szBtn = ev.target.closest('[data-unit-sz]');
-      if (szBtn) {
-        getVariant(szBtn.getAttribute('data-unit-sku'), szBtn.getAttribute('data-unit-sz'), null);
-        renderTerminalState(true);
-        syncDockButton();
-        return;
-      }
+      if (szBtn) { getVariant(szBtn.getAttribute('data-unit-sku'), szBtn.getAttribute('data-unit-sz'), null); keepDetailsOpen(); syncDockButton(); return; }
       var finBtn = ev.target.closest('[data-unit-fin]');
-      if (finBtn) {
-        getVariant(finBtn.getAttribute('data-unit-sku'), null, finBtn.getAttribute('data-unit-fin'));
-        renderTerminalState(true);
-        syncDockButton();
-        return;
-      }
+      if (finBtn) { getVariant(finBtn.getAttribute('data-unit-sku'), null, finBtn.getAttribute('data-unit-fin')); keepDetailsOpen(); syncDockButton(); return; }
       var dxfLink = ev.target.closest('[data-dl-dxf]');
       if (dxfLink && !location.protocol?.startsWith('http')) {
         ev.preventDefault();
@@ -2241,23 +1773,23 @@ JavaScript kapalıyken doğrudan WhatsApp Proje Masası'nı açar; JavaScript a�
         ev.preventDefault();
         var targetHash = '#/urun/' + openLink.dataset.openSku + '/' + openLink.dataset.openFin + '/' + openLink.dataset.openSz;
         closeTerminal();
-        if (location.hash === targetHash) route();
-        else location.hash = targetHash;
+        if (location.hash === targetHash) route(); else location.hash = targetHash;
         return;
       }
       var rfqBtn = ev.target.closest('[data-add-rfq]');
-      if (rfqBtn) {
-        addRfqItem(rfqBtn.getAttribute('data-add-rfq'), rfqBtn);
-        return;
-      }
-      var cbBtn = ev.target.closest('[data-t-cb-toggle]');
-      if (cbBtn) {
+      if (rfqBtn) { addRfqItem(rfqBtn.getAttribute('data-add-rfq'), rfqBtn); return; }
+      if (ev.target.closest('[data-t-cb-toggle]')) {
         state.formOpen = !state.formOpen;
-        var lf = deskEl.querySelector('.pbtLeadForm');
-        lf.classList.toggle('is-open', state.formOpen);
-        if (state.formOpen) lf.querySelector('input').focus();
+        renderTerminalState(state.formOpen);
+        if (state.formOpen) deskEl.querySelector('.pbtLeadForm input').focus({ preventScroll: true });
       }
     });
+
+    function keepDetailsOpen() {
+      renderTerminalState(false);
+      var d = deskEl.querySelector('.pbtDetails');
+      if (d) d.open = true;
+    }
 
     deskEl.querySelector('.pbtCmdBox').addEventListener('submit', function (ev) {
       ev.preventDefault();
@@ -2266,7 +1798,6 @@ JavaScript kapalıyken doğrudan WhatsApp Proje Masası'nı açar; JavaScript a�
       inp.value = '';
       runTerminalQuery(v);
     });
-
     deskEl.querySelector('.pbtLeadForm').addEventListener('submit', function (ev) {
       ev.preventDefault();
       submitZeroCostLead(ev.target);

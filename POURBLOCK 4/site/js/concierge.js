@@ -115,6 +115,47 @@
     }
   };
 
+  /* ---- Simplified, customer-friendly copy (overrides the technical labels above) ---- */
+  Object.assign(UI.tr, {
+    hello: 'Size nasıl yardımcı olalım?',
+    helloSub: 'Ürün seçimi, ölçü kontrolü ve teklif için buradayız.',
+    quick: [
+      { id: 'size', label: 'Ölçüme uygun ürün bul', hint: 'Duvar boşluğunuzu yazın' },
+      { id: 'quote', label: 'Fiyat / teklif almak istiyorum', hint: 'Size dönüş yapalım' },
+      { id: 'cad', label: 'Çizim (DXF) ve şartname indir', hint: 'Mimarlar için, ücretsiz' }
+    ],
+    sizePrompt: 'Duvar boşluğunuzun genişliğini yazın, size en uygun ürünü seçelim. Örnek: **185 cm**',
+    cmdPlaceholder: 'Sorunuzu yazın...',
+    cmdRun: 'Gönder',
+    more: 'Devamını oku', less: 'Kapat',
+    cardOpen: 'Ürünü Gör', cardAdd: '+ Teklife Ekle', cardAdded: '✓ Teklifte',
+    details: 'Boyut, yüzey ve çizim',
+    footWa: 'WhatsApp’tan yazın', footCall: 'Sizi arayalım',
+    fldName: 'Adınız / Firmanız', fldContact: 'Telefon veya e-posta', fldNote: 'Notunuz (isteğe bağlı)',
+    btnSendLead: 'Gönder', leadTitle: 'Size dönüş yapalım',
+    langBtn: 'EN', closeLbl: 'Kapat'
+  });
+  Object.assign(UI.en, {
+    hello: 'How can we help?',
+    helloSub: 'Product selection, size check and quotes, in one place.',
+    quick: [
+      { id: 'size', label: 'Find a product for my space', hint: 'Enter your wall width' },
+      { id: 'quote', label: 'Get a price / quotation', hint: 'We will get back to you' },
+      { id: 'cad', label: 'Download CAD (DXF) & spec', hint: 'For architects, free' }
+    ],
+    sizePrompt: 'Type the width of your wall niche and we will pick the best fit. Example: **185 cm**',
+    cmdPlaceholder: 'Type your question...',
+    cmdRun: 'Send',
+    more: 'Read more', less: 'Close',
+    cardOpen: 'View Product', cardAdd: '+ Add to Quote', cardAdded: '✓ In Quote',
+    details: 'Size, finish & drawings',
+    footWa: 'Chat on WhatsApp', footCall: 'Request a call back',
+    fldName: 'Your name / company', fldContact: 'Phone or email', fldNote: 'Note (optional)',
+    btnSendLead: 'Send', leadTitle: 'We will get back to you',
+    langBtn: 'TR', closeLbl: 'Close'
+  });
+  UI.tr.actRfqDone = '✓ Teklifte'; UI.en.actRfqDone = '✓ In Quote';
+
   /* =========================================================================
    * STAGE 1: ZERO-COST TR/EN FUZZY LEVENSHTEIN & PHONETIC NLP ENGINE
    * ========================================================================= */
@@ -506,7 +547,6 @@
         var bestApp = fittingCoffee[0];
         var spareMm = bestApp.applianceBayHeightMm - machineMm;
         getVariant(bestApp.sku, 'M', matchedFinish ? matchedFinish.code : null);
-        state.viewMode[bestApp.sku] = 'cad';
         var secondApp = fittingCoffee.length > 1 ? fittingCoffee[1] : null;
         var skusOut = secondApp ? [bestApp.sku, secondApp.sku] : [bestApp.sku];
         return {
@@ -518,7 +558,6 @@
         };
       }
       getVariant('PB-HT-01', 'M', null);
-      state.viewMode['PB-HT-01'] = 'cad';
       return {
         readout: lang === 'tr'
           ? 'CİHAZ NİŞİ KONTROLÜ: **' + machineMm + ' mm** yüksekliğindeki ekipman kapalı portal nişlerinden (maks. 680 mm) daha yüksektir. Üst kotu tamamen açık olan **Endüstri (PB-HT-01)** veya ışık köprülü **Atrium (PB-IS-01 · 950 mm)** tam uyumludur.'
@@ -674,8 +713,6 @@
         }
         var chosenFin = matchedFinish ? matchedFinish.code : (wantsClinic ? 'FIN-03' : topM.defaultFinish);
         getVariant(topM.sku, optSz, chosenFin);
-        // Auto-show CAD envelope view when user gives a wall niche dimension!
-        if (state.nicheCm) state.viewMode[topM.sku] = 'cad';
         chosenSkus.push(topM.sku);
 
         if (scoredModels.length > 1 && scoredModels[1].score >= 0.74 && chosenSkus.length < 2) {
@@ -905,141 +942,124 @@
     btn.textContent = UI[activeLang].actRfqDone;
   }
 
+  function shortenReadout(text) {
+    var plain = String(text || '');
+    var sentences = plain.replace(/\n+/g, ' ¶ ').match(/.+?[.!?](?=\s|$)/g) || [plain];
+    var head = '';
+    var i = 0;
+    while (i < sentences.length && (head.length < 150 || i < 1)) { head += (head ? ' ' : '') + sentences[i]; i++; }
+    var tail = sentences.slice(i).join(' ');
+    return { head: head.replace(/ ¶ /g, ' '), tail: tail.replace(/ ¶ /g, '\n\n').trim() };
+  }
+
   function renderUnitCardsHtml() {
     var copy = UI[activeLang];
-    return state.displayedSkus.map(function (sku) {
+    return state.displayedSkus.slice(0, 2).map(function (sku) {
       var m = findModel(sku);
       if (!m) return '';
       var v = getVariant(sku);
       var wCm = m.widths[v.size] || m.widths.M;
       var curView = state.viewMode[m.sku] || 'photo';
+      var pagePrefix = activeLang === 'tr' ? (basePath === '../' ? '' : 'tr/') : basePath;
+      var modelHref = pagePrefix + m.slug + '.html#/urun/' + m.sku + '/' + v.finish + '/' + v.size;
 
       var szHtml = SIZE_KEYS.map(function (sz) {
-        return '<button type="button" class="pbtSzBtn' + (v.size === sz ? ' is-on' : '') + '" data-unit-sz="' + sz + '" data-unit-sku="' + m.sku + '" translate="no">' + sz + '·' + m.widths[sz] + '</button>';
+        return '<button type="button" class="pbtChoice' + (v.size === sz ? ' is-on' : '') + '" data-unit-sz="' + sz + '" data-unit-sku="' + m.sku + '" translate="no">' + m.widths[sz] + ' cm</button>';
       }).join('');
-
       var finHtml = kb.finishes.map(function (f) {
         var label = f.code + ' ' + (activeLang === 'tr' ? f.nameTr : f.nameEn);
         var bg = 'linear-gradient(135deg,' + f.primary + ' 52%,' + f.secondary + ' 52%)';
-        return '<button type="button" class="pbtFinBtn' + (v.finish === f.code ? ' is-on' : '') + '" title="' + escHtml(label) + '" aria-label="' + escHtml(label) + '" data-unit-fin="' + f.code + '" data-unit-sku="' + m.sku + '"><span class="pbtFinChip" style="background:' + bg + '"></span></button>';
+        return '<button type="button" class="pbtSwatch' + (v.finish === f.code ? ' is-on' : '') + '" title="' + escHtml(label) + '" aria-label="' + escHtml(label) + '" data-unit-fin="' + f.code + '" data-unit-sku="' + m.sku + '"><span style="background:' + bg + '"></span></button>';
       }).join('');
 
-      var cadSvg = buildOrthographicCadSvg(m, v.size, v.finish, state.nicheCm, true);
-      var stageInner = curView === 'photo'
+      var stage = curView === 'photo'
         ? '<img src="' + escHtml(studioImgUrl(m, v.size, v.finish)) + '" alt="' + escHtml((activeLang === 'tr' ? m.nameTr : m.nameEn) + ' · ' + v.finish) + '" width="320" height="180" loading="lazy">'
-        : cadSvg;
-
-      var pagePrefix = activeLang === 'tr' ? (basePath === '../' ? '' : 'tr/') : basePath;
-      var modelHref = pagePrefix + m.slug + '.html#/urun/' + m.sku + '/' + v.finish + '/' + v.size;
-      var dxfHref = realDxfUrl(m, v.size);
-      var a4Href = realSheetUrl(m, v.size, v.finish);
+        : buildOrthographicCadSvg(m, v.size, v.finish, state.nicheCm, true);
 
       return (
         '<article class="pbtUnit" data-card-sku="' + m.sku + '">' +
-          '<div class="pbtVisualStage' + (curView === 'photo' ? ' is-photo' : '') + '">' +
-            '<div class="pbtViewToggle" translate="no">' +
-              '<button type="button" class="' + (curView === 'photo' ? 'is-on' : '') + '" data-set-view="photo" data-view-sku="' + m.sku + '">' + copy.viewPhoto + '</button>' +
-              '<button type="button" class="' + (curView === 'cad' ? 'is-on' : '') + '" data-set-view="cad" data-view-sku="' + m.sku + '">' + copy.viewCad + '</button>' +
+          '<div class="pbtUnitPhoto' + (curView === 'photo' ? ' is-photo' : '') + '">' + stage + '</div>' +
+          '<div class="pbtUnitBody">' +
+            '<h4 class="pbtUnitName" translate="no">' + escHtml(activeLang === 'tr' ? m.nameTr : m.nameEn) + '</h4>' +
+            '<p class="pbtUnitSub">' + escHtml(activeLang === 'tr' ? m.subTr : m.subEn) + '</p>' +
+            '<p class="pbtUnitDim" translate="no"><span>' + wCm + ' × ' + m.depth + ' × ' + m.height + ' cm</span></p>' +
+            '<div class="pbtBtnRow">' +
+              '<a class="pbtBtn is-dark" href="' + escHtml(modelHref) + '" data-open-sku="' + m.sku + '" data-open-fin="' + v.finish + '" data-open-sz="' + v.size + '">' + escHtml(copy.cardOpen) + '</a>' +
+              '<button type="button" class="pbtBtn is-line" data-add-rfq="' + m.sku + '">' + escHtml(copy.cardAdd) + '</button>' +
             '</div>' +
-            stageInner +
-            '<div class="pbtLaser"></div>' +
-          '</div>' +
-          '<div class="pbtUnitInfo">' +
-            '<h4 class="pbtUnitName" translate="no">' + escHtml(activeLang === 'tr' ? m.nameTr : m.nameEn) + ' <span class="pbtUnitSku">// ' + m.sku + '</span></h4>' +
-            '<div class="pbtUnitDim" translate="no"><span>' + wCm + ' × ' + m.depth + ' × ' + m.height + ' cm</span><span>' + (wCm * 10) + ' × ' + (m.depth * 10) + ' × ' + (m.height * 10) + ' mm</span></div>' +
-          '</div>' +
-          '<div class="pbtHwSwitchBar">' +
-            '<div class="pbtSizes">' + szHtml + '</div>' +
-            '<div class="pbtSwatches">' + finHtml + '</div>' +
-          '</div>' +
-          '<div class="pbtUnitActions">' +
-            '<a class="pbtUAct is-primary" href="' + escHtml(modelHref) + '" data-open-sku="' + m.sku + '" data-open-fin="' + v.finish + '" data-open-sz="' + v.size + '">' + escHtml(copy.actOpen) + '</a>' +
-            '<button type="button" class="pbtUAct" data-add-rfq="' + m.sku + '">' + escHtml(copy.actRfq) + '</button>' +
-            '<a class="pbtUAct" href="' + escHtml(dxfHref) + '" download data-dl-dxf="' + m.sku + '" translate="no">' + escHtml(copy.actDxf) + '</a>' +
-            '<a class="pbtUAct" href="' + escHtml(a4Href) + '" target="_blank" rel="noopener">' + escHtml(copy.actA4) + '</a>' +
+            '<details class="pbtDetails"><summary>' + escHtml(copy.details) + '</summary>' +
+              '<div class="pbtDetailsBody">' +
+                '<div class="pbtRow"><span class="pbtLbl">' + (activeLang === 'tr' ? 'Genişlik' : 'Width') + '</span><div class="pbtChoices">' + szHtml + '</div></div>' +
+                '<div class="pbtRow"><span class="pbtLbl">' + (activeLang === 'tr' ? 'Yüzey' : 'Finish') + '</span><div class="pbtChoices">' + finHtml + '</div></div>' +
+                '<div class="pbtRow"><span class="pbtLbl">' + (activeLang === 'tr' ? 'Görünüm' : 'View') + '</span><div class="pbtChoices">' +
+                  '<button type="button" class="pbtChoice' + (curView === 'photo' ? ' is-on' : '') + '" data-set-view="photo" data-view-sku="' + m.sku + '">' + (activeLang === 'tr' ? 'Fotoğraf' : 'Photo') + '</button>' +
+                  '<button type="button" class="pbtChoice' + (curView === 'cad' ? ' is-on' : '') + '" data-set-view="cad" data-view-sku="' + m.sku + '">' + (activeLang === 'tr' ? 'Çizim' : 'Drawing') + '</button></div></div>' +
+                '<div class="pbtBtnRow">' +
+                  '<a class="pbtBtn is-line" href="' + escHtml(realDxfUrl(m, v.size)) + '" download data-dl-dxf="' + m.sku + '" translate="no">' + escHtml(copy.actDxf) + '</a>' +
+                  '<a class="pbtBtn is-line" href="' + escHtml(realSheetUrl(m, v.size, v.finish)) + '" target="_blank" rel="noopener">' + escHtml(copy.actA4) + '</a>' +
+                '</div>' +
+              '</div></details>' +
           '</div>' +
         '</article>'
       );
     }).join('');
   }
 
-  function renderTerminalState(triggerScan) {
+  function renderTerminalState(triggerScroll) {
     if (!deskEl) return;
     var copy = UI[activeLang];
-    var prof = (kb.contextProfiles && kb.contextProfiles[state.contextKey]) || kb.contextProfiles.home;
 
-    deskEl.querySelector('[data-term-lang="tr"]').setAttribute('data-active', activeLang === 'tr' ? 'true' : 'false');
-    deskEl.querySelector('[data-term-lang="en"]').setAttribute('data-active', activeLang === 'en' ? 'true' : 'false');
+    deskEl.querySelector('[data-t-hello]').textContent = copy.hello;
+    deskEl.querySelector('[data-t-hellosub]').textContent = copy.helloSub;
+    deskEl.querySelector('[data-term-lang-toggle]').textContent = copy.langBtn;
+    deskEl.querySelector('[data-term-close]').setAttribute('aria-label', copy.closeLbl);
 
-    var headText = activeLang === 'tr' ? prof.ctaTr : prof.ctaEn;
-    if (state.lockedSku) {
-      var lm = findModel(state.lockedSku);
-      if (lm) headText = (activeLang === 'tr' ? lm.nameTr : lm.nameEn) + ' // ' + lm.sku;
-    }
-    deskEl.querySelector('[data-t-heading]').textContent = headText;
-    deskEl.querySelector('[data-t-session]').textContent = 'CTX:' + (state.lockedSku || state.contextKey.toUpperCase()) + ' · ' + sessionId;
-
-    deskEl.querySelector('[data-t-modes]').innerHTML = copy.modes.map(function (md) {
-      return '<button type="button" class="pbtMode' + (state.activeMode === md.id ? ' is-active' : '') + '" data-mode-btn="' + md.id + '" data-mode-q="' + escHtml(md.q) + '">' +
-        '<span class="pbtModeNum">' + md.id + '</span>' +
-        '<span class="pbtModeTxt">' + escHtml(md.label) + '</span></button>';
+    deskEl.querySelector('[data-t-quick]').innerHTML = copy.quick.map(function (q) {
+      return '<button type="button" class="pbtQuickBtn" data-quick="' + q.id + '"><span class="pbtQuickTitle">' + escHtml(q.label) + '</span><span class="pbtQuickHint">' + escHtml(q.hint) + '</span></button>';
     }).join('');
 
-    deskEl.querySelector('[data-t-cmdlabel]').textContent = copy.cmdLabel;
-    deskEl.querySelector('[data-t-cmdhint]').textContent = copy.cmdHint;
     deskEl.querySelector('.pbtInput').placeholder = copy.cmdPlaceholder;
     deskEl.querySelector('.pbtRunBtn').textContent = copy.cmdRun;
 
-    deskEl.querySelector('[data-t-chips]').innerHTML = copy.chips.map(function (pair) {
-      return '<button type="button" class="pbtChip" data-chip-q="' + escHtml(pair[1]) + '">' + escHtml(pair[0]) + '</button>';
-    }).join('');
-
-    deskEl.querySelector('[data-t-rtitle]').textContent = copy.readoutTitle;
-    deskEl.querySelector('[data-t-rbadge]').textContent = copy.engineBadge;
-
-    var corrEl = deskEl.querySelector('[data-t-corr]');
-    if (state.correctionLog) {
-      corrEl.style.display = 'block';
-      corrEl.textContent = copy.correctedPrefix + state.correctionLog;
-    } else {
-      corrEl.style.display = 'none';
-    }
-
-    var welcomeFallback = activeLang === 'tr' ? prof.welcomeTr : prof.welcomeEn;
-    deskEl.querySelector('[data-t-rtext]').innerHTML = formatRich(state.lastReadout || welcomeFallback);
-
-    var unitsBox = deskEl.querySelector('[data-t-units]');
-    unitsBox.innerHTML = renderUnitCardsHtml();
-    if (triggerScan) {
-      unitsBox.querySelectorAll('.pbtVisualStage').forEach(function (vp) {
-        vp.classList.add('is-scanning');
-        setTimeout(function () { vp.classList.remove('is-scanning'); }, 440);
-      });
-      var readoutEl = deskEl.querySelector('.pbtReadout');
-      var bodyEl = deskEl.querySelector('.pbtBody');
-      if (readoutEl && bodyEl) {
-        requestAnimationFrame(function () {
-          var bRect = bodyEl.getBoundingClientRect();
-          var rRect = readoutEl.getBoundingClientRect();
-          var top = Math.max(0, bodyEl.scrollTop + (rRect.top - bRect.top) - 10);
-          bodyEl.scrollTo({ top: top, behavior: 'smooth' });
-        });
+    var answerBox = deskEl.querySelector('.pbtReadout');
+    var textEl = deskEl.querySelector('.pbtReadoutText');
+    if (state.lastReadout) {
+      var sh = shortenReadout(state.lastReadout);
+      var html = '<span>' + formatRich(sh.head) + '</span>';
+      if (sh.tail) {
+        html += ' <span class="pbtTail" hidden>' + formatRich(sh.tail) + '</span> <button type="button" class="pbtMore" data-more>' + escHtml(copy.more) + '</button>';
       }
+      textEl.innerHTML = html;
+      answerBox.hidden = false;
+    } else {
+      answerBox.hidden = true;
+      textEl.innerHTML = '';
     }
 
-    deskEl.querySelector('[data-t-ftitle]').textContent = copy.footerTitle;
-    deskEl.querySelector('[data-t-fright]').textContent = copy.footerRight;
-    deskEl.querySelector('[data-t-cb-toggle]').textContent = copy.btnLeaveContact;
+    deskEl.querySelector('[data-t-units]').innerHTML = state.lastReadout ? renderUnitCardsHtml() : '';
+
     var waEl = deskEl.querySelector('[data-t-wa]');
-    waEl.textContent = copy.btnWaDispatch;
+    waEl.textContent = copy.footWa;
     waEl.href = buildWhatsAppUrl('');
+    deskEl.querySelector('[data-t-cb-toggle]').textContent = copy.footCall;
 
     var formEl = deskEl.querySelector('.pbtLeadForm');
     formEl.classList.toggle('is-open', !!state.formOpen);
+    deskEl.querySelector('[data-t-leadtitle]').textContent = copy.leadTitle;
     formEl.querySelector('[name="name"]').placeholder = copy.fldName;
     formEl.querySelector('[name="contact"]').placeholder = copy.fldContact;
     formEl.querySelector('[name="note"]').placeholder = copy.fldNote;
     formEl.querySelector('[type="submit"]').textContent = copy.btnSendLead;
+
+    if (triggerScroll) {
+      var bodyEl = deskEl.querySelector('.pbtBody');
+      var target = state.formOpen ? formEl : answerBox;
+      requestAnimationFrame(function () {
+        var bRect = bodyEl.getBoundingClientRect();
+        var tRect = target.getBoundingClientRect();
+        bodyEl.scrollTo({ top: Math.max(0, bodyEl.scrollTop + (tRect.top - bRect.top) - 10), behavior: 'smooth' });
+      });
+    }
   }
 
   async function runTerminalQuery(queryStr, modeId) {
@@ -1154,6 +1174,7 @@
     toastBox.innerHTML = '<div class="pbtToast">' + escHtml(UI[activeLang].leadSentOk) + '<br><strong>' + escHtml(sessionId) + ':</strong> ' + escHtml(brief) + '</div>';
     formEl.reset();
     formEl.classList.remove('is-open');
+    state.formOpen = false;
     state.needsEscalation = false;
   }
 
@@ -1169,106 +1190,82 @@
     deskEl.className = 'pbtTerminal';
     deskEl.setAttribute('role', 'dialog');
     deskEl.setAttribute('aria-modal', 'true');
-    deskEl.setAttribute('aria-label', 'POURBLOCK Project Terminal 01');
+    deskEl.setAttribute('aria-label', 'POURBLOCK');
     deskEl.hidden = true;
 
     deskEl.innerHTML =
-      '<div class="pbtBrassBar"></div>' +
       '<header class="pbtHead">' +
-        '<div class="pbtHeadLeft">' +
-          '<i class="pbtSignal" aria-hidden="true"></i>' +
-          '<span class="pbtCodeTitle" translate="no">POURBLOCK <span>// TERMINAL 01</span></span>' +
-        '</div>' +
+        '<span class="pbtBrand" translate="no">POURBLOCK</span>' +
         '<div class="pbtHeadControls">' +
-          '<button type="button" class="pbtMiniBtn" data-term-lang="tr" translate="no">TR</button>' +
-          '<button type="button" class="pbtMiniBtn" data-term-lang="en" translate="no">EN</button>' +
-          '<button type="button" class="pbtMiniBtn" data-term-close aria-label="Close">×</button>' +
+          '<button type="button" class="pbtMiniBtn" data-term-lang-toggle translate="no"></button>' +
+          '<button type="button" class="pbtMiniBtn" data-term-close>×</button>' +
         '</div>' +
       '</header>' +
       '<div class="pbtBody">' +
-        '<div class="pbtCtxRow">' +
-          '<h3 class="pbtCtxHeading" data-t-heading></h3>' +
-          '<span class="pbtCtxSession" data-t-session translate="no"></span>' +
-        '</div>' +
-        '<div class="pbtModes" data-t-modes></div>' +
-        '<form class="pbtCmdBox">' +
-          '<div class="pbtCmdTop"><span data-t-cmdlabel></span><span data-t-cmdhint></span></div>' +
-          '<div class="pbtCmdRow">' +
-            '<span class="pbtPromptMark" translate="no">&gt;_</span>' +
-            '<input class="pbtInput" type="text" autocomplete="off">' +
-            '<button class="pbtRunBtn" type="submit"></button>' +
-          '</div>' +
-          '<div class="pbtChips" data-t-chips></div>' +
-        '</form>' +
-        '<section class="pbtReadout" aria-live="polite">' +
-          '<div class="pbtReadoutHead"><span data-t-rtitle></span><span data-t-rbadge translate="no"></span></div>' +
-          '<div class="pbtCorrectionNote" data-t-corr style="display:none"></div>' +
-          '<div class="pbtReadoutText" data-t-rtext></div>' +
-        '</section>' +
+        '<div class="pbtHello"><h3 data-t-hello></h3><p data-t-hellosub></p></div>' +
+        '<div class="pbtQuick" data-t-quick></div>' +
+        '<form class="pbtCmdBox"><div class="pbtCmdRow">' +
+          '<input class="pbtInput" type="text" autocomplete="off">' +
+          '<button class="pbtRunBtn" type="submit"></button>' +
+        '</div></form>' +
+        '<section class="pbtReadout" aria-live="polite" hidden><div class="pbtReadoutText"></div></section>' +
         '<div class="pbtUnits" data-t-units></div>' +
+        '<form class="pbtLeadForm">' +
+          '<strong class="pbtLeadTitle" data-t-leadtitle></strong>' +
+          '<input class="pbtField" type="text" name="name" required>' +
+          '<input class="pbtField" type="text" name="contact" required>' +
+          '<input class="pbtField" type="text" name="note">' +
+          '<button type="submit" class="pbtBtn is-brass"></button>' +
+        '</form>' +
         '<div data-t-toast></div>' +
       '</div>' +
       '<footer class="pbtFooter">' +
-        '<div class="pbtFooterMeta"><span data-t-ftitle></span><span data-t-fright></span></div>' +
-        '<form class="pbtLeadForm">' +
-          '<div class="pbtLeadGrid">' +
-            '<input class="pbtField" type="text" name="name" required>' +
-            '<input class="pbtField" type="text" name="contact" required>' +
-          '</div>' +
-          '<input class="pbtField" type="text" name="note">' +
-          '<button type="submit" class="pbtBtnBrass"></button>' +
-        '</form>' +
-        '<div class="pbtFooterBtns">' +
-          '<button type="button" class="pbtBtnGhost" data-t-cb-toggle></button>' +
-          '<a class="pbtBtnBrass" data-t-wa href="#" target="_blank" rel="noopener noreferrer"></a>' +
-        '</div>' +
+        '<a class="pbtBtn is-brass pbtWaBig" data-t-wa href="#" target="_blank" rel="noopener noreferrer"></a>' +
+        '<button type="button" class="pbtCallLink" data-t-cb-toggle></button>' +
       '</footer>';
 
     document.body.append(backdropEl, deskEl);
 
     deskEl.addEventListener('click', function (ev) {
-      if (ev.target.closest('[data-term-close]')) {
-        closeTerminal();
-        return;
-      }
-      var lBtn = ev.target.closest('[data-term-lang]');
-      if (lBtn) {
-        activeLang = lBtn.getAttribute('data-term-lang');
+      if (ev.target.closest('[data-term-close]')) { closeTerminal(); return; }
+      if (ev.target.closest('[data-term-lang-toggle]')) {
+        activeLang = activeLang === 'tr' ? 'en' : 'tr';
         state.lastReadout = '';
         renderTerminalState(false);
         syncDockButton();
         return;
       }
-      var mBtn = ev.target.closest('[data-mode-btn]');
-      if (mBtn) {
-        runTerminalQuery(mBtn.getAttribute('data-mode-q'), mBtn.getAttribute('data-mode-btn'));
+      var more = ev.target.closest('[data-more]');
+      if (more) {
+        var tail = deskEl.querySelector('.pbtTail');
+        tail.hidden = !tail.hidden;
+        more.textContent = tail.hidden ? UI[activeLang].more : UI[activeLang].less;
         return;
       }
-      var cBtn = ev.target.closest('[data-chip-q]');
-      if (cBtn) {
-        runTerminalQuery(cBtn.getAttribute('data-chip-q'));
+      var qBtn = ev.target.closest('[data-quick]');
+      if (qBtn) {
+        var kind = qBtn.getAttribute('data-quick');
+        if (kind === 'size') {
+          state.lastReadout = UI[activeLang].sizePrompt;
+          state.displayedSkus = [];
+          state.formOpen = false;
+          renderTerminalState(true);
+          deskEl.querySelector('.pbtInput').focus();
+        } else if (kind === 'quote') {
+          state.formOpen = true;
+          renderTerminalState(true);
+          deskEl.querySelector('.pbtLeadForm input').focus({ preventScroll: true });
+        } else {
+          runTerminalQuery(activeLang === 'tr' ? '1:1 AutoCAD DXF çizimleri ve A4 teknik şartname föyleri' : '1:1 AutoCAD DXF drawings and A4 specification sheets');
+        }
         return;
       }
       var vBtn = ev.target.closest('[data-set-view]');
-      if (vBtn) {
-        state.viewMode[vBtn.getAttribute('data-view-sku')] = vBtn.getAttribute('data-set-view');
-        renderTerminalState(false);
-        return;
-      }
+      if (vBtn) { state.viewMode[vBtn.getAttribute('data-view-sku')] = vBtn.getAttribute('data-set-view'); keepDetailsOpen(); return; }
       var szBtn = ev.target.closest('[data-unit-sz]');
-      if (szBtn) {
-        getVariant(szBtn.getAttribute('data-unit-sku'), szBtn.getAttribute('data-unit-sz'), null);
-        renderTerminalState(true);
-        syncDockButton();
-        return;
-      }
+      if (szBtn) { getVariant(szBtn.getAttribute('data-unit-sku'), szBtn.getAttribute('data-unit-sz'), null); keepDetailsOpen(); syncDockButton(); return; }
       var finBtn = ev.target.closest('[data-unit-fin]');
-      if (finBtn) {
-        getVariant(finBtn.getAttribute('data-unit-sku'), null, finBtn.getAttribute('data-unit-fin'));
-        renderTerminalState(true);
-        syncDockButton();
-        return;
-      }
+      if (finBtn) { getVariant(finBtn.getAttribute('data-unit-sku'), null, finBtn.getAttribute('data-unit-fin')); keepDetailsOpen(); syncDockButton(); return; }
       var dxfLink = ev.target.closest('[data-dl-dxf]');
       if (dxfLink && !location.protocol?.startsWith('http')) {
         ev.preventDefault();
@@ -1282,23 +1279,23 @@
         ev.preventDefault();
         var targetHash = '#/urun/' + openLink.dataset.openSku + '/' + openLink.dataset.openFin + '/' + openLink.dataset.openSz;
         closeTerminal();
-        if (location.hash === targetHash) route();
-        else location.hash = targetHash;
+        if (location.hash === targetHash) route(); else location.hash = targetHash;
         return;
       }
       var rfqBtn = ev.target.closest('[data-add-rfq]');
-      if (rfqBtn) {
-        addRfqItem(rfqBtn.getAttribute('data-add-rfq'), rfqBtn);
-        return;
-      }
-      var cbBtn = ev.target.closest('[data-t-cb-toggle]');
-      if (cbBtn) {
+      if (rfqBtn) { addRfqItem(rfqBtn.getAttribute('data-add-rfq'), rfqBtn); return; }
+      if (ev.target.closest('[data-t-cb-toggle]')) {
         state.formOpen = !state.formOpen;
-        var lf = deskEl.querySelector('.pbtLeadForm');
-        lf.classList.toggle('is-open', state.formOpen);
-        if (state.formOpen) lf.querySelector('input').focus();
+        renderTerminalState(state.formOpen);
+        if (state.formOpen) deskEl.querySelector('.pbtLeadForm input').focus({ preventScroll: true });
       }
     });
+
+    function keepDetailsOpen() {
+      renderTerminalState(false);
+      var d = deskEl.querySelector('.pbtDetails');
+      if (d) d.open = true;
+    }
 
     deskEl.querySelector('.pbtCmdBox').addEventListener('submit', function (ev) {
       ev.preventDefault();
@@ -1307,7 +1304,6 @@
       inp.value = '';
       runTerminalQuery(v);
     });
-
     deskEl.querySelector('.pbtLeadForm').addEventListener('submit', function (ev) {
       ev.preventDefault();
       submitZeroCostLead(ev.target);
