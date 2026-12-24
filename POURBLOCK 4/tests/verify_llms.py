@@ -256,10 +256,10 @@ def check_live(base_url: str, tier_a_max: int) -> tuple[list[tuple[str, bool, st
                 if not (lm and et):
                     g11_errs.append(f"{name}: missing ETag or Last-Modified (et={et}, lm={lm})")
                 else:
-                    r304 = urllib.request.Request(domain + name, headers={"If-None-Match": et, "User-Agent": "ELM-Verify/2.0"})
+                    r304 = urllib.request.Request(domain + name, headers={"Accept-Encoding": "gzip", "If-None-Match": et, "User-Agent": "ELM-Verify/2.0"})
                     try:
-                        urllib.request.urlopen(r304, timeout=10)
-                        g11_errs.append(f"{name}: If-None-Match did not return 304")
+                        r2 = urllib.request.urlopen(r304, timeout=10)
+                        g11_errs.append(f"{name}: If-None-Match {et} returned {r2.status} (got {r2.headers.get('ETag')})")
                     except urllib.error.HTTPError as he:
                         if he.code != 304:
                             g11_errs.append(f"{name}: If-None-Match returned {he.code}")

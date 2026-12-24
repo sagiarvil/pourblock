@@ -1,0 +1,7 @@
+{
+  "_schema": "ELM-ARCH-2026-V2-EVIDENCE",
+  "_policy": "ONLY real, verified, live assets belong here. Empty arrays keep production 100% honest (zero fabricated PDFs, projects, or dead profile URLs). Add entries and run: bash source/deploy-geo-gate.sh",
+  "verifiedOrgProfiles": [],
+  "certificates": [],
+  "caseStudies": []
+}

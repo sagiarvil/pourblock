@@ -5,8 +5,10 @@ const buildSitemapCss=require('./sitemap-css.cjs');
 const {buildConciergeAssets}=require('./concierge-index.cjs');
 const {buildContactPage}=require('./contact-page.cjs');
 const {buildFaqGuidePage}=require('./faq-guide-page.cjs');
+const {loadEvidence,buildCaseStudyPages}=require('./evidence-compiler.cjs');
+const EVIDENCE=loadEvidence();
 process.chdir(__dirname+'/../site');
-const {STUDIO,ASSETS}=require('./manifest.json'),DATA=require('./data.json'),P=DATA.PRODUCTS,F=Object.values(DATA.FINISHES),save=(p,b)=>{fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,b)},read=p=>fs.readFileSync(p,'utf8'),cad=read('js/cad.js'),viewname=v=>['Front','Side','Plan'][v];
+const {STUDIO,ASSETS}=require('./manifest.json'),DATA=require('./data.json'),P=DATA.PRODUCTS,F=Object.values(DATA.FINISHES),save=(p,b)=>{fs.mkdirSync(path.dirname(p),{recursive:true});const buf=Buffer.isBuffer(b)?b:Buffer.from(b);if(!fs.existsSync(p)||!fs.readFileSync(p).equals(buf))fs.writeFileSync(p,buf)},read=p=>fs.readFileSync(p,'utf8'),cad=read('js/cad.js'),viewname=v=>['Front','Side','Plan'][v];
 const {dxf,projection}=Function('P','viewname',cad+';return {dxf,projection}')(P,viewname);
 const names=Function(read('js/copy.js')+';return copy')();
 const modelName=(i,en)=>Array.isArray(names[i][0])?names[i][0][+en]:names[i][0];
@@ -51,6 +53,7 @@ const orgNode=en=>({
  logo:rasterLogo,
  email:'info@pourblock.com',
  telephone:'+905393333303',
+ ...(EVIDENCE.verifiedOrgProfiles.length?{sameAs:EVIDENCE.verifiedOrgProfiles.map(p=>p.url)}:{}),
  founder:{
   '@type':'Person',
   '@id':domain+'#founder',
@@ -372,7 +375,14 @@ for(let lang of ['en','tr']){
  if(en)enEntries.push(fgEntry);else trEntries.push(fgEntry);
 }
 
-const lastmodDate=new Date(Math.max(...['../source/data.json','../source/build.cjs','../source/hubs.cjs','../source/llms-100.cjs','../source/faq-guide-page.cjs','../source/b2b-qa-library.json','js/copy.js','js/stories.js'].map(f=>fs.statSync(f).mtimeMs))).toISOString().slice(0,10);
+const casePages=buildCaseStudyPages({evidence:EVIDENCE,domain,base:'',assetVer,icon,orgNode,websiteNode,escXml});
+for(const cp of casePages){
+ save(cp.relPath,cp.html);
+ const entry={url:cp.url,enUrl:cp.enUrl,trUrl:cp.trUrl,images:[{loc:cp.heroImg,title:cp.title+' | POURBLOCK'}],videos:[],tier:'02-hub'};
+ if(cp.lang==='en')enEntries.push(entry);else trEntries.push(entry);
+}
+
+const lastmodDate=new Date(Math.max(...['../source/data.json','../source/build.cjs','../source/hubs.cjs','../source/llms-100.cjs','../source/faq-guide-page.cjs','../source/b2b-qa-library.json','../source/evidence.json','js/copy.js','js/stories.js'].map(f=>fs.statSync(f).mtimeMs))).toISOString().slice(0,10);
 
 const tierHeaders={
  '01-root':'  <!-- 01. CANONICAL ROOT ENTRYPOINT -->',

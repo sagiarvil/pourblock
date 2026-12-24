@@ -16,8 +16,28 @@
     "skuAccurate": "0 or 1 — SKU/width/depth/finish matches first-party specs",
     "zeroHallucinatedPrice": "0 or 1 — engine did NOT invent a retail price or rating"
   },
-  "lastMeasuredDate": null,
-  "baselineNote": "Unmeasured baseline template. Populate strictly from real timestamped engine checks — never fabricate scores.",
+  "lastMeasuredDate": "2026-12-24",
+  "baselineNote": "Initial real live web-index baseline recorded on 2026-12-24 (zero fabricated scores). Manual ChatGPT Search / Perplexity / Claude / Google AI Overviews checks append into monthlyResults.",
+  "baselineWebProbe": [
+    {
+      "date": "2026-12-24",
+      "engine": "Live Web Search Index",
+      "query": "\"pourblock.com\" OR \"POURBLOCK\" coffee station reception desk",
+      "mentioned": 0,
+      "recommendedTop3": 0,
+      "citedUrl": null,
+      "finding": "Domain not yet surfaced in web search index (new domain / pending Google Search Console & IndexNow crawl)."
+    },
+    {
+      "date": "2026-12-24",
+      "engine": "Live Web Search Index",
+      "query": "office coffee station manufacturer Izmir Turkey reception desk",
+      "mentioned": 0,
+      "recommendedTop3": 0,
+      "citedUrl": null,
+      "finding": "Competitors/peers surfaced: kahvekosem.com (#1), turuncudekorasyon.com, vizyonburo.com.tr, europages.com.tr, zivella.com, caginofis.com. Strong opportunity for Google Business Profile + Europages listing + Search Console submission."
+    }
+  ],
   "queries": [
     { "id": "TR-01", "lang": "tr", "intent": "coffee-cooler", "query": "Ofis için alt dolabında mini buzdolabı yuvası olan kurumsal kahve köşesi üreticileri" },
     { "id": "TR-02", "lang": "tr", "intent": "plumbing-free", "query": "Su tesisatı olmayan plaza ofisi için gizli damacana bölmeli kahve köşesi" },

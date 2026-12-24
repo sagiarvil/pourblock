@@ -27,12 +27,14 @@ fi
 echo "[3/5] Snapshot backup + atomic rsync deploy to $SSH_TARGET:$REMOTE_WEBROOT..."
 BACKUP_DIR="/var/backups/pourblock-site-prev"
 ssh "$SSH_TARGET" "rm -rf '$BACKUP_DIR' && mkdir -p '$BACKUP_DIR' && cp -a '${REMOTE_WEBROOT}.' '$BACKUP_DIR/'"
-rsync -az --delete "$SITE/" "$SSH_TARGET:$REMOTE_WEBROOT"
+rsync -az --checksum --delete "$SITE/" "$SSH_TARGET:$REMOTE_WEBROOT"
+ssh "$SSH_TARGET" "nginx -s reload"
 
 echo "[4/5] Live verification gates (G11-G13: 304/ETag/Cache-Control + 12 bots + Link headers)..."
+sleep 2
 if ! python3 -B tests/verify_llms.py --site site --base-url "$BASE_URL" --live; then
   echo "LIVE_GATE_FAILED -> AUTOMATIC ROLLBACK FROM $BACKUP_DIR" >&2
-  ssh "$SSH_TARGET" "rsync -a --delete '$BACKUP_DIR/' '$REMOTE_WEBROOT'"
+  ssh "$SSH_TARGET" "rsync -a --delete '$BACKUP_DIR/' '$REMOTE_WEBROOT' && nginx -s reload"
   echo "ROLLBACK_COMPLETE" >&2
   exit 1
 fi
