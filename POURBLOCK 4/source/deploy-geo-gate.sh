@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# POURBLOCK / ELM-ARCH-2026-V2 — Fail-Closed Build, 14-Gate Verify, Deploy & Changed-URL IndexNow Pipeline
+# POURBLOCK / ELM-ARCH-2026-V2.1 — Fail-Closed Build, 14-Gate Verify, Deploy & Changed-URL IndexNow Pipeline
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -88,4 +88,4 @@ else:
     state_path.write_text(json.dumps(curr, indent=2, sort_keys=True) + "\n", "utf-8")
 PY
 
-echo "DONE: ELM-ARCH-2026-V2 pipeline complete."
+echo "DONE: ELM-ARCH-2026-V2.1 pipeline complete."

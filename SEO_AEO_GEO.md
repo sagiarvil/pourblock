@@ -1,6 +1,6 @@
-# Antigravity için site geneli SEO, AEO ve GEO uygulama sözleşmesi
+# Antigravity İçin Site Geneli SEO, AEO ve GEO Uygulama Sözleşmesi
 
-**Sürüm 2.0 · 7 Aralık 2026 · Her projede ayrı uygulanır**
+**Sürüm 3.0 (Apex Enterprise Full Edition · SEO / AEO / GEO) · 24 Aralık 2026 · Her projede sıfır özetsiz, sıfır kısaltmasız ve tam yaptırımlı uygulanır**
 
 ## 1. Görev ve teslim ölçütü
 
@@ -8,9 +8,9 @@ Bu metni uygulama talimatı olarak kabul et. Açık web projesinin kaynak kodunu
 
 **Başlatma.** Kullanıcı bu dosyayı açık projenin Antigravity sohbetine ekleyebilir veya proje çalışma alanındaki konumunu belirtebilir. Bir defalık komut yeterlidir.
 
-> Açık projede bu sözleşmeyi uygula. Önce gerçek router ve yayınlanmış içerik kayıtlarından bütün alt sayfaları, dilleri ve satış yollarını çıkar. Düzeltmeleri ortak şablonlara ve yayın akışına işle. Aynı sürümde her beklenen URL’yi canlı HTTP ile, her şablon ve dilin müşteri yolunu mobil ve masaüstünde sınayıp kapsamı sayılarla göster. WhatsApp tıklamasını, ulaşan talebi ve kazanılan satışı ayrı ölç. K01–K16 sonuçlarını kanıtlarıyla teslim et. Eksik veya başarısız işler açık kalsın. Tam teknik kabul için Bölüm 9’u çalıştır.
+> Açık projede bu sözleşmeyi uygula. Önce gerçek router ve yayınlanmış içerik kayıtlarından bütün alt sayfaları, dilleri ve satış yollarını çıkar. Düzeltmeleri ortak şablonlara ve yayın akışına işle. Aynı sürümde her beklenen URL’yi canlı HTTP ile, her şablon ve dilin müşteri yolunu mobil ve masaüstünde sınayıp kapsamı sayılarla göster. WhatsApp tıklamasını, ulaşan talebi ve kazanılan satışı ayrı ölç. Tekil `@graph` Entity yapısını (`disambiguatingDescription`) aynı gerçek veri kaynağından (`seo.config.json`) derle. K01–K16 sonuçlarını (32 alt kontrol) kanıtlarıyla teslim et. Eksik veya başarısız işler açık kalsın. Tam teknik kabul için Bölüm 9, Bölüm 10, Bölüm 11 ve Bölüm 12’yi eksiksiz çalıştır.
 
-**100/100’ün anlamı.** Yedi aşama aynı canlı sürümde geçerse ve 16 kabul maddesinin 32 alt kontrolü bağımsız kanıta bağlanırsa bu sözleşmenin **teknik ve ölçümsel kabulü** 100/100’dür. Bir canlı hedef verilmeden yalnız sözleşme ve denetim aracı teslim edilmiş olur. Tam puanın toplantıda okunacak kanıtı canlı raporun `outcome=LIVE_VERIFIED` ve `verified_score=100` alanları, doğrulanan kapsam ile bağımsız çalışma kimliğidir. `FAIL` veya `INCOMPLETE` raporunda en önemli üç engeli gerçek URL/şablonla, çözümü ve doğrulama komutuyla yaz. Teknik uygunluğun yanında gerçek indeks, atıf, nitelikli talep ve ek net katkıyı kendi kaynaklarında sayısal olarak raporla.
+**100/100’ün anlamı.** Yedi aşama ve Bölüm 10–12 yaptırım kapıları aynı canlı sürümde geçerse ve **16 kabul maddesinin (K01–K16) 32 alt kontrolü** bağımsız kanıta bağlanırsa bu sözleşmenin **teknik, semantik ve ölçümsel kabulü** 100/100’dür. Bir canlı hedef verilmeden yalnız sözleşme ve denetim aracı teslim edilmiş olur. Tam puanın toplantıda okunacak kanıtı canlı raporun `outcome=LIVE_VERIFIED` ve `verified_score=100` alanları, doğrulanan kapsam ile bağımsız çalışma kimliğidir. `FAIL` veya `INCOMPLETE` raporunda en önemli üç engeli gerçek URL/şablonla, çözümü ve doğrulama komutuyla yaz. Teknik uygunluğun yanında gerçek indeks, atıf, nitelikli talep ve ek net katkıyı kendi kaynaklarında sayısal olarak raporla.
 
 1. Önce mevcut sürümü ve çalışma ağacını kaydet. Özel değişiklikleri koru. Teknolojiyi, gerçek yayın kökünü, ortamları, müşterinin satın alma biçimini ve eldeki hesap yetkilerini keşfet. Marka, telefon, alan adı, fiyat, hedef ülke veya hosting sağlayıcısını eski bir projeden taşıma.
 2. Uygun eski parçaları kullan. Aynı etiketin iki üreticisi, yeni SEO eklentisiyle mevcut eklentinin çakışması veya yayındaki eski kural ile güncel sağlayıcı belgesi arasında çelişki varsa dosya, madde, delil ve en küçük düzeltmeyi kaydet. Eski paketin kurulumunu yeni projede otomatik çalıştırma. Genel ajan kurallarını, Git kancalarını ve hosting başlıklarını topluca değiştirme.
@@ -38,7 +38,7 @@ url | template | locale | entity_id | source | intent | business_goal | policy
 expected_status | canonical_target | sitemap_expected | translation_group | evidence
 ```
 
-`policy` için en az şu ayrımları yap. `index` herkese açık kanonik içeriktir. `duplicate` aynı içeriğin alternatif URL’sidir. `noindex` taranabilen ve dizin dışında tutulacak kamu sayfasıdır. `private` yetki gerektirir. `redirect` taşınmış, `gone` kaldırılmış adrestir. Sonsuz kümelerde `pattern` kaydı ve örnek testleri tut. Kişisel URL ve parametreleri kanıt dosyasında maskele. Ayrı yayın hostları ve diller ayrı toplamlarla gösterilir. Çok büyük veya sık güncellenen sitelerde doğrulanmış bot loglarından önemli şablonların son tarama zamanı, güncellemeden taramaya geçen süre, gereksiz parametre yükü ve 429/5xx oranı çıkarılır. Tek bir gün logda görünmemek yetim sayfa kanıtı değildir. [Google tarama bütçesi](https://developers.google.com/crawling/docs/crawl-budget)
+`policy` için en az şu ayrımları yap. `index` herkese açık kanonik içeriktir. `duplicate` aynı içeriğin alternatif URL’sidir. `noindex` taranabilen ve dizin dışında tutulacak kamu sayfasıdır. `private` yetki gerektirir. `redirect` taşınmış, `gone` kaldırılmış adrestir. Sonsuz kümelerde `pattern` kaydı ve örnek testleri tut. Kişisel URL ve parametreleri kanıt dosyasında maskele. Ayrı yayın hostları ve diller ayrı toplamlarla gösterilir. Çok büyük veya sık güncellenen sitelerde doğrulanmış bot loglarından önemli şablonların son tarama zamanı, güncellemeden taramaya geçen süre, gereksiz parametre yükü ve 429/5xx oranı çıkarılır. Tek bir gün logda görünmemek yetim sayfa kanıtı değildir. [Google tarama bütçesi](https://www.google.com/search?q=https%3A%2F%2Fdevelopers.google.com%2Fcrawling%2Fdocs%2Fcrawl-budget)
 
 **Kapsamın ispatı.** E = bağımsız kaynaktan beklenen, sitemap’e girecek kanonik adresler. S = etkin genel sitemap’lerden okunan tekil sayfa/dosya adresleri. H = bu sürümde gerçekten HTTP denetimi yapılan beklenen adresler. N = hariç sınıflar ve sınır testleri. Sayfa sitemap kapsamını mümkün olduğunca tüm uygun URL’lere yay. Özel bir yüzey bilinçle hariçse gerekçe, sayı, bağımsız denetim ve sahibi olsun.
 
@@ -72,9 +72,9 @@ yayin_olayi = (surum, kayit_kimligi, eski_url, yeni_url, degisiklik_turu)
 | SPA, tek index.html veya girişli ERP/demo | İndekslenmesi gereken hizmet/demolara ayrı gerçek HTTP yolu ve sunucu/derleme kaynaklı HTML. Özel paneli, müşteri verisini, yerel dosyaları kamusal içerik dışında tut. | Derin link yenileme, JS kapalı ham içerik, JS açık hidratasyon, mobil menü ve bilinmeyen adresin gerçek 404’ü. |
 | Shopify veya yönetilen platform | Platformun yönettiği sitemap, tema, metafield, çeviri ve satış kanallarını kullan. Kilitli sistem uçlarının erişim sınırını raporla. | Gerçek mağaza alan adında varyant, sitemap, feed ve ödeme adımına geçiş testi. Sağlayıcı panelindeki sonucu ayrıca kaydet. |
 
-Başlangıç HTML’sini ağır gömülü JSON, base64 medya veya kritik içerikten önce gelen büyük inline scriptlerle şişirme. Googlebot için Google’ın yayımladığı getirme sınırı PDF dışındaki tekil kaynakta ilk 2 MB, PDF’te 64 MB’dır. Render edilecek HTML ve büyük JS kaynaklarını ayrı ölç. Kritik metin ve linklerin ulaşılabilen bölümde olduğunu en ağır şablonda doğrula. [Googlebot’un bayt sınırları](https://developers.google.com/search/blog/2026/03/crawler-blog-post)
+Başlangıç HTML’sini ağır gömülü JSON, base64 medya veya kritik içerikten önce gelen büyük inline scriptlerle şişirme. Googlebot için Google’ın yayımladığı getirme sınırı PDF dışındaki tekil kaynakta ilk 2 MB, PDF’te 64 MB’dır. Render edilecek HTML ve büyük JS kaynaklarını ayrı ölç. Kritik metin ve linklerin ulaşılabilen bölümde olduğunu en ağır şablonda doğrula. [Googlebot’un bayt sınırları](https://www.google.com/search?q=https%3A%2F%2Fdevelopers.google.com%2Fsearch%2Fblog%2F2026%2F03%2Fcrawler-blog-post)
 
-Projeyi baştan yazma zorunluluğu yoktur. Başlangıç HTML’sinde gerçek konu, ayırt edici veri, temel linkler ve head alanları bulunsun. SSR/SSG/ön üretim seçimini değişim sıklığı ve mevcut dağıtım belirler. Bot ve insan aynı esas içeriğe erişsin. Bota özel metin, yalnızca user-agent’a göre içerik değiştirme, boş uygulama kabuğu ve her isteğe 200 ana sayfa döndürme kabul edilmez. [Google JavaScript SEO](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics)
+Projeyi baştan yazma zorunluluğu yoktur. Başlangıç HTML’sinde gerçek konu, ayırt edici veri, temel linkler ve head alanları bulunsun. SSR/SSG/ön üretim seçimini değişim sıklığı ve mevcut dağıtım belirler. Bot ve insan aynı esas içeriğe erişsin. Bota özel metin, yalnızca user-agent’a göre içerik değiştirme, boş uygulama kabuğu ve her isteğe 200 ana sayfa döndürme kabul edilmez. [Google JavaScript SEO](https://www.google.com/search?q=https%3A%2F%2Fdevelopers.google.com%2Fsearch%2Fdocs%2Fcrawling-indexing%2Fjavascript%2Fjavascript-seo-basics)
 
 **K03 · HTTP ve yaşam döngüsü**
 
@@ -88,11 +88,11 @@ Projeyi baştan yazma zorunluluğu yoktur. Başlangıç HTML’sinde gerçek kon
 | Dahili arama, filtre, sıralama, oturum veya takip parametresi | Yararlı, istikrarlı ve bağımsız talebi olan kombinasyonlara seçici, temiz URL. Diğerlerini keşif/indeksleme amacına göre yönet. | Hatalı/sınırsız kombinasyon, parametre sırası, UTM, sayfa 1/2/son/son+1, boş sonuç, aynı slug ve Türkçe karakterleri test et. |
 | Taslak, kullanıcı hesabı, sepet, yönetim, özel müşteri alanı | Özel veri kimlik doğrulaması ve erişim kontrolüyle korunur. Herkese açık ama istenmeyen sayfada uygun `noindex`. | Gizli hesaba anonim istek içerik döndürmesin. Robots.txt gizlilik mekanizması değildir. Staging ve prod ayarını ortamdan ayır. |
 
-URL kimliğine şema, güvenilir site yapılandırmasındaki host, port gerekiyorsa port, slash, büyük/küçük harf, UTF-8, dil ve anlamlı parametreler dahildir. URL kimliğini rastgele gelen Host başlığıyla üretme. Mevcut kazanan adresleri sırf estetik için değiştirme. `noindex` görülmesi gereken URL'yi aynı anda robots.txt ile taramaya kapatma. Canonical tercih sinyalidir. Google farklı adres seçerse GSC gözlemi ile araştır. [Canonical](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls) · [Filtreli gezinme](https://developers.google.com/crawling/docs/faceted-navigation) · [Robots denetimleri](https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag)
+URL kimliğine şema, güvenilir site yapılandırmasındaki host, port gerekiyorsa port, slash, büyük/küçük harf, UTF-8, dil ve anlamlı parametreler dahildir. URL kimliğini rastgele gelen Host başlığıyla üretme. Mevcut kazanan adresleri sırf estetik için değiştirme. `noindex` görülmesi gereken URL'yi aynı anda robots.txt ile taramaya kapatma. Canonical tercih sinyalidir. Google farklı adres seçerse GSC gözlemi ile araştır. [Canonical](https://www.google.com/search?q=https%3A%2F%2Fdevelopers.google.com%2Fsearch%2Fdocs%2Fcrawling-indexing%2Fconsolidate-duplicate-urls) · [Filtreli gezinme](https://www.google.com/search?q=https%3A%2F%2Fdevelopers.google.com%2Fsearch%2Fdocs%2Fcrawling-indexing%2Ffaceted-navigation) · [Robots denetimleri](https://www.google.com/search?q=https%3A%2F%2Fdevelopers.google.com%2Fsearch%2Fdocs%2Fcrawling-indexing%2Frobots-meta-tag)
 
-**K04 · İç bağlantılar.** Ana giriş → ilgili kategori/hizmet → ürün, vaka, rehber veya araç yolunu kur. İçeriğin işine yarayan yerde ilgili üst konuya, eş ürüne veya karar sayfasına açıklayıcı `<a href>` kullan. Menü ve breadcrumb gerçek bilgi mimarisinden gelsin. İçeriği salt arama formu, site içi JS tıklaması, hover, hash fragment veya sonsuz kaydırmaya hapsetme. Sayfalama ayrı erişilir URL’ler, iç linkler ve farklı listeler için kendi canonical’ı ile çalışsın. “Daha fazla” butonunun taranabilir ardılı olsun. Kırık link, yönlendirmeye giden dahili link ve yetim ticari sayfa için URL listesi üret. UGC ve ücretli bağlantılarda uygun `ugc`/`sponsored` niteliklerini kullan. [Site gezinmesi](https://developers.google.com/search/docs/specialty/ecommerce/help-google-understand-your-ecommerce-site-structure) · [Sayfalama](https://developers.google.com/search/docs/specialty/ecommerce/pagination-and-incremental-page-loading)
+**K04 · İç bağlantılar.** Ana giriş → ilgili kategori/hizmet → ürün, vaka, rehber veya araç yolunu kur. İçeriğin işine yarayan yerde ilgili üst konuya, eş ürüne veya karar sayfasına açıklayıcı `<a href>` kullan. Menü ve breadcrumb gerçek bilgi mimarisinden gelsin. İçeriği salt arama formu, site içi JS tıklaması, hover, hash fragment veya sonsuz kaydırmaya hapsetme. Sayfalama ayrı erişilir URL’ler, iç linkler ve farklı listeler için kendi canonical’ı ile çalışsın. “Daha fazla” butonunun taranabilir ardılı olsun. Kırık link, yönlendirmeye giden dahili link ve yetim ticari sayfa için URL listesi üret. UGC ve ücretli bağlantılarda uygun `ugc`/`sponsored` niteliklerini kullan. [Site gezinmesi](https://www.google.com/search?q=https%3A%2F%2Fdevelopers.google.com%2Fsearch%2Fdocs%2Fspecialty%2Fecommerce%2Fhelp-google-understand-your-ecommerce-site-structure) · [Sayfalama](https://www.google.com/search?q=https%3A%2F%2Fdevelopers.google.com%2Fsearch%2Fdocs%2Fspecialty%2Fecommerce%2Fpagination-and-incremental-page-loading)
 
-**K05 · Dil ve pazar.** Gerçek çevirisi olan her sürüm kalıcı URL, uygun HTML `lang`, yerelleştirilmiş başlık/açıklama, yerel birim ve doğrulanmış ticari bilgi alır. Eşdeğer sayfalara kendini içeren karşılıklı `hreflang` üret. Dil ve gerekiyorsa bölge kodunu doğrula. Genel dil/hedef seçim sayfası varsa `x-default` kullan. Çevirisi olmayanı başka dilin ana sayfasına eşleme. Geçerli bölgesel yakın kopyalarda dil/pazar hedefi ile aynı dilde seçilen canonical tutarlılığını incele. HTML, HTTP başlığı veya sitemap yönteminden bakım yapılabilir olanı seç. Birden fazla kullanılıyorsa kümeler çelişmemeli. IP/tarayıcı diline göre zorunlu yönlendirmeyle alternatif sürümleri gizleme. [Google çok dilli sayfalar](https://developers.google.com/search/docs/specialty/international/localized-versions)
+**K05 · Dil ve pazar.** Gerçek çevirisi olan her sürüm kalıcı URL, uygun HTML `lang`, yerelleştirilmiş başlık/açıklama, yerel birim ve doğrulanmış ticari bilgi alır. Eşdeğer sayfalara kendini içeren karşılıklı `hreflang` üret. Dil ve gerekiyorsa bölge kodunu doğrula. Genel dil/hedef seçim sayfası varsa `x-default` kullan. Çevirisi olmayanı başka dilin ana sayfasına eşleme. Geçerli bölgesel yakın kopyalarda dil/pazar hedefi ile aynı dilde seçilen canonical tutarlılığını incele. HTML, HTTP başlığı veya sitemap yönteminden bakım yapılabilir olanı seç. Birden fazla kullanılıyorsa kümeler çelişmemeli. IP/tarayıcı diline göre zorunlu yönlendirmeyle alternatif sürümleri gizleme. [Google çok dilli sayfalar](https://www.google.com/search?q=https%3A%2F%2Fdevelopers.google.com%2Fsearch%2Fdocs%2Fspecialty%2Finternational%2Flocalized-versions)
 
 ## 4. Her sayfanın arama sonucu ve kaynak gösterimi
 
@@ -108,7 +108,7 @@ URL kimliğine şema, güvenilir site yapılandırmasındaki host, port gerekiyo
 | Site adı, simge, medya | Ana sayfada desteklenen `WebSite` site adı, uygun favicon ve varsa doğrulanmış kurum logosu. Site ikonuyla sosyal paylaşım görselini kullanım amacına göre seç. Her görsel formatına tek bir yasak koyma. |
 | PDF ve diğer dosyalar | Aranması yararlı teknik dokümana HTML bağlam ve erişilir bağlantı sağla. Aynı dokümanın tercih edilen sürümünü gerekirse HTTP `Link` başlığında `rel="canonical"` ile belirt. Dizin dışında tutulacak herkese açık dosyada `X-Robots-Tag` kullan. Özel belge erişim kontrolünde kalır. |
 
-[Meta etiketler](https://developers.google.com/search/docs/crawling-indexing/special-tags) · [Meta keywords](https://developers.google.com/search/blog/2009/09/google-does-not-use-keywords-meta-tag) · [Başlık bağlantısı](https://developers.google.com/search/docs/appearance/title-link) · [Snippet](https://developers.google.com/search/docs/appearance/snippet) · [Site adı](https://developers.google.com/search/docs/appearance/site-names)
+[Meta etiketler](https://www.google.com/search?q=https%3A%2F%2Fdevelopers.google.com%2Fsearch%2Fdocs%2Fcrawling-indexing%2Fspecial-tags) · [Meta keywords](https://www.google.com/search?q=https%3A%2F%2Fdevelopers.google.com%2Fsearch%2Fblog%2F2009%2F09%2Fgoogle-does-not-use-keywords-meta-tag) · [Başlık bağlantısı](https://www.google.com/search?q=https%3A%2F%2Fdevelopers.google.com%2Fsearch%2Fdocs%2Fappearance%2Ftitle-link) · [Snippet](https://www.google.com/search?q=https%3A%2F%2Fdevelopers.google.com%2Fsearch%2Fdocs%2Fappearance%2Fsnippet) · [Site adı](https://www.google.com/search?q=https%3A%2F%2Fdevelopers.google.com%2Fsearch%2Fdocs%2Fappearance%2Fsite-names)
 
 **K07 · Veri grafiği ve sektör şablonları.** Her türde önce görünür gerçeği modelle. Varlık kimliğini sabit tut. Gerektiğinde JSON-LD ve `@id` kullan, mevcut doğru microdata/RDFa veya birden fazla uyumlu JSON-LD bloğunu sırf biçim tercihi için bozma. Şema.org sözcük dağarcığı ile hedef arama yüzeyinin zengin sonuç uygunluğunu ayrı alanlarda raporla. Aktif Google listesinden türün güncel desteğini kontrol et. Kullanıcı içeriğini JSON-LD’ye gömerken framework’ün güvenli serileştirmesini kullan. Görünür içerik ile metadata/şema/feed aynı kaydı okumalı.
 
@@ -123,7 +123,7 @@ URL kimliğine şema, güvenilir site yapılandırmasındaki host, port gerekiyo
 | Araç, hesaplayıcı, SaaS/demolar | Ne hesaplıyor, birim, varsayımlar, yöntem, sınırlar, denenebilir senaryo, lisans/teklif yolu | Gerçek uygulamayı `SoftwareApplication` veya `WebApplication` ile tanımla. Özellik uygunluğu için eksik fiyat veya puanı üretme. Demo ve özel kullanıcı ekranı farklı URL politikasına sahip. |
 | SSS, video, etkinlik, ilan, abonelik | Kullanıcının gördüğü gerçek yanıt, oynatılabilir ana video, doğrulanmış etkinlik/ilan veya erişim koşulu | Gerçek iş ve aktif özellik varsa `VideoObject`, `Event`, `JobPosting`, abonelik/ücretli içerik işaretlemesi vb. Süresi biten içeriğin yaşam döngüsünü uygula. SSS’yi kullanıcı ihtiyacıyla yaz. Google’ın FAQ zengin sonucu 7 Mayıs 2026’da gösterimden kaldırıldı. |
 
-Kendi kurumuna kendi sitesinde yıldız puanı vererek yerel yıldız kazanma varsayımı yapma. Sahte yorum, Wikidata kimliği, stok, sertifika, fiziksel adres, müşteri logosu ve görsel lisansı yasaktır. Şema doğrulayıcısı sözdizimini, Google Rich Results Test desteklenen yüzeyin teknik uygunluğunu, yayın sonrası GSC ise görülen durumu sınar. Yeşil testin gösterim getireceğini yazma. [Google arama galerisi](https://developers.google.com/search/docs/appearance/structured-data/search-gallery) · [Yapılandırılmış veri politikası](https://developers.google.com/search/docs/appearance/structured-data/sd-policies) · [Product](https://schema.org/Product) · [Ürün snippet’i](https://developers.google.com/search/docs/appearance/structured-data/product-snippet) · [Merchant listing](https://developers.google.com/search/docs/appearance/structured-data/merchant-listing) · [Varyantlar](https://developers.google.com/search/docs/appearance/structured-data/product-variants) · [Yorumlar](https://developers.google.com/search/docs/appearance/structured-data/review-snippet) · [Google değişiklik günlüğü](https://developers.google.com/search/updates)
+Kendi kurumuna kendi sitesinde yıldız puanı vererek yerel yıldız kazanma varsayımı yapma. Sahte yorum, Wikidata kimliği, stok, sertifika, fiziksel adres, müşteri logosu ve görsel lisansı yasaktır. Şema doğrulayıcısı sözdizimini, Google Rich Results Test desteklenen yüzeyin teknik uygunluğunu, yayın sonrası GSC ise görülen durumu sınar. Yeşil testin gösterim getireceğini yazma. [Google arama galerisi](https://www.google.com/search?q=https%3A%2F%2Fdevelopers.google.com%2Fsearch%2Fdocs%2Fappearance%2Fstructured-data%2Fsearch-gallery) · [Yapılandırılmış veri politikası](https://www.google.com/search?q=https%3A%2F%2Fdevelopers.google.com%2Fsearch%2Fdocs%2Fappearance%2Fstructured-data%2Fsd-policies) · [Product](https://schema.org/Product) · [Ürün snippet’i](https://www.google.com/search?q=https%3A%2F%2Fdevelopers.google.com%2Fsearch%2Fdocs%2Fappearance%2Fstructured-data%2Fproduct-snippet) · [Merchant listing](https://www.google.com/search?q=https%3A%2F%2Fdevelopers.google.com%2Fsearch%2Fdocs%2Fappearance%2Fstructured-data%2Fmerchant-listing) · [Varyantlar](https://www.google.com/search?q=https%3A%2F%2Fdevelopers.google.com%2Fsearch%2Fdocs%2Fappearance%2Fstructured-data%2Fproduct-variants) · [Yorumlar](https://www.google.com/search?q=https%3A%2F%2Fdevelopers.google.com%2Fsearch%2Fdocs%2Fappearance%2Fstructured-data%2Freview-snippet) · [Google değişiklik günlüğü](https://www.google.com/search?q=https%3A%2F%2Fdevelopers.google.com%2Fsearch%2Fupdates)
 
 **K08 · AEO/GEO içerik tasarımı.** Her ticari kümede hedef müşteri, niyet, karar sorusu, asıl açılış sayfası, birinci el kanıt, destek sayfası ve anlamlı işlem belirle. Veriyi GSC, site içi arama, izinli müşteri soruları, satış ekibi ve ürün verilerinden al. Arama hacmi, rakip trafik değeri, marka otoritesi veya atıf oranını tahmin edip gerçekmiş gibi yazma.
 
@@ -132,7 +132,7 @@ Kendi kurumuna kendi sitesinde yıldız puanı vererek yerel yıldız kazanma va
 - Bir sorgu kümesine ana hedef sayfa ata. Yeni sayfanın kullanıcıya kattığı bağımsız değer yoksa mevcut sayfayı güçlendir. İki URL’nin benzerliği inceleme işaretidir. Trafik, sorgu niyeti ve bağlantı verisini incelemeden otomatik birleştirme/301 yapma.
 - Kaynak, uzman imzası, kullanım fotoğrafı, teknik çizim veya müşteri referansı eksikse var olan doğrulanmış içeriği geliştir ve gereken kanıtı işletmeye açık iş olarak bırak. Sırf sayfa sayısını artırmak için şehir × ürün × sıfat kombinasyonları, sahte dış bahsetmeler, satın alınmış referanslar veya otomatik forum gönderileri üretme.
 - **Uygulama örneği.** Fiyatsız bir vitrifiye kataloğunda “80 cm lavabom dolabıma uyar mı?” sorusunu katalog genişliği, derinlik, montaj şekli ve teknik çizime bağlı yanıtla. Ürünün kimliğini taşıyan teklif düğmesi koy. Çizim veya montaj ölçüsü yoksa ölçü isteme eylemi sun. ERP’de aynı ilke cihazda çalışabilme, lisans, örnek rapor ve demo talebi için uygulanır.
-- Google için `llms.txt`, ayrı Markdown kopyalar, yapay zekâya özel schema, zorunlu kelime sayısı, cevap kapsülü etiketi, her sayfada hesaplayıcı veya etkileşimi uzatma hedefi koyma. Belgelenmiş belirli bir tüketicisi olan projede isteğe bağlı dosyayı ana kaynaktan üret ve güncelliğini ölç. Google Search bu dosyayı görünürlük veya sıralama amacıyla kullanmıyor. [Google AI optimizasyon kılavuzu](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) · [Yararlı içerik](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) · [Spam politikaları](https://developers.google.com/search/docs/essentials/spam-policies)
+- **Arama ve Yanıt Motorları İlkesi:** Arama sıralaması için yapay/zorunlu kelime sayısı, sahte cevap kapsülü etiketi, uydurma schema türü, her sayfada gereksiz hesaplayıcı veya yapay etkileşim uzatma hedefi koyma; görünürlük gücünü doğrudan taranabilir HTML metninden, semantik `<table>` karşılaştırma tablolarından, iç bağlantı otoritesinden ve tekil JSON-LD `@graph` yapısından al. [Google AI optimizasyon kılavuzu](https://www.google.com/search?q=https%3A%2F%2Fdevelopers.google.com%2Fsearch%2Fdocs%2Ffundamentals%2Fai-optimization-guide) · [Yararlı içerik](https://www.google.com/search?q=https%3A%2F%2Fdevelopers.google.com%2Fsearch%2Fdocs%2Ffundamentals%2Fcreating-helpful-content) · [Spam politikaları](https://www.google.com/search?q=https%3A%2F%2Fdevelopers.google.com%2Fsearch%2Fdocs%2Fessentials%2Fspam-policies)
 
 **Satın alma soruları ve rakiplerin dayandığı kanıt.** Uygulamadan önce gerçek satış ve destek taleplerinden pazar/dil başına karar sorularını çıkar. Her önemli ürün veya hizmet kümesinin müşteri seçimini etkileyen sorularını kapsa. Önce sorgu, niyet, pazar, dil, hedef URL ve dahil edilen motor listesini dondur. Sırf bir motor markayı gösterdi diye sonradan kolay soru seçme. Kayıt sayısını iş kapsamı belirlesin. Her önemli kümenin nerede temsil edildiğini K08 kanıtında göster.
 
@@ -143,7 +143,7 @@ Kendi kurumuna kendi sitesinde yıldız puanı vererek yerel yıldız kazanma va
 | Sorgu çalıştı, üretken yanıt çıkmadı | Yüzeyi `NOT_TRIGGERED` ve gözlenen kanıtla kaydet. Kota, erişim veya ülke engeli yüzünden hiç gözlenmeyen hücre açık kalır. |
 | Yanıtta üretici, resmî kuruluş veya yayıncı var | Her dış URL’nin rolünü ve somut katkısını kaydet. Rakip olmayan kaynakları rakip sayma. Doğrulanabilir bir üstünlük bulunmazsa gözlenen eşitliği ve sınırı yaz. |
 
-Her sorgu × motor için bir tarihli gözlem, arama modu, dil/ülke ve ham kanıt sakla. Uygulama öncesi ve sonrası aynı sorgu setini tut. Çıkarılan fırsatı bir URL, yapılacak değişiklik, birinci el veri ve sorumlu ile bağla. Fotoğraf, ölçü belgesi, vaka, sahibinin onayladığı hizmet alanı veya anonim sonuç gibi iddialar gerçekten mevcut olmalı. Otomatize toplamada yalnız izinli panel, API veya yöntem kullan. Kodun kurabileceği yayın ve ölçüm mekanizması ile işletmenin üreteceği kanıtı görev listesinde açıkça göster.
+Her sorgu × motor için bir tarihli gözlem, arama modu, dil/ülke ve ham kanıt sakla. Uygulama öncesi ve sonrası aynı sorgu setini tut. Çıkarılan fırsatı bir URL, yapılacak değişiklik, birinci el veri ve sorumlu ile bağla. Fotoğraf, ölçü belgesi, vaka, sahibinin onayladığı hizmet alanı veya anonim sonuç gibi iddialar gerçekten mevcut olmalıdır. Otomatize toplamada yalnız izinli panel, API veya yöntem kullan. Kodun kurabileceği yayın ve ölçüm mekanizması ile işletmenin üreteceği kanıtı görev listesinde açıkça göster.
 
 ## 5. Sitemap, bot erişimi ve değişiklik bildirimi
 
@@ -155,7 +155,7 @@ Her sorgu × motor için bir tarihli gözlem, arama modu, dil/ülke ve ham kanı
 - `robots.txt` içinde etkin kök sitemap adresini bildir. Google Search Console ve Bing Webmaster Tools ile doğru mülke gönder, erişim ve gönderim durumunu kaydet. Sitemap bildirimi keşif sinyalidir. “Gönderildi”, “okundu” ve “URL indekslendi” ayrı sonuçlardır.
 - IndexNow, katılımcı motorlar için yeni/değişen/silinen gerçek URL’leri yayın olayı sonrası iletir. Sahiplik anahtarı ve doğru host/kapsam, kuyruk, tekilleştirme, kota ve geri çekilmeli tekrar deneme kur. En fazla 10.000 URL/POST. 200 ve 202 teslim alındığını/anahtar doğrulamasının beklediğini gösterir. 403/422’de yapılandırmayı düzelt, 429’da hızı düşür. Silinen adres bildirimde yer alabilir, etkin sitemap’ten çıkar. Google Indexing API’yi sadece resmî destekli `JobPosting` ve `VideoObject` içindeki `BroadcastEvent` kullanımına bağla. Genel ürün, makale veya hizmet için “Google anında indeksleme” işi yazma.
 
-[Sitemap üretimi](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap) · [Sitemap protokolü](https://www.sitemaps.org/protocol.html) · [Haber sitemap’i](https://developers.google.com/search/docs/crawling-indexing/sitemaps/news-sitemap) · [IndexNow](https://www.indexnow.org/documentation) · [Indexing API](https://developers.google.com/search/apis/indexing-api/v3/using-api)
+[Sitemap üretimi](https://www.google.com/search?q=https%3A%2F%2Fdevelopers.google.com%2Fsearch%2Fdocs%2Fcrawling-indexing%2Fsitemaps%2Fbuild-sitemap) · [Sitemap protokolü](https://www.sitemaps.org/protocol.html) · [Haber sitemap’i](https://www.google.com/search?q=https%3A%2F%2Fdevelopers.google.com%2Fsearch%2Fdocs%2Fcrawling-indexing%2Fsitemaps%2Fnews-sitemap) · [IndexNow](https://www.indexnow.org/documentation) · [Indexing API](https://www.google.com/search?q=https%3A%2F%2Fdevelopers.google.com%2Fsearch%2Fapis%2Findexing-api%2Fv3%2Fusing-api)
 
 **K10 · Arama, kullanıcı isteği ve model eğitimi için ayrı politika.** Her yayın hostunda robots gruplarını, meta/HTTP yönergelerini, CDN/bot korumasını, erişim loglarını ve mevcut hak sahibinin tercihini birlikte incele. İlgili sağlayıcı için robots.txt’deki en uygun grubun hangi yolu nasıl etkilediğini test et. Özel bir user-agent grubu eklemek ortak grubun kurallarını kendiliğinden miras alacağı anlamına gelmez. Sunulan 200 yanıtının içeriğinde bot doğrulama ekranı, boş şablon veya giriş formu olmasını da hata olarak yakala.
 
@@ -169,7 +169,7 @@ Her sorgu × motor için bir tarihli gözlem, arama modu, dil/ülke ve ham kanı
 | Claude | `Claude-SearchBot` arama, `Claude-User` kullanıcı isteği, `ClaudeBot` eğitim içindir. Anthropic’in desteklediği eğitim tercihlerini ve ada özel kural önceliğini kendi belgesinden doğrula. |
 | Diğer ülke, kanal veya sağlayıcı | Hedef pazarda fiilen kullanılıyorsa belirli motoru veya dizini ekle. Örneğin Yandex için kendi Webmaster/sitemap kurallarını doğrula. Üreticisi belgelenmeyen user-agent ve toplu `Allow: /` listesi yayımlama. |
 
-User-agent metni bir isteğin kimliğini ispatlamaz. Kendi HTTP testini “gerçek Googlebot ziyareti” diye yazma. Sağlayıcının resmî IP/doğrulama yöntemi, güncel ağ ayarları, varsa doğrulanmış log ve platform paneli ayrı kanıtlardır. Genel WAF’ı kapatma veya özel uçları botlara açma. Erişim kanıtı, kaynak gösterimi ve model tavsiyesi ayrı kayıtlardır. [Google AI kontrolleri](https://developers.google.com/search/docs/fundamentals/gen-ai-controls) · [Search Console mülk ayarı](https://support.google.com/webmasters/answer/16908024) · [Google istekleri](https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests) · [OpenAI](https://developers.openai.com/api/docs/bots) · [Microsoft](https://blogs.bing.com/search/2026/10/your-content-your-choice-clearer-preferences-for-training-and-grounding/) · [Perplexity](https://docs.perplexity.ai/docs/resources/perplexity-crawlers) · [Anthropic](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler) · [Yandex](https://yandex.com/support/webmaster/en/indexing-options/sitemap)
+User-agent metni bir isteğin kimliğini ispatlamaz. Kendi HTTP testini “gerçek Googlebot ziyareti” diye yazma. Sağlayıcının resmî IP/doğrulama yöntemi, güncel ağ ayarları, varsa doğrulanmış log ve platform paneli ayrı kanıtlardır. Genel WAF’ı kapatma veya özel uçları botlara açma. Erişim kanıtı, kaynak gösterimi ve model tavsiyesi ayrı kayıtlardır. [Google AI kontrolleri](https://www.google.com/search?q=https%3A%2F%2Fdevelopers.google.com%2Fsearch%2Fdocs%2Ffundamentals%2Fgen-ai-controls) · [Search Console mülk ayarı](https://support.google.com/webmasters/answer/16908024) · [Google istekleri](https://www.google.com/search?q=https%3A%2F%2Fdevelopers.google.com%2Fcrawling%2Fdocs%2Fcrawlers-fetchers%2Fverify-google-requests) · [OpenAI](https://developers.openai.com/api/docs/bots) · [Microsoft](https://blogs.bing.com/search/2026/10/your-content-your-choice-clearer-preferences-for-training-and-grounding/) · [Perplexity](https://docs.perplexity.ai/docs/resources/perplexity-crawlers) · [Anthropic](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler) · [Yandex](https://yandex.com/support/webmaster/en/indexing-options/sitemap)
 
 ## 6. Kullanım hızı, yerel keşif ve müşteri kazanımı
 
@@ -178,12 +178,12 @@ User-agent metni bir isteğin kimliğini ispatlamaz. Kendi HTTP testini “gerç
 - Saha hedefleri 75. yüzdelikte LCP ≤ 2,5 s, INP ≤ 200 ms, CLS ≤ 0,1’dir. Mobil ve masaüstü, URL verisi ve origin verisi, dönem ve örnek büyüklüğü ayrı yazılır. CrUX varsa 28 günlük alan verisini, ölçüm tasarımı uygunsa izinli RUM’u değerlendir. Yeni/az trafikli sitede saha verisi oluşmadıysa **VERİ BEKLENİYOR** yaz. Başlangıçtaki uzun görev, TBT veya tek Playwright tıklamasını gerçek kullanıcı INP’si olarak sunma.
 - Temsilî her şablon/dilde ilk ekran ve temel satış eylemini tarayıcıyla çalıştır. Düşük hızlı mobil ağ, JS hata/istek durumları, taşma ve klavye erişimini kaydet. Önce gerçek LCP öğesini bul. Yalnız kritik görsele gerekiyorsa öncelik ver. Görsellerde uygun `srcset/sizes`, en-boy oranı ve bağlamı anlatan alt metin, dekoratiflerde boş `alt`, ekran altındakilerde uygun gecikmeli yükleme kullan.
 - Medya URL’si uzun ömürlü, erişilebilir ve lisanslı olsun. Gerçek videoya izleme sayfası, küçük önizleme görseli, başlık ve açıklama sağla. Uygunsa altyazı veya transkript ekle. Discover/yayıncı hedefinde güncel uygunluk ve izinli büyük görsel önizlemesini kontrol et. Mobilde görseli indirmenin veya oynatmanın gereksiz JS çalıştırmasına bağlı kalmadığını sına.
-- Önbelleği içeriğin niteliğine göre ayır. Hash’li statik varlık uzun süreli olabilir, fiyat/stok veya kişiye özel kayıt farklı politika ister. Koşullu HTTP/ETag, CDN purge ve değişiklik yayılımını test et. Her sayfaya prerender/prefetch ekleme. Satın alma, WhatsApp, analiz olayı veya kişisel uç nokta spekülatif yüklemeyle çalışmamalı. [Web Vitals](https://web.dev/articles/vitals) · [Görsel SEO](https://developers.google.com/search/docs/appearance/google-images) · [Video](https://developers.google.com/search/docs/appearance/video) · [Discover](https://developers.google.com/search/docs/appearance/google-discover)
+- Önbelleği içeriğin niteliğine göre ayır. Hash’li statik varlık uzun süreli olabilir, fiyat/stok veya kişiye özel kayıt farklı politika ister. Koşullu HTTP/ETag, CDN purge ve değişiklik yayılımını test et. Her sayfaya prerender/prefetch ekleme. Satın alma, WhatsApp, analiz olayı veya kişisel uç nokta spekülatif yüklemeyle çalışmamalı. [Web Vitals](https://web.dev/articles/vitals) · [Görsel SEO](https://www.google.com/search?q=https%3A%2F%2Fdevelopers.google.com%2Fsearch%2Fdocs%2Fappearance%2Fgoogle-images) · [Video](https://www.google.com/search?q=https%3A%2F%2Fdevelopers.google.com%2Fsearch%2Fdocs%2Fappearance%2Fvideo) · [Discover](https://www.google.com/search?q=https%3A%2F%2Fdevelopers.google.com%2Fsearch%2Fdocs%2Fappearance%2Fgoogle-discover)
 
 **K12 · İş türüne göre ek kanallar.**
 
 - **Yerel hizmet.** Gerçek şubelerin adı, telefon, hizmet alanı, çalışma saati ve adres gösterim tercihi site ile Google Business Profile’da tutarlı olsun. Müşterinin gitmediği adrese sahte mağaza sayfası açma. Gerçek portföy, ilçe bazlı özgün iş/ekip/teslim bilgisi varsa ilgili yerel sayfayı kur. Profil doğrulama, kategori, çalışma saatleri ve varsa meşru yorum sürecini sorumlu hesaba bağla. Google yerel sıralamada alaka, mesafe ve bilinirlikten söz eder. Yazılım müşterinin konumunu değiştiremez. [Yerel sonuçlar](https://support.google.com/business/answer/7091) · [İşletme profili kuralları](https://support.google.com/business/answer/3038177)
-- **E-ticaret.** Hedef ülke, para birimi ve işletme uygunsa Merchant Center’da site ve besleme durumunu doğrula. Ürün kimlikleri, varyant bağlantıları, stok, fiyat, kargo, iade ve onay/red sebeplerini kayda bağla. ChatGPT alışverişi için OpenAI ürün beslemesi hedef pazarda ve iş hesabında destekleniyorsa sağlayıcı spesifikasyonuna göre hazırla ve teslim alındısını doğrula. Satın alma yetenekleri/UCP yalnız desteklenen mağaza ve onaylı entegrasyon kapsamındadır. Bunları fiyatsız teklif kataloğuna uygulama. [Google ürün verisi](https://developers.google.com/search/docs/specialty/ecommerce/share-your-product-data-with-google) · [OpenAI ürün beslemeleri](https://developers.openai.com/commerce/guides/submit-product-feeds) · [Google UCP](https://developers.google.com/merchant/ucp)
+- **E-ticaret.** Hedef ülke, para birimi ve işletme uygunsa Merchant Center’da site ve besleme durumunu doğrula. Ürün kimlikleri, varyant bağlantıları, stok, fiyat, kargo, iade ve onay/red sebeplerini kayda bağla. ChatGPT alışverişi için OpenAI ürün beslemesi hedef pazarda ve iş hesabında destekleniyorsa sağlayıcı spesifikasyonuna göre hazırla ve teslim alındısını doğrula. Satın alma yetenekleri/UCP yalnız desteklenen mağaza ve onaylı entegrasyon kapsamındadır. Bunları fiyatsız teklif kataloğuna uygulama. [Google ürün verisi](https://www.google.com/search?q=https%3A%2F%2Fdevelopers.google.com%2Fsearch%2Fdocs%2Fspecialty%2Fecommerce%2Fshare-your-product-data-with-google) · [OpenAI ürün beslemeleri](https://developers.openai.com/commerce/guides/submit-product-feeds) · [Google UCP](https://www.google.com/search?q=https%3A%2F%2Fdevelopers.google.com%2Fmerchant%2Fucp)
 - **B2B, özel imalat veya danışmanlık.** Arama niyetini ürün/hizmet → teknik kanıt → iletişim akışına bağla. Sayfaya uygun birincil işlem seç. WhatsApp tercih edilmişse doğrulanmış işletme hattı, ülke kodu, düzgün URL-encoding ve ürün/hizmet referansı kullan. Hedef pazar için alternatif e-posta/form gerçekten izleniyorsa sun. Başka projenin numarasını kullanma. Ürün/teklif formuna yalnız satışın işlemesi için gereken alanları koy. Gerçek WhatsApp mesajı veya sipariş göndermeden mobil/masaüstü geçişi ve formun test teslimini doğrula.
 - **Yayıncı veya araç.** Kaynak ve yöntemi gösterecek kalıcı adres, destekleyici doküman ve ilgili ticari işleme bağlantı sağla. Haber, video, eğitim veya finans aracı özelliğini sırf görünürlük için ekleme. İçerik ortağı, üretici listesi, meslek kuruluşu veya proje referansı dış güveni etkiliyorsa gerçek ilişkiyi ve yetkili kişinin yapacağı işi kaydet.
 
@@ -197,7 +197,7 @@ User-agent metni bir isteğin kimliğini ispatlamaz. Kendi HTTP testini “gerç
 | Nitelikli talep / teklif | Satışçı veya doğrulanmış CRM kuralı ihtiyaç ve uygunluğu onayladığında `qualify_lead` gönder. Teklifi ayrı aşama olarak kaydet | Birincil kanal kuralı, teklif durumu, dönem ve ilişkilendirilmiş açılış sayfası. |
 | Kazanılan satış | CRM’de satış kazanıldığında gerçekleşmiş gelir ve maliyeti doğrula. E-ticarette geçerli sipariş için `purchase` ve benzersiz `transaction_id` | İade/iptal, para birimi ve gerçekleşen katkı düzeltmeleri. Aynı satış iki kanala toplam değer olarak yazılmaz. |
 
-Olay alanlarını sayfa türü, anonim içerik anahtarı, dil, eylem ve kanal gibi onaylı değerlerle sınırla. Kataloğun kullandığı ürün kodunu izinli listeyle doğrula. İç bağlantıya UTM ekleyip oturum kaynağını bozma. Gerçek müşteri temasını tıklamayla bağlayacak izinli entegrasyon yoksa “kaynak eşleşmedi” olarak raporla. Sunucu/istemci çift gönderiminde merkezi tekilleştirme yap, bir event_id göndermenin tüm GA4 olaylarını kendiliğinden tekilleştirdiğini varsayma. İzin verildi/verilmedi, doğrulama hatası, başarılı form, çift tık, tekrar gönderim ve iade senaryolarını test ortamında çalıştır. [GA4 olay tanımları](https://developers.google.com/analytics/devguides/collection/ga4/reference/events) · [Analytics kişisel veri kuralları](https://support.google.com/analytics/answer/6366371)
+Olay alanlarını sayfa türü, anonim içerik anahtarı, dil, eylem ve kanal gibi onaylı değerlerle sınırla. Kataloğun kullandığı ürün kodunu izinli listeyle doğrula. İç bağlantıya UTM ekleyip oturum kaynağını bozma. Gerçek müşteri temasını tıklamayla bağlayacak izinli entegrasyon yoksa “kaynak eşleşmedi” olarak raporla. Sunucu/istemci çift gönderiminde merkezi tekilleştirme yap, bir event_id göndermenin tüm GA4 olaylarını kendiliğinden tekilleştirdiğini varsayma. İzin verildi/verilmedi, doğrulama hatası, başarılı form, çift tık, tekrar gönderim ve iade senaryolarını test ortamında çalıştır. [GA4 olay tanımları](https://www.google.com/search?q=https%3A%2F%2Fdevelopers.google.com%2Fanalytics%2Fdevguides%2Fcollection%2Fga4%2Freference%2Fevents) · [Analytics kişisel veri kuralları](https://support.google.com/analytics/answer/6366371)
 
 **Müşteriye ulaşan yolun kabulü.** Her satış şablonu ve dil için onaylı alıcı veya sipariş hedefini envantere bağımsız kaynaktan yaz. Ham HTML’de bağlantı doğru olsa bile render sonrasında yön değişebilir. İki cihazda eylemi ve beklenen sonucu sınayıp talep akışını uçtan uca eşle. Aynı şablondaki iki farklı hat/hesap/ortak ayrı akıştır. Aynı teslimin yeniden denenmesinde alıcı kaydı tam bir defa görünmeli.
 
@@ -218,7 +218,7 @@ Olay alanlarını sayfa türü, anonim içerik anahtarı, dil, eylem ve kanal gi
 | Sınırlı gözlemsel soru seti | İşin gerçek sorularından satın alma, karşılaştırma ve uygunluk örnekleri seç. Motor/yüzey, arama açık mı, soru, dil, ülke, tarih, atıf URL’si ve gerçekten tavsiye edilip edilmediğini kaydet. | Marka anılması, tıklanabilir atıf ve tavsiye farklıdır. Tek yanıttan pazar payı çıkarma. Aynı paneli belirli aralıklarla, izinli araçlarla tekrar et. Kaynak gözlenmediyse boş bırak. |
 | CRM ve muhasebe | Nitelikli talep, teklif, kazanılmış müşteri, tahsil/gelir ve değişken maliyet sonrası katkı ile iptal/iade düzeltmeleri | Birincil iş KPI’ı artan net katkıdır. Kullanıcı kimliği veya satış tutarını logo, trafik ya da pozisyondan tahmin etme. |
 
-[Google AI raporu](https://support.google.com/webmasters/answer/16984139) · [1 Aralık 2026 rapor güncellemesi](https://developers.google.com/search/blog/2026/12/search-generative-ai-insights) · [Bing AI Performance](https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/) · [URL Inspection API](https://developers.google.com/webmaster-tools/v1/urlInspection.index/inspect) · [Search Analytics API](https://developers.google.com/webmaster-tools/v1/searchanalytics/query)
+[Google AI raporu](https://support.google.com/webmasters/answer/16984139) · [1 Aralık 2026 rapor güncellemesi](https://www.google.com/search?q=https%3A%2F%2Fdevelopers.google.com%2Fsearch%2Fblog%2F2026%2F12%2Fsearch-generative-ai-insights) · [Bing AI Performance](https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/) · [URL Inspection API](https://www.google.com/search?q=https%3A%2F%2Fdevelopers.google.com%2Fwebmaster-tools%2Fv1%2FurlInspection.index%2Finspect) · [Search Analytics API](https://www.google.com/search?q=https%3A%2F%2Fdevelopers.google.com%2Fwebmaster-tools%2Fv1%2Fsearchanalytics%2Fquery)
 
 **K15 · Test ve yayın sırası.**
 
@@ -228,7 +228,7 @@ Olay alanlarını sayfa türü, anonim içerik anahtarı, dil, eylem ve kanal gi
 4. En az bir yeni kayıt, içerik değişikliği, URL değişikliği ve taslağa alma/silme senaryosunu izole ortamda yürüt. İç link, sitemap, feed, schema, önbellek ve eski URL sonucunu karşılaştır. Hata kurtarmasını da göster. Tüm kontrollerin gerçekten çalıştığını kanıtlamak için izole kopyada bir URL’yi sitemap’ten çıkar ve bir alt sayfaya hatalı canonical ver. Test her iki hatayı yakalamalı. Düzelt, yeniden çalıştır. Üretimde bozuk örnek oluşturma.
 5. Staging’in erişim korumasını koru. Canlı politikayı denemek için gerekiyorsa ağdan izole üretim-benzeri hedefte aynı build’i servis et. Üretim yayın yetkisi ve yerleşik yayın yolu varsa sürümü yayımla. CDN sonrasındaki gerçek domain, sitemap, robots, tarihsel ve derin URL’ler, dönüşüm akışı ve kritik başlıkları yeniden ölç. Gönderim/onay/okunma ve olayları ayrı kaydet. Yetki/alan adı yoksa sırf staging kanıtıyla **CANLIDA DOĞRULANDI** deme.
 6. Yayın öncesi karşılaştırmaya göre yanlış global noindex, yanlış host canonical, boş/eksilen ana sitemap, özel veri açılması veya kırılan birincil CTA varsa yayını durdur. Yayınlandıysa yetkili geri alma/purge yolunu uygula, tekrar dışarıdan oku. Düşük CTR veya bir laboratuvar skoru tek başına eski URL’lerin geri çevrilmesi için yeterli değildir.
-7. İlk 24–72 saatte hata/erişim/sitemap ve olay akışını kontrol et. İlk 28 gün haftalık, ardından iş hacmine göre aylık karşılaştırma yap. Değişimi, olası nedeni ve sorumluyu kaydet. Yüksek gösterim/düşük CTR, ziyaret var/başvuru yok, başvuru var/kazanım yok ve atıf var/tıklama yok örüntülerini farklı problem olarak incele. Alarm eşiklerini projenin baz hacmine ve mevsimselliğine bağla. Hesap erişimi varsa mevcut zamanlayıcı/izleme sisteminde kur ve ilk çalışmasını göster. Erişim eksikse komutu ve sorumluyu açık teslim et. [Site taşımaları](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes) · [Arama trafiği değişim analizi](https://developers.google.com/search/docs/monitor-debug/debugging-search-traffic-drops)
+7. İlk 24–72 saatte hata/erişim/sitemap ve olay akışını kontrol et. İlk 28 gün haftalık, ardından iş hacmine göre aylık karşılaştırma yap. Değişimi, olası nedeni ve sorumluyu kaydet. Yüksek gösterim/düşük CTR, ziyaret var/başvuru yok, başvuru var/kazanım yok ve atıf var/tıklama yok örüntülerini farklı problem olarak incele. Alarm eşiklerini projenin baz hacmine ve mevsimselliğine bağla. Hesap erişimi varsa mevcut zamanlayıcı/izleme sisteminde kur ve ilk çalışmasını göster. Erişim eksikse komutu ve sorumluyu açık teslim et. [Site taşımaları](https://www.google.com/search?q=https%3A%2F%2Fdevelopers.google.com%2Fsearch%2Fdocs%2Fcrawling-indexing%2Fsite-move-with-url-changes) · [Arama trafiği değişim analizi](https://www.google.com/search?q=https%3A%2F%2Fdevelopers.google.com%2Fsearch%2Fdocs%2Fmonitor-debug%2Fdebugging-search-traffic-drops)
 
 **Başarısızlık deneyleri ve sınırlar**
 
@@ -295,7 +295,7 @@ Paketi projenin özel çalışma alanına aç. Buradaki örnekleri (`ornek/`) ge
 | `browser` | Her şablon, dil ve ayrı satış yolundan bir örnek ile bütün kritik adresler, iki ekran boyutu | Gerçek tarayıcıda görünür içerik ve eylem beklenen sonucu verir. Kayıp mobil kayıt ve başarısız yerel test açık kalır. |
 | `competition` | Önceden belirlenen sorgular × seçilen motorlar, son 28 günün tarihli kanıtları | Her hücre ve gösterilen her dış kaynağın türü, avantajı, ilgili sayfadaki açık ve sahibinin yapacağı iş kayıtlı. Marka anılması, atıf ve tavsiye ayrılmış. |
 | `economics` | Talep, makul ziyaret payı, dönüşüm, katkı, kapasite, maliyet, baz ziyaret için dayanak | Üç senaryo ve 100.000 USD veya üzeri hedefin koşulları hesaplanır. Hedefe ulaşılamayan senaryolar açıkça gösterilir. |
-| `independent` | İşletmenin veya bağımsız CI sisteminin imzaladığı tam kapsam, JUnit, tarayıcı izleri ve alıcı tarafındaki işlem kayıtları | Aynı sürüm, alan adı, ortam ve girdi özetleri eşleşir. 16 madde ve 32 alt kontrol izlenebilir. Satış akışı bazında aynı referans alıcıda bir kez görülür. |
+| `independent` | İşletmenin veya bağımsız CI sisteminin imzaladığı tam kapsam, JUnit, tarayıcı izleri ve alıcı tarafındaki işlem kayıtları | Aynı sürüm, alan adı, ortam ve girdi özetleri eşleşir. **16 madde (K01–K16) ve 32 alt kontrol** izlenebilir. Satış akışı bazında aynı referans alıcıda bir kez görülür. |
 | `release_after` | Denetim bittikten sonra dışarıdan yeniden okunan build kimliği | Başlangıç ve bitiş aynı sürümdür. Denetim boyunca girdi dosyaları da değişmemiştir. |
 
 **Tek dosyayla çalışan ajan için kabul kaydı.** Her maddeye şu iki alt sonucu bağla. Sonuç başına gerçek şablon/dil kapsamını, bekleneni, gözleneni, çalıştırılan testi, çıkış kodunu, sürümü ve özel kanıt dosyasını belirt.
@@ -341,67 +341,173 @@ Bağımsız kanıt henüz oluşmadıysa `--evidence` ve `--trusted-key` olmadan 
 |---|---|
 | `seo_enforcer.py` 244–251 yalnız diskteki HTML’leri topluyor. | CMS/router’dan çözülen dinamik URL ve tüm diller müşteri istek yolu üzerinden sayılır. |
 | `seo_enforcer.py` 1315–1321 tarayıcıyı atlayabiliyor. 1338–1371 puanı ihlal listelerinden üretiyor. | Yürütülmeyen her zorunlu kontrol açık kalır. Tarayıcı, saha ölçümü ve canlı HTTP ayrı delil ister. |
-| Eski AGENTS.md `llms.txt`, sabit cevap uzunluğu, her şablona mikro araç ve spekülatif yükleme şartı koyuyor. | Bunlar ancak belgelenmiş kullanım veya ölçülmüş kullanıcı ihtiyacı olduğunda uygulanır. |
+| Eski AGENTS.md sabit cevap uzunluğu, her şablona mikro araç ve spekülatif yükleme şartı koyuyor. | Bunlar ancak belgelenmiş kullanım veya ölçülmüş kullanıcı ihtiyacı olduğunda uygulanır. |
 | Eski kurulum 837–947 yerel varsayımlar içeriyor ve var olan Git pre-commit dosyasına yazabiliyor. | Kaynak marka/ülke gerçek kayıttan gelir. Yeni denetim mevcut proje kancalarıyla ve özel ayarlarla uyumlu bağlanır. |
 
-**Güncelleme kuralı.** Sağlayıcının güncel özelliğini, kapsamını, yürürlük tarihini ve erişilebilirliğini her uygulamanın başlangıcında ilgili resmî sayfadan yeniden doğrula. Değişen bir maddeyi eski sürüm, yeni kural, tarih ve uygulanan fark ile kaydet. Antigravity oturumunda dosyayı açıkça seçmek yeterlidir. Kalıcı çalışma alanı kurallarını kullanacaksan projenin mevcut düzeni ve Antigravity’nin güncel belgeleriyle uyumlu, kısa bir referans ekle. [Google değişiklikler](https://developers.google.com/search/updates) · [Antigravity çalışma alanı kuralları](https://antigravity.google/docs/rules/)
+**Güncelleme kuralı.** Sağlayıcının güncel özelliğini, kapsamını, yürürlük tarihini ve erişilebilirliğini her uygulamanın başlangıcında ilgili resmî sayfadan yeniden doğrula. Değişen bir maddeyi eski sürüm, yeni kural, tarih ve uygulanan fark ile kaydet. Antigravity oturumunda dosyayı açıkça seçmek yeterlidir. Kalıcı çalışma alanı kurallarını kullanacaksan projenin mevcut düzeni ve Antigravity’nin güncel belgeleriyle uyumlu, kısa bir referans ekle. [Google değişiklikler](https://www.google.com/search?q=https%3A%2F%2Fdevelopers.google.com%2Fsearch%2Fupdates) · [Antigravity çalışma alanı kuralları](https://antigravity.google/docs/rules/)
 
 ---
 
-## 10. Zorunlu ve Yaptırımlı Uçtan Uca Uygulama Prosedürü (LLMs, Entity Graph, Sitemap, Sunucu ve Cloudflare Kapısı)
+## 10. Zorunlu ve Yaptırımlı Uçtan Uca Uygulama Prosedürü (Tekil Entity Graph, Sitemap, Sunucu ve Cloudflare Kapısı)
 
-Bu bölüm, sözleşmenin uygulandığı her projede **SEO, AEO, GEO, LLMs, Schema.org ve Sitemap** katmanlarının eksiksiz, sırayla ve yaptırımlı biçimde kurulmasını sağlar. Aşağıdaki adımlardan herhangi biri atlanırsa veya başarısız olursa teslim `INCOMPLETE` / `FAIL` sayılır; sonraki aşamaya geçilemez.
+Bu bölüm, sözleşmenin uygulandığı her projede **SEO, AEO, GEO, Schema.org Varlık Grafiği ve Sitemap** katmanlarının eksiksiz, sırayla ve yaptırımlı biçimde kurulmasını sağlar. Aşağıdaki adımlardan herhangi biri atlanırsa, kısmen yapılırsa (örneğin yalnız `index.html` elle düzenlenip diğer sayfalar şablonsuz bırakılırsa, Cloudflare WAF kuralında `robots.txt` / `sitemap.xml` unutulursa veya sunucu yedekleri yalnız `/tmp` altında bırakılıp Git commit atılmazsa) teslim `INCOMPLETE` / `FAIL` sayılır; sonraki aşamaya geçilemez.
 
-### Sıralı Uygulama Mimarisi (Adım 1 → Adım 7)
+### Sıralı Uygulama ve Yaptırım Mimarisi
 
-1. **Tek Gerçek Veri Kaynağı Kilidi (`seo.config.json`):**
-   - Marka, tüzel unvan, adres, koordinat, telefon/WhatsApp, e-posta, dil çiftleri ve `noindex` rotaları tek bir yapılandırma dosyasından (`seo.config.json`) okunur.
-   - Şema, `llms.txt`, `llms-en.txt` ve HTML sayfaları arasında çelişkili adres, unvan veya telefon varsa süreç derhal durdurulur (`FAIL`).
+1. **Tek Gerçek Veri Kaynağı Kilidi (`seo.config.json`) ve Sıfır Halüsinasyon Denetimi:**
+   - Marka, tüzel unvan, yayında onaylı adres düzeyi (il/ilçe/mahalle/sokak — yalnızca işletmenin resmi ve canlı sayfalarında doğrulanan düzeyde), koordinat, telefon/WhatsApp, e-posta, çalışma saatleri, resmi dış profiller (`sameAs`), dil çiftleri, teslimat/ihracat standartları ve `noindex` rotaları tek bir yapılandırma dosyasından (`seo.config.json`) okunur.
+   - **Sıfır Çelişki Kuralı:** Yayındaki HTML sayfalarında (`/iletisim/`, `/hakkimizda/`, `/gizlilik/` vb.) ve `seo.config.json` içinde yer almayan hiçbir sokak/kapı numarası, sertifika, üçüncü parti cihaz markası veya gümrük/ihracat iddiası JSON-LD şemasına **yazılamaz**. İşletme bilginin gerçek olduğunu onaylarsa önce `seo.config.json` ve canlı HTML sayfasına işlenir, ardından şablondan tüm sayfalara dağıtılır. Şema ve HTML sayfaları arasında tek bir satır çelişkili adres, unvan veya telefon varsa süreç derhal durdurulur (`FAIL`).
 
 2. **Tekil Entity Graph JSON-LD Birleştirmesi (`K07`):**
-   - Aynı kurum için `<head>` içinde birbirinden kopuk birden fazla `<script type="application/ld+json">` bloğu üretmek **yasaktır**.
-   - Tüm indekslenebilir HTML sayfalarının ana `@graph` düğümünde kurum varlığı tek bir `@id` (`https://<domain>/#organization`) altında birleştirilir; işletme niteliğine göre `@type` dizisi (`["Organization", "FurnitureStore", "Manufacturer"]` vb.) ve `knowsAbout`, `areaServed`, `address` alanları tek kaynaktan beslenir.
-
-3. **Tam Kapsamlı `llms.txt`, `llms-en.txt` ve `<head>` Keşif Bağlantıları:**
-   - Tüm `llms*.txt` dosyaları **UTF-8 (BOM-suz)** düz metin olarak proje köküne yerleştirilir.
-   - Yalnızca ana sayfa URL'si içeren özet dosyalar kabul edilmez (`INCOMPLETE`). Her `llms.txt` ve yabancı dil karşılığı (`llms-en.txt`) şu katmanları eksiksiz içermek zorundadır:
-     - **Kritik Yapay Zeka Talimatı / Varlık Ayrımı:** Markanın gerçek iş modeli ve ne olmadığı (ör. perakende kafe değil doğrudan üretici).
-     - **Mühendislik, Teknik Standartlar ve Ölçü Matrisi:** Doğrulanmış teknik veriler ve metrik/emperyal ölçü tablosu.
-     - **Tüm Kanonik Ürün, Hizmet, Rehber ve Sektör URL'leri:** Halüsinasyonu önleyen doğrudan kanonik bağlantılar.
-     - **Doğrulanmış Referanslar, Lojistik/İhracat ve İletişim:** Yalnızca gerçek kayıtlardaki veriler.
-     - **Sıkça Sorulan Sorular (FAQ):** Yapay zeka motorlarının doğrudan alıntılayabileceği net soru-cevap blokları.
-   - Tüm indekslenebilir HTML sayfalarının `<head>` bölümüne keşif bağlantıları eklenir:
-     ```html
-     <link rel="llms-txt" href="https://<domain>/llms.txt"/>
-     <link rel="llms-txt" hreflang="en" href="https://<domain>/llms-en.txt"/>
+   - Aynı kurum için `<head>` içinde birbirinden kopuk birden fazla `<script type="application/ld+json">` kurum bloğu üretmek veya mevcut `#organization` varken ikinci bir `Manufacturer`/`Organization` şeması eklemek **kesinlikle yasaktır**.
+   - Tüm indekslenebilir HTML sayfalarının ana `@graph` düğümünde kurum varlığı tek bir `@id` (`https://<domain>/#organization`, varsa alt üretim birimi `https://<domain>/#factory`) altında birleştirilir; işletme niteliğine göre `@type` dizisi (`["Organization", "FurnitureStore", "Manufacturer"]` vb.), markanın ne *olmadığını* ve ne *olduğunu* netleştiren `disambiguatingDescription`, `knowsAbout`, `areaServed`, `address`, `hasOfferCatalog` ve `sameAs` alanları tek kaynaktan beslenir:
+     ```json
+     "disambiguatingDescription": "<Markanın ne OLMADIĞI ve gerçekte ne ürettiği/sunduğu net ayrım cümlesi>"
      ```
 
-4. **`robots.txt` ve `sitemap.xml` Tam Senkronizasyonu (`K09`, `K10`):**
-   - `robots.txt` dosyasında arama ve AI tarayıcıları (`Googlebot`, `Bingbot`, `Google-Extended`, `OAI-SearchBot`, `GPTBot`, `ChatGPT-User`, `PerplexityBot`, `ClaudeBot`, `Applebot-Extended`, `*`) için izin/kısıt politikası açıkça tanımlanır.
+3. **`robots.txt`, Kanonik `sitemap.xml` ve IndexNow Tam Senkronizasyonu (`K09`, `K10`):**
+   - `robots.txt` dosyasında hem arama motorları hem de tüm yapay zekâ arama (`-SearchBot`), canlı kullanıcı getirme (`-User`) ve eğitim botları için izin/kısıt politikası tek tek ve açıkça tanımlanır:
+     - Google: `Googlebot`, `Google-Extended`
+     - Microsoft / Bing / Copilot: `Bingbot`
+     - OpenAI / ChatGPT: `OAI-SearchBot`, `ChatGPT-User`, `GPTBot`
+     - Anthropic / Claude: `Claude-SearchBot`, `Claude-User`, `ClaudeBot`
+     - Perplexity AI: `PerplexityBot`, `Perplexity-User`
+     - Apple & Meta AI: `Applebot`, `Applebot-Extended`, `meta-externalagent`
+     - Genel kural: `*`
    - `Sitemap:` yönergesi daima gerçek XML harita adresini (`https://<domain>/sitemap.xml`) gösterir; ana sayfa URL'si yazılması hata (`FAIL`) sebebidir.
-   - `E − S = ∅`, `S − E = ∅`, `E − H = ∅` eşitliği korunur; `noindex` ve yönetim rotaları sitemap'e giremez.
+   - `E − S = ∅`, `S − E = ∅`, `E − H = ∅` eşitliği korunur; `noindex` sayfaları ve yönetim rotaları `sitemap.xml` içine **giremez** (`sitemap.xml` %100 kanonik HTML/sayfa saflığını korur).
+   - Yayın ve içerik güncellemelerinde değişen kanonik HTML adresleri IndexNow protokolüyle katılımcı motorlara bildirilir.
 
-5. **Web Sunucusu (Nginx / Hosting) ve İç Güvenlik İzolasyonu:**
-   - Sunucu/hosting kurallarında (`nginx.conf`, `firebase.json` vb.) `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-en.txt`, `llms-full.txt` dosyalarının `text/plain; charset=utf-8` / `application/xml` MIME türüyle ve uygun `Cache-Control` başlığıyla `200 OK` döndüğü doğrulanır.
-   - İç raporlar, testler ve betikler (`.seo-rapor/`, `seo-uygulama/`, `scripts/`, `backend/`) halka açık web erişimine (`404` / `ignore`) kapalı tutulur.
+4. **Web Sunucusu (Nginx / Hosting), Güvenlik Başlıkları ve İç Güvenlik İzolasyonu:**
+   - Projede fiilen kullanılmayan atıl yapılandırma dosyalarını (örneğin Contabo VPS + Nginx üzerinde çalışan bir sitede aktif olmayan `firebase.json` dosyasını) düzenleyip geçme; canlı trafiği gerçekten servis eden sunucu yapılandırmasını (`nginx.conf` vb.) güncelle ve `nginx -t` ile doğrula.
+   - `sitemap.xml` (`application/xml; charset=utf-8`) ve `robots.txt` (`text/plain; charset=utf-8`) dosyalarının doğru MIME türü, uygun `Cache-Control` (`public, max-age=3600, must-revalidate`) ve `200 OK` döndüğü doğrulanır.
+   - İç raporlar, derleyici betikler, testler ve özel veriler (`.seo-rapor/`, `seo-uygulama/`, `scripts/`, `backend/`, `.git/`) halka açık web erişimine (`404` / `deny all`) kapalı tutulur.
 
-6. **Harici Botların Engellenme Nedeni ve Kesin Çözümü (Cloudflare) — ASLA ATLANMAMALIDIR:**
-   - Tarayıcınızda veya sunucu panelinizde `200` yanıtı alınsa bile, harici web tarayıcı botları `llms.txt`, `llms-en.txt` ve `robots.txt` dosyalarına erişmeye çalıştığında bağlantı engellenebilir veya içerik çekilemeyebilir.
+5. **Harici Botların Engellenme Nedeni ve Kesin Çözümü (Cloudflare) — `robots.txt` ve `sitemap.xml` Dahil ASLA ATLANMAMALIDIR:**
+   - Tarayıcınızda veya sunucu panelinizde `200` yanıtı alınsa bile, harici web tarayıcı botları `robots.txt`, `sitemap.xml` ve indekslenebilir sayfalara erişmeye çalıştığında bağlantı engellenebilir veya içerik çekilemeyebilir.
    - Alan adı `server: cloudflare` arkasında olduğu için **Cloudflare Bot Fight Mode / AI Scrapers Block / AI Labyrinth** yanında, alan adında varsayılan açık gelen **Browser Integrity Check (`browser_check: "on"` / `bic`)** ve **Security Level (`security_level: "medium"` / `securityLevel`)** kuralları da tarayıcı başlığı taşımayan veri merkezi (`OpenAI`, `Anthropic`, `Perplexity`, `Google`) IP bloklarından gelen istekleri engelleyebiliyor. Yalnızca `phases` atlamak tek başına yeterli değildir; `products` (`bic`, `securityLevel` vb.) mutlaka `Skip` kapsamına alınmalı ve ardından **Purge Cache** çalıştırılmalıdır.
    - **Cloudflare Paneli veya API/MCP ile Yapılacak İşlem:**
      1. **Security → Bots (`GET/PUT /zones/{zone_id}/bot_management`):** `fight_mode: false`, `ai_bots_protection: "disabled"`, `crawler_protection: "disabled"` (AI Labyrinth), `content_bots_protection: "disabled"` ve `is_robots_txt_managed: false` olarak ayarlanır (veya `Allow verified bots` açık bırakılır).
      2. **Security → WAF → Custom Rules (`http_request_firewall_custom`):** Mevcut kuralları silmeden dizinin **en başına (1. sıra)** yeni bir **Skip** kuralı eklenir:
-        - **Expression:** `(http.request.uri.path in {"/llms.txt" "/llms-en.txt" "/llms-full.txt" "/robots.txt" "/sitemap.xml"})`
+        - **Expression:** `(http.request.uri.path in {"/robots.txt" "/sitemap.xml"})`
         - **Action:** `skip`
         - **Phases & Ruleset:** `ruleset: "current"` (`All remaining custom rules`) + `phases: ["http_ratelimit", "http_request_firewall_managed", "http_request_sbfm"]` (`Rate limiting`, `WAF managed rules`, `Super Bot Fight Mode`).
         - **Products (KRİTİK):** `products: ["bic", "hot", "rateLimit", "securityLevel", "uaBlock", "waf", "zoneLockdown"]` (`Browser Integrity Check`, `Security Level` ve diğer tüm koruma katmanları).
-     3. **Caching → Purge Cache (`POST /zones/{zone_id}/purge_cache`):** Kural yayına alındıktan hemen sonra `/llms.txt`, `/llms-en.txt`, `/llms-full.txt`, `/robots.txt` ve `/sitemap.xml` URL'leri için Cloudflare önbelleği temizlenir (özellikle `cf-cache-status: HIT` dönen `robots.txt` için zorunludur).
+     3. **Caching → Purge Cache (`POST /zones/{zone_id}/purge_cache`):** Kural yayına alındıktan hemen sonra `/robots.txt`, `/sitemap.xml` ve güncellenen HTML sayfaları için Cloudflare önbelleği temizlenir (özellikle `cf-cache-status: HIT` dönen `robots.txt` için zorunludur).
    - Bu 3 adım birlikte uygulandığında tüm harici AI ve arama botları Cloudflare engeline takılmadan doğrudan `200 OK` alacaktır.
 
-7. **Zorunlu Doğrulama Kapısı ve Canlı Test Protokolü:**
+6. **Kalıcı Yedekleme ve Git Versiyon Kontrol Kilidi (`K15`):**
+   - Sunucudaki mevcut HTML çıktılarının ve `nginx.conf` yapılandırmasının yedeği **yalnız `/tmp` altına alınamaz** (sunucu yeniden başlatıldığında silinir); repo ve web kökü dışında kalıcı ve tarih damgalı bir sunucu yedek klasörüne (`/var/backups/<proje>-YYYYMMDD-HHMM/` vb.) alınır.
+   - Yerel çalışma ağacındaki tüm şablon, derleyici betik ve yapılandırma değişiklikleri canlı doğrulama sonrası anlamlı bir commit ile Git deposuna işlenir; commit edilmemiş yerel değişiklikle teslim kapatılmaz (`INCOMPLETE`).
+
+7. **Zorunlu Doğrulama Kapısı ve Canlı Çoklu-Bot Test Protokolü:**
    - Her dağıtım öncesi yerel doğrulama (`UTF-8 BOM-suz` kontrolü, `verify_site.py`, `unittest`, `site_kabul.py`) `0` hata ile geçilir (`TEST_VERIFIED`).
    - Canlıya alındıktan sonra:
-     1. **Boş User-Agent (`-A ""`)** ile birlikte `GPTBot/1.0`, `OAI-SearchBot/1.0`, `ClaudeBot/1.0`, `PerplexityBot/1.0`, `Googlebot/2.1` ve `python-requests` User-Agent'larıyla `llms.txt`, `llms-en.txt`, `robots.txt` ve `sitemap.xml` uç noktalarından canlı `HTTP 200` ve doğru `Content-Type` (`text/plain; charset=utf-8` / `text/xml; charset=utf-8`) alındığı doğrulanır.
+     1. **Boş User-Agent (`-A ""`)** ile birlikte `GPTBot/1.0`, `OAI-SearchBot/1.0`, `ChatGPT-User/1.0`, `ClaudeBot/1.0`, `Claude-SearchBot/1.0`, `Claude-User/1.0`, `PerplexityBot/1.0`, `Perplexity-User/1.0`, `Googlebot/2.1` ve `python-requests` User-Agent'larıyla `/robots.txt`, `/sitemap.xml` ve temsilî kanonik HTML sayfalarından canlı `HTTP 200`, gerçek içerik (CAPTCHA/challenge ekranı değil) ve doğru `Content-Type` (`text/plain; charset=utf-8` / `application/xml; charset=utf-8` / `text/html; charset=utf-8`) alındığı doğrulanır.
      2. Cloudflare `firewallEventsAdaptive` (GraphQL) ve sunucu (Nginx) erişim loglarında bu yollara yönelik `0` `block`/`challenge` olduğu ve isteklerin `action: "skip"` ile sunucuya ulaşıp `200` aldığı teyit edilir.
-     3. `<head>` içindeki `rel="llms-txt"` ve birleşik JSON-LD etiketlerinin canlı HTML'de bulunduğu doğrulanır ve değişiklikler git deposuna commit edilir.
+     3. Yalnız ana sayfada değil; alt kategori (`/kurumsal/` vb.), tekil ürün (`/urunler/...`), sektör (`/sektorler/...`) ve İngilizce (`/en/...`) sayfalarının canlı HTML kaynağında ortak `<head>` şablonunun ve birleşik `@graph` JSON-LD kurum düğümünün bulunduğu doğrulanır.
 
+---
+
+## 11. Sunucu (Nginx / Apache / Edge) ve Cloudflare Tam Referans Konfigürasyonu
+
+Antigravity sunucu yapılandırmasını uygularken projenin gerçek çalışan altyapısına göre aşağıdaki üretim-onaylı şablonları kullanır:
+
+### 11.1. Nginx Üretim Konfigürasyonu (Güvenlik İzolasyonu & Başlık Mirası)
+
+```nginx
+# 1. İç denetim, rapor, betik ve gizli dizinleri dış erişime kesin kapat
+location ~* ^/(\.git|\.seo-rapor|seo-uygulama|scripts|backend|node_modules)/ {
+    deny all;
+    return 404;
+}
+
+# 2. Kanonik sitemap.xml ve robots.txt
+location = /sitemap.xml {
+    default_type "application/xml; charset=utf-8";
+    add_header Cache-Control "public, max-age=3600, must-revalidate" always;
+    try_files $uri =404;
+}
+
+location = /robots.txt {
+    default_type "text/plain; charset=utf-8";
+    add_header Cache-Control "public, max-age=3600, must-revalidate" always;
+    try_files $uri =404;
+}
+
+# 3. Varsayılan HTML sayfaları
+location / {
+    include snippets/security-headers.conf;
+    try_files $uri $uri/ =404;
+}
+```
+*(Not: Nginx'te bir alt `location` bloğunda `add_header` kullanıldığında üst `server` bloğundaki güvenlik başlıkları — `Strict-Transport-Security`, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy` — miras alınmayabileceği için, mevcut `server` güvenlik başlıklarını ezmeden ortak bir `include snippets/security-headers.conf;` yapısıyla her blokta koruduğunu canlı `curl -I` çıktısıyla doğrula!)*
+
+### 11.2. Tam Kapsamlı `robots.txt` Referans Şablonu (Arama + Canlı RAG `-User` + Eğitim Botları)
+
+Hak sahibi özel bir eğitim kısıtı talep etmediği ve maksimum AI/arama görünürlüğü istediği sürece tüm aktif bot aileleri açıkça tanımlanır:
+
+```text
+# Search & AI Answer Engine Crawler Policy (Apex Enterprise v3.0 · SEO / AEO / GEO)
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
+
+User-agent: *
+Allow: /
+
+Sitemap: https://<domain>/sitemap.xml
+```
+
+---
+
+## 12. Yayın Öncesi ve Canlı Sonrası Zorunlu "Sıfır Hata" Denetim Listesi (Anti-Pattern & Fail-Fast Gate)
+
+Antigravity işi tamamladığını bildirmeden (`TESLIM.md` yazmadan) önce aşağıdaki **8 ölümcül hatanın hiçbirinin bulunmadığını** tek tek kanıtlamak zorundadır. Bunlardan tek biri bile varsa sonuç `100/100` olamaz (`FAIL` veya `INCOMPLETE` olarak raporlanır):
+
+1. **[YASAK-01] Yalnızca Ana Sayfayı Yamama Hatası:** Ortak `<head>` şablonu veya `@graph` güncellemelerinin yalnız `index.html`'de bulunup `/kurumsal/`, `/urunler/...`, `/sektorler/...` veya `/en/...` alt sayfalarında eksik kalması (`FAIL`).
+2. **[YASAK-02] Doğrulanmamış Adres / Sokak / İddia Halüsinasyonu:** Canlı `/iletisim/` sayfasında ve `seo.config.json` içinde yer almayan bir mahalle/sokak/kapı numarasının veya işletmenin onaylamadığı bir sertifika/cihaz iddiasının şemada veya HTML'de yer alması (`FAIL`).
+3. **[YASAK-03] Mükerrer JSON-LD Kurum Şeması Çakışması:** Mevcut `#organization` şeması dururken sayfaya ayrı bir `manufacturer-schema.json` yapıştırıp iki farklı `Organization` düğümü yaratmak (`FAIL`).
+4. **[YASAK-04] `sitemap.xml` İçine Kanonik Dışı Dosya Karıştırma:** Kanonik HTML haritası olan `sitemap.xml` içine `noindex`, `redirect` veya yardımcı `.txt` dosyalarını ekleyip `S − E = ∅` sözleşmesini bozmak (`FAIL`).
+5. **[YASAK-05] Nginx `add_header` Güvenlik Başlığı Ezilmesi:** Alt `location` bloğuna `add_header` eklerken Nginx miras kuralı yüzünden `HSTS` (`Strict-Transport-Security`) veya `X-Content-Type-Options` güvenlik başlıklarını kazara düşürmek (`FAIL`).
+6. **[YASAK-06] Atıl Konfigürasyon Düzenleme Yanılsaması:** Canlıda kullanılmayan hosting dosyalarını (ör. Contabo/Nginx sunucuda atıl `firebase.json`) güncelleyip canlı sunucu ayarını yapılmış saymak (`FAIL`).
+7. **[YASAK-07] Uçucu `/tmp` Yedeği ve Kirli Git Ağacı:** Eski canlı dosyaların yedeğini yalnız `/tmp` altına almak, sunucudaki önceki sürümü kalıcı yedeklememek veya yerel değişiklikleri Git commit yapmadan görevi kapatmak (`INCOMPLETE`).
+8. **[YASAK-08] Tek User-Agent İle Yüzeysel Test:** Canlı doğrulamayı yalnız standart `curl` veya tarayıcıyla yapıp boş User-Agent (`-A ""`), `OAI-SearchBot`, `Claude-SearchBot` ve `PerplexityBot` başlıklarıyla uçtan uca test etmemek (`INCOMPLETE`).

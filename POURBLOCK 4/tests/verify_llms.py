@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""POURBLOCK / ELM-ARCH-2026-V2 Deterministic LLMs & GEO/AEO Quality Gate (G0–G13).
+"""POURBLOCK / ELM-ARCH-2026-V2.1 Deterministic LLMs & GEO/AEO Quality Gate (G0–G13).
 
 Zero external dependencies (Python 3 stdlib only). Exit 0 on full PASS, Exit 1 on any FAIL.
 
@@ -325,7 +325,7 @@ def main() -> int:
         errors.extend(l_err)
 
     print("=" * 78)
-    print(f"ELM-ARCH-2026-V2 — LLMs / GEO / AEO QUALITY GATE ({'STATIC + LIVE' if args.live else 'STATIC'})")
+    print(f"ELM-ARCH-2026-V2.1 — LLMs / GEO / AEO QUALITY GATE ({'STATIC + LIVE' if args.live else 'STATIC'})")
     print(f"Site: {site.resolve()} | Base: {args.base_url}")
     print("-" * 78)
     for gate, ok, detail in results:
