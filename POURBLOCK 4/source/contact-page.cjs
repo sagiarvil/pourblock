@@ -1001,6 +1001,7 @@ function buildContactPage({ lang, domain, base, assetVer, icon, DATA, names, mod
             <div class="footer-col-title">${en ? 'Technical' : 'Teknik & Kurumsal'}</div>
             <ul class="footer-links">
               <li><a href="${en ? 'trade-and-cad-library.html' : 'mimar-ve-bayi-kutuphanesi.html'}">${en ? 'Architect & Trade CAD' : 'Mimar & Bayi Kütüphanesi'}</a></li>
+              <li><a href="${en ? 'technical-faq-and-export-guide.html' : 'teknik-sss-ve-ihracat-rehberi.html'}">${en ? 'Technical FAQ & Export' : 'Teknik SSS & İhracat'}</a></li>
               <li><a href="${base}technical/index.html">${en ? '504-File CAD Archive' : '504 Dosyalık CAD Arşivi'}</a></li>
               <li><a href="${homeHref}#/${en ? 'quote-list' : 'teklif-listesi'}">${en ? 'Quote Builder (RFQ)' : 'Teklif Oluşturucu'}</a></li>
               <li><a href="${base}llms.txt">LLMs.txt</a></li>

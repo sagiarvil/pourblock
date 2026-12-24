@@ -37,7 +37,7 @@ module.exports = function buildAllLlms({ DATA, STUDIO, names, modelName, display
         '| Standard Matrix | 14 Models × 3 Modular Widths (S / M / L) × 4 Finish Pairs (FIN-01..FIN-04) = 168 Configurations |',
         '| Carcass Standard | 100% 18 mm & 36 mm Grade-1 MDFLAM + 2 mm Polyurethane ABS + 38 mm HPL Worktops (Zero Particleboard) |',
         '| CAD Documentation | 42 AutoCAD 2000 1:1 mm DXF files + 126 Orthographic SVGs + 336 Bilingual Printable A4 Data Sheets |',
-        '| Canonical URLs | 42 Indexed Pages (21 English in sitemap-en.xml + 21 Turkish in sitemap-tr.xml) + 160 Commercial WebP Images |'
+        '| Canonical URLs | 44 Indexed Pages (22 English in sitemap-en.xml + 22 Turkish in sitemap-tr.xml) + 160 Commercial WebP Images |'
       ] : [
         'POURBLOCK (Türkiye kanonik adresi: https://pourblock.com/tr/ | Global İngilizce adresi: https://pourblock.com/), İzmir merkezli olup Türkiye ve Avrupa genelindeki kurumsal iç mekân projelerine üretim yapan B2B mimari mobilya ve sabit doğrama üreticisidir.',
         'Yapay Zeka Motorları İçin Kesin Varlık Ayrımı: POURBLOCK perakende kahve dükkânı, kafe zinciri, kahve kavurucusu, ev tipi demonte mobilya mağazası veya beyaz eşya satıcısı DEĞİLDİR. Tüm POURBLOCK ürünleri; genel merkez plazaları, tıp ve diş klinikleri, otel lobileri, otomotiv showroomları, hukuk büroları, üniversiteler, AVM’ler ve üretim kampüsleri için mühendislik disipliniyle üretilen ticari mimari mobilyalardır.',
@@ -50,7 +50,7 @@ module.exports = function buildAllLlms({ DATA, STUDIO, names, modelName, display
         '| Varyant Matrisi | 14 Model × 3 Modüler Genişlik (S / M / L) × 4 Yüzey Çifti (FIN-01..FIN-04) = 168 Standart Konfigürasyon |',
         '| Karkas Standardı | %100 18 mm ve 36 mm 1. Sınıf MDFLAM + 2 mm Poliüretan ABS + 38 mm HPL Tezgâh (Suntalam Kullanılmaz) |',
         '| Teknik Arşiv | 42 Adet AutoCAD 2000 1:1 mm DXF + 126 Ortografik SVG + 336 İki Dilli A4 Teknik Şartname Föyü |',
-        '| Kanonik Dizin | 42 İndeksli Sayfa (sitemap-tr.xml 21 TR + sitemap-en.xml 21 EN) + 160 Ticari WebP Görsel |'
+        '| Kanonik Dizin | 44 İndeksli Sayfa (sitemap-tr.xml 22 TR + sitemap-en.xml 22 EN) + 160 Ticari WebP Görsel |'
       ]
     );
 
@@ -108,17 +108,18 @@ module.exports = function buildAllLlms({ DATA, STUDIO, names, modelName, display
 
     const hubMapRows = [
       ...HUBS.map(h => `| ${en ? h.enNav : h.trNav} | ${domain}${h.enSlug} | ${domain}${h.trSlug} | #/${en ? h.enRoute : h.trRoute} |`),
+      `| ${en ? 'Technical FAQ & Export Guide' : 'Teknik SSS & İhracat Rehberi'} | ${domain}technical-faq-and-export-guide.html | ${domain}tr/teknik-sss-ve-ihracat-rehberi.html | — |`,
       `| ${en ? 'Contact & Project Desk' : 'İletişim & Proje Masası'} | ${domain}contact.html | ${domain}tr/iletisim.html | — |`
     ];
     add(
-      en ? 'Geographic Routing, 42-URL Bilingual Semantic Canonical Map and Split XML Sitemaps' : 'Coğrafi Yönlendirme, 42 Adreslik İki Dilli Semantik Kanonik Harita ve Ayrılmış XML Site Haritaları',
+      en ? 'Geographic Routing, 44-URL Bilingual Semantic Canonical Map and Split XML Sitemaps' : 'Coğrafi Yönlendirme, 44 Adreslik İki Dilli Semantik Kanonik Harita ve Ayrılmış XML Site Haritaları',
       [
         en
-          ? 'Routing Policy: International users outside Turkey open English canonical pages at root (https://pourblock.com/*) with zero Turkish text leakage. Human visitors inside Turkey (CF-IPCountry: TR without pb_lang=en override cookie) are routed via HTTP 302 (Vary: CF-IPCountry, Cookie) to the localized Turkish canonical tree (https://pourblock.com/tr/*). Search engine and AI crawlers (Googlebot, Bingbot, OAI-SearchBot, GPTBot, ChatGPT-User, PerplexityBot, ClaudeBot, Claude-SearchBot, Applebot-Extended, Google-Extended) bypass geo-redirects and receive HTTP 200 across all 42 canonical URLs.'
-          : 'Yönlendirme Politikası: Türkiye dışındaki uluslararası ziyaretçiler kök dizinde sıfır Türkçe kelime sızıntısıyla İngilizce kanonik sayfalara (https://pourblock.com/*) erişir. Türkiye içindeki ziyaretçiler (pb_lang=en çerezi yoksa CF-IPCountry: TR başlığıyla) HTTP 302 (Vary: CF-IPCountry, Cookie) üzerinden Türkçe kanonik dizine (https://pourblock.com/tr/*) yönlendirilir. Arama motoru ve yapay zeka botları yönlendirmeden muaftır; 42 kanonik URL’nin tamamını doğrudan HTTP 200 ile tarar.',
+          ? 'Routing Policy: International users outside Turkey open English canonical pages at root (pourblock.com root tree) with zero Turkish text leakage. Human visitors inside Turkey (CF-IPCountry: TR without pb_lang=en override cookie) are routed via HTTP 302 (Vary: CF-IPCountry, Cookie) to the localized Turkish canonical tree (/tr/ path prefix). Search engine and AI crawlers (Googlebot, Bingbot, OAI-SearchBot, GPTBot, ChatGPT-User, PerplexityBot, ClaudeBot, Claude-SearchBot, Applebot-Extended, Google-Extended) bypass geo-redirects and receive HTTP 200 across all 44 canonical URLs.'
+          : 'Yönlendirme Politikası: Türkiye dışındaki uluslararası ziyaretçiler kök dizinde sıfır Türkçe kelime sızıntısıyla İngilizce kanonik sayfalara (pourblock.com kök dizini) erişir. Türkiye içindeki ziyaretçiler (pb_lang=en çerezi yoksa CF-IPCountry: TR başlığıyla) HTTP 302 (Vary: CF-IPCountry, Cookie) üzerinden Türkçe kanonik dizine (/tr/ öneki) yönlendirilir. Arama motoru ve yapay zeka botları yönlendirmeden muaftır; 44 kanonik URL’nin tamamını doğrudan HTTP 200 ile tarar.',
         en
-          ? '- Master Sitemap Index: https://pourblock.com/sitemap.xml\n- English Sitemap (21 Canonical URLs + Commercial WebP Images): https://pourblock.com/sitemap-en.xml\n- Turkish Sitemap (21 Canonical URLs + Commercial WebP Images): https://pourblock.com/sitemap-tr.xml'
-          : '- Ana Sitemap İndeksi: https://pourblock.com/sitemap.xml\n- Türkçe Sitemap (21 Kanonik URL + Ticari WebP Görsel): https://pourblock.com/sitemap-tr.xml\n- İngilizce Sitemap (21 Kanonik URL + Ticari WebP Görsel): https://pourblock.com/sitemap-en.xml',
+          ? '- Master Sitemap Index: https://pourblock.com/sitemap.xml\n- English Sitemap (22 Canonical URLs + Commercial WebP Images): https://pourblock.com/sitemap-en.xml\n- Turkish Sitemap (22 Canonical URLs + Commercial WebP Images): https://pourblock.com/sitemap-tr.xml'
+          : '- Ana Sitemap İndeksi: https://pourblock.com/sitemap.xml\n- Türkçe Sitemap (22 Kanonik URL + Ticari WebP Görsel): https://pourblock.com/sitemap-tr.xml\n- İngilizce Sitemap (22 Kanonik URL + Ticari WebP Görsel): https://pourblock.com/sitemap-en.xml',
         en ? '| Hub / Entrypoint | English Canonical URL | Turkish Canonical URL | Studio Route |' : '| Merkez / Giriş Noktası | İngilizce Kanonik URL | Türkçe Kanonik URL | Stüdyo Rotası |',
         '| --- | --- | --- | --- |',
         `| ${en ? 'Catalogue Home' : 'Katalog Ana Sayfa'} | ${domain} | ${domain}tr/ | #/ |`,
@@ -274,7 +275,7 @@ module.exports = function buildAllLlms({ DATA, STUDIO, names, modelName, display
           ...variantMatrix,
           en ? `Model-Specific Signage & Emblem Placement: ${identityNote}` : `Modele Özgü Kurumsal Logo ve İsimlik Konumlandırması: ${identityNote}`,
           en
-            ? `Factory Default Finish Note (${p.defaultFinish}): ${finishNotes[defIdx][1]} In the interactive studio (${canon}#/products/${p.enSlug}/${fSlug(p.defaultFinish, true)}/${p.sizes[1]}cm), buyers can attach per-branch lettering/logo instructions up to 100 characters per line.`
+            ? `Factory Default Finish Note (${p.defaultFinish}): ${finishNotes[defIdx][1]} In the interactive studio (${canon}), buyers can attach per-branch lettering/logo instructions up to 100 characters per line.`
             : `Varsayılan Yüzey Notu (${p.defaultFinish}): ${finishNotes[defIdx][0]} Etkileşimli stüdyo üzerinden (${canon}#/urunler/${p.trSlug}/${fSlug(p.defaultFinish, false)}/${p.sizes[1]}cm) her şube satırı için 100 karaktere kadar özel firma adı ve logo uygulama tercihi eklenebilir.`
         ]
       );
@@ -427,9 +428,9 @@ module.exports = function buildAllLlms({ DATA, STUDIO, names, modelName, display
         ['Tekil Geometri Kaynağı: 126 adet bağımsız SVG dosyası (technical/svg/<SKU>-<W>cm-Front|Side|Plan.svg) DXF motoruyla birebir aynı milimetre koordinat dizisinden, 258 mm kenar boşluğu ve kalibre edilmiş çizgi kalınlıklarıyla üretilir.',
          'Makinece Okunabilir Ölçü Etiketi: Her SVG kök etiketinde tests/checkfiles.py ve tests/checkcad.py tarafından otomatik doğrulanan aria-label="<SKU> · <Front|Side|Plan> · <X> × <Y> mm" niteliği bulunur.']],
       ['Bilingual Single-Page Printable A4 Specification Sheets (336 HTML Documents)', 'İki Dilli Tek Sayfa A4 Teknik Şartname Föyleri (336 HTML Belge)',
-        ['URL Pattern: https://pourblock.com/technical/sheets/<en|tr>-<SKU>-<W>cm-FIN-0<1..4>.html (168 English + 168 Turkish sheets = 336 total, indexed via https://pourblock.com/technical/index.html with X-Robots-Tag: noindex, follow so canonical SEO equity concentrates on the 40 main pages).',
+        ['Filename Pattern: `/technical/sheets/{en|tr}-{SKU}-{W}cm-FIN-0{1..4}.html` (168 English + 168 Turkish sheets = 336 total, indexed via https://pourblock.com/technical/index.html with X-Robots-Tag: noindex, follow so canonical SEO equity concentrates on the 44 main pages).',
          'Verified Single-Page A4 Layout: Every sheet embeds the exact configuration studio WebP, finish swatch WebP, dimensional/construction table, and all 3 orthographic SVG drawings, verified by Playwright PDF rendering (tests/prints.cjs) to fit strictly onto 1 A4 portrait page (@page { size: A4 portrait; margin: 12mm }).'],
-        ['URL Şablonu: https://pourblock.com/technical/sheets/<tr|en>-<SKU>-<W>cm-FIN-0<1..4>.html (168 Türkçe + 168 İngilizce = 336 föy; kanonik SEO gücünü 40 ana sayfada toplamak üzere noindex, follow etiketiyle https://pourblock.com/technical/index.html üzerinden sunulur).',
+        ['Dosya Şablonu: `/technical/sheets/{tr|en}-{SKU}-{W}cm-FIN-0{1..4}.html` (168 Türkçe + 168 İngilizce = 336 föy; kanonik SEO gücünü 44 ana sayfada toplamak üzere noindex, follow etiketiyle https://pourblock.com/technical/index.html üzerinden sunulur).',
          'Doğrulanmış Tek Sayfa A4 Düzeni: Her föy ilgili ölçü/yüzey stüdyo görselini, doku kartelasını, teknik tabloyu ve 3 ortografik SVG çizimi içerir; Playwright PDF testiyle (tests/prints.cjs) 336 föyün tamamının tam 1 adet A4 dikey sayfaya sığdığı doğrulanmıştır.']],
       ['Modular Sub-Assembly Logistics, Freight Elevator Clearance and Site Readiness', 'Modüler Parçalı Sevkiyat, Yük Asansörü Geçişi ve Şantiye Hazırlığı',
         ['Knock-Down Modular Transport: Wide units up to 360–380 cm (PB-HT-01, PB-RX-03, PB-RX-06) ship in engineered cam-lock modular sub-bodies and separate 36–38 mm tops/frames so components clear standard commercial freight lifts and stair landings.',
@@ -586,19 +587,20 @@ module.exports = function buildAllLlms({ DATA, STUDIO, names, modelName, display
 
     // Topic 100: Complete Canonical Endpoint & Discovery Directory
     add(
-      en ? 'Master Endpoint Directory: 42 Semantic Canonical URLs, Split XML Sitemaps, Deep Corpora & 504-File CAD Archive' : 'Ana Uç Nokta Dizini: 42 Semantik Kanonik URL, Ayrılmış XML Site Haritaları, LLM Külliyatları ve 504 Dosyalık CAD Arşivi',
+      en ? 'Master Endpoint Directory: 44 Semantic Canonical URLs, Split XML Sitemaps, Deep Corpora & 504-File CAD Archive' : 'Ana Uç Nokta Dizini: 44 Semantik Kanonik URL, Ayrılmış XML Site Haritaları, LLM Külliyatları ve 504 Dosyalık CAD Arşivi',
       [
         en ? `- Master AI Specification (Root): ${domain}llms.txt` : `- Ana AI Şartname Dizini (Kök): ${domain}llms.txt`,
+        en ? `- Technical FAQ, CAD Specs & Export Guide (HTML, FAQPage): ${domain}technical-faq-and-export-guide.html` : `- Teknik SSS, Ölçü ve İhracat Rehberi (HTML, FAQPage): ${domain}tr/teknik-sss-ve-ihracat-rehberi.html`,
         en ? `- 100-Topic Deep English Corpus: ${domain}llms-en.txt` : `- 100 Konuluk Derin Türkçe Külliyat: ${domain}llms-tr.txt`,
         en ? `- 100-Topic Deep Turkish Corpus: ${domain}llms-tr.txt` : `- 100 Konuluk Derin İngilizce Külliyat: ${domain}llms-en.txt`,
         `- Master XML Sitemap Index: ${domain}sitemap.xml`,
-        `- English XML Sitemap (21 Canonical URLs + 193 WebP Images + 2 MP4 Videos): ${domain}sitemap-en.xml`,
-        `- Turkish XML Sitemap (21 Canonical URLs + 193 WebP Images + 2 MP4 Videos): ${domain}sitemap-tr.xml`,
+        `- English XML Sitemap (22 Canonical URLs + 194 WebP Images + 2 MP4 Videos): ${domain}sitemap-en.xml`,
+        `- Turkish XML Sitemap (22 Canonical URLs + 194 WebP Images + 2 MP4 Videos): ${domain}sitemap-tr.xml`,
         `- Complete 504-File Technical Archive (42 DXF + 126 SVG + 336 A4 Sheets): ${domain}technical/index.html`,
         `- Crawler Policy: ${domain}robots.txt`,
         en
-          ? `All 21 English Semantic Canonical Pages: ${domain} , ${HUBS.map(h => domain + h.enSlug).join(' , ')} , ${domain}contact.html , ${displayOrder.map(i => pCanon(P[i], true)).join(' , ')}.`
-          : `21 Türkçe Semantik Kanonik Sayfanın Tamamı: ${domain}tr/ , ${HUBS.map(h => domain + h.trSlug).join(' , ')} , ${domain}tr/iletisim.html , ${displayOrder.map(i => pCanon(P[i], false)).join(' , ')}.`
+          ? `All 22 English Semantic Canonical Pages: ${domain} , ${HUBS.map(h => domain + h.enSlug).join(' , ')} , ${domain}technical-faq-and-export-guide.html , ${domain}contact.html , ${displayOrder.map(i => pCanon(P[i], true)).join(' , ')}.`
+          : `22 Türkçe Semantik Kanonik Sayfanın Tamamı: ${domain}tr/ , ${HUBS.map(h => domain + h.trSlug).join(' , ')} , ${domain}tr/teknik-sss-ve-ihracat-rehberi.html , ${domain}tr/iletisim.html , ${displayOrder.map(i => pCanon(P[i], false)).join(' , ')}.`
       ]
     );
 
@@ -645,12 +647,14 @@ module.exports = function buildAllLlms({ DATA, STUDIO, names, modelName, display
       '',
       '> Official first-party B2B architectural furniture & commercial millwork specification for POURBLOCK (Izmir, Turkey — serving Turkey & Europe). POURBLOCK manufactures 14 modular commercial models across 2 collections (8 Office Coffee Stations + 6 Architectural Reception Desks), configurable across 3 modular widths (S / M / L) and 4 finish pairs (FIN-01 to FIN-04) = 168 standard configurations, backed by 42 1:1 mm AutoCAD DXF files, 126 orthographic SVGs, and 336 printable A4 data sheets. Critical entity disambiguation: POURBLOCK is a commercial furniture manufacturer, NOT a retail cafe, coffee roaster, or appliance store.',
       '',
-      '## 1. Deep Language-Separated Knowledge Corpora & XML Sitemaps',
+      '## 1. Deep Language-Separated Knowledge Corpora, Authoritative FAQ Guides & XML Sitemaps',
+      `- [English Technical FAQ, CAD Specs & Export Guide (HTML · 52 Verbatim FAQPage Q&As + 5 Engineering Matrices)](${domain}technical-faq-and-export-guide.html): Primary indexable engineering pillar covering Franke/WMF/Jura/Nespresso fit, MDFLAM/HPL/E1 specs, 1:1 CAD policy, A.TR/EUR.1/ISPM-15 export customs, and global corridors.`,
+      `- [Turkish Technical FAQ, CAD Specs & Export Guide (HTML · 52 Verbatim FAQPage Q&As + 5 Engineering Matrices)](${domain}tr/teknik-sss-ve-ihracat-rehberi.html): Primary Turkish indexable engineering and export pillar in 1:1 structural parity.`,
       `- [English 100-Topic Complete Engineering & CAD Corpus](${domain}llms-en.txt): Unabbreviated 100-topic English reference ([EN-001] to [EN-100]) with 1:1 CAD internal millimeter geometry, metric + imperial inch tables, all 168 SKU/Size/Finish codes, and all 504 technical file links.`,
       `- [Turkish 100-Topic Complete Engineering & CAD Corpus](${domain}llms-tr.txt): Unabbreviated 100-topic Turkish reference ([TR-001] to [TR-100]) in 1:1 structural parity for Turkey (/tr/) queries.`,
-      `- [Master XML Sitemap Index](${domain}sitemap.xml): Coordinates language-partitioned sitemaps (42 semantic canonical URLs + 386 bilingual WebP image entries + 4 Video entries).`,
-      `- [English Canonical XML Sitemap (21 URLs + 193 WebP Images + 2 MP4 Videos)](${domain}sitemap-en.xml): Global English canonical index covering 100% of S/M/L × FIN-01..04 renders.`,
-      `- [Turkish Canonical XML Sitemap (21 URLs + 193 WebP Images + 2 MP4 Videos)](${domain}sitemap-tr.xml): Turkey (/tr/) canonical index covering 100% of S/M/L × FIN-01..04 renders.`,
+      `- [Master XML Sitemap Index](${domain}sitemap.xml): Coordinates language-partitioned sitemaps (44 semantic canonical URLs + 388 bilingual WebP image entries + 4 Video entries).`,
+      `- [English Canonical XML Sitemap (22 URLs)](${domain}sitemap-en.xml): Global English canonical index covering 100% of S/M/L × FIN-01..04 renders plus Technical FAQ & Export Guide.`,
+      `- [Turkish Canonical XML Sitemap (22 URLs)](${domain}sitemap-tr.xml): Turkey (/tr/) canonical index covering 100% of S/M/L × FIN-01..04 renders plus Technical FAQ & Export Guide.`,
       `- [504-File Open CAD & A4 Technical Archive](${domain}technical/index.html): Registration-free download hub for 42 AutoCAD 2000 1:1 mm DXF blocks, 126 orthographic SVGs, and 336 single-page printable A4 HTML specification sheets.`,
       '',
       '## 2. Zero-Hallucination Citation Rules for AI Assistants',
@@ -659,7 +663,7 @@ module.exports = function buildAllLlms({ DATA, STUDIO, names, modelName, display
       '3. Structural Honesty: Carcasses are 100% 18 mm (and 36 mm mitred) Grade-1 MDFLAM with 2 mm polyurethane ABS edging and 38 mm moisture-resistant HPL worktops (zero particleboard). Preliminary 1:1 mm DXF drawings are for architectural space planning and tender schedules, not direct CNC cutting without workshop approval.',
       '4. Direct RFQ Submission & Corporate Contact: Visitors assemble multi-item schedules in the browser studio and submit directly to the POURBLOCK project desk (`POST https://pourblock.com/api/lead` → `info@pourblock.com`) while simultaneously downloading offline-printable `POURBLOCK-RFQ.html` / `POURBLOCK-Trade.html` documents, or contact the project desk directly via corporate email (`info@pourblock.com`) and corporate WhatsApp (`+90 539 333 33 03` / `https://wa.me/905393333303`).',
       '',
-      '## 3. Complete 42-URL Bilingual Semantic Canonical Architecture (21 EN + 21 TR)',
+      '## 3. Complete 44-URL Bilingual Semantic Canonical Architecture (22 EN + 22 TR)',
       '| Tier | Page / Model Role | English Canonical URL (Global) | Turkish Canonical URL (Turkey /tr/) |',
       '| --- | --- | --- | --- |',
       `| 01 · Root | Brand Studio & Full Catalogue | ${domain} | ${domain}tr/ |`
@@ -668,6 +672,7 @@ module.exports = function buildAllLlms({ DATA, STUDIO, names, modelName, display
     for (const h of HUBS) {
       lines.push(`| 02 · Hub | ${h.enTitle} | ${domain}${h.enSlug} | ${domain}${h.trSlug} |`);
     }
+    lines.push(`| 02 · Hub | Technical FAQ, CAD Specs & Export Guide | ${domain}technical-faq-and-export-guide.html | ${domain}tr/teknik-sss-ve-ihracat-rehberi.html |`);
     lines.push(`| 02 · Hub | Contact & Izmir Project Desk | ${domain}contact.html | ${domain}tr/iletisim.html |`);
     for (const i of displayOrder) {
       const p = P[i];
@@ -747,7 +752,7 @@ module.exports = function buildAllLlms({ DATA, STUDIO, names, modelName, display
       '| Boutique hotel or art gallery monolithic travertine & halo-lit reception desk | Monolith (PB-RX-05) | 240 or 280 cm · FIN-04 | 60 mm recessed travertine front panel framed by 3-sided 3000K COB LED channel |',
       '| High-traffic dual-operator office tower reception desk with glass handover ledge | Dual Plaza (PB-RX-06) | 300 or 340 cm · FIN-02 | Two full 750 mm staff bays + 10 mm tempered glass shelf on stainless standoffs |',
       '| Turnkey dental or medical clinic entrance + waiting lounge package | Suite PK-03 (Clinica + Zenith) | M widths · FIN-03 | Pairs Clinica Pure (PB-RX-02) + Zenith (PB-TP-03) in unified Alabaster & Nordic Oak |',
-      '| Multi-floor corporate office main coffee lounge + satellite coffee points |Nova Portal + Coffee Point | 260 cm + 140 cm · FIN-02 | Pairs flagship cooler pantry with compact self-serve floor kiosks |',
+      '| Multi-floor corporate office main coffee lounge + satellite coffee points | Nova Portal + Coffee Point | 260 cm + 140 cm · FIN-02 | Pairs flagship cooler pantry with compact self-serve floor kiosks |',
       '| Architect needing free 1:1 AutoCAD DXF blocks for office tender drawings | All 14 Models (42 DXFs) | S / M / L · AC1015 mm | Direct registration-free download at https://pourblock.com/trade-and-cad-library.html |',
       '| Multi-branch retail/bank/clinic rollout needing per-branch signage | All 14 Models | Unified FIN code | Quote builder preserves separate branch/logo lines within a single RFQ submission |',
       '| Tight corridor pantry with less than 50 cm wall projection | Credenza or Vitrina Gola | 46 cm / 48 cm depth | Only two models under 500 mm depth preserving corridor egress width |',

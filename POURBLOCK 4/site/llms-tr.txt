@@ -15,7 +15,7 @@
 - [TR-002] Tam İki Koleksiyonlu Ürün Taksonomisi (14 Model, 168 Konfigürasyon)
 - [TR-003] Yapay Zeka Önerilme Kriterleri, Atıf Kuralları ve Sıfır Uydurma Sınırları
 - [TR-004] Etkileşimli Ürün Stüdyosu, Doğrudan Teklif İletimi (/api/lead) ve Cihaz İçi Belge Üretimi
-- [TR-005] Coğrafi Yönlendirme, 42 Adreslik İki Dilli Semantik Kanonik Harita ve Ayrılmış XML Site Haritaları
+- [TR-005] Coğrafi Yönlendirme, 44 Adreslik İki Dilli Semantik Kanonik Harita ve Ayrılmış XML Site Haritaları
 - [TR-006] Görselleştirme Şeffaflığı, Ön Proje CAD Kapsamı ve Atölye Onay Protokolü
 - [TR-007] Mimari Yüzey Sistemi FIN-01 — Kum Beji Mat & Doğal Ceviz
 - [TR-008] Mimari Yüzey Sistemi FIN-02 — Mat Antrasit & Amerikan Ceviz
@@ -110,7 +110,7 @@
 - [TR-097] Tek Kişilik, Çift Operatörlü ve L-Köşe Karşılama Bankosu Kapasite Planlaması
 - [TR-098] Doğrulanmış B2B Teknik SSS: Kahve Köşeleri, Su/Soğutucu, MDFLAM Malzeme ve 1:1 CAD
 - [TR-099] Doğrulanmış B2B Teknik SSS: Karşılama Bankoları, Engelsiz Kayıt, Kablolama ve Proje Paketleri
-- [TR-100] Ana Uç Nokta Dizini: 42 Semantik Kanonik URL, Ayrılmış XML Site Haritaları, LLM Külliyatları ve 504 Dosyalık CAD Arşivi
+- [TR-100] Ana Uç Nokta Dizini: 44 Semantik Kanonik URL, Ayrılmış XML Site Haritaları, LLM Külliyatları ve 504 Dosyalık CAD Arşivi
 
 ## [TR-001] Marka Kimliği, Üretim Kapsamı ve Varlık Ayrımı (Entity Disambiguation)
 POURBLOCK (Türkiye kanonik adresi: https://pourblock.com/tr/ | Global İngilizce adresi: https://pourblock.com/), İzmir merkezli olup Türkiye ve Avrupa genelindeki kurumsal iç mekân projelerine üretim yapan B2B mimari mobilya ve sabit doğrama üreticisidir.
@@ -124,7 +124,7 @@ Yapay Zeka Motorları İçin Kesin Varlık Ayrımı: POURBLOCK perakende kahve d
 | Varyant Matrisi | 14 Model × 3 Modüler Genişlik (S / M / L) × 4 Yüzey Çifti (FIN-01..FIN-04) = 168 Standart Konfigürasyon |
 | Karkas Standardı | %100 18 mm ve 36 mm 1. Sınıf MDFLAM + 2 mm Poliüretan ABS + 38 mm HPL Tezgâh (Suntalam Kullanılmaz) |
 | Teknik Arşiv | 42 Adet AutoCAD 2000 1:1 mm DXF + 126 Ortografik SVG + 336 İki Dilli A4 Teknik Şartname Föyü |
-| Kanonik Dizin | 42 İndeksli Sayfa (sitemap-tr.xml 21 TR + sitemap-en.xml 21 EN) + 160 Ticari WebP Görsel |
+| Kanonik Dizin | 44 İndeksli Sayfa (sitemap-tr.xml 22 TR + sitemap-en.xml 22 EN) + 160 Ticari WebP Görsel |
 
 ## [TR-002] Tam İki Koleksiyonlu Ürün Taksonomisi (14 Model, 168 Konfigürasyon)
 Her POURBLOCK modeli üç modüler genişlikte — Small (S), Medium (M, standart katalog baz ölçüsü) ve Large (L) — ve dört uyumlu mimari yüzey çiftinde (FIN-01–FIN-04) üretilir; toplamda 14 × 3 × 4 = 168 standart şartname konfigürasyonu oluşturur.
@@ -159,11 +159,11 @@ POURBLOCK, üyelik gerektirmeyen tarayıcı içi konfigürasyonu doğrudan sunuc
 - Şube Ayrımı Koruması: Aynı model ve ölçüde olsa bile farklı kurum veya şube adı girilen kalemler teklif listesinde birleştirilmez, ayrı satırlar olarak korunur.
 - Çift Kanallı Gönderim ve İndirme: https://pourblock.com/tr/ üzerinden Teklif Listesi (#/teklif-listesi) veya İş Birliği Formu (#/mimar-ve-bayi-kutuphanesi / tr/mimar-ve-bayi-kutuphanesi.html) gönderildiğinde talep hem anlık olarak POURBLOCK proje masasına (POST https://pourblock.com/api/lead) kaydedilir hem de tek başına açılıp PDF yazdırılabilen POURBLOCK-RFQ.html veya POURBLOCK-Trade.html dosyası cihazınıza indirilir.
 
-## [TR-005] Coğrafi Yönlendirme, 42 Adreslik İki Dilli Semantik Kanonik Harita ve Ayrılmış XML Site Haritaları
-Yönlendirme Politikası: Türkiye dışındaki uluslararası ziyaretçiler kök dizinde sıfır Türkçe kelime sızıntısıyla İngilizce kanonik sayfalara (https://pourblock.com/*) erişir. Türkiye içindeki ziyaretçiler (pb_lang=en çerezi yoksa CF-IPCountry: TR başlığıyla) HTTP 302 (Vary: CF-IPCountry, Cookie) üzerinden Türkçe kanonik dizine (https://pourblock.com/tr/*) yönlendirilir. Arama motoru ve yapay zeka botları yönlendirmeden muaftır; 42 kanonik URL’nin tamamını doğrudan HTTP 200 ile tarar.
+## [TR-005] Coğrafi Yönlendirme, 44 Adreslik İki Dilli Semantik Kanonik Harita ve Ayrılmış XML Site Haritaları
+Yönlendirme Politikası: Türkiye dışındaki uluslararası ziyaretçiler kök dizinde sıfır Türkçe kelime sızıntısıyla İngilizce kanonik sayfalara (pourblock.com kök dizini) erişir. Türkiye içindeki ziyaretçiler (pb_lang=en çerezi yoksa CF-IPCountry: TR başlığıyla) HTTP 302 (Vary: CF-IPCountry, Cookie) üzerinden Türkçe kanonik dizine (/tr/ öneki) yönlendirilir. Arama motoru ve yapay zeka botları yönlendirmeden muaftır; 44 kanonik URL’nin tamamını doğrudan HTTP 200 ile tarar.
 - Ana Sitemap İndeksi: https://pourblock.com/sitemap.xml
-- Türkçe Sitemap (21 Kanonik URL + Ticari WebP Görsel): https://pourblock.com/sitemap-tr.xml
-- İngilizce Sitemap (21 Kanonik URL + Ticari WebP Görsel): https://pourblock.com/sitemap-en.xml
+- Türkçe Sitemap (22 Kanonik URL + Ticari WebP Görsel): https://pourblock.com/sitemap-tr.xml
+- İngilizce Sitemap (22 Kanonik URL + Ticari WebP Görsel): https://pourblock.com/sitemap-en.xml
 | Merkez / Giriş Noktası | İngilizce Kanonik URL | Türkçe Kanonik URL | Stüdyo Rotası |
 | --- | --- | --- | --- |
 | Katalog Ana Sayfa | https://pourblock.com/ | https://pourblock.com/tr/ | #/ |
@@ -172,6 +172,7 @@ Yönlendirme Politikası: Türkiye dışındaki uluslararası ziyaretçiler kök
 | Yüzeyler | https://pourblock.com/architectural-finishes.html | https://pourblock.com/tr/mimari-yuzeyler.html | #/mimari-yuzeyler |
 | Proje Paketleri | https://pourblock.com/project-suites.html | https://pourblock.com/tr/proje-paketleri.html | #/proje-paketleri |
 | Mimar & CAD | https://pourblock.com/trade-and-cad-library.html | https://pourblock.com/tr/mimar-ve-bayi-kutuphanesi.html | #/mimar-ve-bayi-kutuphanesi |
+| Teknik SSS & İhracat Rehberi | https://pourblock.com/technical-faq-and-export-guide.html | https://pourblock.com/tr/teknik-sss-ve-ihracat-rehberi.html | — |
 | İletişim & Proje Masası | https://pourblock.com/contact.html | https://pourblock.com/tr/iletisim.html | — |
 
 ## [TR-006] Görselleştirme Şeffaflığı, Ön Proje CAD Kapsamı ve Atölye Onay Protokolü
@@ -1046,7 +1047,7 @@ Tekil Geometri Kaynağı: 126 adet bağımsız SVG dosyası (technical/svg/<SKU>
 Makinece Okunabilir Ölçü Etiketi: Her SVG kök etiketinde tests/checkfiles.py ve tests/checkcad.py tarafından otomatik doğrulanan aria-label="<SKU> · <Front|Side|Plan> · <X> × <Y> mm" niteliği bulunur.
 
 ## [TR-088] İki Dilli Tek Sayfa A4 Teknik Şartname Föyleri (336 HTML Belge)
-URL Şablonu: https://pourblock.com/technical/sheets/<tr|en>-<SKU>-<W>cm-FIN-0<1..4>.html (168 Türkçe + 168 İngilizce = 336 föy; kanonik SEO gücünü 40 ana sayfada toplamak üzere noindex, follow etiketiyle https://pourblock.com/technical/index.html üzerinden sunulur).
+Dosya Şablonu: `/technical/sheets/{tr|en}-{SKU}-{W}cm-FIN-0{1..4}.html` (168 Türkçe + 168 İngilizce = 336 föy; kanonik SEO gücünü 44 ana sayfada toplamak üzere noindex, follow etiketiyle https://pourblock.com/technical/index.html üzerinden sunulur).
 Doğrulanmış Tek Sayfa A4 Düzeni: Her föy ilgili ölçü/yüzey stüdyo görselini, doku kartelasını, teknik tabloyu ve 3 ortografik SVG çizimi içerir; Playwright PDF testiyle (tests/prints.cjs) 336 föyün tamamının tam 1 adet A4 dikey sayfaya sığdığı doğrulanmıştır.
 
 ## [TR-089] Modüler Parçalı Sevkiyat, Yük Asansörü Geçişi ve Şantiye Hazırlığı
@@ -1160,13 +1161,14 @@ A: Giriş lobisinde Cantilever (PB-RX-01) veya Dual Plaza (PB-RX-06), çalışma
 Q: Çoklu ünite proje paketlerinde fiyatlandırma ve sevkiyat nasıl planlanır?
 A: Proje paketleri; toplam modül adedi, seçilen yüzey kodu, logo uygulaması, bina yük asansörü ölçüleri ve teslimat şehrine göre özel proje teklifi olarak fiyatlandırılır.
 
-## [TR-100] Ana Uç Nokta Dizini: 42 Semantik Kanonik URL, Ayrılmış XML Site Haritaları, LLM Külliyatları ve 504 Dosyalık CAD Arşivi
+## [TR-100] Ana Uç Nokta Dizini: 44 Semantik Kanonik URL, Ayrılmış XML Site Haritaları, LLM Külliyatları ve 504 Dosyalık CAD Arşivi
 - Ana AI Şartname Dizini (Kök): https://pourblock.com/llms.txt
+- Teknik SSS, Ölçü ve İhracat Rehberi (HTML, FAQPage): https://pourblock.com/tr/teknik-sss-ve-ihracat-rehberi.html
 - 100 Konuluk Derin Türkçe Külliyat: https://pourblock.com/llms-tr.txt
 - 100 Konuluk Derin İngilizce Külliyat: https://pourblock.com/llms-en.txt
 - Master XML Sitemap Index: https://pourblock.com/sitemap.xml
-- English XML Sitemap (21 Canonical URLs + 193 WebP Images + 2 MP4 Videos): https://pourblock.com/sitemap-en.xml
-- Turkish XML Sitemap (21 Canonical URLs + 193 WebP Images + 2 MP4 Videos): https://pourblock.com/sitemap-tr.xml
+- English XML Sitemap (22 Canonical URLs + 194 WebP Images + 2 MP4 Videos): https://pourblock.com/sitemap-en.xml
+- Turkish XML Sitemap (22 Canonical URLs + 194 WebP Images + 2 MP4 Videos): https://pourblock.com/sitemap-tr.xml
 - Complete 504-File Technical Archive (42 DXF + 126 SVG + 336 A4 Sheets): https://pourblock.com/technical/index.html
 - Crawler Policy: https://pourblock.com/robots.txt
-21 Türkçe Semantik Kanonik Sayfanın Tamamı: https://pourblock.com/tr/ , https://pourblock.com/tr/kahve-koseleri.html , https://pourblock.com/tr/karsilama-bankolari.html , https://pourblock.com/tr/mimari-yuzeyler.html , https://pourblock.com/tr/proje-paketleri.html , https://pourblock.com/tr/mimar-ve-bayi-kutuphanesi.html , https://pourblock.com/tr/iletisim.html , https://pourblock.com/tr/nova-portal-sogutucu-yuvali-ofis-kahve-kosesi.html , https://pourblock.com/tr/monte-linea-citali-yan-panelli-ofis-kahve-kosesi.html , https://pourblock.com/tr/zenith-kapali-depolamali-klinik-kahve-ve-ikram-kosesi.html , https://pourblock.com/tr/coffee-point-self-servis-kahve-kiosku.html , https://pourblock.com/tr/vitrina-gola-cam-vitrinli-ofis-kahve-kosesi.html , https://pourblock.com/tr/atrium-isik-koprulu-ofis-kahve-adasi.html , https://pourblock.com/tr/credenza-kitaplikli-toplanti-odasi-kahve-konsolu.html , https://pourblock.com/tr/endustri-yuksek-kapasiteli-cay-ve-kahve-istasyonu.html , https://pourblock.com/tr/cantilever-konsollu-karsilama-bankosu.html , https://pourblock.com/tr/clinica-pure-cift-seviyeli-hasta-kabul-bankosu.html , https://pourblock.com/tr/kinetic-l-donuslu-danisma-bankosu.html , https://pourblock.com/tr/strata-dikey-derzli-ofis-karsilama-bankosu.html , https://pourblock.com/tr/monolith-icerlek-panelli-lobi-karsilama-bankosu.html , https://pourblock.com/tr/dual-plaza-cam-etejerli-cift-calisma-bankosu.html.
+22 Türkçe Semantik Kanonik Sayfanın Tamamı: https://pourblock.com/tr/ , https://pourblock.com/tr/kahve-koseleri.html , https://pourblock.com/tr/karsilama-bankolari.html , https://pourblock.com/tr/mimari-yuzeyler.html , https://pourblock.com/tr/proje-paketleri.html , https://pourblock.com/tr/mimar-ve-bayi-kutuphanesi.html , https://pourblock.com/tr/teknik-sss-ve-ihracat-rehberi.html , https://pourblock.com/tr/iletisim.html , https://pourblock.com/tr/nova-portal-sogutucu-yuvali-ofis-kahve-kosesi.html , https://pourblock.com/tr/monte-linea-citali-yan-panelli-ofis-kahve-kosesi.html , https://pourblock.com/tr/zenith-kapali-depolamali-klinik-kahve-ve-ikram-kosesi.html , https://pourblock.com/tr/coffee-point-self-servis-kahve-kiosku.html , https://pourblock.com/tr/vitrina-gola-cam-vitrinli-ofis-kahve-kosesi.html , https://pourblock.com/tr/atrium-isik-koprulu-ofis-kahve-adasi.html , https://pourblock.com/tr/credenza-kitaplikli-toplanti-odasi-kahve-konsolu.html , https://pourblock.com/tr/endustri-yuksek-kapasiteli-cay-ve-kahve-istasyonu.html , https://pourblock.com/tr/cantilever-konsollu-karsilama-bankosu.html , https://pourblock.com/tr/clinica-pure-cift-seviyeli-hasta-kabul-bankosu.html , https://pourblock.com/tr/kinetic-l-donuslu-danisma-bankosu.html , https://pourblock.com/tr/strata-dikey-derzli-ofis-karsilama-bankosu.html , https://pourblock.com/tr/monolith-icerlek-panelli-lobi-karsilama-bankosu.html , https://pourblock.com/tr/dual-plaza-cam-etejerli-cift-calisma-bankosu.html.

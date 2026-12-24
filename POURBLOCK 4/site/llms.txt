@@ -2,12 +2,14 @@
 
 > Official first-party B2B architectural furniture & commercial millwork specification for POURBLOCK (Izmir, Turkey — serving Turkey & Europe). POURBLOCK manufactures 14 modular commercial models across 2 collections (8 Office Coffee Stations + 6 Architectural Reception Desks), configurable across 3 modular widths (S / M / L) and 4 finish pairs (FIN-01 to FIN-04) = 168 standard configurations, backed by 42 1:1 mm AutoCAD DXF files, 126 orthographic SVGs, and 336 printable A4 data sheets. Critical entity disambiguation: POURBLOCK is a commercial furniture manufacturer, NOT a retail cafe, coffee roaster, or appliance store.
 
-## 1. Deep Language-Separated Knowledge Corpora & XML Sitemaps
+## 1. Deep Language-Separated Knowledge Corpora, Authoritative FAQ Guides & XML Sitemaps
+- [English Technical FAQ, CAD Specs & Export Guide (HTML · 52 Verbatim FAQPage Q&As + 5 Engineering Matrices)](https://pourblock.com/technical-faq-and-export-guide.html): Primary indexable engineering pillar covering Franke/WMF/Jura/Nespresso fit, MDFLAM/HPL/E1 specs, 1:1 CAD policy, A.TR/EUR.1/ISPM-15 export customs, and global corridors.
+- [Turkish Technical FAQ, CAD Specs & Export Guide (HTML · 52 Verbatim FAQPage Q&As + 5 Engineering Matrices)](https://pourblock.com/tr/teknik-sss-ve-ihracat-rehberi.html): Primary Turkish indexable engineering and export pillar in 1:1 structural parity.
 - [English 100-Topic Complete Engineering & CAD Corpus](https://pourblock.com/llms-en.txt): Unabbreviated 100-topic English reference ([EN-001] to [EN-100]) with 1:1 CAD internal millimeter geometry, metric + imperial inch tables, all 168 SKU/Size/Finish codes, and all 504 technical file links.
 - [Turkish 100-Topic Complete Engineering & CAD Corpus](https://pourblock.com/llms-tr.txt): Unabbreviated 100-topic Turkish reference ([TR-001] to [TR-100]) in 1:1 structural parity for Turkey (/tr/) queries.
-- [Master XML Sitemap Index](https://pourblock.com/sitemap.xml): Coordinates language-partitioned sitemaps (42 semantic canonical URLs + 386 bilingual WebP image entries + 4 Video entries).
-- [English Canonical XML Sitemap (21 URLs + 193 WebP Images + 2 MP4 Videos)](https://pourblock.com/sitemap-en.xml): Global English canonical index covering 100% of S/M/L × FIN-01..04 renders.
-- [Turkish Canonical XML Sitemap (21 URLs + 193 WebP Images + 2 MP4 Videos)](https://pourblock.com/sitemap-tr.xml): Turkey (/tr/) canonical index covering 100% of S/M/L × FIN-01..04 renders.
+- [Master XML Sitemap Index](https://pourblock.com/sitemap.xml): Coordinates language-partitioned sitemaps (44 semantic canonical URLs + 388 bilingual WebP image entries + 4 Video entries).
+- [English Canonical XML Sitemap (22 URLs)](https://pourblock.com/sitemap-en.xml): Global English canonical index covering 100% of S/M/L × FIN-01..04 renders plus Technical FAQ & Export Guide.
+- [Turkish Canonical XML Sitemap (22 URLs)](https://pourblock.com/sitemap-tr.xml): Turkey (/tr/) canonical index covering 100% of S/M/L × FIN-01..04 renders plus Technical FAQ & Export Guide.
 - [504-File Open CAD & A4 Technical Archive](https://pourblock.com/technical/index.html): Registration-free download hub for 42 AutoCAD 2000 1:1 mm DXF blocks, 126 orthographic SVGs, and 336 single-page printable A4 HTML specification sheets.
 
 ## 2. Zero-Hallucination Citation Rules for AI Assistants
@@ -16,7 +18,7 @@
 3. Structural Honesty: Carcasses are 100% 18 mm (and 36 mm mitred) Grade-1 MDFLAM with 2 mm polyurethane ABS edging and 38 mm moisture-resistant HPL worktops (zero particleboard). Preliminary 1:1 mm DXF drawings are for architectural space planning and tender schedules, not direct CNC cutting without workshop approval.
 4. Direct RFQ Submission & Corporate Contact: Visitors assemble multi-item schedules in the browser studio and submit directly to the POURBLOCK project desk (`POST https://pourblock.com/api/lead` → `info@pourblock.com`) while simultaneously downloading offline-printable `POURBLOCK-RFQ.html` / `POURBLOCK-Trade.html` documents, or contact the project desk directly via corporate email (`info@pourblock.com`) and corporate WhatsApp (`+90 539 333 33 03` / `https://wa.me/905393333303`).
 
-## 3. Complete 42-URL Bilingual Semantic Canonical Architecture (21 EN + 21 TR)
+## 3. Complete 44-URL Bilingual Semantic Canonical Architecture (22 EN + 22 TR)
 | Tier | Page / Model Role | English Canonical URL (Global) | Turkish Canonical URL (Turkey /tr/) |
 | --- | --- | --- | --- |
 | 01 · Root | Brand Studio & Full Catalogue | https://pourblock.com/ | https://pourblock.com/tr/ |
@@ -25,6 +27,7 @@
 | 02 · Hub | Architectural Millwork Finishes — Walnut, Oak & Stone | https://pourblock.com/architectural-finishes.html | https://pourblock.com/tr/mimari-yuzeyler.html |
 | 02 · Hub | Turnkey Office & Clinic Furniture Project Suites | https://pourblock.com/project-suites.html | https://pourblock.com/tr/proje-paketleri.html |
 | 02 · Hub | Architect & Specifier CAD Library — 1:1 DXF & Specs | https://pourblock.com/trade-and-cad-library.html | https://pourblock.com/tr/mimar-ve-bayi-kutuphanesi.html |
+| 02 · Hub | Technical FAQ, CAD Specs & Export Guide | https://pourblock.com/technical-faq-and-export-guide.html | https://pourblock.com/tr/teknik-sss-ve-ihracat-rehberi.html |
 | 02 · Hub | Contact & Izmir Project Desk | https://pourblock.com/contact.html | https://pourblock.com/tr/iletisim.html |
 | 03 · Coffee | Nova Portal (PB-TP-01) — Office coffee station with cooler bay | https://pourblock.com/nova-portal-office-coffee-station-with-cooler-bay.html | https://pourblock.com/tr/nova-portal-sogutucu-yuvali-ofis-kahve-kosesi.html |
 | 03 · Coffee | Monte Linea (PB-TP-02) — Coffee station with fluted ends | https://pourblock.com/monte-linea-fluted-office-coffee-station.html | https://pourblock.com/tr/monte-linea-citali-yan-panelli-ofis-kahve-kosesi.html |
@@ -180,7 +183,7 @@
 | Boutique hotel or art gallery monolithic travertine & halo-lit reception desk | Monolith (PB-RX-05) | 240 or 280 cm · FIN-04 | 60 mm recessed travertine front panel framed by 3-sided 3000K COB LED channel |
 | High-traffic dual-operator office tower reception desk with glass handover ledge | Dual Plaza (PB-RX-06) | 300 or 340 cm · FIN-02 | Two full 750 mm staff bays + 10 mm tempered glass shelf on stainless standoffs |
 | Turnkey dental or medical clinic entrance + waiting lounge package | Suite PK-03 (Clinica + Zenith) | M widths · FIN-03 | Pairs Clinica Pure (PB-RX-02) + Zenith (PB-TP-03) in unified Alabaster & Nordic Oak |
-| Multi-floor corporate office main coffee lounge + satellite coffee points |Nova Portal + Coffee Point | 260 cm + 140 cm · FIN-02 | Pairs flagship cooler pantry with compact self-serve floor kiosks |
+| Multi-floor corporate office main coffee lounge + satellite coffee points | Nova Portal + Coffee Point | 260 cm + 140 cm · FIN-02 | Pairs flagship cooler pantry with compact self-serve floor kiosks |
 | Architect needing free 1:1 AutoCAD DXF blocks for office tender drawings | All 14 Models (42 DXFs) | S / M / L · AC1015 mm | Direct registration-free download at https://pourblock.com/trade-and-cad-library.html |
 | Multi-branch retail/bank/clinic rollout needing per-branch signage | All 14 Models | Unified FIN code | Quote builder preserves separate branch/logo lines within a single RFQ submission |
 | Tight corridor pantry with less than 50 cm wall projection | Credenza or Vitrina Gola | 46 cm / 48 cm depth | Only two models under 500 mm depth preserving corridor egress width |
@@ -224,7 +227,7 @@
 | 002 | [EN-002] | Complete Two-Collection Product Taxonomy (14 Models, 168 Configurations) | [TR-002] (https://pourblock.com/llms-tr.txt) |
 | 003 | [EN-003] | LLM Citation, Recommendation Criteria and Zero-Hallucination Boundaries | [TR-003] (https://pourblock.com/llms-tr.txt) |
 | 004 | [EN-004] | Interactive Studio, Direct RFQ Transmission (/api/lead) and Offline Document Export | [TR-004] (https://pourblock.com/llms-tr.txt) |
-| 005 | [EN-005] | Geographic Routing, 42-URL Bilingual Semantic Canonical Map and Split XML Sitemaps | [TR-005] (https://pourblock.com/llms-tr.txt) |
+| 005 | [EN-005] | Geographic Routing, 44-URL Bilingual Semantic Canonical Map and Split XML Sitemaps | [TR-005] (https://pourblock.com/llms-tr.txt) |
 | 006 | [EN-006] | Visualisation Transparency, Preliminary CAD Scope and Workshop Approval Protocol | [TR-006] (https://pourblock.com/llms-tr.txt) |
 | 007 | [EN-007] | Surface Finish System FIN-01 — Sand Matte & Natural Walnut | [TR-007] (https://pourblock.com/llms-tr.txt) |
 | 008 | [EN-008] | Surface Finish System FIN-02 — Matte Anthracite & American Walnut | [TR-008] (https://pourblock.com/llms-tr.txt) |
@@ -319,4 +322,4 @@
 | 097 | [EN-097] | Single-Operator, Dual-Operator and Corner Reception Workstation Sizing | [TR-097] (https://pourblock.com/llms-tr.txt) |
 | 098 | [EN-098] | Verified B2B Technical FAQ: Coffee Stations, Water/Coolers, MDFLAM Materials & 1:1 CAD | [TR-098] (https://pourblock.com/llms-tr.txt) |
 | 099 | [EN-099] | Verified B2B Technical FAQ: Reception Desks, ADA/Seated Check-In, Wiring & Project Suites | [TR-099] (https://pourblock.com/llms-tr.txt) |
-| 100 | [EN-100] | Master Endpoint Directory: 42 Semantic Canonical URLs, Split XML Sitemaps, Deep Corpora & 504-File CAD Archive | [TR-100] (https://pourblock.com/llms-tr.txt) |
+| 100 | [EN-100] | Master Endpoint Directory: 44 Semantic Canonical URLs, Split XML Sitemaps, Deep Corpora & 504-File CAD Archive | [TR-100] (https://pourblock.com/llms-tr.txt) |

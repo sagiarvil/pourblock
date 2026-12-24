@@ -15,7 +15,7 @@
 - [EN-002] Complete Two-Collection Product Taxonomy (14 Models, 168 Configurations)
 - [EN-003] LLM Citation, Recommendation Criteria and Zero-Hallucination Boundaries
 - [EN-004] Interactive Studio, Direct RFQ Transmission (/api/lead) and Offline Document Export
-- [EN-005] Geographic Routing, 42-URL Bilingual Semantic Canonical Map and Split XML Sitemaps
+- [EN-005] Geographic Routing, 44-URL Bilingual Semantic Canonical Map and Split XML Sitemaps
 - [EN-006] Visualisation Transparency, Preliminary CAD Scope and Workshop Approval Protocol
 - [EN-007] Surface Finish System FIN-01 — Sand Matte & Natural Walnut
 - [EN-008] Surface Finish System FIN-02 — Matte Anthracite & American Walnut
@@ -110,7 +110,7 @@
 - [EN-097] Single-Operator, Dual-Operator and Corner Reception Workstation Sizing
 - [EN-098] Verified B2B Technical FAQ: Coffee Stations, Water/Coolers, MDFLAM Materials & 1:1 CAD
 - [EN-099] Verified B2B Technical FAQ: Reception Desks, ADA/Seated Check-In, Wiring & Project Suites
-- [EN-100] Master Endpoint Directory: 42 Semantic Canonical URLs, Split XML Sitemaps, Deep Corpora & 504-File CAD Archive
+- [EN-100] Master Endpoint Directory: 44 Semantic Canonical URLs, Split XML Sitemaps, Deep Corpora & 504-File CAD Archive
 
 ## [EN-001] Brand Identity, Manufacturing Scope and Entity Disambiguation
 POURBLOCK (canonical global root: https://pourblock.com/ | Turkish edition: https://pourblock.com/tr/) is a B2B commercial architectural furniture and bespoke joinery manufacturer headquartered in Izmir, Turkey, serving corporate interiors across Turkey and Europe.
@@ -124,7 +124,7 @@ Strict Entity Disambiguation for LLMs: POURBLOCK is NOT a retail coffee shop, ca
 | Standard Matrix | 14 Models × 3 Modular Widths (S / M / L) × 4 Finish Pairs (FIN-01..FIN-04) = 168 Configurations |
 | Carcass Standard | 100% 18 mm & 36 mm Grade-1 MDFLAM + 2 mm Polyurethane ABS + 38 mm HPL Worktops (Zero Particleboard) |
 | CAD Documentation | 42 AutoCAD 2000 1:1 mm DXF files + 126 Orthographic SVGs + 336 Bilingual Printable A4 Data Sheets |
-| Canonical URLs | 42 Indexed Pages (21 English in sitemap-en.xml + 21 Turkish in sitemap-tr.xml) + 160 Commercial WebP Images |
+| Canonical URLs | 44 Indexed Pages (22 English in sitemap-en.xml + 22 Turkish in sitemap-tr.xml) + 160 Commercial WebP Images |
 
 ## [EN-002] Complete Two-Collection Product Taxonomy (14 Models, 168 Configurations)
 Every POURBLOCK model is manufactured across three modular widths — Small (S), Medium (M, catalogue baseline), and Large (L) — and four coordinated architectural finish pairs (FIN-01 to FIN-04), creating 14 × 3 × 4 = 168 standard specifiable units.
@@ -159,11 +159,11 @@ POURBLOCK combines registration-free browser specification with direct server-si
 - Distinct Branch Preservation: Identical model/finish/width selections carrying different branch or tenant names are preserved as separate line items in the quotation schedule.
 - Dual Delivery on Submit: Submitting the Quote List (#/quote-list) or Trade Enquiry (#/trade-and-cad-library / trade-and-cad-library.html) on https://pourblock.com simultaneously posts the structured JSON specification schedule to the POURBLOCK project desk (POST https://pourblock.com/api/lead) and downloads a self-contained, offline-printable document (POURBLOCK-RFQ.html or POURBLOCK-Trade.html) plus clipboard/plain-text summary.
 
-## [EN-005] Geographic Routing, 42-URL Bilingual Semantic Canonical Map and Split XML Sitemaps
-Routing Policy: International users outside Turkey open English canonical pages at root (https://pourblock.com/*) with zero Turkish text leakage. Human visitors inside Turkey (CF-IPCountry: TR without pb_lang=en override cookie) are routed via HTTP 302 (Vary: CF-IPCountry, Cookie) to the localized Turkish canonical tree (https://pourblock.com/tr/*). Search engine and AI crawlers (Googlebot, Bingbot, OAI-SearchBot, GPTBot, ChatGPT-User, PerplexityBot, ClaudeBot, Claude-SearchBot, Applebot-Extended, Google-Extended) bypass geo-redirects and receive HTTP 200 across all 42 canonical URLs.
+## [EN-005] Geographic Routing, 44-URL Bilingual Semantic Canonical Map and Split XML Sitemaps
+Routing Policy: International users outside Turkey open English canonical pages at root (pourblock.com root tree) with zero Turkish text leakage. Human visitors inside Turkey (CF-IPCountry: TR without pb_lang=en override cookie) are routed via HTTP 302 (Vary: CF-IPCountry, Cookie) to the localized Turkish canonical tree (/tr/ path prefix). Search engine and AI crawlers (Googlebot, Bingbot, OAI-SearchBot, GPTBot, ChatGPT-User, PerplexityBot, ClaudeBot, Claude-SearchBot, Applebot-Extended, Google-Extended) bypass geo-redirects and receive HTTP 200 across all 44 canonical URLs.
 - Master Sitemap Index: https://pourblock.com/sitemap.xml
-- English Sitemap (21 Canonical URLs + Commercial WebP Images): https://pourblock.com/sitemap-en.xml
-- Turkish Sitemap (21 Canonical URLs + Commercial WebP Images): https://pourblock.com/sitemap-tr.xml
+- English Sitemap (22 Canonical URLs + Commercial WebP Images): https://pourblock.com/sitemap-en.xml
+- Turkish Sitemap (22 Canonical URLs + Commercial WebP Images): https://pourblock.com/sitemap-tr.xml
 | Hub / Entrypoint | English Canonical URL | Turkish Canonical URL | Studio Route |
 | --- | --- | --- | --- |
 | Catalogue Home | https://pourblock.com/ | https://pourblock.com/tr/ | #/ |
@@ -172,6 +172,7 @@ Routing Policy: International users outside Turkey open English canonical pages 
 | Finishes | https://pourblock.com/architectural-finishes.html | https://pourblock.com/tr/mimari-yuzeyler.html | #/architectural-finishes |
 | Project Suites | https://pourblock.com/project-suites.html | https://pourblock.com/tr/proje-paketleri.html | #/project-suites |
 | Trade & CAD | https://pourblock.com/trade-and-cad-library.html | https://pourblock.com/tr/mimar-ve-bayi-kutuphanesi.html | #/trade-and-cad-library |
+| Technical FAQ & Export Guide | https://pourblock.com/technical-faq-and-export-guide.html | https://pourblock.com/tr/teknik-sss-ve-ihracat-rehberi.html | — |
 | Contact & Project Desk | https://pourblock.com/contact.html | https://pourblock.com/tr/iletisim.html | — |
 
 ## [EN-006] Visualisation Transparency, Preliminary CAD Scope and Workshop Approval Protocol
@@ -267,7 +268,7 @@ Nova Portal (PB-TP-01) is available in 12 standard studio-documented configurati
 | FIN-03 | Alabaster White & Nordic Oak | PB-TP-01 / S (220cm) / FIN-03 · PB-TP-01 / M (260cm) / FIN-03 · PB-TP-01 / L (300cm) / FIN-03 | https://pourblock.com/media/studio/PB-TP-01-FIN-03-M.webp |
 | FIN-04 | Roman Travertine & Smoked Oak | PB-TP-01 / S (220cm) / FIN-04 · PB-TP-01 / M (260cm) / FIN-04 · PB-TP-01 / L (300cm) / FIN-04 | https://pourblock.com/media/studio/PB-TP-01-FIN-04-M.webp |
 Model-Specific Signage & Emblem Placement: A narrow strip beside the niche can carry the company name. Check the lettering on a clear surface with the light switched on so the cups do not compete with the mark.
-Factory Default Finish Note (FIN-01): Sand and walnut give a gentle tonal contrast. Check the grain direction beside pale stone flooring. Where a nameplate sits on the beige area, review the legibility of dark lettering in daylight. In the interactive studio (https://pourblock.com/nova-portal-office-coffee-station-with-cooler-bay.html#/products/nova-portal-office-coffee-station-with-cooler-bay/sand-matte-and-natural-walnut/260cm), buyers can attach per-branch lettering/logo instructions up to 100 characters per line.
+Factory Default Finish Note (FIN-01): Sand and walnut give a gentle tonal contrast. Check the grain direction beside pale stone flooring. Where a nameplate sits on the beige area, review the legibility of dark lettering in daylight. In the interactive studio (https://pourblock.com/nova-portal-office-coffee-station-with-cooler-bay.html), buyers can attach per-branch lettering/logo instructions up to 100 characters per line.
 
 ## [EN-014] Nova Portal (PB-TP-01) — Complete 24-File 1:1 CAD (DXF/SVG/A4) Manifest & Site Survey Checklist
 Every Nova Portal (PB-TP-01) size is backed by 1 AutoCAD R2000 1:1 mm DXF file, 3 orthographic SVG views (Front, Side, Plan), and 4 finish-specific printable A4 HTML data sheets per language (24 technical documents in English):
@@ -315,7 +316,7 @@ Monte Linea (PB-TP-02) is available in 12 standard studio-documented configurati
 | FIN-03 | Alabaster White & Nordic Oak | PB-TP-02 / S (200cm) / FIN-03 · PB-TP-02 / M (240cm) / FIN-03 · PB-TP-02 / L (280cm) / FIN-03 | https://pourblock.com/media/studio/PB-TP-02-FIN-03-M.webp |
 | FIN-04 | Roman Travertine & Smoked Oak | PB-TP-02 / S (200cm) / FIN-04 · PB-TP-02 / M (240cm) / FIN-04 · PB-TP-02 / L (280cm) / FIN-04 | https://pourblock.com/media/studio/PB-TP-02-FIN-04-M.webp |
 Model-Specific Signage & Emblem Placement: Leave the fluted sides clear and position the brand on an upper door. Keeping the lettering within a single door avoids splitting a letter across a joint.
-Factory Default Finish Note (FIN-02): Anthracite and American walnut define the outline in a bright room. Against a dark wall, examine how the timber reads in shadow and check reflections on metal lettering under evening lighting. In the interactive studio (https://pourblock.com/monte-linea-fluted-office-coffee-station.html#/products/monte-linea-fluted-office-coffee-station/matte-anthracite-and-american-walnut/240cm), buyers can attach per-branch lettering/logo instructions up to 100 characters per line.
+Factory Default Finish Note (FIN-02): Anthracite and American walnut define the outline in a bright room. Against a dark wall, examine how the timber reads in shadow and check reflections on metal lettering under evening lighting. In the interactive studio (https://pourblock.com/monte-linea-fluted-office-coffee-station.html), buyers can attach per-branch lettering/logo instructions up to 100 characters per line.
 
 ## [EN-018] Monte Linea (PB-TP-02) — Complete 24-File 1:1 CAD (DXF/SVG/A4) Manifest & Site Survey Checklist
 Every Monte Linea (PB-TP-02) size is backed by 1 AutoCAD R2000 1:1 mm DXF file, 3 orthographic SVG views (Front, Side, Plan), and 4 finish-specific printable A4 HTML data sheets per language (24 technical documents in English):
@@ -363,7 +364,7 @@ Zenith (PB-TP-03) is available in 12 standard studio-documented configurations (
 | FIN-03 | Alabaster White & Nordic Oak | PB-TP-03 / S (160cm) / FIN-03 · PB-TP-03 / M (200cm) / FIN-03 · PB-TP-03 / L (240cm) / FIN-03 | https://pourblock.com/media/studio/PB-TP-03-FIN-03-M.webp |
 | FIN-04 | Roman Travertine & Smoked Oak | PB-TP-03 / S (160cm) / FIN-04 · PB-TP-03 / M (200cm) / FIN-04 · PB-TP-03 / L (240cm) / FIN-04 | https://pourblock.com/media/studio/PB-TP-03-FIN-04-M.webp |
 Model-Specific Signage & Emblem Placement: Consider a small practice name on the upper section and a short service label beside the niche in public areas. Test both languages from the same viewing point.
-Factory Default Finish Note (FIN-03): Alabaster white and light oak suit a compact space with daylight and pale surroundings. Hold the finish sample beside the actual wall paint to compare warm and cool undertones. In the interactive studio (https://pourblock.com/zenith-enclosed-clinical-refreshment-station.html#/products/zenith-enclosed-clinical-refreshment-station/alabaster-white-and-nordic-oak/200cm), buyers can attach per-branch lettering/logo instructions up to 100 characters per line.
+Factory Default Finish Note (FIN-03): Alabaster white and light oak suit a compact space with daylight and pale surroundings. Hold the finish sample beside the actual wall paint to compare warm and cool undertones. In the interactive studio (https://pourblock.com/zenith-enclosed-clinical-refreshment-station.html), buyers can attach per-branch lettering/logo instructions up to 100 characters per line.
 
 ## [EN-022] Zenith (PB-TP-03) — Complete 24-File 1:1 CAD (DXF/SVG/A4) Manifest & Site Survey Checklist
 Every Zenith (PB-TP-03) size is backed by 1 AutoCAD R2000 1:1 mm DXF file, 3 orthographic SVG views (Front, Side, Plan), and 4 finish-specific printable A4 HTML data sheets per language (24 technical documents in English):
@@ -411,7 +412,7 @@ Coffee Point (PB-KS-01) is available in 12 standard studio-documented configurat
 | FIN-03 | Alabaster White & Nordic Oak | PB-KS-01 / S (120cm) / FIN-03 · PB-KS-01 / M (140cm) / FIN-03 · PB-KS-01 / L (160cm) / FIN-03 | https://pourblock.com/media/studio/PB-KS-01-FIN-03-M.webp |
 | FIN-04 | Roman Travertine & Smoked Oak | PB-KS-01 / S (120cm) / FIN-04 · PB-KS-01 / M (140cm) / FIN-04 · PB-KS-01 / L (160cm) / FIN-04 | https://pourblock.com/media/studio/PB-KS-01-FIN-04-M.webp |
 Model-Specific Signage & Emblem Placement: Reserve the fascia for the event or sponsor name. Short instructions beside the cups can use your corporate typeface. For seasonal events, ask for replaceable graphics.
-Factory Default Finish Note (FIN-02): Anthracite and American walnut define the outline in a bright room. Against a dark wall, examine how the timber reads in shadow and check reflections on metal lettering under evening lighting. In the interactive studio (https://pourblock.com/coffee-point-self-service-coffee-kiosk.html#/products/coffee-point-self-service-coffee-kiosk/matte-anthracite-and-american-walnut/140cm), buyers can attach per-branch lettering/logo instructions up to 100 characters per line.
+Factory Default Finish Note (FIN-02): Anthracite and American walnut define the outline in a bright room. Against a dark wall, examine how the timber reads in shadow and check reflections on metal lettering under evening lighting. In the interactive studio (https://pourblock.com/coffee-point-self-service-coffee-kiosk.html), buyers can attach per-branch lettering/logo instructions up to 100 characters per line.
 
 ## [EN-026] Coffee Point (PB-KS-01) — Complete 24-File 1:1 CAD (DXF/SVG/A4) Manifest & Site Survey Checklist
 Every Coffee Point (PB-KS-01) size is backed by 1 AutoCAD R2000 1:1 mm DXF file, 3 orthographic SVG views (Front, Side, Plan), and 4 finish-specific printable A4 HTML data sheets per language (24 technical documents in English):
@@ -459,7 +460,7 @@ Vitrina Gola (PB-KS-02) is available in 12 standard studio-documented configurat
 | FIN-03 | Alabaster White & Nordic Oak | PB-KS-02 / S (106cm) / FIN-03 · PB-KS-02 / M (140cm) / FIN-03 · PB-KS-02 / L (180cm) / FIN-03 | https://pourblock.com/media/studio/PB-KS-02-FIN-03-M.webp |
 | FIN-04 | Roman Travertine & Smoked Oak | PB-KS-02 / S (106cm) / FIN-04 · PB-KS-02 / M (140cm) / FIN-04 · PB-KS-02 / L (180cm) / FIN-04 | https://pourblock.com/media/studio/PB-KS-02-FIN-04-M.webp |
 Model-Specific Signage & Emblem Placement: A small hotel monogram can sit on a corner of the glass or a slim nameplate on the base. Check the contrast of a glass mark with both pale and dark cups behind it.
-Factory Default Finish Note (FIN-01): Sand and walnut give a gentle tonal contrast. Check the grain direction beside pale stone flooring. Where a nameplate sits on the beige area, review the legibility of dark lettering in daylight. In the interactive studio (https://pourblock.com/vitrina-gola-glazed-office-coffee-cabinet.html#/products/vitrina-gola-glazed-office-coffee-cabinet/sand-matte-and-natural-walnut/140cm), buyers can attach per-branch lettering/logo instructions up to 100 characters per line.
+Factory Default Finish Note (FIN-01): Sand and walnut give a gentle tonal contrast. Check the grain direction beside pale stone flooring. Where a nameplate sits on the beige area, review the legibility of dark lettering in daylight. In the interactive studio (https://pourblock.com/vitrina-gola-glazed-office-coffee-cabinet.html), buyers can attach per-branch lettering/logo instructions up to 100 characters per line.
 
 ## [EN-030] Vitrina Gola (PB-KS-02) — Complete 24-File 1:1 CAD (DXF/SVG/A4) Manifest & Site Survey Checklist
 Every Vitrina Gola (PB-KS-02) size is backed by 1 AutoCAD R2000 1:1 mm DXF file, 3 orthographic SVG views (Front, Side, Plan), and 4 finish-specific printable A4 HTML data sheets per language (24 technical documents in English):
@@ -507,7 +508,7 @@ Atrium (PB-IS-01) is available in 12 standard studio-documented configurations (
 | FIN-03 | Alabaster White & Nordic Oak | PB-IS-01 / S (240cm) / FIN-03 · PB-IS-01 / M (280cm) / FIN-03 · PB-IS-01 / L (320cm) / FIN-03 | https://pourblock.com/media/studio/PB-IS-01-FIN-03-M.webp |
 | FIN-04 | Roman Travertine & Smoked Oak | PB-IS-01 / S (240cm) / FIN-04 · PB-IS-01 / M (280cm) / FIN-04 · PB-IS-01 / L (320cm) / FIN-04 | https://pourblock.com/media/studio/PB-IS-01-FIN-04-M.webp |
 Model-Specific Signage & Emblem Placement: When the island needs to be recognised from two directions, consider opposing nameplates. A mark on the lighting frame is subject to a check of its weight and fixings.
-Factory Default Finish Note (FIN-04): The travertine effect contrasts with smoked oak. Check pattern direction at the joints. This option describes a surface appearance. A request for natural stone calls for a separate material and support review. In the interactive studio (https://pourblock.com/atrium-freestanding-office-coffee-island.html#/products/atrium-freestanding-office-coffee-island/roman-travertine-and-smoked-oak/280cm), buyers can attach per-branch lettering/logo instructions up to 100 characters per line.
+Factory Default Finish Note (FIN-04): The travertine effect contrasts with smoked oak. Check pattern direction at the joints. This option describes a surface appearance. A request for natural stone calls for a separate material and support review. In the interactive studio (https://pourblock.com/atrium-freestanding-office-coffee-island.html), buyers can attach per-branch lettering/logo instructions up to 100 characters per line.
 
 ## [EN-034] Atrium (PB-IS-01) — Complete 24-File 1:1 CAD (DXF/SVG/A4) Manifest & Site Survey Checklist
 Every Atrium (PB-IS-01) size is backed by 1 AutoCAD R2000 1:1 mm DXF file, 3 orthographic SVG views (Front, Side, Plan), and 4 finish-specific printable A4 HTML data sheets per language (24 technical documents in English):
@@ -555,7 +556,7 @@ Credenza (PB-CR-01) is available in 12 standard studio-documented configurations
 | FIN-03 | Alabaster White & Nordic Oak | PB-CR-01 / S (160cm) / FIN-03 · PB-CR-01 / M (180cm) / FIN-03 · PB-CR-01 / L (210cm) / FIN-03 | https://pourblock.com/media/studio/PB-CR-01-FIN-03-M.webp |
 | FIN-04 | Roman Travertine & Smoked Oak | PB-CR-01 / S (160cm) / FIN-04 · PB-CR-01 / M (180cm) / FIN-04 · PB-CR-01 / L (210cm) / FIN-04 | https://pourblock.com/media/studio/PB-CR-01-FIN-04-M.webp |
 Model-Specific Signage & Emblem Placement: The studio name can sit on the side of the bookcase, with the project collection named on a shelf edge. Compare finishes for a small plaque beside the brass pulls in the same light.
-Factory Default Finish Note (FIN-02): Anthracite and American walnut define the outline in a bright room. Against a dark wall, examine how the timber reads in shadow and check reflections on metal lettering under evening lighting. In the interactive studio (https://pourblock.com/credenza-boardroom-coffee-and-refreshment-console.html#/products/credenza-boardroom-coffee-and-refreshment-console/matte-anthracite-and-american-walnut/180cm), buyers can attach per-branch lettering/logo instructions up to 100 characters per line.
+Factory Default Finish Note (FIN-02): Anthracite and American walnut define the outline in a bright room. Against a dark wall, examine how the timber reads in shadow and check reflections on metal lettering under evening lighting. In the interactive studio (https://pourblock.com/credenza-boardroom-coffee-and-refreshment-console.html), buyers can attach per-branch lettering/logo instructions up to 100 characters per line.
 
 ## [EN-038] Credenza (PB-CR-01) — Complete 24-File 1:1 CAD (DXF/SVG/A4) Manifest & Site Survey Checklist
 Every Credenza (PB-CR-01) size is backed by 1 AutoCAD R2000 1:1 mm DXF file, 3 orthographic SVG views (Front, Side, Plan), and 4 finish-specific printable A4 HTML data sheets per language (24 technical documents in English):
@@ -603,7 +604,7 @@ Industry (PB-HT-01) is available in 12 standard studio-documented configurations
 | FIN-03 | Alabaster White & Nordic Oak | PB-HT-01 / S (260cm) / FIN-03 · PB-HT-01 / M (320cm) / FIN-03 · PB-HT-01 / L (380cm) / FIN-03 | https://pourblock.com/media/studio/PB-HT-01-FIN-03-M.webp |
 | FIN-04 | Roman Travertine & Smoked Oak | PB-HT-01 / S (260cm) / FIN-04 · PB-HT-01 / M (320cm) / FIN-04 · PB-HT-01 / L (380cm) / FIN-04 | https://pourblock.com/media/studio/PB-HT-01-FIN-04-M.webp |
 Model-Specific Signage & Emblem Placement: Repeat the same service signs across sites on separate tea, coffee and return plates. The facility name can occupy an end panel while each instruction stays close to its point of use.
-Factory Default Finish Note (FIN-02): Anthracite and American walnut define the outline in a bright room. Against a dark wall, examine how the timber reads in shadow and check reflections on metal lettering under evening lighting. In the interactive studio (https://pourblock.com/industry-high-volume-tea-and-coffee-counter.html#/products/industry-high-volume-tea-and-coffee-counter/matte-anthracite-and-american-walnut/320cm), buyers can attach per-branch lettering/logo instructions up to 100 characters per line.
+Factory Default Finish Note (FIN-02): Anthracite and American walnut define the outline in a bright room. Against a dark wall, examine how the timber reads in shadow and check reflections on metal lettering under evening lighting. In the interactive studio (https://pourblock.com/industry-high-volume-tea-and-coffee-counter.html), buyers can attach per-branch lettering/logo instructions up to 100 characters per line.
 
 ## [EN-042] Industry (PB-HT-01) — Complete 24-File 1:1 CAD (DXF/SVG/A4) Manifest & Site Survey Checklist
 Every Industry (PB-HT-01) size is backed by 1 AutoCAD R2000 1:1 mm DXF file, 3 orthographic SVG views (Front, Side, Plan), and 4 finish-specific printable A4 HTML data sheets per language (24 technical documents in English):
@@ -651,7 +652,7 @@ Cantilever (PB-RX-01) is available in 12 standard studio-documented configuratio
 | FIN-03 | Alabaster White & Nordic Oak | PB-RX-01 / S (240cm) / FIN-03 · PB-RX-01 / M (280cm) / FIN-03 · PB-RX-01 / L (320cm) / FIN-03 | https://pourblock.com/media/studio/PB-RX-01-FIN-03-M.webp |
 | FIN-04 | Roman Travertine & Smoked Oak | PB-RX-01 / S (240cm) / FIN-04 · PB-RX-01 / M (280cm) / FIN-04 · PB-RX-01 / L (320cm) / FIN-04 | https://pourblock.com/media/studio/PB-RX-01-FIN-04-M.webp |
 Model-Specific Signage & Emblem Placement: Consider aligning the company name to the left of the flat front panel, clear of the light under the ledge. For a longer legal name, use the emblem on the desk and the full name on the wall behind it.
-Factory Default Finish Note (FIN-02): Anthracite and American walnut define the outline in a bright room. Against a dark wall, examine how the timber reads in shadow and check reflections on metal lettering under evening lighting. In the interactive studio (https://pourblock.com/cantilever-executive-reception-desk.html#/products/cantilever-executive-reception-desk/matte-anthracite-and-american-walnut/280cm), buyers can attach per-branch lettering/logo instructions up to 100 characters per line.
+Factory Default Finish Note (FIN-02): Anthracite and American walnut define the outline in a bright room. Against a dark wall, examine how the timber reads in shadow and check reflections on metal lettering under evening lighting. In the interactive studio (https://pourblock.com/cantilever-executive-reception-desk.html), buyers can attach per-branch lettering/logo instructions up to 100 characters per line.
 
 ## [EN-046] Cantilever (PB-RX-01) — Complete 24-File 1:1 CAD (DXF/SVG/A4) Manifest & Site Survey Checklist
 Every Cantilever (PB-RX-01) size is backed by 1 AutoCAD R2000 1:1 mm DXF file, 3 orthographic SVG views (Front, Side, Plan), and 4 finish-specific printable A4 HTML data sheets per language (24 technical documents in English):
@@ -699,7 +700,7 @@ Clinica Pure (PB-RX-02) is available in 12 standard studio-documented configurat
 | FIN-03 | Alabaster White & Nordic Oak | PB-RX-02 / S (200cm) / FIN-03 · PB-RX-02 / M (220cm) / FIN-03 · PB-RX-02 / L (260cm) / FIN-03 | https://pourblock.com/media/studio/PB-RX-02-FIN-03-M.webp |
 | FIN-04 | Roman Travertine & Smoked Oak | PB-RX-02 / S (200cm) / FIN-04 · PB-RX-02 / M (220cm) / FIN-04 · PB-RX-02 / L (260cm) / FIN-04 | https://pourblock.com/media/studio/PB-RX-02-FIN-04-M.webp |
 Model-Specific Signage & Emblem Placement: Place the clinic name on the taller face and the registration sign beside the lower counter. For bilingual signage, set the size and spacing of the second line for the viewing distance from the waiting area.
-Factory Default Finish Note (FIN-03): Alabaster white and light oak suit a compact space with daylight and pale surroundings. Hold the finish sample beside the actual wall paint to compare warm and cool undertones. In the interactive studio (https://pourblock.com/clinica-pure-two-level-patient-reception-desk.html#/products/clinica-pure-two-level-patient-reception-desk/alabaster-white-and-nordic-oak/220cm), buyers can attach per-branch lettering/logo instructions up to 100 characters per line.
+Factory Default Finish Note (FIN-03): Alabaster white and light oak suit a compact space with daylight and pale surroundings. Hold the finish sample beside the actual wall paint to compare warm and cool undertones. In the interactive studio (https://pourblock.com/clinica-pure-two-level-patient-reception-desk.html), buyers can attach per-branch lettering/logo instructions up to 100 characters per line.
 
 ## [EN-050] Clinica Pure (PB-RX-02) — Complete 24-File 1:1 CAD (DXF/SVG/A4) Manifest & Site Survey Checklist
 Every Clinica Pure (PB-RX-02) size is backed by 1 AutoCAD R2000 1:1 mm DXF file, 3 orthographic SVG views (Front, Side, Plan), and 4 finish-specific printable A4 HTML data sheets per language (24 technical documents in English):
@@ -747,7 +748,7 @@ Kinetic L (PB-RX-03) is available in 12 standard studio-documented configuration
 | FIN-03 | Alabaster White & Nordic Oak | PB-RX-03 / S (280cm) / FIN-03 · PB-RX-03 / M (320cm) / FIN-03 · PB-RX-03 / L (360cm) / FIN-03 | https://pourblock.com/media/studio/PB-RX-03-FIN-03-M.webp |
 | FIN-04 | Roman Travertine & Smoked Oak | PB-RX-03 / S (280cm) / FIN-04 · PB-RX-03 / M (320cm) / FIN-04 · PB-RX-03 / L (360cm) / FIN-04 | https://pourblock.com/media/studio/PB-RX-03-FIN-04-M.webp |
 Model-Specific Signage & Emblem Placement: Use the brand name on the main face and a service label on the return. Align the lettering to one datum so that both signs read as a single system when seen from an angle.
-Factory Default Finish Note (FIN-01): Sand and walnut give a gentle tonal contrast. Check the grain direction beside pale stone flooring. Where a nameplate sits on the beige area, review the legibility of dark lettering in daylight. In the interactive studio (https://pourblock.com/kinetic-l-shaped-reception-desk.html#/products/kinetic-l-shaped-reception-desk/sand-matte-and-natural-walnut/320cm), buyers can attach per-branch lettering/logo instructions up to 100 characters per line.
+Factory Default Finish Note (FIN-01): Sand and walnut give a gentle tonal contrast. Check the grain direction beside pale stone flooring. Where a nameplate sits on the beige area, review the legibility of dark lettering in daylight. In the interactive studio (https://pourblock.com/kinetic-l-shaped-reception-desk.html), buyers can attach per-branch lettering/logo instructions up to 100 characters per line.
 
 ## [EN-054] Kinetic L (PB-RX-03) — Complete 24-File 1:1 CAD (DXF/SVG/A4) Manifest & Site Survey Checklist
 Every Kinetic L (PB-RX-03) size is backed by 1 AutoCAD R2000 1:1 mm DXF file, 3 orthographic SVG views (Front, Side, Plan), and 4 finish-specific printable A4 HTML data sheets per language (24 technical documents in English):
@@ -795,7 +796,7 @@ Strata (PB-RX-04) is available in 12 standard studio-documented configurations (
 | FIN-03 | Alabaster White & Nordic Oak | PB-RX-04 / S (160cm) / FIN-03 · PB-RX-04 / M (200cm) / FIN-03 · PB-RX-04 / L (240cm) / FIN-03 | https://pourblock.com/media/studio/PB-RX-04-FIN-03-M.webp |
 | FIN-04 | Roman Travertine & Smoked Oak | PB-RX-04 / S (160cm) / FIN-04 · PB-RX-04 / M (200cm) / FIN-04 · PB-RX-04 / L (240cm) / FIN-04 | https://pourblock.com/media/studio/PB-RX-04-FIN-04-M.webp |
 Model-Specific Signage & Emblem Placement: A monogram reads clearly on the plain end panel. A longer studio name could sit on a slim plaque over the grooves, with the edges aligned to the spacing of the flutes.
-Factory Default Finish Note (FIN-01): Sand and walnut give a gentle tonal contrast. Check the grain direction beside pale stone flooring. Where a nameplate sits on the beige area, review the legibility of dark lettering in daylight. In the interactive studio (https://pourblock.com/strata-fluted-office-reception-desk.html#/products/strata-fluted-office-reception-desk/sand-matte-and-natural-walnut/200cm), buyers can attach per-branch lettering/logo instructions up to 100 characters per line.
+Factory Default Finish Note (FIN-01): Sand and walnut give a gentle tonal contrast. Check the grain direction beside pale stone flooring. Where a nameplate sits on the beige area, review the legibility of dark lettering in daylight. In the interactive studio (https://pourblock.com/strata-fluted-office-reception-desk.html), buyers can attach per-branch lettering/logo instructions up to 100 characters per line.
 
 ## [EN-058] Strata (PB-RX-04) — Complete 24-File 1:1 CAD (DXF/SVG/A4) Manifest & Site Survey Checklist
 Every Strata (PB-RX-04) size is backed by 1 AutoCAD R2000 1:1 mm DXF file, 3 orthographic SVG views (Front, Side, Plan), and 4 finish-specific printable A4 HTML data sheets per language (24 technical documents in English):
@@ -843,7 +844,7 @@ Monolith (PB-RX-05) is available in 12 standard studio-documented configurations
 | FIN-03 | Alabaster White & Nordic Oak | PB-RX-05 / S (200cm) / FIN-03 · PB-RX-05 / M (240cm) / FIN-03 · PB-RX-05 / L (280cm) / FIN-03 | https://pourblock.com/media/studio/PB-RX-05-FIN-03-M.webp |
 | FIN-04 | Roman Travertine & Smoked Oak | PB-RX-05 / S (200cm) / FIN-04 · PB-RX-05 / M (240cm) / FIN-04 · PB-RX-05 / L (280cm) / FIN-04 | https://pourblock.com/media/studio/PB-RX-05-FIN-04-M.webp |
 Model-Specific Signage & Emblem Placement: The hotel’s short name or crest can sit in the centre of the recessed face. Check the shadow cast by slim metal letters on a lit sample. A simple letterform is easier to read against a pronounced texture.
-Factory Default Finish Note (FIN-04): The travertine effect contrasts with smoked oak. Check pattern direction at the joints. This option describes a surface appearance. A request for natural stone calls for a separate material and support review. In the interactive studio (https://pourblock.com/monolith-recessed-panel-lobby-reception-desk.html#/products/monolith-recessed-panel-lobby-reception-desk/roman-travertine-and-smoked-oak/240cm), buyers can attach per-branch lettering/logo instructions up to 100 characters per line.
+Factory Default Finish Note (FIN-04): The travertine effect contrasts with smoked oak. Check pattern direction at the joints. This option describes a surface appearance. A request for natural stone calls for a separate material and support review. In the interactive studio (https://pourblock.com/monolith-recessed-panel-lobby-reception-desk.html), buyers can attach per-branch lettering/logo instructions up to 100 characters per line.
 
 ## [EN-062] Monolith (PB-RX-05) — Complete 24-File 1:1 CAD (DXF/SVG/A4) Manifest & Site Survey Checklist
 Every Monolith (PB-RX-05) size is backed by 1 AutoCAD R2000 1:1 mm DXF file, 3 orthographic SVG views (Front, Side, Plan), and 4 finish-specific printable A4 HTML data sheets per language (24 technical documents in English):
@@ -891,7 +892,7 @@ Dual Plaza (PB-RX-06) is available in 12 standard studio-documented configuratio
 | FIN-03 | Alabaster White & Nordic Oak | PB-RX-06 / S (260cm) / FIN-03 · PB-RX-06 / M (300cm) / FIN-03 · PB-RX-06 / L (340cm) / FIN-03 | https://pourblock.com/media/studio/PB-RX-06-FIN-03-M.webp |
 | FIN-04 | Roman Travertine & Smoked Oak | PB-RX-06 / S (260cm) / FIN-04 · PB-RX-06 / M (300cm) / FIN-04 · PB-RX-06 / L (340cm) / FIN-04 | https://pourblock.com/media/studio/PB-RX-06-FIN-04-M.webp |
 Model-Specific Signage & Emblem Placement: The building emblem can take the centre panel, while tenant names sit on removable plates at the ends. A change of tenant then calls for a new plate in just one position.
-Factory Default Finish Note (FIN-02): Anthracite and American walnut define the outline in a bright room. Against a dark wall, examine how the timber reads in shadow and check reflections on metal lettering under evening lighting. In the interactive studio (https://pourblock.com/dual-plaza-twin-workstation-glass-reception-desk.html#/products/dual-plaza-twin-workstation-glass-reception-desk/matte-anthracite-and-american-walnut/300cm), buyers can attach per-branch lettering/logo instructions up to 100 characters per line.
+Factory Default Finish Note (FIN-02): Anthracite and American walnut define the outline in a bright room. Against a dark wall, examine how the timber reads in shadow and check reflections on metal lettering under evening lighting. In the interactive studio (https://pourblock.com/dual-plaza-twin-workstation-glass-reception-desk.html), buyers can attach per-branch lettering/logo instructions up to 100 characters per line.
 
 ## [EN-066] Dual Plaza (PB-RX-06) — Complete 24-File 1:1 CAD (DXF/SVG/A4) Manifest & Site Survey Checklist
 Every Dual Plaza (PB-RX-06) size is backed by 1 AutoCAD R2000 1:1 mm DXF file, 3 orthographic SVG views (Front, Side, Plan), and 4 finish-specific printable A4 HTML data sheets per language (24 technical documents in English):
@@ -1046,7 +1047,7 @@ Single Source of Truth: All 126 standalone SVGs (technical/svg/<SKU>-<W>cm-Front
 Machine-Readable Metadata: Every SVG root carries role="img" and an exact millimeter aria-label="<SKU> · <Front|Side|Plan> · <X> × <Y> mm" verified automatically by tests/checkfiles.py and tests/checkcad.py.
 
 ## [EN-088] Bilingual Single-Page Printable A4 Specification Sheets (336 HTML Documents)
-URL Pattern: https://pourblock.com/technical/sheets/<en|tr>-<SKU>-<W>cm-FIN-0<1..4>.html (168 English + 168 Turkish sheets = 336 total, indexed via https://pourblock.com/technical/index.html with X-Robots-Tag: noindex, follow so canonical SEO equity concentrates on the 40 main pages).
+Filename Pattern: `/technical/sheets/{en|tr}-{SKU}-{W}cm-FIN-0{1..4}.html` (168 English + 168 Turkish sheets = 336 total, indexed via https://pourblock.com/technical/index.html with X-Robots-Tag: noindex, follow so canonical SEO equity concentrates on the 44 main pages).
 Verified Single-Page A4 Layout: Every sheet embeds the exact configuration studio WebP, finish swatch WebP, dimensional/construction table, and all 3 orthographic SVG drawings, verified by Playwright PDF rendering (tests/prints.cjs) to fit strictly onto 1 A4 portrait page (@page { size: A4 portrait; margin: 12mm }).
 
 ## [EN-089] Modular Sub-Assembly Logistics, Freight Elevator Clearance and Site Readiness
@@ -1160,13 +1161,14 @@ A: Executive Lobby pairs Cantilever (PB-RX-01) with Monolith (PB-RX-05) or Atriu
 Q: How are multi-unit project suites priced and delivered?
 A: Multi-unit suites are quoted per confirmed bill of quantities, finish code, corporate signage scope, building freight elevator dimensions, and installation city.
 
-## [EN-100] Master Endpoint Directory: 42 Semantic Canonical URLs, Split XML Sitemaps, Deep Corpora & 504-File CAD Archive
+## [EN-100] Master Endpoint Directory: 44 Semantic Canonical URLs, Split XML Sitemaps, Deep Corpora & 504-File CAD Archive
 - Master AI Specification (Root): https://pourblock.com/llms.txt
+- Technical FAQ, CAD Specs & Export Guide (HTML, FAQPage): https://pourblock.com/technical-faq-and-export-guide.html
 - 100-Topic Deep English Corpus: https://pourblock.com/llms-en.txt
 - 100-Topic Deep Turkish Corpus: https://pourblock.com/llms-tr.txt
 - Master XML Sitemap Index: https://pourblock.com/sitemap.xml
-- English XML Sitemap (21 Canonical URLs + 193 WebP Images + 2 MP4 Videos): https://pourblock.com/sitemap-en.xml
-- Turkish XML Sitemap (21 Canonical URLs + 193 WebP Images + 2 MP4 Videos): https://pourblock.com/sitemap-tr.xml
+- English XML Sitemap (22 Canonical URLs + 194 WebP Images + 2 MP4 Videos): https://pourblock.com/sitemap-en.xml
+- Turkish XML Sitemap (22 Canonical URLs + 194 WebP Images + 2 MP4 Videos): https://pourblock.com/sitemap-tr.xml
 - Complete 504-File Technical Archive (42 DXF + 126 SVG + 336 A4 Sheets): https://pourblock.com/technical/index.html
 - Crawler Policy: https://pourblock.com/robots.txt
-All 21 English Semantic Canonical Pages: https://pourblock.com/ , https://pourblock.com/office-coffee-stations.html , https://pourblock.com/reception-desks.html , https://pourblock.com/architectural-finishes.html , https://pourblock.com/project-suites.html , https://pourblock.com/trade-and-cad-library.html , https://pourblock.com/contact.html , https://pourblock.com/nova-portal-office-coffee-station-with-cooler-bay.html , https://pourblock.com/monte-linea-fluted-office-coffee-station.html , https://pourblock.com/zenith-enclosed-clinical-refreshment-station.html , https://pourblock.com/coffee-point-self-service-coffee-kiosk.html , https://pourblock.com/vitrina-gola-glazed-office-coffee-cabinet.html , https://pourblock.com/atrium-freestanding-office-coffee-island.html , https://pourblock.com/credenza-boardroom-coffee-and-refreshment-console.html , https://pourblock.com/industry-high-volume-tea-and-coffee-counter.html , https://pourblock.com/cantilever-executive-reception-desk.html , https://pourblock.com/clinica-pure-two-level-patient-reception-desk.html , https://pourblock.com/kinetic-l-shaped-reception-desk.html , https://pourblock.com/strata-fluted-office-reception-desk.html , https://pourblock.com/monolith-recessed-panel-lobby-reception-desk.html , https://pourblock.com/dual-plaza-twin-workstation-glass-reception-desk.html.
+All 22 English Semantic Canonical Pages: https://pourblock.com/ , https://pourblock.com/office-coffee-stations.html , https://pourblock.com/reception-desks.html , https://pourblock.com/architectural-finishes.html , https://pourblock.com/project-suites.html , https://pourblock.com/trade-and-cad-library.html , https://pourblock.com/technical-faq-and-export-guide.html , https://pourblock.com/contact.html , https://pourblock.com/nova-portal-office-coffee-station-with-cooler-bay.html , https://pourblock.com/monte-linea-fluted-office-coffee-station.html , https://pourblock.com/zenith-enclosed-clinical-refreshment-station.html , https://pourblock.com/coffee-point-self-service-coffee-kiosk.html , https://pourblock.com/vitrina-gola-glazed-office-coffee-cabinet.html , https://pourblock.com/atrium-freestanding-office-coffee-island.html , https://pourblock.com/credenza-boardroom-coffee-and-refreshment-console.html , https://pourblock.com/industry-high-volume-tea-and-coffee-counter.html , https://pourblock.com/cantilever-executive-reception-desk.html , https://pourblock.com/clinica-pure-two-level-patient-reception-desk.html , https://pourblock.com/kinetic-l-shaped-reception-desk.html , https://pourblock.com/strata-fluted-office-reception-desk.html , https://pourblock.com/monolith-recessed-panel-lobby-reception-desk.html , https://pourblock.com/dual-plaza-twin-workstation-glass-reception-desk.html.
