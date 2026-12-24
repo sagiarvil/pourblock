@@ -278,7 +278,8 @@ function buildFaqGuidePage({ lang, domain, base, assetVer, icon, DATA, names, mo
         inLanguage: en ? 'en' : 'tr',
         datePublished: '2026-12-24',
         dateModified: '2026-12-24',
-        author: { '@id': domain + '#organization' },
+        author: { '@id': domain + '#founder' },
+        reviewedBy: { '@id': domain + '#founder' },
         publisher: { '@id': domain + '#organization' },
         isPartOf: { '@id': domain + '#website' },
         mainEntityOfPage: { '@id': url + '#webpage' },
@@ -542,6 +543,7 @@ function buildFaqGuidePage({ lang, domain, base, assetVer, icon, DATA, names, mo
           <span>${en ? '42 DXF · 126 SVG · 336 A4 Sheets' : '42 DXF · 126 SVG · 336 A4 Föy'}</span>
           <span>${en ? `${qCounter} Verified Q&As` : `${qCounter} Doğrulanmış Soru-Cevap`}</span>
           <span>${en ? 'Updated: 2026-12-24' : 'Güncelleme: 24.12.2026'}</span>
+          <span>${en ? 'Reviewed by:' : 'Hazırlayan:'} <a href="https://www.linkedin.com/in/barisbagirlar" rel="me noopener noreferrer" target="_blank">Barış Bağırlar ↗</a></span>
         </div>
         <nav class="toc-bar" aria-label="${en ? 'Guide sections' : 'Rehber bölümleri'}">${tocLinks}</nav>
       </div>
@@ -667,6 +669,7 @@ function buildFaqGuidePage({ lang, domain, base, assetVer, icon, DATA, names, mo
             <li><a href="tel:+905393333303">0539 333 33 03</a></li>
             <li><a href="mailto:info@pourblock.com">info@pourblock.com</a></li>
             <li><a href="${en ? 'contact.html' : 'iletisim.html'}">${en ? 'Contact Form' : 'İletişim Formu'}</a></li>
+            <li><a href="https://www.linkedin.com/in/barisbagirlar" rel="me noopener noreferrer" target="_blank">LinkedIn · Barış Bağırlar</a></li>
           </ul>
         </div>
       </div>

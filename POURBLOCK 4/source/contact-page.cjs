@@ -1013,6 +1013,7 @@ function buildContactPage({ lang, domain, base, assetVer, icon, DATA, names, mod
               <li><a href="tel:+905393333303">0539 333 33 03</a></li>
               <li><a href="mailto:info@pourblock.com">info@pourblock.com</a></li>
               <li><a href="${en ? 'contact.html' : 'iletisim.html'}">${en ? 'Contact Form' : 'İletişim Formu'}</a></li>
+              <li><a href="https://www.linkedin.com/in/barisbagirlar" rel="me noopener noreferrer" target="_blank">LinkedIn · Barış Bağırlar</a></li>
               <li><button type="button" class="footer-kvkk" id="openKvkkBtn">${en ? 'Privacy & Data Notice' : 'KVKK & Gizlilik'}</button></li>
             </ul>
           </div>

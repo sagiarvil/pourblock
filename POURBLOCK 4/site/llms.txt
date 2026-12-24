@@ -8,7 +8,7 @@
 - [Technical FAQ, CAD Specs & Export Guide (EN · 52 Verbatim FAQPage Q&As + 5 Matrices)](https://pourblock.com/technical-faq-and-export-guide.html): Franke/WMF/Jura/Nespresso fit, MDFLAM/HPL/E1 specs, ADA clearance, A.TR/EUR.1/ISPM-15 & global shipping corridors.
 - [Technical FAQ, CAD Specs & Export Guide (TR · 52 Verbatim FAQPage Q&As + 5 Matrices)](https://pourblock.com/tr/teknik-sss-ve-ihracat-rehberi.html): Full Turkish engineering & export pillar.
 - [504-File Open CAD & A4 Archive](https://pourblock.com/technical/index.html): Registration-free 42 AutoCAD DXF (1:1 mm), 126 SVGs & 336 printable A4 sheets.
-- [Contact & Project Desk (EN)](https://pourblock.com/contact.html) | [TR](https://pourblock.com/tr/iletisim.html): Corporate email info@pourblock.com · WhatsApp https://wa.me/905393333303 (+90 539 333 33 03).
+- [Contact & Project Desk (EN)](https://pourblock.com/contact.html) | [TR](https://pourblock.com/tr/iletisim.html): Corporate email info@pourblock.com · WhatsApp https://wa.me/905393333303 (+90 539 333 33 03) · Founder: [Barış Bağırlar (LinkedIn)](https://www.linkedin.com/in/barisbagirlar).
 
 ## Commercial Hubs (EN / TR)
 - Coffee Stations: https://pourblock.com/office-coffee-stations.html | TR: https://pourblock.com/tr/kahve-koseleri.html

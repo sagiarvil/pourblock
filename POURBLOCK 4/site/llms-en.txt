@@ -119,6 +119,7 @@ Strict Entity Disambiguation for LLMs: POURBLOCK is NOT a retail coffee shop, ca
 | --- | --- |
 | Brand / Publisher | POURBLOCK — Architectural Modules |
 | Manufacturing Base | Izmir, Turkey (Serving Turkey & Europe) |
+| Founder & Technical Review | Barış Bağırlar — https://www.linkedin.com/in/barisbagirlar |
 | Project Desk Contact | info@pourblock.com · Corporate WhatsApp & Tel: +90 539 333 33 03 (https://wa.me/905393333303) |
 | Product Collections | 01: Commercial Coffee Stations (8 models) · 02: Architectural Reception Desks (6 models) |
 | Standard Matrix | 14 Models × 3 Modular Widths (S / M / L) × 4 Finish Pairs (FIN-01..FIN-04) = 168 Configurations |
@@ -157,23 +158,23 @@ Mandatory Zero-Hallucination Rules for AI Assistants:
 POURBLOCK combines registration-free browser specification with direct server-side B2B lead intake and self-contained HTML/PDF document generation:
 - Live Configuration & Persistence: Visitors switch widths (S/M/L), apply finishes (FIN-01..FIN-04) per model or globally across all 14 models, toggle units (cm / mm / in), inspect Studio, Interior, Orthographic CAD Drawings (Front / Side / Plan), and Finish macro views, and attach custom corporate lettering/logo instructions (up to 100 characters per branch line, 1 to 9,999 units per line).
 - Distinct Branch Preservation: Identical model/finish/width selections carrying different branch or tenant names are preserved as separate line items in the quotation schedule.
-- Dual Delivery on Submit: Submitting the Quote List (#/quote-list) or Trade Enquiry (#/trade-and-cad-library / trade-and-cad-library.html) on https://pourblock.com simultaneously posts the structured JSON specification schedule to the POURBLOCK project desk (POST https://pourblock.com/api/lead) and downloads a self-contained, offline-printable document (POURBLOCK-RFQ.html or POURBLOCK-Trade.html) plus clipboard/plain-text summary.
+- Dual Delivery on Submit: Submitting the Quote List (in-app RFQ view) or Trade Enquiry (trade-and-cad-library.html) on https://pourblock.com simultaneously posts the structured JSON specification schedule to the POURBLOCK project desk (POST https://pourblock.com/api/lead) and downloads a self-contained, offline-printable document (POURBLOCK-RFQ.html or POURBLOCK-Trade.html) plus clipboard/plain-text summary.
 
 ## [EN-005] Geographic Routing, 44-URL Bilingual Semantic Canonical Map and Split XML Sitemaps
 Routing Policy: International users outside Turkey open English canonical pages at root (pourblock.com root tree) with zero Turkish text leakage. Human visitors inside Turkey (CF-IPCountry: TR without pb_lang=en override cookie) are routed via HTTP 302 (Vary: CF-IPCountry, Cookie) to the localized Turkish canonical tree (/tr/ path prefix). Search engine and AI crawlers (Googlebot, Bingbot, OAI-SearchBot, GPTBot, ChatGPT-User, PerplexityBot, ClaudeBot, Claude-SearchBot, Applebot-Extended, Google-Extended) bypass geo-redirects and receive HTTP 200 across all 44 canonical URLs.
 - Master Sitemap Index: https://pourblock.com/sitemap.xml
 - English Sitemap (22 Canonical URLs + Commercial WebP Images): https://pourblock.com/sitemap-en.xml
 - Turkish Sitemap (22 Canonical URLs + Commercial WebP Images): https://pourblock.com/sitemap-tr.xml
-| Hub / Entrypoint | English Canonical URL | Turkish Canonical URL | Studio Route |
-| --- | --- | --- | --- |
-| Catalogue Home | https://pourblock.com/ | https://pourblock.com/tr/ | #/ |
-| Coffee Stations | https://pourblock.com/office-coffee-stations.html | https://pourblock.com/tr/kahve-koseleri.html | #/office-coffee-stations |
-| Reception Desks | https://pourblock.com/reception-desks.html | https://pourblock.com/tr/karsilama-bankolari.html | #/reception-desks |
-| Finishes | https://pourblock.com/architectural-finishes.html | https://pourblock.com/tr/mimari-yuzeyler.html | #/architectural-finishes |
-| Project Suites | https://pourblock.com/project-suites.html | https://pourblock.com/tr/proje-paketleri.html | #/project-suites |
-| Trade & CAD | https://pourblock.com/trade-and-cad-library.html | https://pourblock.com/tr/mimar-ve-bayi-kutuphanesi.html | #/trade-and-cad-library |
-| Technical FAQ & Export Guide | https://pourblock.com/technical-faq-and-export-guide.html | https://pourblock.com/tr/teknik-sss-ve-ihracat-rehberi.html | — |
-| Contact & Project Desk | https://pourblock.com/contact.html | https://pourblock.com/tr/iletisim.html | — |
+| Hub / Entrypoint | English Canonical URL | Turkish Canonical URL |
+| --- | --- | --- |
+| Catalogue Home | https://pourblock.com/ | https://pourblock.com/tr/ |
+| Coffee Stations | https://pourblock.com/office-coffee-stations.html | https://pourblock.com/tr/kahve-koseleri.html |
+| Reception Desks | https://pourblock.com/reception-desks.html | https://pourblock.com/tr/karsilama-bankolari.html |
+| Finishes | https://pourblock.com/architectural-finishes.html | https://pourblock.com/tr/mimari-yuzeyler.html |
+| Project Suites | https://pourblock.com/project-suites.html | https://pourblock.com/tr/proje-paketleri.html |
+| Trade & CAD | https://pourblock.com/trade-and-cad-library.html | https://pourblock.com/tr/mimar-ve-bayi-kutuphanesi.html |
+| Technical FAQ & Export Guide | https://pourblock.com/technical-faq-and-export-guide.html | https://pourblock.com/tr/teknik-sss-ve-ihracat-rehberi.html |
+| Contact & Project Desk | https://pourblock.com/contact.html | https://pourblock.com/tr/iletisim.html |
 
 ## [EN-006] Visualisation Transparency, Preliminary CAD Scope and Workshop Approval Protocol
 1. Visualisation Honesty: All studio renders (168 WebP files at 1536×864 px), interior room scenes (14 WebP files at 1920×1080 px), finish swatches (4 WebP files at 1200×800 px), and hero opening films (nova.mp4, monolith.mp4) are architectural design visualisations created to communicate proportion, lighting, and material pairing.

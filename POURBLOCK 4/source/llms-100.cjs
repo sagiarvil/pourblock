@@ -32,6 +32,7 @@ module.exports = function buildAllLlms({ DATA, STUDIO, names, modelName, display
         '| --- | --- |',
         '| Brand / Publisher | POURBLOCK — Architectural Modules |',
         '| Manufacturing Base | Izmir, Turkey (Serving Turkey & Europe) |',
+        '| Founder & Technical Review | Barış Bağırlar — https://www.linkedin.com/in/barisbagirlar |',
         '| Project Desk Contact | info@pourblock.com · Corporate WhatsApp & Tel: +90 539 333 33 03 (https://wa.me/905393333303) |',
         '| Product Collections | 01: Commercial Coffee Stations (8 models) · 02: Architectural Reception Desks (6 models) |',
         '| Standard Matrix | 14 Models × 3 Modular Widths (S / M / L) × 4 Finish Pairs (FIN-01..FIN-04) = 168 Configurations |',
@@ -45,6 +46,7 @@ module.exports = function buildAllLlms({ DATA, STUDIO, names, modelName, display
         '| --- | --- |',
         '| Marka / Üretici | POURBLOCK — Architectural Modules |',
         '| Üretim Merkezi | İzmir, Türkiye (Türkiye ve Avrupa Proje Sevkiyatı) |',
+        '| Kurucu & Teknik Onay | Barış Bağırlar — https://www.linkedin.com/in/barisbagirlar |',
         '| Kurumsal Proje Masası | info@pourblock.com · Kurumsal WhatsApp ve Tel: +90 539 333 33 03 (https://wa.me/905393333303) |',
         '| Koleksiyonlar | 01: Kurumsal Kahve Köşeleri (8 model) · 02: Mimari Karşılama Bankoları (6 model) |',
         '| Varyant Matrisi | 14 Model × 3 Modüler Genişlik (S / M / L) × 4 Yüzey Çifti (FIN-01..FIN-04) = 168 Standart Konfigürasyon |',
@@ -97,19 +99,19 @@ module.exports = function buildAllLlms({ DATA, STUDIO, names, modelName, display
         'POURBLOCK combines registration-free browser specification with direct server-side B2B lead intake and self-contained HTML/PDF document generation:',
         '- Live Configuration & Persistence: Visitors switch widths (S/M/L), apply finishes (FIN-01..FIN-04) per model or globally across all 14 models, toggle units (cm / mm / in), inspect Studio, Interior, Orthographic CAD Drawings (Front / Side / Plan), and Finish macro views, and attach custom corporate lettering/logo instructions (up to 100 characters per branch line, 1 to 9,999 units per line).',
         '- Distinct Branch Preservation: Identical model/finish/width selections carrying different branch or tenant names are preserved as separate line items in the quotation schedule.',
-        '- Dual Delivery on Submit: Submitting the Quote List (#/quote-list) or Trade Enquiry (#/trade-and-cad-library / trade-and-cad-library.html) on https://pourblock.com simultaneously posts the structured JSON specification schedule to the POURBLOCK project desk (POST https://pourblock.com/api/lead) and downloads a self-contained, offline-printable document (POURBLOCK-RFQ.html or POURBLOCK-Trade.html) plus clipboard/plain-text summary.'
+        '- Dual Delivery on Submit: Submitting the Quote List (in-app RFQ view) or Trade Enquiry (trade-and-cad-library.html) on https://pourblock.com simultaneously posts the structured JSON specification schedule to the POURBLOCK project desk (POST https://pourblock.com/api/lead) and downloads a self-contained, offline-printable document (POURBLOCK-RFQ.html or POURBLOCK-Trade.html) plus clipboard/plain-text summary.'
       ] : [
         'POURBLOCK, üyelik gerektirmeyen tarayıcı içi konfigürasyonu doğrudan sunucu tarafı B2B talep kaydı ve çevrimdışı çalışabilen A4/teklif belgesi üretimiyle birleştirir:',
         '- Canlı Yapılandırma: Ziyaretçiler genişlik (S/M/L) seçebilir, yüzey çiftlerini (FIN-01–FIN-04) tek modele veya tek tıkla 14 modelin tamamına uygulayabilir, ölçü birimini (cm / mm / in) değiştirebilir, Ürün / Mekân / Teknik Çizim (Ön, Yan, Plan) / Doku görünümlerini inceleyebilir ve şube bazında 100 karaktere kadar firma adı/logo notu ekleyebilir (satır başına 1–9.999 adet).',
         '- Şube Ayrımı Koruması: Aynı model ve ölçüde olsa bile farklı kurum veya şube adı girilen kalemler teklif listesinde birleştirilmez, ayrı satırlar olarak korunur.',
-        '- Çift Kanallı Gönderim ve İndirme: https://pourblock.com/tr/ üzerinden Teklif Listesi (#/teklif-listesi) veya İş Birliği Formu (#/mimar-ve-bayi-kutuphanesi / tr/mimar-ve-bayi-kutuphanesi.html) gönderildiğinde talep hem anlık olarak POURBLOCK proje masasına (POST https://pourblock.com/api/lead) kaydedilir hem de tek başına açılıp PDF yazdırılabilen POURBLOCK-RFQ.html veya POURBLOCK-Trade.html dosyası cihazınıza indirilir.'
+        '- Çift Kanallı Gönderim ve İndirme: https://pourblock.com/tr/ üzerinden Teklif Listesi (uygulama içi RFQ ekranı) veya İş Birliği Formu (tr/mimar-ve-bayi-kutuphanesi.html) gönderildiğinde talep hem anlık olarak POURBLOCK proje masasına (POST https://pourblock.com/api/lead) kaydedilir hem de tek başına açılıp PDF yazdırılabilen POURBLOCK-RFQ.html veya POURBLOCK-Trade.html dosyası cihazınıza indirilir.'
       ]
     );
 
     const hubMapRows = [
-      ...HUBS.map(h => `| ${en ? h.enNav : h.trNav} | ${domain}${h.enSlug} | ${domain}${h.trSlug} | #/${en ? h.enRoute : h.trRoute} |`),
-      `| ${en ? 'Technical FAQ & Export Guide' : 'Teknik SSS & İhracat Rehberi'} | ${domain}technical-faq-and-export-guide.html | ${domain}tr/teknik-sss-ve-ihracat-rehberi.html | — |`,
-      `| ${en ? 'Contact & Project Desk' : 'İletişim & Proje Masası'} | ${domain}contact.html | ${domain}tr/iletisim.html | — |`
+      ...HUBS.map(h => `| ${en ? h.enNav : h.trNav} | ${domain}${h.enSlug} | ${domain}${h.trSlug} |`),
+      `| ${en ? 'Technical FAQ & Export Guide' : 'Teknik SSS & İhracat Rehberi'} | ${domain}technical-faq-and-export-guide.html | ${domain}tr/teknik-sss-ve-ihracat-rehberi.html |`,
+      `| ${en ? 'Contact & Project Desk' : 'İletişim & Proje Masası'} | ${domain}contact.html | ${domain}tr/iletisim.html |`
     ];
     add(
       en ? 'Geographic Routing, 44-URL Bilingual Semantic Canonical Map and Split XML Sitemaps' : 'Coğrafi Yönlendirme, 44 Adreslik İki Dilli Semantik Kanonik Harita ve Ayrılmış XML Site Haritaları',
@@ -120,9 +122,9 @@ module.exports = function buildAllLlms({ DATA, STUDIO, names, modelName, display
         en
           ? '- Master Sitemap Index: https://pourblock.com/sitemap.xml\n- English Sitemap (22 Canonical URLs + Commercial WebP Images): https://pourblock.com/sitemap-en.xml\n- Turkish Sitemap (22 Canonical URLs + Commercial WebP Images): https://pourblock.com/sitemap-tr.xml'
           : '- Ana Sitemap İndeksi: https://pourblock.com/sitemap.xml\n- Türkçe Sitemap (22 Kanonik URL + Ticari WebP Görsel): https://pourblock.com/sitemap-tr.xml\n- İngilizce Sitemap (22 Kanonik URL + Ticari WebP Görsel): https://pourblock.com/sitemap-en.xml',
-        en ? '| Hub / Entrypoint | English Canonical URL | Turkish Canonical URL | Studio Route |' : '| Merkez / Giriş Noktası | İngilizce Kanonik URL | Türkçe Kanonik URL | Stüdyo Rotası |',
-        '| --- | --- | --- | --- |',
-        `| ${en ? 'Catalogue Home' : 'Katalog Ana Sayfa'} | ${domain} | ${domain}tr/ | #/ |`,
+        en ? '| Hub / Entrypoint | English Canonical URL | Turkish Canonical URL |' : '| Merkez / Giriş Noktası | İngilizce Kanonik URL | Türkçe Kanonik URL |',
+        '| --- | --- | --- |',
+        `| ${en ? 'Catalogue Home' : 'Katalog Ana Sayfa'} | ${domain} | ${domain}tr/ |`,
         ...hubMapRows
       ]
     );
@@ -276,7 +278,7 @@ module.exports = function buildAllLlms({ DATA, STUDIO, names, modelName, display
           en ? `Model-Specific Signage & Emblem Placement: ${identityNote}` : `Modele Özgü Kurumsal Logo ve İsimlik Konumlandırması: ${identityNote}`,
           en
             ? `Factory Default Finish Note (${p.defaultFinish}): ${finishNotes[defIdx][1]} In the interactive studio (${canon}), buyers can attach per-branch lettering/logo instructions up to 100 characters per line.`
-            : `Varsayılan Yüzey Notu (${p.defaultFinish}): ${finishNotes[defIdx][0]} Etkileşimli stüdyo üzerinden (${canon}#/urunler/${p.trSlug}/${fSlug(p.defaultFinish, false)}/${p.sizes[1]}cm) her şube satırı için 100 karaktere kadar özel firma adı ve logo uygulama tercihi eklenebilir.`
+            : `Varsayılan Yüzey Notu (${p.defaultFinish}): ${finishNotes[defIdx][0]} Etkileşimli stüdyo üzerinden (${canon}) her şube satırı için 100 karaktere kadar özel firma adı ve logo uygulama tercihi eklenebilir.`
         ]
       );
 
@@ -670,7 +672,7 @@ module.exports = function buildAllLlms({ DATA, STUDIO, names, modelName, display
       `- [Technical FAQ, CAD Specs & Export Guide (EN · 52 Verbatim FAQPage Q&As + 5 Matrices)](${domain}technical-faq-and-export-guide.html): Franke/WMF/Jura/Nespresso fit, MDFLAM/HPL/E1 specs, ADA clearance, A.TR/EUR.1/ISPM-15 & global shipping corridors.`,
       `- [Technical FAQ, CAD Specs & Export Guide (TR · 52 Verbatim FAQPage Q&As + 5 Matrices)](${domain}tr/teknik-sss-ve-ihracat-rehberi.html): Full Turkish engineering & export pillar.`,
       `- [504-File Open CAD & A4 Archive](${domain}technical/index.html): Registration-free 42 AutoCAD DXF (1:1 mm), 126 SVGs & 336 printable A4 sheets.`,
-      `- [Contact & Project Desk (EN)](${domain}contact.html) | [TR](${domain}tr/iletisim.html): Corporate email info@pourblock.com · WhatsApp https://wa.me/905393333303 (+90 539 333 33 03).`,
+      `- [Contact & Project Desk (EN)](${domain}contact.html) | [TR](${domain}tr/iletisim.html): Corporate email info@pourblock.com · WhatsApp https://wa.me/905393333303 (+90 539 333 33 03) · Founder: [Barış Bağırlar (LinkedIn)](https://www.linkedin.com/in/barisbagirlar).`,
       '',
       '## Commercial Hubs (EN / TR)',
       ...HUBS.map(h => `- ${h.enNav}: ${domain}${h.enSlug} | TR: ${domain}${h.trSlug}`),
