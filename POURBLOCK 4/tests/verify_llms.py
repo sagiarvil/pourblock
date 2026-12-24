@@ -25,9 +25,17 @@ WILDCARD_RE = re.compile(r"https://[^/\s]+/\*|https://[^/\s]+/tr/\*|<en\||<tr\||
 SECRET_RE = re.compile(r"[A-Za-z0-9._%+\-]+@(?:gmail|hotmail|yahoo|outlook)\.[A-Za-z]{2,}|AI" r"zaSy[0-9A-Za-z_\-]{20,}|sk-[0-9A-Za-z]{20,}|ghp_[0-9A-Za-z]{20,}")
 BOT_UAS = (
     "Googlebot/2.1",
+    "Bingbot/2.0",
+    "Google-Extended/1.0",
     "OAI-SearchBot/1.0",
+    "GPTBot/1.0",
+    "ChatGPT-User/1.0",
     "PerplexityBot/1.0",
+    "Perplexity-User/1.0",
+    "ClaudeBot/1.0",
     "Claude-SearchBot/1.0",
+    "Claude-User/1.0",
+    "Applebot-Extended/1.0",
 )
 
 
@@ -163,8 +171,8 @@ def check_static(site: pathlib.Path, base_url: str, tier_a_max: int) -> tuple[li
             g7_errs.append(f"{rel}: file missing")
             continue
         html = hp.read_text("utf-8")
-        if 'rel="llms-txt"' not in html:
-            g8_errs.append(f"{rel}: missing <link rel=\"llms-txt\">")
+        if 'rel="llms-txt"' not in html or f'href="{domain}llms.txt"' not in html:
+            g8_errs.append(f"{rel}: missing master <link rel=\"llms-txt\" href=\"{domain}llms.txt\">")
         lds = re.findall(r'<script type="application/ld\+json">(.*?)</script>', html)
         has_founder = False
         for raw_ld in lds:
@@ -181,7 +189,12 @@ def check_static(site: pathlib.Path, base_url: str, tier_a_max: int) -> tuple[li
             g7_errs.append(f"{rel}: missing Organization.founder Person + sameAs")
         if 'rel="me noopener noreferrer"' not in html and "linkedin.com/in/" not in html:
             g7_errs.append(f"{rel}: missing visible rel=\"me\" LinkedIn link")
-    results.append(("G7", not g7_errs, f"E-E-A-T #founder Person + sameAs + rel=me on {len(all_sm_urls)}/{len(all_sm_urls)}" if not g7_errs else "; ".join(g7_errs[:3])))
+    motion_js = site / "js/motion.js"
+    if motion_js.is_file():
+        mtxt = motion_js.read_text("utf-8")
+        if "linkedin.com/in/" not in mtxt or 'rel="me noopener noreferrer"' not in mtxt:
+            g7_errs.append("js/motion.js: hydrated #foot missing rel=\"me\" LinkedIn link")
+    results.append(("G7", not g7_errs, f"E-E-A-T #founder Person + sameAs + rel=me (static & motion.js) on {len(all_sm_urls)}/{len(all_sm_urls)}" if not g7_errs else "; ".join(g7_errs[:3])))
     results.append(("G8", not g8_errs, f"rel=llms-txt discovery link on {len(all_sm_urls)}/{len(all_sm_urls)}" if not g8_errs else "; ".join(g8_errs[:3])))
     errors.extend(g7_errs + g8_errs)
 
@@ -198,7 +211,13 @@ def check_static(site: pathlib.Path, base_url: str, tier_a_max: int) -> tuple[li
 
     # G10: robots.txt allows major search & AI bots + references split sitemaps
     rb = (site / "robots.txt").read_text("utf-8") if (site / "robots.txt").is_file() else ""
-    req_bots = ["Googlebot", "Bingbot", "Google-Extended", "OAI-SearchBot", "GPTBot", "PerplexityBot", "ClaudeBot", "Claude-SearchBot", "Applebot-Extended"]
+    req_bots = [
+        "Googlebot", "Bingbot", "Google-Extended",
+        "OAI-SearchBot", "GPTBot", "ChatGPT-User",
+        "PerplexityBot", "Perplexity-User",
+        "ClaudeBot", "Claude-SearchBot", "Claude-User",
+        "Applebot-Extended",
+    ]
     missing_bots = [b for b in req_bots if f"User-agent: {b}" not in rb]
     g10_errs = [f"missing bot rule: {b}" for b in missing_bots]
     if f"Sitemap: {domain}sitemap.xml" not in rb:
@@ -232,11 +251,21 @@ def check_live(base_url: str, tier_a_max: int) -> tuple[list[tuple[str, bool, st
                     g11_errs.append(f"{name}: HTTP {resp.status}")
                 if "text/plain" not in ct or "utf-8" not in ct:
                     g11_errs.append(f"{name}: bad Content-Type={ct}")
-                if not (lm or et):
-                    g11_errs.append(f"{name}: missing ETag and Last-Modified")
+                if "max-age=300" not in cc:
+                    g11_errs.append(f"{name}: bad Cache-Control={cc}")
+                if not (lm and et):
+                    g11_errs.append(f"{name}: missing ETag or Last-Modified (et={et}, lm={lm})")
+                else:
+                    r304 = urllib.request.Request(domain + name, headers={"If-None-Match": et, "User-Agent": "ELM-Verify/2.0"})
+                    try:
+                        urllib.request.urlopen(r304, timeout=10)
+                        g11_errs.append(f"{name}: If-None-Match did not return 304")
+                    except urllib.error.HTTPError as he:
+                        if he.code != 304:
+                            g11_errs.append(f"{name}: If-None-Match returned {he.code}")
                 if name == "llms.txt" and len(raw) > tier_a_max:
                     g11_errs.append(f"llms.txt live size {len(raw)} > {tier_a_max}")
-                g11_notes.append(f"{name}={len(raw):,}B({'ETag' if et else 'LM'})")
+                g11_notes.append(f"{name}={len(raw):,}B(304+ETag+LM)")
         except Exception as exc:
             g11_errs.append(f"{name}: {exc}")
     results.append(("G11", not g11_errs, " | ".join(g11_notes) if not g11_errs else "; ".join(g11_errs)))
@@ -262,17 +291,19 @@ def check_live(base_url: str, tier_a_max: int) -> tuple[list[tuple[str, bool, st
     results.append(("G12", not g12_errs, f"{ok_cnt}/{len(BOT_UAS)*len(test_paths)} bot requests => HTTP 200" if not g12_errs else "; ".join(g12_errs[:3])))
     errors.extend(g12_errs)
 
-    # G13: Link header discovery on root EN page (Googlebot UA)
+    # G13: Link header discovery on root EN, TR home, EN FAQ & TR FAQ (Googlebot UA)
     g13_errs: list[str] = []
-    try:
-        req = urllib.request.Request(domain, method="HEAD", headers={"User-Agent": "Googlebot/2.1"})
-        with urllib.request.urlopen(req, timeout=12) as resp:
-            link_hdr = resp.headers.get("Link") or ""
-            if "llms" not in link_hdr.lower():
-                g13_errs.append(f"Missing llms Link header (got: {link_hdr!r})")
-    except Exception as exc:
-        g13_errs.append(str(exc))
-    results.append(("G13", not g13_errs, "HTTP Link header advertises llms corpora" if not g13_errs else "; ".join(g13_errs)))
+    link_paths = ["", "tr/", "technical-faq-and-export-guide.html", "tr/teknik-sss-ve-ihracat-rehberi.html"]
+    for lp in link_paths:
+        try:
+            req = urllib.request.Request(domain + lp, method="HEAD", headers={"User-Agent": "Googlebot/2.1"})
+            with urllib.request.urlopen(req, timeout=12) as resp:
+                link_hdr = resp.headers.get("Link") or ""
+                if "llms" not in link_hdr.lower():
+                    g13_errs.append(f"/{lp}: missing llms Link header")
+        except Exception as exc:
+            g13_errs.append(f"/{lp}: {exc}")
+    results.append(("G13", not g13_errs, f"HTTP Link header advertises llms on {len(link_paths)}/{len(link_paths)} key routes" if not g13_errs else "; ".join(g13_errs)))
     errors.extend(g13_errs)
 
     return results, errors

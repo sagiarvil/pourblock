@@ -104,7 +104,9 @@ function buildContactPage({ lang, domain, base, assetVer, icon, DATA, names, mod
 <link rel="alternate" hreflang="tr" href="${trUrl}">
 <link rel="alternate" hreflang="x-default" href="${enUrl}">
 <link rel="sitemap" type="application/xml" title="Sitemap" href="${domain}${en ? 'sitemap-en.xml' : 'sitemap-tr.xml'}">
-<link rel="llms-txt" href="${domain}${en ? 'llms-en.txt' : 'llms-tr.txt'}">
+<link rel="llms-txt" href="${domain}llms.txt">
+<link rel="llms-txt" hreflang="en" href="${domain}llms-en.txt">
+<link rel="llms-txt" hreflang="tr" href="${domain}llms-tr.txt">
 <link rel="icon" type="image/svg+xml" href="${base}media/favicon.svg"><link rel="icon" type="image/png" href="${base}media/logo.png"><meta name="theme-color" content="#12110f">
 <link rel="stylesheet" href="${base}css/fonts.css?v=${assetVer}">
 <link rel="stylesheet" href="${base}css/concierge.css?v=${assetVer}">

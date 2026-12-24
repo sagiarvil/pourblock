@@ -1,0 +1,76 @@
+{
+  "name": "POURBLOCK — ELM-ARCH-2026-V2 GEO/LLMs Gate & IndexNow DAG",
+  "active": false,
+  "meta": {
+    "description": "Ready-to-import n8n workflow template implementing ELM-ARCH-2026-V2: Git webhook -> Build -> SHA-256 diff -> verify_llms.py (G0-G13) -> Deploy -> Changed-URL IndexNow -> DLQ alert. Set SSH credentials and activate when connected to your n8n instance."
+  },
+  "nodes": [
+    {
+      "id": "trigger-git-webhook",
+      "name": "Git Push Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [180, 260],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "pourblock-geo-deploy",
+        "responseMode": "lastNode"
+      }
+    },
+    {
+      "id": "exec-geo-pipeline",
+      "name": "Run deploy-geo-gate.sh (Build + G0-G13 + IndexNow)",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [460, 260],
+      "parameters": {
+        "command": "bash \"/Users/macair1/projects/POURBLOCK/POURBLOCK 4/source/deploy-geo-gate.sh\""
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "weekly-drift-cron",
+      "name": "Weekly Live Drift Check (G11-G13)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [180, 460],
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "weeks", "weeksInterval": 1, "triggerAtDay": [1], "triggerAtHour": 8 }]
+        }
+      }
+    },
+    {
+      "id": "exec-live-check",
+      "name": "verify_llms.py --live (G0-G13)",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [460, 460],
+      "parameters": {
+        "command": "python3 -B \"/Users/macair1/projects/POURBLOCK/POURBLOCK 4/tests/verify_llms.py\" --site \"/Users/macair1/projects/POURBLOCK/POURBLOCK 4/site\" --base-url https://pourblock.com --live"
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "dlq-alert",
+      "name": "DLQ Log & Alert Stub (Configure Telegram/Email)",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [760, 360],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            { "id": "status", "name": "dlq_status", "type": "string", "value": "FAIL_CLOSED_REVIEW_REQUIRED" },
+            { "id": "error", "name": "error_detail", "type": "string", "value": "={{ $json.stderr || $json.error || 'gate_failed' }}" }
+          ]
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Git Push Webhook": { "main": [[{ "node": "Run deploy-geo-gate.sh (Build + G0-G13 + IndexNow)", "type": "main", "index": 0 }]] },
+    "Run deploy-geo-gate.sh (Build + G0-G13 + IndexNow)": { "main": [[], [{ "node": "DLQ Log & Alert Stub (Configure Telegram/Email)", "type": "main", "index": 0 }]] },
+    "Weekly Live Drift Check (G11-G13)": { "main": [[{ "node": "verify_llms.py --live (G0-G13)", "type": "main", "index": 0 }]] },
+    "verify_llms.py --live (G0-G13)": { "main": [[], [{ "node": "DLQ Log & Alert Stub (Configure Telegram/Email)", "type": "main", "index": 0 }]] }
+  }
+}
