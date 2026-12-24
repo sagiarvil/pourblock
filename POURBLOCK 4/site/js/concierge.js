@@ -284,7 +284,7 @@
     if (/[çğıöşüÇĞİÖŞÜ]/.test(raw)) return 'tr';
     var f = foldText(raw);
     var trHits = (f.match(/\b(merhaba|selam|olcu|bosluk|yerim|kahve|khve|banko|bnksu|karsilama|karsilma|klinik|ofis|fiyat|numune|cizim|otoket|tesisat|lazim|lazm|sigar|sigarmi|kac|boy|renk|almanya|sevkiyat|uygula|takim)\b/g) || []).length;
-    var enHits = (f.match(/\b(hello|width|niche|coffee|reception|desk|clinic|office|lobby|price|pricing|sample|shipping|delivery|lead|time|warranty|guarantee|plumbing|drawing|spec|quote|munich|germany|frankfurt|london|uk|paris|france|dubai|where|located|larger|smaller|finish|apply|switch)\b/g) || []).length;
+    var enHits = (f.match(/\b(hello|contact|width|niche|coffee|reception|desk|clinic|office|lobby|price|pricing|sample|shipping|delivery|lead|time|warranty|guarantee|plumbing|drawing|spec|quote|munich|germany|frankfurt|london|uk|paris|france|dubai|where|located|larger|smaller|finish|apply|switch)\b/g) || []).length;
     if (trHits > enHits) return 'tr';
     if (enHits > trHits) return 'en';
     return activeLang;

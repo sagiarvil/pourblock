@@ -816,7 +816,10 @@ class LeadHandler(BaseHTTPRequestHandler):
             if data is None:
                 return
             contact = clean_str(data.get("contact"), 150)
-            if len(contact) < 5:
+            is_valid_email = bool(EMAIL_RE.match(contact))
+            phone_digits = sum(1 for ch in contact if ch.isdigit())
+            is_valid_phone = (phone_digits >= 7 and phone_digits <= 16 and bool(re.match(r"^[+0-9()\s.\-/]+$", contact)))
+            if not (is_valid_email or is_valid_phone):
                 self._reply(422, {"ok": False, "error": "invalid_contact"})
                 return
             raw_tr = data.get("transcript")

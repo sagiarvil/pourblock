@@ -1,6 +1,7 @@
-# POURBLOCK — Kurumsal WhatsApp Butonu (`#corpWa`) & Proje Paneli (`v4.0` · 1.130 TR + 1.130 EN Bilgi Bankası) Tam DNA, Mantık, Yetenekler ve Kaynak Kodları
+# POURBLOCK — Kurumsal WhatsApp Butonu (`#corpWa`) & Proje Paneli (`v5.0` · 1.130 TR + 1.130 EN Bilgi Bankası) Tam DNA, Mantık, Yetenekler ve Kaynak Kodları
 
-> **Sürüm:** `v4.0` (`PROJECT TERMINAL // 01` · 2.260 Çift Dilli Kurumsal Soru-Cevap · 9 Kategori Rehberi · Sıfır Bağımlılık · Sıfır API Maliyeti · Sıfır Taşma `320px–1920px`)  
+> **Sürüm:** `v5.0` (`PROJECT TERMINAL // 01` · Dil Bazlı Lazy-Load TR/EN Paketler · Tek Kaynak `TOPIC_INTENTS` · Sıkı Eskalasyon Doğrulaması · Sıfır Bağımlılık · Sıfır API Maliyeti · Sıfır Taşma `320px–1920px`)  
+> **Boyut & Performans:** Çekirdek `concierge-kb.js` **92,236 B raw / 31,543 B gz9** *(v4.0’daki ~1.3 MB’den %93 düşüş)* · Lazy-load `concierge-qa-tr.js` **585 KB raw / 75.7 KB br** · `concierge-qa-en.js` **600 KB raw / 79.0 KB br** · `concierge.js` **123 KB raw / 18.4 KB br**  
 > **Bilgi Bankası Kaynağı:** `POURBLOCK 4/source/b2b-qa-library.json` ve `docs/POURBLOCK_KURUMSAL_WP_BILGI_BANKASI_TR_EN_1130.md` (`1.130 TR + 1.130 Super-Premium EN`)  
 > **Üretim Alan Adı:** `https://pourblock.com/` (EN kök) & `https://pourblock.com/tr/` (TR kanonik)  
 > **Kurumsal E-posta:** `info@pourblock.com` *(yönlendirme hedefi yalnızca sunucu `/etc/default/pourblock-lead-api` içinde `PB_LEAD_MAIL_TO` ortam değişkeniyle tutulur; açık kodda yer almaz)*  
@@ -47,7 +48,9 @@
         ▼
 ┌─────────────────────────────────────────────────────────────────┐
 │ KATMAN 1 — Tarayıcı İçi Sıfır Maliyetli Zekâ (<2 ms · 0 TL)     │
-│ site/js/concierge-kb.js + site/js/concierge.js                  │
+│ site/js/concierge-kb.js (92 KB çekirdek) + concierge.js         │
+│ + lazy-load concierge-qa-tr.js / concierge-qa-en.js (§-sözlük)  │
+│  0. Tek Kaynak TOPIC_INTENTS + Selam/İletişim/Ülke/Ticari Rota  │
 │  1. TR/EN Karakter Normalizasyonu + Fonetik Sözlük              │
 │  2. Sınırlı Levenshtein Harf Hatası Çözücü (<= 2 düzenleme)     │
 │  3. Ölçü Ayrıştırıcı (mm / cm / m → genişlik / derinlik / cihaz)│
@@ -69,9 +72,9 @@
                 ▼
 ┌─────────────────────────────────────────────────────────────────┐
 │ KATMAN 3 — Sıfır Maliyetli Çift Kanallı Devir (Eskalasyon)      │
-│  • Kanal A: POST /api/concierge/escalate (+ e-posta varsa       │
-│             POST /api/lead) → leads.jsonl + Postfix/OpenDKIM    │
-│             + opsiyonel Telegram Bot bildirimi                  │
+│  • Kanal A: POST /api/concierge/escalate (e-posta/telefon regex │
+│             422 doğrulamalı; + POST /api/lead) → leads.jsonl    │
+│             + Postfix/OpenDKIM + opsiyonel Telegram bildirimi   │
 │  • Kanal B: Yapılandırılmış wa.me/905393333303 brifingi         │
 │  • Bilinmeyen sorular: localStorage.pb_concierge_gaps günlüğü   │
 └─────────────────────────────────────────────────────────────────┘
