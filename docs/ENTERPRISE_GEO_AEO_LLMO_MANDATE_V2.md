@@ -1,8 +1,8 @@
-# ENTERPRISE GEO / AEO / LLMO & `llms.txt` Otorite Anayasası (`v2.0`)
+# ENTERPRISE GEO / AEO / LLMO & `llms.txt` Otorite Anayasası (`v2.1`)
 
-> **Belge Kodu:** `ELM-ARCH-2026-V2` *(v1.0’daki tüm `-10` puanlık eksikler kapatıldı)*  
-> **Yürütme Standartları:** `REAL-SEO-2026` + Transformer/RAG Parçalama Fiziği + E-E-A-T Doğrulanabilir Varlık Mimarisi + Off-Site Corroboration + Çalıştırılabilir `G0–G13` Kalite Kapısı (`verify_llms.py`) + 40-Sorgulu AI Share-of-Voice (SoV) Protokolü + Yerel `bash` / `systemd timer` Otomasyonu *(n8n veya harici orkestratör kullanılmaz)*  
-> **Temel Gerçeklik İlkesi:** *"Hiçbir `.txt` dosyası AI motorlarını tek başına otorite görmeye zorlayamaz. Otorite = **Kusursuz Site İçi Makine Okunabilirliği (%40–45)** + **Doğrulanmış Birinci Taraf Kanıt & Site Dışı Harici Teyit (%55–60)**."*
+> **Belge Kodu:** `ELM-ARCH-2026-V2.1` *(v2.0’daki son 2 kör nokta kapatıldı: Google Search Console zorunluluğu + `VideoObject`/Transkript & Information Gain standardı)*  
+> **Yürütme Standartları:** `REAL-SEO-2026` + Transformer/RAG Parçalama Fiziği + E-E-A-T Doğrulanabilir Varlık Mimarisi + Off-Site Corroboration + Çalıştırılabilir `G0–G13` Kalite Kapısı (`verify_llms.py`) + `G14` GSC İndeks Kapısı + 40-Sorgulu AI Share-of-Voice (SoV) + Yerel `bash` / `systemd timer` Otomasyonu *(n8n kullanılmaz)*  
+> **Temel Gerçeklik İlkesi:** *"Hiçbir `.txt` dosyası AI motorlarını tek başına otorite görmeye zorlayamaz. Otorite = **İndekslenmiş Kusursuz Teknik Mimari (%40–45)** + **Benzersiz Birinci Taraf Kanıt, Video & Site Dışı Harici Teyit (%55–60)**."*
 
 ---
 
@@ -37,6 +37,10 @@ Her kanonik HTML sayfasının JSON-LD `@graph` yapısında `Organization.founder
 Her yeni tamamlanan kurumsal proje için indekslenen HTML şablonu:
 - **URL:** `/{projects-slug}/{sektor}-{sehir}-{model}.html` (semantik, kısa kodsuz)
 - **Zorunlu Gerçek Alanlar:** Tarih (ISO-8601), teslim şehri/ülkesi, sektör, kullanılan `SKU + genişlik (cm/mm) + yüzey (FIN)`, cihaz modeli uyumu, gerçek şantiye/teslim fotoğrafları (EXIF temizlenmiş `.webp`, `width`/`height` tanımlı, gizli müşteri izni varsa anonimleştirilmiş), `TechArticle` + `ImageObject` + `BreadcrumbList` şeması.
+
+### 2.4 *Information Gain* & `VideoObject` / Transkript Standardı
+- **Benzersiz Birinci Taraf Veri (*Information Gain*):** Her Tier-C rehber veya ürün sayfası, rakiplerde bulunmayan ölçülebilir en az **2 özgün teknik varlık** taşır (ör. gerçek `mm`/`in` iç boşluk tablosu, cihaz uyumluluk matrisi, açık `1:1 DXF` / `A4` şartname, saha montaj toleransı, karşılaştırma karar matrisi).
+- **`VideoObject` + Transkript:** Gerçek ürün/atölye videoları `sitemap.xml` `<video:video>` ve JSON-LD `VideoObject` (`name`, `description`, `thumbnailUrl`, `contentUrl`, `uploadDate`, `duration`) ile sunulur. Uzun tanıtım/üretim videoları (YouTube vb.) zaman damgalı gerçek transkript ve ilgili ürün/rehber linki taşır.
 
 ---
 
@@ -93,6 +97,21 @@ Bu standardın gerçek çalıştırılabilir Python 3 (stdlib-only, `pip` bağı
 | **G13** *(live)* | Kök HTML `Link` HTTP başlığında `llms` duyurusu | `EXIT 1` |
 
 *Ek olarak her dağıtımdan önce:* `verify_seo.py` (**REAL-SEO-2026 10/10**), `checkfiles.py` ve `320–1920px` sıfır taşma testi (`EXIT 0`) zorunludur.
+
+### `G14` — Zorunlu Google Search Console (GSC) İndeks Kapısı
+> **Kritik Gerçek:** **Google, `IndexNow` protokolünü kullanmaz.** `IndexNow` yalnızca Bing, Copilot, Perplexity ve Yandex keşfini hızlandırır. Google’da indekslenmeyen bir siteyi Google AI Overviews öneremez.
+1. `google-site-verification` meta etiketi veya DNS TXT ile mülk doğrulanır.
+2. `sitemap.xml` (split EN + TR alt haritalarıyla birlikte) GSC **Sitemaps** ekranına gönderilir ve `Success / Read` doğrulanır.
+3. Kök `/` + `/tr/` + ana Tier-C sütun rehberleri için **URL Inspection -> Request Indexing** yürütülür.
+4. `14` gün sonra **Pages / Indexed** raporu kontrol edilir; taranıp dizine alınmayan kanonik URL kalmamalıdır.
+
+### Yüksek Getirili Uygulama Sırası (`1. Gün -> 30. Gün -> 90. Gün`)
+| Dönem | Net Somut Aksiyon | Doğrudan Etki |
+|---|---|---|
+| **1. Gün** | GSC `sitemap.xml` gönderimi + 4 ana URL dizin isteği + Bing Webmaster Tools içe aktarım | Google & AI Overviews’un siteyi gerçek olarak görmesi |
+| **1–14. Gün** | Google Business Profile (NAP eşleşmeli) + LinkedIn Şirket sayfası + Europages / Archello / BIMobject kayıtları -> `evidence.json` | `Organization.sameAs` + rakiplerle aynı otorite platformlarına giriş |
+| **14–30. Gün** | En az `3` gerçek teslim edilmiş proje fotoğrafı + gerçek `E1`/`HPL`/`ISPM-15` PDF belgeleri -> `evidence.json` + `deploy-geo-gate.sh` | Birinci taraf E-E-A-T kanıtı ve benzersiz vaka atfı |
+| **30–90. Gün** | Gerçek üretim/ürün YouTube videosu (`VideoObject` + transkript) + aylık `40` sorguluk gerçek SoV ölçümü + `/api/lead` AI kaynak analizi | Ölçülebilir atıf artışı ve dönüşüm takibi |
 
 ---
 
