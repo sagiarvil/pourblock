@@ -715,7 +715,7 @@ function buildContactPage({ lang, domain, base, assetVer, icon, DATA, names, mod
   }
 </style>
 </head>
-<body data-route="#/${en ? 'contact' : 'iletisim'}" data-lang="${lang}" data-base="${base}">
+<body data-route="#/${en ? 'contact' : 'iletisim'}" data-lang="${lang}" data-base="${base}" data-av="${assetVer}">
   <a class="skip-link" href="#main">${en ? 'Skip to content' : 'İçeriğe geç'}</a>
 
   <div class="page-shell">

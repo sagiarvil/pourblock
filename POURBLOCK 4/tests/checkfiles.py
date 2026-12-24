@@ -85,7 +85,7 @@ for name in ['nova','monolith']:
     check('media/film/'+name+'.mp4')
     check('media/film/'+name+'.webp')
 indexnow_key = hashlib.sha256(b'pourblock.com:indexnow:v1').hexdigest()[:32]
-for file in ['media/logo.svg','js/print-assets.js','robots.txt','sitemap.css','sitemap.xml','sitemap-en.xml','sitemap-tr.xml','llms.txt','llms-en.txt','llms-tr.txt','technical/index.html',f'{indexnow_key}.txt']:
+for file in ['media/logo.svg','js/print-assets.js','js/concierge-qa-tr.js','js/concierge-qa-en.js','robots.txt','sitemap.css','sitemap.xml','sitemap-en.xml','sitemap-tr.xml','llms.txt','llms-en.txt','llms-tr.txt','technical/index.html',f'{indexnow_key}.txt']:
     check(file)
 missing=[f for f in root.rglob('*') if f.is_file() and f not in refs]
 assert not missing,missing

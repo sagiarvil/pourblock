@@ -53,6 +53,44 @@ _GROUNDING_DB: dict[str, Any] | None = None
 _B2B_QA_INDEX: dict[str, list[tuple[set[str], str, dict[str, Any]]]] = {}
 
 
+_B2B_BY_ID: dict[int, dict[str, Any]] = {}
+_EXPORT_SUBTOPIC_RE = re.compile(r"\b(atr|eur\.?1|ispm|sandik|crate|crating|video|kalite kontrol|voltaj|110v|220v|priz|plug|fatura|kdv|vat|yangin|fire|bayi|distributor|paket|konteyner|container|gtip|hs code|incoterm|exw|fob|dap)\b")
+_COUNTRY_RULES = [
+    (re.compile(r"\b(almanya|berlin|munih|munich|frankfurt|dusseldorf|koln|cologne|hamburg|stuttgart|germany)\b"), 961),
+    (re.compile(r"\b(hollanda|belcika|amsterdam|rotterdam|utrecht|bruksel|brussels|anvers|antwerp|netherlands|belgium)\b"), 962),
+    (re.compile(r"\b(ingiltere|londra|manchester|birmingham|birlesik krallik|united kingdom|london|uk)\b"), 963),
+    (re.compile(r"\b(fransa|isvicre|luksemburg|paris|lyon|zurih|zurich|cenevre|geneva|basel|france|switzerland|luxembourg)\b"), 964),
+    (re.compile(r"\b(avusturya|viyana|vienna|isvec|stockholm|danimarka|kopenhag|copenhagen|norvec|oslo|iskandinav|austria|nordic|scandinav)\b"), 965),
+    (re.compile(r"\b(dubai|abu dabi|abu dhabi|bae|uae|emirates)\b"), 966),
+    (re.compile(r"\b(suudi|riyad|riyadh|cidde|jeddah|dammam|saudi)\b"), 967),
+    (re.compile(r"\b(katar|doha|kuveyt|kuwait|bahreyn|bahrain|umman|oman|korfez|qatar|gcc)\b"), 968),
+    (re.compile(r"\b(azerbaycan|baku|kazakistan|almati|astana|ozbekistan|taskent|turkmenistan|azerbaijan|kazakhstan|uzbekistan)\b"), 969),
+    (re.compile(r"\b(kktc|kibris|lefkosa|girne|gazimagusa|cyprus|nicosia|kyrenia)\b"), 970),
+    (re.compile(r"\b(gurcistan|tiflis|batum|georgia|tbilisi|batumi)\b"), 971),
+    (re.compile(r"\b(romanya|bukres|bulgaristan|sofya|yunanistan|atina|selanik|romania|bucharest|bulgaria|sofia|greece|athens)\b"), 972),
+    (re.compile(r"\b(sirbistan|arnavutluk|kosova|bosna|karadag|makedonya|serbia|albania|bosnia|montenegro)\b"), 973),
+    (re.compile(r"\b(irak|erbil|bagdat|basra|iraq|baghdad)\b"), 974),
+    (re.compile(r"\b(fas|cezayir|tunus|misir|libya|morocco|algeria|tunisia|egypt|north africa)\b"), 975),
+    (re.compile(r"\b(nijerya|senegal|gana|kenya|etiyopya|tanzanya|nigeria|ghana|ethiopia|tanzania)\b"), 976),
+    (re.compile(r"\b(abd|amerika|kanada|new york|miami|houston|toronto|usa|canada)\b"), 977),
+    (re.compile(r"\b(italya|milano|roma|ispanya|madrid|barselona|portekiz|lizbon|italy|milan|spain|barcelona|portugal|lisbon)\b"), 978),
+    (re.compile(r"\b(polonya|varsova|cekya|prag|macaristan|budapeste|poland|warsaw|czech|prague|hungary|budapest)\b"), 979),
+]
+_TR_REGION_RULES = [
+    (re.compile(r"\b(istanbul|maslak|levent|atasehir|sisli|ikitelli|tuzla|beylikduzu)\b"), 937),
+    (re.compile(r"\b(ankara|cankaya|sogutozu|cukurambar|ostim|sincan)\b"), 938),
+    (re.compile(r"\b(bursa|nilufer|nosab|dosab|gemlik|inegol)\b"), 940),
+    (re.compile(r"\b(antalya|mugla|bodrum|fethiye|marmaris|kusadasi|aydin)\b"), 941),
+    (re.compile(r"\b(kocaeli|gebze|dilovasi|izmit|cayirova|sakarya)\b"), 942),
+    (re.compile(r"\b(adana|mersin|gaziantep)\b"), 943),
+    (re.compile(r"\b(kayseri|konya|eskisehir)\b"), 944),
+    (re.compile(r"\b(tekirdag|corlu|cerkezkoy|kapakli|trakya)\b"), 945),
+    (re.compile(r"\b(samsun|trabzon|ordu|karadeniz)\b"), 946),
+    (re.compile(r"\b(diyarbakir|sanliurfa|mardin|van)\b"), 947),
+    (re.compile(r"\b(denizli|manisa|balikesir|canakkale)\b"), 948),
+]
+
+
 def load_grounding() -> dict[str, Any]:
     global _GROUNDING_DB
     if _GROUNDING_DB is not None:
@@ -60,6 +98,8 @@ def load_grounding() -> dict[str, Any]:
     if GROUNDING_PATH.exists():
         try:
             _GROUNDING_DB = json.loads(GROUNDING_PATH.read_text(encoding="utf-8"))
+            for entry in _GROUNDING_DB.get("b2bQaFull", []):
+                _B2B_BY_ID[int(entry["id"])] = entry
             for lg in ("tr", "en"):
                 idx_rows: list[tuple[set[str], str, dict[str, Any]]] = []
                 for entry in _GROUNDING_DB.get("b2bQaFull", []):
@@ -79,23 +119,50 @@ def load_grounding() -> dict[str, Any]:
 
 def match_b2b_qa_server(nq: str, lang: str) -> dict[str, Any] | None:
     load_grounding()
-    rows = _B2B_QA_INDEX.get(lang) or []
-    if not rows or not nq:
-        return None
+    if re.match(r"^(fiyat|fiyatlar|maliyet|kac tl|price|prices|pricing|cost|how much)$", nq):
+        return _B2B_BY_ID.get(626)
+    if re.match(r"^(numune|kartela|numune kutusu|sample|samples|sample box|swatch)$", nq):
+        return _B2B_BY_ID.get(517)
+    if re.match(r"^(kac gunde|kac gunde gelir|teslim suresi|termin|uretim suresi|lead time|delivery time)$", nq):
+        return _B2B_BY_ID.get(919)
+    if re.match(r"^(garanti|garanti suresi|warranty|guarantee|garanti ne kadar)$", nq):
+        return _B2B_BY_ID.get(924)
     q_toks = [t for t in nq.split() if len(t) >= 2]
-    if not q_toks:
+    if not _EXPORT_SUBTOPIC_RE.search(nq) and len(q_toks) <= 6 and not re.search(r"\b(bayi|dealer|fiyat|price|numune|sample|franke|jura|wmf)\b", nq):
+        for rx, cid in _COUNTRY_RULES:
+            if rx.search(nq):
+                return _B2B_BY_ID.get(cid)
+        for rx, rid in _TR_REGION_RULES:
+            if rx.search(nq):
+                return _B2B_BY_ID.get(rid)
+    rows = _B2B_QA_INDEX.get(lang) or []
+    if not rows or not nq or not q_toks:
         return None
     best_entry: dict[str, Any] | None = None
     best_score = 0.0
     for toks, q_norm, entry in rows:
         if nq == q_norm:
             return entry
-        hits = sum(1.35 if t in q_norm else (1.0 if t in toks else 0.0) for t in q_toks)
+        q_word_set = set(q_norm.split())
+        hits = 0.0
+        for t in q_toks:
+            if t in q_word_set or (len(t) >= 5 and t in q_norm):
+                hits += 1.35
+            elif t in toks:
+                hits += 1.0
         if hits <= 0:
             continue
         coverage = hits / max(len(q_toks), 2)
         if nq in q_norm or q_norm in nq:
             coverage += 0.65
+        eid = int(entry["id"])
+        is_core = (
+            eid <= 170 or 271 <= eid <= 392 or 503 <= eid <= 552
+            or 623 <= eid <= 644 or 735 <= eid <= 754 or 825 <= eid <= 846
+            or 917 <= eid <= 980 or eid >= 1081
+        )
+        if is_core:
+            coverage += 0.12
         if coverage > best_score:
             best_score = coverage
             best_entry = entry
@@ -515,6 +582,36 @@ def synthesize_grounded_concierge(payload: dict[str, Any], country: str) -> dict
 
     # 2. Deterministic Zero-Cost Grounded Synthesis over 1,130 B2B Q&As + 100 Topics + FAQs + Catalogue
     nq = norm_text(query)
+    rec_size = active_size if active_size in {"S", "M", "L"} else "M"
+    rec_fin_default = active_finish if active_finish in {"FIN-01", "FIN-02", "FIN-03", "FIN-04"} else "FIN-01"
+    if re.match(r"^(merhaba|selam|selamlar|slm|gunaydin|iyi gunler|iyi aksamlar|kolay gelsin|mrb|hello|hi|hey|good morning|good afternoon|good evening)$", nq):
+        return {
+            "reply": (
+                "Merhaba, POURBLOCK Proje Masası’na hoş geldiniz. Kahve köşesi, karşılama bankosu, duvar ölçüsü (ör. **175 cm klinik**), yüzey numunesi, 1:1 CAD (DXF) çizim veya ihracat hakkında sorunuzu yazabilirsiniz."
+                if lang == "tr"
+                else "Hello, welcome to the POURBLOCK Project Desk. Ask about coffee stations, reception desks, wall niche widths (e.g., **175 cm clinic**), finish samples, 1:1 CAD (DXF) drawings, or export shipping."
+            ),
+            "bullets": [],
+            "recommended_sku": None,
+            "recommended_size": rec_size,
+            "recommended_finish": rec_fin_default,
+            "needs_escalation": False,
+            "escalation_topic": "",
+        }
+    if re.match(r"^(iletisim|bize ulasin|telefon|tel|e posta|eposta|mail|email|adres|neredesiniz|nerede|showroom|fabrika|atolye|contact|contact us|phone|address|where are you|location|izmir)$", nq) or ("info pourblock" in nq):
+        return {
+            "reply": (
+                "POURBLOCK üretim merkezi ve proje masası **İzmir, Türkiye**’dedir. Kurumsal e-posta: **info@pourblock.com** · Doğrudan WhatsApp proje hattı ve form için **İletişim** sayfamızı (`/tr/iletisim.html`) kullanabilirsiniz."
+                if lang == "tr"
+                else "POURBLOCK operates from **Izmir, Turkey**. Corporate email: **info@pourblock.com** · Use our **Contact** page (`/contact.html`) or WhatsApp Project Desk for direct project enquiries."
+            ),
+            "bullets": [],
+            "recommended_sku": None,
+            "recommended_size": rec_size,
+            "recommended_finish": rec_fin_default,
+            "needs_escalation": False,
+            "escalation_topic": "",
+        }
     if not picked_model:
         for m in db.get("models", []):
             if norm_text(m["sku"]).replace(" ", "") in nq.replace(" ", "") or norm_text(m["nameEn"]) in nq or norm_text(m["nameTr"]) in nq:
@@ -522,7 +619,6 @@ def synthesize_grounded_concierge(payload: dict[str, Any], country: str) -> dict
                 break
 
     rec_sku = picked_model["sku"] if picked_model else None
-    rec_size = active_size if active_size in {"S", "M", "L"} else "M"
     rec_fin = active_finish if active_finish in {"FIN-01", "FIN-02", "FIN-03", "FIN-04"} else (picked_model["defaultFinish"] if picked_model else "FIN-01")
 
     # Match against 1,130-entry B2B Corporate Q&A Knowledge Base FIRST

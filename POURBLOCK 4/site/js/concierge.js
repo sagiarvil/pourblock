@@ -127,9 +127,9 @@
     hello: 'Size nasıl yardımcı olalım?',
     helloSub: 'Ölçünüze göre model seçimi, alternatif karşılaştırma, teknik çizim ve teklif.',
     quick: [
-      { id: 'size', label: 'Ölçüme uygun ürün bul', hint: 'Duvar boşluğunuzu veya mekânı yazın' },
-      { id: 'quote', label: 'Fiyat / teklif almak istiyorum', hint: 'Hızlı proje dönüşü isteyin' },
-      { id: 'cad', label: 'Çizim (DXF) ve şartname indir', hint: '1:1 AutoCAD ve A4 föyler' }
+      { id: 'size', label: 'Ölçüye Göre', hint: 'Duvar boşluğu' },
+      { id: 'quote', label: 'Teklif İste', hint: 'Hızlı dönüş' },
+      { id: 'cad', label: '1:1 CAD / A4', hint: 'DXF & Föy' }
     ],
     sizePrompt: 'Duvar boşluğunuzun genişliğini ve kullanım alanını yazın; sığan en uygun modelleri ve alternatiflerini hemen çıkaralım. Örnek: **185 cm klinik kahve köşesi**',
     cmdPlaceholder: 'Ölçü veya sorunuzu yazın...',
@@ -155,9 +155,9 @@
     hello: 'How can we help?',
     helloSub: 'Space matching, alternative models, 1:1 CAD drawings and project quotes.',
     quick: [
-      { id: 'size', label: 'Find a product for my space', hint: 'Enter wall width or room type' },
-      { id: 'quote', label: 'Get a price / quotation', hint: 'Request a project callback' },
-      { id: 'cad', label: 'Download CAD (DXF) & spec', hint: 'Free 1:1 AutoCAD & A4 sheets' }
+      { id: 'size', label: 'By Size', hint: 'Wall niche' },
+      { id: 'quote', label: 'Get Quote', hint: 'Fast reply' },
+      { id: 'cad', label: '1:1 CAD / A4', hint: 'DXF & Spec' }
     ],
     sizePrompt: 'Type your available wall width and room type; we will match fitting models and alternatives. Example: **185 cm clinic coffee unit**',
     cmdPlaceholder: 'Enter size or question...',
@@ -284,7 +284,7 @@
     if (/[çğıöşüÇĞİÖŞÜ]/.test(raw)) return 'tr';
     var f = foldText(raw);
     var trHits = (f.match(/\b(merhaba|selam|olcu|bosluk|yerim|kahve|khve|banko|bnksu|karsilama|karsilma|klinik|ofis|fiyat|numune|cizim|otoket|tesisat|lazim|lazm|sigar|sigarmi|kac|boy|renk|almanya|sevkiyat|uygula|takim)\b/g) || []).length;
-    var enHits = (f.match(/\b(hello|width|niche|coffee|reception|desk|clinic|office|lobby|price|sample|shipping|plumbing|drawing|spec|quote|munich|germany|frankfurt|larger|smaller|finish|apply|switch)\b/g) || []).length;
+    var enHits = (f.match(/\b(hello|width|niche|coffee|reception|desk|clinic|office|lobby|price|pricing|sample|shipping|delivery|lead|time|warranty|guarantee|plumbing|drawing|spec|quote|munich|germany|frankfurt|london|uk|paris|france|dubai|where|located|larger|smaller|finish|apply|switch)\b/g) || []).length;
     if (trHits > enHits) return 'tr';
     if (enHits > trHits) return 'en';
     return activeLang;
@@ -457,9 +457,118 @@
   }
 
   /* =========================================================================
-   * STAGE 2.5: 1,130 BILINGUAL B2B Q&A INVERTED INDEX & <3ms RETRIEVAL ENGINE
+   * STAGE 2.5: PER-LANGUAGE LAZY-LOADED 1,130 B2B Q&A INVERTED INDEX (<2ms)
    * ========================================================================= */
-  var _qaCache = { decoded: null, byId: {}, bySec: {}, idxTr: null, idxEn: null };
+  var _qaCache = {
+    tr: { loaded: false, loading: null, list: [], byId: {}, bySec: {}, idx: null },
+    en: { loaded: false, loading: null, list: [], byId: {}, bySec: {}, idx: null }
+  };
+
+  function getAssetVer() {
+    var bodyAv = document.body && document.body.getAttribute('data-av');
+    if (bodyAv) return bodyAv;
+    var sEl = document.querySelector('script[src*="concierge.js"]');
+    if (sEl && sEl.src && sEl.src.indexOf('?v=') !== -1) return sEl.src.split('?v=')[1].split('&')[0];
+    return '5';
+  }
+
+  function decodeDictString(str, dict) {
+    var out = String(str || '');
+    if (!dict || !dict.length || out.indexOf('§') === -1) return out;
+    for (var i = dict.length - 1; i >= 0; i--) {
+      var tok = '§' + i.toString(36) + ';';
+      if (out.indexOf(tok) !== -1) {
+        out = out.split(tok).join(dict[i]);
+      }
+    }
+    return out;
+  }
+
+  function hydrateLangPack(lang) {
+    var slot = _qaCache[lang === 'en' ? 'en' : 'tr'];
+    if (slot.loaded) return true;
+    var pack = lang === 'en' ? window.PB_QA_PACK_EN : window.PB_QA_PACK_TR;
+    if (!pack || !Array.isArray(pack.e)) return false;
+
+    var dict = pack.d || [];
+    var finList = kb.finishes || [];
+    var szNames = ['S', 'M', 'L'];
+    var list = new Array(pack.e.length);
+    var byId = Object.create(null);
+    var bySec = Object.create(null);
+
+    for (var i = 0; i < pack.e.length; i++) {
+      var r = pack.e[i];
+      var flags = r[6] || 0;
+      var finIdx = r[7];
+      var obj = {
+        id: r[0],
+        sec: r[1],
+        q: decodeDictString(r[2], dict),
+        extra: r[3] || '',
+        a: decodeDictString(r[4], dict),
+        skus: r[5] ? r[5].split(',').filter(Boolean) : [],
+        escalate: Boolean(flags & 1),
+        preferSize: szNames[(flags >> 1) & 3] || 'M',
+        preferFinish: (finIdx >= 0 && finList[finIdx]) ? finList[finIdx].code : null
+      };
+      list[i] = obj;
+      byId[obj.id] = obj;
+      if (!bySec[obj.sec]) bySec[obj.sec] = [];
+      bySec[obj.sec].push(obj);
+    }
+
+    slot.list = list;
+    slot.byId = byId;
+    slot.bySec = bySec;
+    slot.idx = null;
+    slot.loaded = true;
+    return true;
+  }
+
+  function ensureQaPack(lang) {
+    var lg = lang === 'en' ? 'en' : 'tr';
+    var slot = _qaCache[lg];
+    if (hydrateLangPack(lg)) return Promise.resolve(true);
+    if (slot.loading) return slot.loading;
+
+    slot.loading = new Promise(function (resolve) {
+      var script = document.createElement('script');
+      script.src = basePath + 'js/concierge-qa-' + lg + '.js?v=' + encodeURIComponent(getAssetVer());
+      script.async = true;
+      script.onload = function () {
+        hydrateLangPack(lg);
+        slot.loading = null;
+        resolve(slot.loaded);
+      };
+      script.onerror = function () {
+        slot.loading = null;
+        resolve(false);
+      };
+      document.head.appendChild(script);
+    });
+    return slot.loading;
+  }
+
+  window.addEventListener?.('pb-qa-pack-ready', function (ev) {
+    var lg = (ev && ev.detail === 'en') ? 'en' : 'tr';
+    hydrateLangPack(lg);
+    if (deskEl && !deskEl.hidden && !state.lastReadout) renderTerminalState(false);
+  });
+
+  function isCoreQaId(id) {
+    return (
+      id <= 170 ||
+      (id >= 271 && id <= 392) ||
+      (id >= 503 && id <= 552) ||
+      (id >= 623 && id <= 644) ||
+      (id >= 735 && id <= 754) ||
+      (id >= 825 && id <= 846) ||
+      (id >= 917 && id <= 980) ||
+      id >= 1081
+    );
+  }
+
   var QA_STOP_WORDS = {
     ve: 1, veya: 1, ile: 1, icin: 1, mi: 1, mu: 1, midir: 1, mudur: 1, bir: 1, bu: 1, da: 1, de: 1,
     var: 1, yok: 1, musunuz: 1, misiniz: 1, yapiyor: 1, uretiyor: 1, uretiminiz: 1, uygun: 1, olarak: 1,
@@ -469,56 +578,14 @@
     that: 1, this: 1, be: 1, at: 1, as: 1, by: 1, it: 1, any: 1
   };
 
-  function expandQaMacros(str) {
-    var out = String(str || '');
-    var macros = kb.qaMacros || [];
-    if (!macros.length || out.indexOf('$') === -1) return out;
-    for (var i = macros.length - 1; i >= 0; i--) {
-      if (out.indexOf(macros[i][0]) !== -1) {
-        out = out.split(macros[i][0]).join(macros[i][1]);
-      }
-    }
-    return out;
-  }
-
-  function ensureDecodedQa() {
-    if (_qaCache.decoded) return _qaCache.decoded;
-    var rawList = kb.b2bQa || [];
-    var finList = kb.finishes || [];
-    var szNames = ['S', 'M', 'L'];
-    var list = new Array(rawList.length);
-
-    for (var i = 0; i < rawList.length; i++) {
-      var r = rawList[i];
-      var flags = r[9] || 0;
-      var finIdx = r[10];
-      var obj = {
-        id: r[0],
-        sec: r[1],
-        qTr: expandQaMacros(r[2]),
-        qEn: expandQaMacros(r[3]),
-        extraTr: r[4] || '',
-        extraEn: r[5] || '',
-        aTr: expandQaMacros(r[6]),
-        aEn: expandQaMacros(r[7]),
-        skus: r[8] ? r[8].split(',').filter(Boolean) : [],
-        escalate: Boolean(flags & 1),
-        preferSize: szNames[(flags >> 1) & 3] || 'M',
-        preferFinish: (finIdx >= 0 && finList[finIdx]) ? finList[finIdx].code : null
-      };
-      list[i] = obj;
-      _qaCache.byId[obj.id] = obj;
-      if (!_qaCache.bySec[obj.sec]) _qaCache.bySec[obj.sec] = [];
-      _qaCache.bySec[obj.sec].push(obj);
-    }
-    _qaCache.decoded = list;
-    return list;
-  }
-
   function ensureQaLangIndex(lang) {
-    var key = lang === 'en' ? 'idxEn' : 'idxTr';
-    if (_qaCache[key]) return _qaCache[key];
-    var list = ensureDecodedQa();
+    var lg = lang === 'en' ? 'en' : 'tr';
+    var slot = _qaCache[lg];
+    if (!slot.loaded) hydrateLangPack(lg);
+    if (slot.idx) return slot.idx;
+    if (!slot.loaded) return { list: [], docs: [], inv: Object.create(null), df: Object.create(null), vocab: [], N: 1 };
+
+    var list = slot.list;
     var inv = Object.create(null);
     var df = Object.create(null);
     var docs = new Array(list.length);
@@ -526,10 +593,8 @@
 
     for (var i = 0; i < list.length; i++) {
       var item = list[i];
-      var qText = lang === 'en' ? item.qEn : item.qTr;
-      var extra = lang === 'en' ? item.extraEn : item.extraTr;
-      var qNorm = foldText(qText);
-      var fullNorm = qNorm + (extra ? ' ' + extra : '');
+      var qNorm = foldText(item.q);
+      var fullNorm = qNorm + (item.extra ? ' ' + item.extra : '');
       var qToks = qNorm.split(' ').filter(Boolean);
       var qSet = Object.create(null);
       for (var qt = 0; qt < qToks.length; qt++) qSet[qToks[qt]] = 1;
@@ -550,20 +615,55 @@
         inv[tok].push(i);
         df[tok]++;
       }
-      docs[i] = { qNorm: qNorm, qSet: qSet, allSet: seenDoc, nums: nums, len: qToks.length };
+      docs[i] = { qNorm: qNorm, qSet: qSet, allSet: seenDoc, nums: nums, len: qToks.length, core: isCoreQaId(item.id) };
     }
 
-    var built = { list: list, docs: docs, inv: inv, df: df, vocab: vocab, N: Math.max(1, list.length) };
-    _qaCache[key] = built;
-    return built;
+    slot.idx = { list: list, docs: docs, inv: inv, df: df, vocab: vocab, N: Math.max(1, list.length) };
+    return slot.idx;
   }
 
   function tokenWeight(idx, tok) {
     if (QA_STOP_WORDS[tok]) return 0.15;
     var freq = idx.df[tok] || 1;
-    // Smooth IDF between ~0.8 (common commercial word) and ~4.8 (unique brand/country/spec)
     return 1.0 + Math.log((idx.N + 1) / (freq + 1)) * 0.65;
   }
+
+  // Exact country/city & regional corridor overview router (prevents sub-topic matrix hijack on generic shipping queries)
+  var EXPORT_SUBTOPIC_RX = /\b(atr|eur\.?1|ispm|sandik|crate|crating|video|kalite kontrol|voltaj|110v|220v|priz|plug|fatura|kdv|vat|yangin|fire|bayi|distributor|paket|konteyner|container|gtip|hs code|incoterm|exw|fob|dap)\b/;
+  var COUNTRY_ROUTE_RULES = [
+    [/\b(almanya|berlin|munih|munich|frankfurt|dusseldorf|koln|cologne|hamburg|stuttgart|germany)\b/, 961],
+    [/\b(hollanda|belcika|amsterdam|rotterdam|utrecht|bruksel|brussels|anvers|antwerp|netherlands|belgium)\b/, 962],
+    [/\b(ingiltere|londra|manchester|birmingham|birlesik krallik|united kingdom|london|\buk\b)\b/, 963],
+    [/\b(fransa|isvicre|luksemburg|paris|lyon|zurih|zurich|cenevre|geneva|basel|france|switzerland|luxembourg)\b/, 964],
+    [/\b(avusturya|viyana|vienna|isvec|stockholm|danimarka|kopenhag|copenhagen|norvec|oslo|iskandinav|austria|nordic|scandinav)\b/, 965],
+    [/\b(dubai|abu dabi|abu dhabi|bae|uae|emirates)\b/, 966],
+    [/\b(suudi|riyad|riyadh|cidde|jeddah|dammam|saudi)\b/, 967],
+    [/\b(katar|doha|kuveyt|kuwait|bahreyn|bahrain|umman|oman|korfez|qatar|gcc)\b/, 968],
+    [/\b(azerbaycan|baku|kazakistan|almati|astana|ozbekistan|taskent|turkmenistan|azerbaijan|kazakhstan|uzbekistan)\b/, 969],
+    [/\b(kktc|kibris|lefkosa|girne|gazimagusa|cyprus|nicosia|kyrenia)\b/, 970],
+    [/\b(gurcistan|tiflis|batum|georgia|tbilisi|batumi)\b/, 971],
+    [/\b(romanya|bukres|bulgaristan|sofya|yunanistan|atina|selanik|romania|bucharest|bulgaria|sofia|greece|athens)\b/, 972],
+    [/\b(sirbistan|arnavutluk|kosova|bosna|karadag|makedonya|serbia|albania|bosnia|montenegro)\b/, 973],
+    [/\b(irak|erbil|bagdat|basra|iraq|baghdad)\b/, 974],
+    [/\b(fas|cezayir|tunus|misir|libya|morocco|algeria|tunisia|egypt|north africa)\b/, 975],
+    [/\b(nijerya|senegal|gana|kenya|etiyopya|tanzanya|nigeria|ghana|ethiopia|tanzania)\b/, 976],
+    [/\b(abd|amerika|kanada|new york|miami|houston|toronto|usa|canada)\b/, 977],
+    [/\b(italya|milano|roma|ispanya|madrid|barselona|portekiz|lizbon|italy|milan|spain|barcelona|portugal|lisbon)\b/, 978],
+    [/\b(polonya|varsova|cekya|prag|macaristan|budapeste|poland|warsaw|czech|prague|hungary|budapest)\b/, 979]
+  ];
+  var TR_REGION_RULES = [
+    [/\b(istanbul|maslak|levent|atasehir|sisli|ikitelli|tuzla|beylikduzu)\b/, 937],
+    [/\b(ankara|cankaya|sogutozu|cukurambar|ostim|sincan)\b/, 938],
+    [/\b(bursa|nilufer|nosab|dosab|gemlik|inegol)\b/, 940],
+    [/\b(antalya|mugla|bodrum|fethiye|marmaris|kusadasi|aydin)\b/, 941],
+    [/\b(kocaeli|gebze|dilovasi|izmit|cayirova|sakarya)\b/, 942],
+    [/\b(adana|mersin|gaziantep)\b/, 943],
+    [/\b(kayseri|konya|eskisehir)\b/, 944],
+    [/\b(tekirdag|corlu|cerkezkoy|kapakli|trakya)\b/, 945],
+    [/\b(samsun|trabzon|ordu|karadeniz)\b/, 946],
+    [/\b(diyarbakir|sanliurfa|mardin|van)\b/, 947],
+    [/\b(denizli|manisa|balikesir|canakkale)\b/, 948]
+  ];
 
   function searchB2bQa(normQuery, qWords, lang, dim) {
     var idx = ensureQaLangIndex(lang);
@@ -572,7 +672,7 @@
     var candHits = Object.create(null);
     var meaningfulWords = [];
     var totalWeight = 0;
-    var expandedMap = Object.create(null); // qWord -> matched index token & quality
+    var expandedMap = Object.create(null);
 
     for (var i = 0; i < qWords.length; i++) {
       var qw = qWords[i];
@@ -588,7 +688,6 @@
         var postings = idx.inv[qw];
         for (var p = 0; p < postings.length; p++) candHits[postings[p]] = (candHits[postings[p]] || 0) + w;
       } else if (qw.length >= 4 && !QA_STOP_WORDS[qw]) {
-        // Prefix / stem / Levenshtein fallback across indexed vocabulary
         var bestTok = null;
         var bestMult = 0;
         for (var v = 0; v < idx.vocab.length; v++) {
@@ -662,9 +761,12 @@
         }
       }
 
-      // Conciseness preference when recall ties (prefer focused core FAQ over 25-word matrix question unless matrix attributes also matched)
-      if (qTitleHits >= 2 && doc.len <= 13) sc += 0.06;
-      if (doc.len > 18 && meaningfulWords.length <= 4) sc -= 0.08;
+      // Core curated Q&A preference over verbose compositional matrix rows when user asks concise questions
+      if (doc.core) sc += 0.11;
+      if (qTitleHits >= 2 && doc.len <= 13) sc += 0.08;
+      if (doc.len > 18 && meaningfulWords.length <= 4) sc -= 0.14;
+      // Avoid generic colloquial openers (Q1121-1123) hijacking targeted technical queries
+      if (item.id >= 1121 && item.id <= 1123 && meaningfulWords.length >= 2) sc -= 0.16;
 
       // Dimension alignment for explicit cm queries
       if (dim && dim.cm && !dim.isAppliance) {
@@ -717,7 +819,7 @@
     var out = [];
     var seenText = Object.create(null);
     for (var k = 0; k < scores.length && out.length < 3; k++) {
-      var qLabel = lang === 'en' ? scores[k].item.qEn : scores[k].item.qTr;
+      var qLabel = scores[k].item.q;
       if (!seenText[qLabel]) {
         seenText[qLabel] = 1;
         out.push({ id: scores[k].item.id, q: qLabel });
@@ -735,7 +837,7 @@
     state.lastQaId = entry.id;
     state.lastQaSec = entry.sec;
     return {
-      readout: lang === 'tr' ? entry.aTr : entry.aEn,
+      readout: entry.a,
       skus: chosenSkus.filter(function (s) { return Boolean(findModel(s)); }),
       topicIds: ['B2B-QA-' + entry.sec],
       qaId: entry.id,
@@ -745,12 +847,19 @@
     };
   }
 
+  function getQaEntryById(id, lang) {
+    var lg = lang === 'en' ? 'en' : 'tr';
+    hydrateLangPack(lg);
+    return _qaCache[lg].byId[id] || null;
+  }
+
   /* =========================================================================
    * STAGE 3: MULTI-TURN, SPATIAL MATH & 1,130 B2B LIBRARY BRAIN (ZERO COST)
    * ========================================================================= */
   function solveUserQuery(rawQuery) {
     var lang = detectLanguage(rawQuery);
     activeLang = lang;
+    hydrateLangPack(lang);
 
     var folded = foldText(rawQuery);
     var ph = applyPhoneticFixes(folded);
@@ -759,17 +868,83 @@
     var dim = extractDimensions(norm);
 
     state.correctionLog = ph.fixes.length ? ph.fixes.join(', ') : '';
+    state.lastQaId = null;
+    state.lastQaSec = 0;
+
+    // 1. Bare greetings (NEVER pop open escalation form on hello/merhaba!)
+    if (/^(merhaba|selam|selamlar|slm|mrb|gunaydin|iyi gunler|iyi aksamlar|kolay gelsin|hello|hi|hey|good morning|good afternoon|good evening)[!.?]*$/.test(norm)) {
+      state.nicheCm = null;
+      return {
+        readout: lang === 'tr'
+          ? 'Merhaba! Size **ölçüye göre model eşleştirme** (ör. *175 cm klinik kahve köşesi*), **karşılama bankosu seçimi**, **1:1 AutoCAD DXF** indirme veya **kurumsal proje teklifi** konularında hemen yardımcı olabilirim. Aşağıdaki 9 kategorili hazır sorulardan seçebilir veya doğrudan yazabilirsiniz.'
+          : 'Welcome! I can assist with **wall-niche model matching** (e.g. *175 cm clinic coffee station*), **reception desk specification**, **1:1 AutoCAD DXF downloads** or **B2B project quotations**. Pick a category below or type your brief directly.',
+        skus: state.lockedSku ? [state.lockedSku] : ['PB-TP-01', 'PB-RX-05'],
+        topicIds: [],
+        escalate: false,
+        needsServerReasoning: false
+      };
+    }
+
+    // 2. Direct Contact / Email / Phone / Address / Location (NEVER match Q102 magnetic notice board!)
+    if (/\b(iletisim|bize ulasin|ulasmak|ulasabilir|telefon|tel no|adres|neredesiniz|nerede|konum|eposta|e posta|mail|contact|phone|email|address|where are you|located|location)\b/.test(norm) && !/\b(duyuru|pano|magnetic|notice)\b/.test(norm)) {
+      state.nicheCm = null;
+      var cUrl = lang === 'tr' ? 'https://pourblock.com/tr/iletisim.html' : 'https://pourblock.com/contact.html';
+      return {
+        readout: lang === 'tr'
+          ? 'POURBLOCK Kurumsal Proje Masası — **İzmir, Türkiye** üretim merkezimizden Türkiye geneli ve Avrupa’ya hizmet veriyoruz. Kurumsal e-posta: **info@pourblock.com** · İletişim sayfası: ' + cUrl + ' · Doğrudan WhatsApp: https://wa.me/' + kb.waNumber
+          : 'POURBLOCK Corporate Project Desk — manufacturing in **Izmir, Turkey**, shipping across Turkey, Europe and global markets. Corporate email: **info@pourblock.com** · Contact page: ' + cUrl + ' · Direct WhatsApp: https://wa.me/' + kb.waNumber,
+        skus: [],
+        topicIds: ['CONTACT'],
+        escalate: false,
+        needsServerReasoning: false
+      };
+    }
+
+    // 3. Deterministic Short Commercial Intents (guarantees zero misrouting on 1-3 word queries)
+    var matchedFinishQuick = null;
+    kb.finishes.forEach(function (f) {
+      (f.tokens || []).forEach(function (tok) {
+        if (fuzzyPhraseScore(norm, qWords, tok) >= 0.85) matchedFinishQuick = f;
+      });
+    });
+
+    if (/^(fiyat|fiyatlar|fiyati|fiyat listesi|maliyet|kac tl|kac lira|kac euro|price|prices|pricing|cost|how much|budget)$/.test(norm)) {
+      var pEntry = getQaEntryById(626, lang);
+      if (pEntry) return applyQaEntryToState(pEntry, lang, matchedFinishQuick);
+    }
+    if (/^(numune|kartela|numune kutusu|renk ornegi|sample|samples|sample box|swatch|swatches|finish box)$/.test(norm)) {
+      var sEntry = getQaEntryById(517, lang);
+      if (sEntry) return applyQaEntryToState(sEntry, lang, matchedFinishQuick);
+    }
+    if (/\b(kac gunde gelir|kac gun surer|teslim suresi|teslimat suresi|termin suresi|termin|lead time|delivery time)\b/.test(norm) && !dim.cm) {
+      var lEntry = getQaEntryById(919, lang);
+      if (lEntry) return applyQaEntryToState(lEntry, lang, matchedFinishQuick);
+    }
+    if (/^(garanti|garanti suresi|warranty|guarantee|garanti ne kadar|garanti kac yil)$/.test(norm)) {
+      var wEntry = getQaEntryById(924, lang);
+      if (wEntry) return applyQaEntryToState(wEntry, lang, matchedFinishQuick);
+    }
+
+    // 4. Exact Country & Turkish Regional Shipping Corridors when no specific export sub-topic is asked
+    if (!EXPORT_SUBTOPIC_RX.test(norm) && qWords.length <= 6 && !dim.cm && !/\b(bayi|dealer|distributor|fiyat|price|numune|sample|kahve makine|franke|jura|wmf)\b/.test(norm)) {
+      for (var cr = 0; cr < COUNTRY_ROUTE_RULES.length; cr++) {
+        if (COUNTRY_ROUTE_RULES[cr][0].test(norm)) {
+          var cEntry = getQaEntryById(COUNTRY_ROUTE_RULES[cr][1], lang);
+          if (cEntry) return applyQaEntryToState(cEntry, lang, matchedFinishQuick);
+        }
+      }
+      for (var rr = 0; rr < TR_REGION_RULES.length; rr++) {
+        if (TR_REGION_RULES[rr][0].test(norm)) {
+          var rEntry = getQaEntryById(TR_REGION_RULES[rr][1], lang, matchedFinishQuick);
+          if (rEntry) return applyQaEntryToState(rEntry, lang, matchedFinishQuick);
+        }
+      }
+    }
 
     var activeSku = state.displayedSkus[0] || state.lockedSku || 'PB-TP-01';
     var activeModel = findModel(activeSku) || kb.models[0];
     var activeVar = getVariant(activeModel.sku);
-
-    var matchedFinish = null;
-    kb.finishes.forEach(function (f) {
-      (f.tokens || []).forEach(function (tok) {
-        if (fuzzyPhraseScore(norm, qWords, tok) >= 0.85) matchedFinish = f;
-      });
-    });
+    var matchedFinish = matchedFinishQuick;
 
     var asksLarger = /\b(buyugu|genisi|next larger|next size|switch to larger)\b/.test(norm) || (qWords.length <= 6 && /\b(buyuk|genis|larger|wider|bigger)\b/.test(norm));
     var asksSmaller = (/\b(kucugu|dari|switch to compact|compact size)\b/.test(norm) || (qWords.length <= 6 && /\b(kucuk|dar|smaller|narrower)\b/.test(norm))) && !dim.cm;
@@ -881,20 +1056,19 @@
       };
     }
 
-    // Score 1,130-entry Bilingual Corporate B2B Q&A Library (<3ms inverted index)
-    state.lastQaId = null;
-    state.lastQaSec = 0;
+    // Score 1,130-entry Bilingual Corporate B2B Q&A Library (<2ms inverted index)
     var b2bMatch = searchB2bQa(norm, qWords, lang, dim);
+    var wantsCustomSizeText = /\b(ozel olcu|ara olcu|custom size|bespoke|non standard|non-standard)\b/.test(norm);
 
-    // Direct high-confidence B2B Q&A match when no custom spatial niche math is needed, OR when Section 9 / explicit non-standard width B2B Q&A matches strongly
-    if (b2bMatch && b2bMatch.score >= 0.88 && (!dim.cm || b2bMatch.entry.sec === 9 || b2bMatch.score >= 1.15)) {
+    // Direct high-confidence B2B Q&A match when NO spatial wall-niche math is requested (or user explicitly asks custom/bespoke sizing or Section 9 commercial quote)
+    if (b2bMatch && b2bMatch.score >= 0.88 && (!dim.cm || wantsCustomSizeText || b2bMatch.entry.sec === 9 && b2bMatch.entry.id <= 1100)) {
       state.nicheCm = null;
       return applyQaEntryToState(b2bMatch.entry, lang, matchedFinish);
     }
 
-    // Score Knowledge Topics
+    // Score Single-Source-of-Truth Topic Intents (answers read directly from b2b-qa-library.json)
     var matchedTopics = [];
-    (kb.knowledgeTopics || []).forEach(function (topic) {
+    (kb.topicIntents || []).forEach(function (topic) {
       var bestTopicScore = 0;
       topic.keywords.forEach(function (kw) {
         var sc = fuzzyPhraseScore(norm, qWords, kw);
@@ -996,8 +1170,10 @@
 
     // Coordinated Reception + Coffee Suite Pairing when both requested
     if (wantsReception && wantsCoffee) {
-      var rxPick = scoredModels.find(function (x) { return x.model.collection === 'reception'; });
-      var cfPick = scoredModels.find(function (x) { return x.model.collection === 'coffee'; });
+      var rxList = scoredModels.filter(function (x) { return x.model.collection === 'reception'; });
+      var cfList = scoredModels.filter(function (x) { return x.model.collection === 'coffee'; });
+      var rxPick = wantsClinic ? (rxList.find(function (x) { return x.model.sku === 'PB-RX-02'; }) || rxList[0]) : rxList[0];
+      var cfPick = wantsClinic ? (cfList.find(function (x) { return x.model.sku === 'PB-TP-03'; }) || cfList[0]) : cfList[0];
       if (rxPick && cfPick) {
         var suiteFin = matchedFinish ? matchedFinish.code : (wantsClinic ? 'FIN-03' : rxPick.model.defaultFinish);
         var chooseSz = function (mdl) {
@@ -1011,7 +1187,10 @@
         var pairText = lang === 'tr'
           ? 'BÜTÜNLEŞİK PROJE TAKIMI: Giriş için **' + rxPick.model.nameTr + ' (' + rxPick.model.sku + ')** karşılama bankosu ile ikram alanı için **' + cfPick.model.nameTr + ' (' + cfPick.model.sku + ')** ünitesi **' + suiteFin + '** yüzeyde eşleştirildi.'
           : 'COORDINATED ARCHITECTURAL SUITE: Paired **' + rxPick.model.nameEn + ' (' + rxPick.model.sku + ')** reception with **' + cfPick.model.nameEn + ' (' + cfPick.model.sku + ')** in **' + suiteFin + '**.';
-        if (matchedTopics.length) pairText += ' ' + (lang === 'tr' ? matchedTopics[0].topic.answerTr : matchedTopics[0].topic.answerEn);
+        if (matchedTopics.length) {
+          var tSrc = getQaEntryById(matchedTopics[0].topic.qaId, lang);
+          if (tSrc) pairText += ' ' + tSrc.a;
+        }
         return {
           readout: pairText,
           skus: [rxPick.model.sku, cfPick.model.sku],
@@ -1078,7 +1257,8 @@
 
       if (hasTopic) {
         matchedTopics.slice(0, 2).forEach(function (mt) {
-          parts.push(lang === 'tr' ? mt.topic.answerTr : mt.topic.answerEn);
+          var tEntry = getQaEntryById(mt.topic.qaId, lang);
+          if (tEntry) parts.push(tEntry.a);
           if (mt.topic.escalate) shouldEscalate = true;
           if (!chosenSkus.length && mt.topic.suggestSkus && mt.topic.suggestSkus.length) {
             chosenSkus = mt.topic.suggestSkus.slice(0, 2);
@@ -1088,7 +1268,7 @@
       } else if (b2bMatch && b2bMatch.score >= 0.64) {
         state.lastQaId = b2bMatch.entry.id;
         state.lastQaSec = b2bMatch.entry.sec;
-        parts.push(lang === 'tr' ? b2bMatch.entry.aTr : b2bMatch.entry.aEn);
+        parts.push(b2bMatch.entry.a);
         if (b2bMatch.entry.escalate) shouldEscalate = true;
       }
 
@@ -1390,13 +1570,15 @@
   }
 
   function getCategoryPool(catId) {
-    ensureDecodedQa();
+    var lg = activeLang === 'en' ? 'en' : 'tr';
+    hydrateLangPack(lg);
+    var slot = _qaCache[lg];
     var cats = kb.qaCategories || [];
     var catObj = cats.find(function (c) { return c.id === catId; }) || cats[0];
     var out = [];
     var seen = Object.create(null);
+    var preview = kb.qaFeaturedPreview || {};
 
-    // If on a locked product page and viewing Top Questions (0), surface contextual SKU starters first
     if (catId === 0 && state.contextKey === 'product' && state.lockedSku) {
       var lm = findModel(state.lockedSku);
       var isTr = activeLang === 'tr';
@@ -1409,21 +1591,25 @@
 
     if (catObj && Array.isArray(catObj.featuredIds)) {
       catObj.featuredIds.forEach(function (fid) {
-        var e = _qaCache.byId[fid];
+        var e = slot.byId[fid];
         if (e && !seen[e.id]) {
           seen[e.id] = 1;
-          out.push({ id: e.id, label: activeLang === 'tr' ? e.qTr : e.qEn });
+          out.push({ id: e.id, label: e.q });
+        } else if (!e && preview[fid] && !seen[fid]) {
+          seen[fid] = 1;
+          out.push({ id: fid, label: lg === 'en' ? preview[fid][1] : preview[fid][0] });
         }
       });
     }
 
-    if (catId > 0 && _qaCache.bySec[catId]) {
-      var secList = _qaCache.bySec[catId];
-      for (var i = 0; i < secList.length && out.length < 36; i++) {
+    // Uncapped browse access to ALL 1,130 Q&As across every category!
+    if (catId > 0 && slot.bySec[catId]) {
+      var secList = slot.bySec[catId];
+      for (var i = 0; i < secList.length; i++) {
         var se = secList[i];
         if (!seen[se.id]) {
           seen[se.id] = 1;
-          out.push({ id: se.id, label: activeLang === 'tr' ? se.qTr : se.qEn });
+          out.push({ id: se.id, label: se.q });
         }
       }
     }
@@ -1436,7 +1622,6 @@
     var cats = kb.qaCategories || [];
     if (!cats.length) return '';
 
-    // Collapse cleanly when an answer is displayed unless user explicitly toggled browseOpen
     if (state.lastReadout && !state.browseOpen) {
       return '<button type="button" class="pbtBrowseToggle" data-qa-browse-toggle="1"><span>' + escHtml(copy.browseShow) + '</span><i>▾</i></button>';
     }
@@ -1470,7 +1655,7 @@
     return (
       '<div class="pbtStartersHead">' +
         '<span class="pbtSubLabel">' + escHtml(copy.startersTitle) + '</span>' +
-        '<div style="display:flex;gap:6px;flex-wrap:wrap">' + cycleHtml + headBtn + '</div>' +
+        '<div class="pbtHeadBtns">' + cycleHtml + headBtn + '</div>' +
       '</div>' +
       '<div class="pbtCatBar" role="tablist">' + pillsHtml + '</div>' +
       '<div class="pbtQaList">' + listHtml + '</div>'
@@ -1667,7 +1852,8 @@
 
     // Prepend 2 highly relevant unused ready-made questions from the active B2B Q&A section when available
     if (state.lastQaSec > 0) {
-      ensureDecodedQa();
+      var lgF = activeLang === 'en' ? 'en' : 'tr';
+      hydrateLangPack(lgF);
       var cats = kb.qaCategories || [];
       var secCat = cats.find(function (c) { return c.id === state.lastQaSec; });
       if (secCat && Array.isArray(secCat.featuredIds)) {
@@ -1675,9 +1861,9 @@
         for (var fi = 0; fi < secCat.featuredIds.length && addedFromLib < 2; fi++) {
           var candId = secCat.featuredIds[fi];
           if (candId === state.lastQaId) continue;
-          var candEntry = _qaCache.byId[candId];
+          var candEntry = _qaCache[lgF].byId[candId];
           if (!candEntry) continue;
-          var cLabel = isTr ? candEntry.qTr : candEntry.qEn;
+          var cLabel = candEntry.q;
           var cFold = foldText(cLabel);
           if (asked.indexOf(cFold) !== -1) continue;
           pool.unshift([cLabel, '@@QA:' + candEntry.id]);
@@ -1877,17 +2063,18 @@
     if (sBox) { sBox.hidden = true; sBox.innerHTML = ''; }
   }
 
-  function runQaById(qaId) {
-    ensureDecodedQa();
-    var entry = _qaCache.byId[parseInt(qaId, 10)];
+  async function runQaById(qaId) {
+    var lg = activeLang === 'en' ? 'en' : 'tr';
+    await ensureQaPack(lg);
+    var entry = _qaCache[lg].byId[parseInt(qaId, 10)];
     if (!entry) return;
     hideLiveSuggestions();
-    var qText = activeLang === 'tr' ? entry.qTr : entry.qEn;
+    var qText = entry.q;
     state.lastQuery = qText;
     state.browseOpen = false;
     state.nicheCm = null;
     state.transcript.push({ role: 'user', text: qText });
-    var res = applyQaEntryToState(entry, activeLang, null);
+    var res = applyQaEntryToState(entry, lg, null);
     state.lastReadout = res.readout;
     state.lastTopicIds = res.topicIds || [];
     if (res.skus && res.skus.length) state.displayedSkus = res.skus;
@@ -1904,6 +2091,8 @@
     hideLiveSuggestions();
     state.browseOpen = false;
     if (modeId) state.activeMode = modeId;
+    var qLang = detectLanguage(clean);
+    await ensureQaPack(qLang);
     state.lastQuery = clean;
     state.transcript.push({ role: 'user', text: clean });
 
@@ -2043,11 +2232,11 @@
       '</header>' +
       '<div class="pbtBody">' +
         '<div class="pbtHello"><h3 data-t-hello></h3><p data-t-hellosub></p></div>' +
-        '<div class="pbtQuick" data-t-quick></div>' +
         '<form class="pbtCmdBox"><div class="pbtCmdRow">' +
           '<input class="pbtInput" type="text" autocomplete="off">' +
           '<button class="pbtRunBtn" type="submit"></button>' +
         '</div><div class="pbtSuggest" data-t-suggest hidden></div></form>' +
+        '<div class="pbtQuick" data-t-quick></div>' +
         '<div class="pbtStarters" data-t-starters></div>' +
         '<section class="pbtReadout" aria-live="polite" hidden>' +
           '<div class="pbtReadoutText"></div>' +
@@ -2082,6 +2271,7 @@
           state.lastReadout = '';
           renderTerminalState(false);
           syncDockButton();
+          ensureQaPack(activeLang);
         }
         return;
       }
@@ -2093,8 +2283,10 @@
         return;
       }
       if (ev.target.closest('[data-qa-cycle]')) {
-        state.qaPage = (state.qaPage || 0) + 1;
-        renderTerminalState(false);
+        ensureQaPack(activeLang).then(function () {
+          state.qaPage = (state.qaPage || 0) + 1;
+          renderTerminalState(false);
+        });
         return;
       }
       if (ev.target.closest('[data-qa-browse-toggle]')) {
@@ -2193,8 +2385,12 @@
     });
 
     var cmdInputEl = deskEl.querySelector('.pbtInput');
+    cmdInputEl.addEventListener('focus', function () { ensureQaPack(activeLang); });
     cmdInputEl.addEventListener('input', function () {
-      var matches = suggestLiveReadyQuestions(cmdInputEl.value);
+      var val = cmdInputEl.value;
+      var qLang = detectLanguage(val);
+      if (!_qaCache[qLang].loaded) { ensureQaPack(qLang); return; }
+      var matches = suggestLiveReadyQuestions(val);
       var sBox = deskEl.querySelector('[data-t-suggest]');
       if (!matches.length) {
         sBox.hidden = true;
@@ -2230,6 +2426,7 @@
       state.qaPage = 0;
     }
     activeLang = document.body?.getAttribute('data-lang') === 'en' ? 'en' : (typeof en === 'boolean' ? (en ? 'en' : 'tr') : activeLang);
+    ensureQaPack(activeLang);
     renderTerminalState(false);
 
     backdropEl.hidden = false;
@@ -2259,6 +2456,18 @@
 
   detectSiteContext();
   syncDockButton();
+
+  // Warm the active-language Q&A pack on hover / touch / focus or browser idle (0 B on initial paint!)
+  if (dock) {
+    var warmPack = function () { ensureQaPack(activeLang); };
+    dock.addEventListener('pointerenter', warmPack, { passive: true, once: true });
+    dock.addEventListener('touchstart', warmPack, { passive: true, once: true });
+    dock.addEventListener('focusin', warmPack, { passive: true, once: true });
+  }
+  window.addEventListener?.('load', function () {
+    var schedule = window.requestIdleCallback || function (cb) { setTimeout(cb, 3200); };
+    schedule(function () { ensureQaPack(activeLang); });
+  }, { once: true });
 
   // Smart scroll collapse (keeps compact emblem while deep-scrolling)
   var prevScroll = window.scrollY || 0;
@@ -2296,8 +2505,9 @@
     sessionId: sessionId,
     open: openTerminal,
     close: closeTerminal,
+    ensureQaPack: ensureQaPack,
     runQuery: function (q) { openTerminal(q); },
-    runQaById: function (id) { openTerminal(); runQaById(id); },
+    runQaById: function (id) { openTerminal(); return runQaById(id); },
     solveUserQuery: solveUserQuery,
     searchB2bQa: function (q, lg) {
       var l = lg || detectLanguage(q);

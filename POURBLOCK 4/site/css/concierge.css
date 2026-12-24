@@ -63,6 +63,8 @@
     width: 72px;
     min-height: 74px;
     flex: none;
+    border-radius: 6px 0 0 6px;
+    background-clip: padding-box;
     background: var(--pbt-chamber);
     border-right: 1px solid rgba(196, 168, 119, 0.16);
     transition: background-color 0.22s ease;
@@ -185,23 +187,25 @@
   .pbtBody {
     position: relative; flex: 1 1 auto; min-height: 0;
     overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain;
-    padding: 18px 16px; display: flex; flex-direction: column; gap: 14px;
+    padding: 14px 15px; display: flex; flex-direction: column; gap: 11px;
     scrollbar-width: thin;
   }
-  .pbtHello h3 { margin: 0; font: 600 22px/1.2 var(--pbt-head); letter-spacing: -0.02em; color: #1b1b19; overflow-wrap: break-word; }
-  .pbtHello p { margin: 6px 0 0; font: 400 14.5px/1.5 var(--pbt-body); color: #5c5a52; }
+  .pbtHello h3 { margin: 0; font: 600 20px/1.18 var(--pbt-head); letter-spacing: -0.02em; color: #1b1b19; overflow-wrap: break-word; }
+  .pbtHello p { margin: 4px 0 0; font: 400 13.5px/1.42 var(--pbt-body); color: #5c5a52; }
 
-  .pbtQuick { display: flex; flex-direction: column; gap: 8px; }
+  .pbtQuick {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
+  }
   .pbtQuickBtn {
-    width: 100%; min-height: 58px; padding: 10px 14px;
-    display: flex; flex-direction: column; justify-content: center; gap: 2px; text-align: left;
+    width: 100%; min-width: 0; min-height: 46px; padding: 7px 6px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; text-align: center;
     background: #ffffff; color: #1b1b19;
-    border: 1.5px solid #ddd8cb; border-radius: 10px; cursor: pointer;
+    border: 1.5px solid #ddd8cb; border-radius: 9px; cursor: pointer;
     transition: border-color 0.15s ease, background-color 0.15s ease;
   }
   .pbtQuickBtn:hover { border-color: var(--pbt-brass-deep); background: #fcfaf5; }
-  .pbtQuickTitle { font: 600 15.5px/1.3 var(--pbt-body); overflow-wrap: break-word; }
-  .pbtQuickHint { font: 400 12.5px/1.35 var(--pbt-body); color: #7a776d; }
+  .pbtQuickTitle { font: 600 12.5px/1.2 var(--pbt-body); overflow-wrap: break-word; }
+  .pbtQuickHint { font: 400 10.5px/1.2 var(--pbt-body); color: #7a776d; }
 
   /* Neutralise the site-wide form{padding;background} and form input{height;margin} rules */
   .pbtTerminal form.pbtCmdBox { margin: 0; padding: 0; background: transparent; }
@@ -268,24 +272,29 @@
   }
   .pbtBrowseToggle:hover { border-color: var(--pbt-brass-deep); background: #f3ede0; }
   .pbtStartersHead {
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-    gap: 6px 8px; min-width: 0;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; min-width: 0; flex-wrap: nowrap;
   }
+  .pbtStartersHead .pbtSubLabel { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .pbtHeadBtns { display: inline-flex; gap: 5px; flex: none; }
   .pbtCycleBtn {
     min-height: 28px; padding: 4px 10px; border-radius: 999px;
     border: 1px solid #d7d0c0; background: #f7f4ec; color: var(--pbt-brass-deep);
-    font: 600 11.5px/1.2 var(--pbt-body); cursor: pointer; white-space: nowrap;
+    font: 600 11px/1.2 var(--pbt-body); cursor: pointer; white-space: nowrap;
     transition: border-color 0.15s ease, background-color 0.15s ease;
   }
   .pbtCycleBtn:hover { border-color: var(--pbt-brass-deep); background: #efe7d6; color: #12110f; }
   .pbtCatBar {
-    display: flex; flex-wrap: wrap; gap: 5px; min-width: 0;
+    display: flex; flex-wrap: nowrap; gap: 5px; min-width: 0;
+    overflow-x: auto; overflow-y: hidden; scrollbar-width: none;
+    -webkit-overflow-scrolling: touch; padding: 1px 0 3px;
   }
+  .pbtCatBar::-webkit-scrollbar { display: none; }
   .pbtCatPill {
-    min-height: 30px; max-width: 100%; padding: 5px 10px; border-radius: 999px;
+    flex: none; min-height: 30px; padding: 5px 11px; border-radius: 999px;
     border: 1px solid #dbd4c5; background: #f8f6f0; color: #3a3730;
     font: 500 12px/1.2 var(--pbt-body); cursor: pointer;
-    overflow-wrap: break-word; text-align: center;
+    white-space: nowrap; text-align: center;
     transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
   }
   .pbtCatPill:hover { border-color: var(--pbt-brass-deep); background: #f1eadc; color: #12110f; }
@@ -522,7 +531,7 @@
   @media (max-width: 370px) {
     a#corpWa.corpWaDock .corpWaCopy, a#corpWa.corpWaDock .corpWaArrow { display: none; }
     a#corpWa.corpWaDock { min-height: 52px; }
-    a#corpWa.corpWaDock .corpWaEmblem { width: 52px; min-height: 52px; border-right: 0; }
+    a#corpWa.corpWaDock .corpWaEmblem { width: 52px; min-height: 52px; border-right: 0; border-radius: 6px; }
   }
   @media (prefers-reduced-motion: reduce) {
     a#corpWa.corpWaDock, .pbtTerminal, .pbtBackdrop { transition: none !important; animation: none !important; }

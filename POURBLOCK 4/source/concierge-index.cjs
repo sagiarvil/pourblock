@@ -334,6 +334,24 @@ const PHONETIC_FIXES = {
   mikrodolga: 'mikrodalga', bulask: 'bulasik', frnke: 'franke', nespreso: 'nespresso'
 };
 
+// Single-source-of-truth intent triggers mapped directly to canonical b2b-qa-library.json IDs (zero text duplication)
+const TOPIC_INTENTS = [
+  { id: 'UTIL-PLUMBING', qaId: 19, keywords: ['su tesisati', 'tesisat', 'tesisatsiz', 'gider', 'sebeke', 'boru', 'musluk', 'plumbing', 'water line', 'drain', 'mains water', 'piping'], suggestSkus: ['PB-TP-01', 'PB-KS-01'], escalate: false },
+  { id: 'UTIL-FRIDGE-COOLER', qaId: 18, keywords: ['mini buzdolabi', 'buzdolabi', 'sut sogutucu', 'sogutucu', 'sebil', 'damacana', 'ice maker', 'fridge', 'refrigerator', 'milk cooler', 'water dispenser', 'bottled'], suggestSkus: ['PB-TP-01', 'PB-TP-02'], escalate: false },
+  { id: 'UTIL-STEAM-MOISTURE', qaId: 52, keywords: ['buhar', 'nem', 'sisme', 'su dokulurse', 'dayanikli', 'kabarma', 'islak', 'steam', 'moisture', 'swelling', 'waterproof', 'spill'], suggestSkus: ['PB-TP-02', 'PB-KS-01'], escalate: false },
+  { id: 'UTIL-ELECTRICAL-CABLE', qaId: 298, keywords: ['elektrik', 'priz', 'sigorta', 'amper', 'watt', 'kablo', 'led', 'aydinlatma', 'trafo', 'monitor', 'electrical', 'power', 'socket', 'circuit', 'cable', 'grommet', 'lighting'], suggestSkus: ['PB-RX-05', 'PB-TP-01'], escalate: false },
+  { id: 'LOG-ELEVATOR-MODULAR', qaId: 925, keywords: ['asansor', 'asansore', 'kapidan', 'kac parca', 'tasima', 'dar merdiven', 'kat', 'elevator', 'lift', 'doorway', 'pieces', 'modular blocks', 'staircase'], suggestSkus: ['PB-RX-06', 'PB-TP-01'], escalate: false },
+  { id: 'INST-ASSEMBLY-FLOOR', qaId: 932, keywords: ['montaj', 'kurulum', 'terazi', 'egri zemin', 'duvara sabitleme', 'ayak', 'assembly', 'installation', 'leveling', 'uneven floor', 'anchoring'], suggestSkus: ['PB-TP-01', 'PB-RX-01'], escalate: false },
+  { id: 'OPS-WASTE-CUPS', qaId: 16, keywords: ['cop', 'atik', 'posa', 'bardak', 'dispanser', 'pecete', 'temizlik', 'waste', 'trash', 'chute', 'grounds', 'cup dispenser'], suggestSkus: ['PB-TP-03', 'PB-KS-01'], escalate: false },
+  { id: 'CLINIC-ADA-HYGIENE', qaId: 293, keywords: ['engelli', 'tekerlekli sandalye', 'ada', 'dezenfektan', 'alkol', 'steril', 'hijyenik', 'wheelchair', 'accessible', 'disinfectant', 'hygiene'], suggestSkus: ['PB-RX-02', 'PB-TP-03'], escalate: false },
+  { id: 'MAT-CARCASS-LOGO', qaId: 525, keywords: ['malzeme', 'mdf', 'mdflam', 'sunta', 'suntalam', 'mentese', 'ray', 'frenli', 'logo', 'isimlik', 'tabela', 'samet', 'material', 'carcass', 'hardware', 'hinge', 'branding', 'nameplate'], suggestSkus: ['PB-RX-05', 'PB-TP-02'], escalate: false },
+  { id: 'MAT-SAMPLES', qaId: 517, keywords: ['numune', 'kartela', 'renk ornegi', 'malzeme kutusu', 'sample', 'swatch', 'finish box', 'material sample'], suggestSkus: ['PB-TP-02', 'PB-RX-05'], escalate: true },
+  { id: 'CAD-DXF-ARCHIVE', qaId: 625, keywords: ['autocad', 'dxf', 'dwg', 'cizim', 'cad', 'sartname', 'teknik foy', 'a4', 'svg', 'bim', 'revit', 'sketchup', 'drawing', 'spec sheet', 'datasheet'], suggestSkus: ['PB-TP-01', 'PB-RX-05'], escalate: false },
+  { id: 'LOG-EXPORT-DELIVERY', qaId: 919, keywords: ['teslim', 'teslimat', 'termin', 'kac gun', 'nakliye', 'kargo', 'avrupa', 'almanya', 'ingiltere', 'hollanda', 'fransa', 'ihracat', 'gumruk', 'euro', 'fatura', 'shipping', 'delivery', 'lead time', 'europe', 'germany', 'frankfurt', 'munich', 'uk', 'london', 'export', 'customs', 'invoice'], suggestSkus: [], escalate: true },
+  { id: 'COMM-TRADE-PARTNER', qaId: 825, keywords: ['bayilik', 'bayi', 'mimar indirimi', 'is birligi', 'yuklenici', 'muteahhit', 'ihale', 'oem', 'dealer', 'distributor', 'architect trade', 'contractor', 'tender', 'partnership'], suggestSkus: ['PB-KS-01', 'PB-TP-01'], escalate: true },
+  { id: 'COMM-PRICE-CUSTOM', qaId: 626, keywords: ['fiyat', 'fiyati', 'kac tl', 'kac lira', 'kac euro', 'maliyet', 'butce', 'iskonto', 'indirim', 'teklif', 'ozel olcu', 'ozel uretim', 'ozel renk', 'ral', 'duvardan duvara', 'price', 'pricing', 'cost', 'how much', 'quote', 'discount', 'custom size', 'bespoke', 'custom color'], suggestSkus: [], escalate: true }
+];
+
 const TR_FOLD_MAP = {
   'ç': 'c', 'Ç': 'c', 'ğ': 'g', 'Ğ': 'g', 'ı': 'i', 'I': 'i', 'İ': 'i',
   'ö': 'o', 'Ö': 'o', 'ş': 's', 'Ş': 's', 'ü': 'u', 'Ü': 'u'
@@ -346,47 +364,81 @@ function foldCompilerText(raw) {
   return out.replace(/[^a-z0-9+\-\s]/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
-const QA_MACROS = [
-  ['$0', 'https://wa.me/905393333303'],
-  ['$1', 'https://pourblock.com/tr/kahve-koseleri.html'],
-  ['$2', 'https://pourblock.com/tr/karsilama-bankolari.html'],
-  ['$3', 'https://pourblock.com/tr/mimari-yuzeyler.html'],
-  ['$4', 'https://pourblock.com/tr/#/tum-modeller'],
-  ['$5', 'https://pourblock.com/tr/proje-paketleri.html'],
-  ['$6', 'https://pourblock.com/tr/mimar-ve-bayi-kutuphanesi.html'],
-  ['$7', 'https://pourblock.com/office-coffee-stations.html'],
-  ['$8', 'https://pourblock.com/reception-desks.html'],
-  ['$9', 'https://pourblock.com/architectural-finishes.html'],
-  ['$A', 'https://pourblock.com/#/all-models'],
-  ['$B', 'https://pourblock.com/project-suites.html'],
-  ['$C', 'https://pourblock.com/trade-and-cad-library.html'],
-  ['$D', 'POURBLOCK Kurumsal Proje Masası'],
-  ['$E', 'the POURBLOCK Corporate Project Desk'],
-  ['$F', 'Modellerimizi `$1` adresinden inceleyebilir, '],
-  ['$G', 'Modellerimizi `$1` sayfasında inceleyebilir, '],
-  ['$H', 'Modellerimizi `$2` sayfasında inceleyebilir, '],
-  ['$I', 'Modellerimizi `$2` adresinde görebilir, '],
-  ['$J', 'Güncel modellerimizi `$2` adresinde görebilir, '],
-  ['$K', 'Malzeme alternatiflerimizi `$3` bölümünde inceleyebilir, '],
-  ['$L', 'Paket seçeneklerimizi `$5` adresinden inceleyebilir, '],
-  ['$M', 'Başvuru için `$6` sayfasını inceleyebilir veya doğrudan $D ile görüşmek için mesaj atabilirsiniz: $0'],
-  ['$N', 'Projenize özel ihracat planlaması ve fiyat teklifi için doğrudan $D ile iletişime geçebilirsiniz: $0'],
-  ['$O', 'Explore modular base designs at `$7` or message us directly for a B2B quote in this exact footprint and specification: $0'],
-  ['$P', 'Browse our architectural desk collection at `$8` or message us directly for a tailored B2B project quote: $0'],
-  ['$Q', 'Compare our architectural finish palettes at `$9` or message us to select the optimal surface grade for your project: $0'],
-  ['$R', 'Inspect curated bundles at `$B` or message us directly for consolidated suite pricing: $0'],
-  ['$S', 'Review our partnership resources at `$C` or message $E directly to connect: $0'],
-  ['$T', 'Contact $E directly for tailored export logistics planning and a formal EUR/USD quotation: $0']
-];
+// Auto-mined high-frequency sentence & phrase dictionary for maximum raw + Brotli compression
+function buildAutoDictionary(strings) {
+  const staticPhrases = [
+    'https://wa.me/905393333303',
+    'https://pourblock.com/tr/kahve-koseleri.html',
+    'https://pourblock.com/tr/karsilama-bankolari.html',
+    'https://pourblock.com/tr/mimari-yuzeyler.html',
+    'https://pourblock.com/tr/#/tum-modeller',
+    'https://pourblock.com/tr/proje-paketleri.html',
+    'https://pourblock.com/tr/mimar-ve-bayi-kutuphanesi.html',
+    'https://pourblock.com/office-coffee-stations.html',
+    'https://pourblock.com/reception-desks.html',
+    'https://pourblock.com/architectural-finishes.html',
+    'https://pourblock.com/#/all-models',
+    'https://pourblock.com/project-suites.html',
+    'https://pourblock.com/trade-and-cad-library.html',
+    'POURBLOCK Kurumsal Proje Masası',
+    'the POURBLOCK Corporate Project Desk'
+  ];
 
-function compressWithMacros(str) {
-  let out = String(str || '');
-  // Apply URL/entity macros first ($0..$E), then compound sentence macros ($F..$T)
-  for (let i = 0; i < 15; i++) {
-    out = out.split(QA_MACROS[i][1]).join(QA_MACROS[i][0]);
+  // Mine repeated 5-word and 3-word n-grams / sentence clauses from the corpus
+  const freq = new Map();
+  for (const raw of strings) {
+    if (!raw || raw.length < 18) continue;
+    const chunks = raw.split(/(?<=[.!?]) +|[,;—–:]+/);
+    for (const ch of chunks) {
+      const c = ch.trim();
+      if (c.length >= 16 && c.length <= 180) freq.set(c, (freq.get(c) || 0) + 1);
+    }
+    const words = raw.split(' ');
+    for (let n of [8, 6, 4]) {
+      for (let i = 0; i + n <= words.length; i += 2) {
+        const ng = words.slice(i, i + n).join(' ');
+        if (ng.length >= 18) freq.set(ng, (freq.get(ng) || 0) + 1);
+      }
+    }
   }
-  for (let i = 15; i < QA_MACROS.length; i++) {
-    out = out.split(QA_MACROS[i][1]).join(QA_MACROS[i][0]);
+
+  const mined = [...freq.entries()]
+    .map(([phrase, count]) => ({ phrase, count, savings: (count - 1) * (phrase.length - 4) }))
+    .filter((x) => x.count >= 4 && x.savings >= 180)
+    .sort((a, b) => b.savings - a.savings)
+    .slice(0, 220)
+    .map((x) => x.phrase);
+
+  const unique = [];
+  const seen = new Set();
+  for (const p of [...mined, ...staticPhrases]) {
+    if (!seen.has(p) && p.length >= 8) {
+      seen.add(p);
+      unique.push(p);
+    }
+  }
+  unique.sort((a, b) => b.length - a.length);
+  return unique;
+}
+
+function encodeWithDict(str, dict) {
+  let out = String(str || '');
+  for (let i = 0; i < dict.length; i++) {
+    const p = dict[i];
+    if (out.includes(p)) {
+      out = out.split(p).join('§' + i.toString(36) + ';');
+    }
+  }
+  return out;
+}
+
+function decodeWithDict(str, dict) {
+  let out = String(str || '');
+  for (let i = dict.length - 1; i >= 0; i--) {
+    const tok = '§' + i.toString(36) + ';';
+    if (out.includes(tok)) {
+      out = out.split(tok).join(dict[i]);
+    }
   }
   return out;
 }
@@ -405,184 +457,77 @@ function extractExtraSearchTokens(primaryQ, variants, keywords) {
   return extra.join(' ');
 }
 
-function loadCompiledB2bQa(outSourceDir, finishes) {
-  const libPath = path.join(outSourceDir, 'b2b-qa-library.json');
-  if (!fs.existsSync(libPath)) {
-    return { categories: [], macros: QA_MACROS, compactEntries: [], fullEntries: [] };
-  }
-  const raw = JSON.parse(fs.readFileSync(libPath, 'utf8'));
+function buildLangPack(entries, lang, finishes) {
+  const isEn = lang === 'en';
   const finCodes = finishes.map((f) => f.code);
   const sizeMap = { S: 0, M: 1, L: 2 };
 
-  const compactEntries = (raw.entries || []).map((e) => {
+  const samplePool = [];
+  for (const e of entries) {
+    samplePool.push(isEn ? e.qEn : e.qTr, isEn ? e.aEn : e.aTr);
+  }
+  const dict = buildAutoDictionary(samplePool);
+
+  const rows = entries.map((e) => {
+    const qOrig = isEn ? e.qEn : e.qTr;
+    const aOrig = isEn ? e.aEn : e.aTr;
+    const qEnc = encodeWithDict(qOrig, dict);
+    const aEnc = encodeWithDict(aOrig, dict);
+    // Mathematical zero-corruption round-trip proof at compile time
+    if (decodeWithDict(qEnc, dict) !== qOrig || decodeWithDict(aEnc, dict) !== aOrig) {
+      throw new Error(`Dict round-trip mismatch at ${lang} Q${e.id}`);
+    }
     const escBit = e.escalate ? 1 : 0;
     const szBits = (sizeMap[e.preferSize] !== undefined ? sizeMap[e.preferSize] : 1) << 1;
     const finIdx = e.preferFinish ? finCodes.indexOf(e.preferFinish) : -1;
     return [
       e.id,
       e.section,
-      compressWithMacros(e.qTr),
-      compressWithMacros(e.qEn),
-      extractExtraSearchTokens(e.qTr, e.variantsTr, e.keywordsTr),
-      extractExtraSearchTokens(e.qEn, e.variantsEn, e.keywordsEn),
-      compressWithMacros(e.aTr),
-      compressWithMacros(e.aEn),
+      qEnc,
+      extractExtraSearchTokens(qOrig, isEn ? e.variantsEn : e.variantsTr, isEn ? e.keywordsEn : e.keywordsTr),
+      aEnc,
       (e.suggestSkus || []).join(','),
       escBit | szBits,
       finIdx
     ];
   });
 
-  return {
-    categories: raw.categories || [],
-    macros: QA_MACROS,
-    compactEntries,
-    fullEntries: raw.entries || []
-  };
+  return { v: '5.0', l: lang, d: dict, e: rows };
 }
 
-const KNOWLEDGE_TOPICS = [
-  {
-    id: 'UTIL-PLUMBING',
-    keywords: ['su tesisati', 'tesisat', 'tesisatsiz', 'gider', 'sebeke', 'boru', 'musluk', 'plumbing', 'water line', 'drain', 'mains water', 'piping'],
-    titleTr: 'SU TESİSATI & TAK-ÇALIŞTIR KURGU',
-    titleEn: 'PLUMBING & PLUG-AND-PLAY PROTOCOL',
-    answerTr: 'POURBLOCK kahve istasyonları (ada kurgulu Atrium hariç) standart olarak **sabit su ve gider tesisatı gerektirmez** (fişe tak-çalıştır). Alt dolapta **19L damacana / pompa bölmesi** veya soğutucu yuvası hazırdır. Şebeke suyu ve gideri olan şantiyelerde arka servis boşluğundan doğrudan şebeke bağlantısı da yapılabilir.',
-    answerEn: 'Seven of eight POURBLOCK coffee stations operate **plumbing-free (plug-and-play)** as standard via concealed **19L bottle/pump** or cooler bays. Rear service cavities also allow optional mains water/drainage connection.',
-    suggestSkus: ['PB-TP-01', 'PB-KS-01'],
-    escalate: false
-  },
-  {
-    id: 'UTIL-FRIDGE-COOLER',
-    keywords: ['mini buzdolabi', 'buzdolabi', 'sut sogutucu', 'sogutucu', 'sebil', 'damacana', 'ice maker', 'fridge', 'refrigerator', 'milk cooler', 'water dispenser', 'bottled'],
-    titleTr: 'MİNİ BUZDOLABI, SOĞUTUCU & DAMACANA YUVASI',
-    titleEn: 'UNDER-COUNTER FRIDGE, COOLER & BOTTLE BAY',
-    answerTr: '**Nova Portal (PB-TP-01)** ve **Monte Linea (PB-TP-02)** modellerinde havalandırma menfezli **600 mm standart tezgâh altı soğutucu yuvası** (cihaz hariç) yer alır; **Zenith (PB-TP-03)** ve **Coffee Point (PB-KS-01)** gizli 19L damacana/hazne bölmesi sunar.',
-    answerEn: '**Nova Portal (PB-TP-01)** and **Monte Linea (PB-TP-02)** integrate a ventilated **600 mm under-counter commercial mini-cooler bay** (appliance excluded), while **Zenith (PB-TP-03)** and **Coffee Point (PB-KS-01)** house concealed 19L bottle/tank bays.',
-    suggestSkus: ['PB-TP-01', 'PB-TP-02'],
-    escalate: false
-  },
-  {
-    id: 'UTIL-STEAM-MOISTURE',
-    keywords: ['buhar', 'nem', 'sisme', 'su dokulurse', 'dayanikli', 'kabarma', 'islak', 'steam', 'moisture', 'swelling', 'waterproof', 'spill'],
-    titleTr: 'BUHAR, NEM & SIVI DAYANIM DİSİPLİNİ',
-    titleEn: 'STEAM, MOISTURE & SPILL PROTECTION',
-    answerTr: 'Tüm gövdeler **%100 18 mm 1. sınıf yüksek yoğunluklu MDFLAM**, kenarlar poliüretan tutkallı **2 mm darbe/nem bariyerli ABS bant**, ıslak hazırlık tezgâhları ise **38 mm neme ve ısıya dayanıklı HPL** olarak üretilir. Cihaz nişi yüksekliği (**520–680 mm**) buhar tahliyesine uygundur.',
-    answerEn: 'Carcasses use **100% 18 mm Grade-1 MDFLAM** sealed with polyurethane-bonded **2 mm moisture-barrier ABS edging** and **38 mm HPL worktops**. Bay clearances (**520–680 mm H**) prevent steam condensation build-up.',
-    suggestSkus: ['PB-TP-02', 'PB-KS-01'],
-    escalate: false
-  },
-  {
-    id: 'UTIL-ELECTRICAL-CABLE',
-    keywords: ['elektrik', 'priz', 'sigorta', 'amper', 'watt', 'kablo', 'led', 'aydinlatma', 'trafo', 'monitor', 'electrical', 'power', 'socket', 'circuit', 'cable', 'grommet', 'lighting'],
-    titleTr: 'ELEKTRİK YÜKÜ, KABLO GİZLEME & 3000K COB LED',
-    titleEn: 'ELECTRICAL LOAD, CABLE SPINE & 3000K COB LED',
-    answerTr: 'Tüm ünitelerde **3000K sıcak beyaz COB LED** aydınlatma ve gizli kablo kanalı standarttır. Standart makineler için müstakil **230V topraklı 16A hat** önerilir. Bankolarda monitör ve POS kabloları gizli yatay kablo tavasından zemin buatına görünmeden iner.',
-    answerEn: 'Integrated **3000K warm white COB LED** lighting and concealed cable raceways are standard. A dedicated **230V grounded 16A circuit** is recommended for coffee stations. Reception desks route monitor/POS cables through internal troughs to floor boxes.',
-    suggestSkus: ['PB-RX-05', 'PB-TP-01'],
-    escalate: false
-  },
-  {
-    id: 'LOG-ELEVATOR-MODULAR',
-    keywords: ['asansor', 'asansore', 'kapidan', 'kac parca', 'tasima', 'dar merdiven', 'kat', 'elevator', 'lift', 'doorway', 'pieces', 'modular blocks', 'staircase'],
-    titleTr: 'ASANSÖR & KAPI GEÇİŞİ (MODÜLER BLOK SEVKİYAT)',
-    titleEn: 'ELEVATOR & DOORWAY ACCESS (MODULAR BLOCKS)',
-    answerTr: 'Büyük genişlikli banko ve kahve üniteleri (**240–380 cm**) tek parça kütle yerine standart **80–90 cm bina kapıları ve yük asansörlerinden rahatça geçen modüler alt gruplar (knock-down)** hâlinde sevk edilip katta birleştirilir.',
-    answerEn: 'Wide desks and coffee stations (**240–380 cm**) ship in **modular knock-down sub-assemblies** engineered to clear standard **80–90 cm doorways and freight elevators**, locking cleanly together on-site.',
-    suggestSkus: ['PB-RX-06', 'PB-TP-01'],
-    escalate: false
-  },
-  {
-    id: 'INST-ASSEMBLY-FLOOR',
-    keywords: ['montaj', 'kurulum', 'terazi', 'egri zemin', 'duvara sabitleme', 'ayak', 'assembly', 'installation', 'leveling', 'uneven floor', 'anchoring'],
-    titleTr: 'SAHA MONTAJI, TERAZİ AYAKLARI & SABİTLEME',
-    titleEn: 'SITE ASSEMBLY, LEVELING PLINTH & ANCHORING',
-    answerTr: 'İzmir atölyemizde ön üretimi tamamlanan modüller sahada kesim/toz olmadan hızla kurulur; alt bazadaki gizli terazi ayar ayakları zemin eğimini dengeler ve yüksek kahve modüllerinde devrilme önleyici duvar ankraj noktası bulunur.',
-    answerEn: 'Factory-prepared modules assemble cleanly on-site with minimal dust; concealed plinth levelers handle floor variation and tall coffee stations include anti-tip wall anchor brackets.',
-    suggestSkus: ['PB-TP-01', 'PB-RX-01'],
-    escalate: false
-  },
-  {
-    id: 'OPS-WASTE-CUPS',
-    keywords: ['cop', 'atik', 'posa', 'bardak', 'dispanser', 'pecete', 'temizlik', 'waste', 'trash', 'chute', 'grounds', 'cup dispenser'],
-    titleTr: 'GİZLİ ÇÖP ATIK KAPAĞI & BARDAK DİSPANSERİ',
-    titleEn: 'CONCEALED WASTE CHUTE & CUP ORGANIZATION',
-    answerTr: '**Zenith (PB-TP-03)** gömme atık halkası, **Coffee Point (PB-KS-01)** ise **3 × Ø124 mm** dikey bardak dispenseri ve kilitli atık/su haznesi bölmesi içerir.',
-    answerEn: '**Zenith (PB-TP-03)** includes a recessed countertop waste ring, while **Coffee Point (PB-KS-01)** integrates **3 × Ø124 mm** cup dispensers and lockable water/waste storage.',
-    suggestSkus: ['PB-TP-03', 'PB-KS-01'],
-    escalate: false
-  },
-  {
-    id: 'CLINIC-ADA-HYGIENE',
-    keywords: ['engelli', 'tekerlekli sandalye', 'ada', 'dezenfektan', 'alkol', 'steril', 'hijyenik', 'wheelchair', 'accessible', 'disinfectant', 'hygiene'],
-    titleTr: 'ENGELLİ (ADA) ERİŞİMİ & KLİNİK DEZENFEKSİYON',
-    titleEn: 'ADA WHEELCHAIR ACCESS & CLINICAL HYGIENE',
-    answerTr: '**Clinica Pure (PB-RX-02)** hasta kabul bankosu **750 mm oturarak/tekerlekli sandalye erişimine uygun** kayıt kanadına sahiptir. **FIN-03 (Alabaster Beyaz & İskandinav Meşe)** dezenfektan silimine uygun mat yüzeyiyle sağlık yapılarında tercih edilir.',
-    answerEn: '**Clinica Pure (PB-RX-02)** pairs a 1100 mm standing desk with a **750 mm seated / wheelchair-accessible bay**. **FIN-03 (Alabaster White & Nordic Oak)** withstands routine clinical sanitization.',
-    suggestSkus: ['PB-RX-02', 'PB-TP-03'],
-    escalate: false
-  },
-  {
-    id: 'MAT-CARCASS-LOGO',
-    keywords: ['malzeme', 'mdf', 'mdflam', 'sunta', 'suntalam', 'mentese', 'ray', 'frenli', 'logo', 'isimlik', 'tabela', 'samet', 'material', 'carcass', 'hardware', 'hinge', 'branding', 'nameplate'],
-    titleTr: '18 MM 1. SINIF MDFLAM, DONANIM & KURUMSAL LOGO',
-    titleEn: '18 MM GRADE-1 MDFLAM, HARDWARE & LOGO',
-    answerTr: 'POURBLOCK üretiminde **kesinlikle suntalam kullanılmaz**. Tüm gövdeler **%100 18 mm (gönye birleşimlerde 36 mm) 1. sınıf MDFLAM**, **2 mm ABS kenar bandı**, **38 mm HPL tezgâh** ve **Samet** frenli ray/menteşe donanımıyla üretilir. Ön cepheye kurumsal logo/isimlik eklenebilir.',
-    answerEn: '**Zero particleboard**: fabricated exclusively from **100% 18 mm (36 mm mitred) Grade-1 MDFLAM**, **2 mm ABS edging**, **38 mm HPL worktops**, and **Samet** soft-close hardware, with optional front-fascia corporate logo preparation.',
-    suggestSkus: ['PB-RX-05', 'PB-TP-02'],
-    escalate: false
-  },
-  {
-    id: 'MAT-SAMPLES',
-    keywords: ['numune', 'kartela', 'renk ornegi', 'malzeme kutusu', 'sample', 'swatch', 'finish box', 'material sample'],
-    titleTr: 'YÜZEY KARTELASI & NUMUNE TALEBİ (FIN 01–04)',
-    titleEn: 'ARCHITECTURAL SURFACE SAMPLES (FIN 01–04)',
-    answerTr: 'Mimarlık ofisleri ve kurumsal satınalma ekipleri için **FIN-01, FIN-02, FIN-03 ve FIN-04** yüzey numunesi talebinizi aşağıdaki aktarım panelinden veya iletişim sayfamızdan doğrudan Proje Masamıza iletebilirsiniz.',
-    answerEn: 'Architectural studios and procurement teams can request **FIN-01 through FIN-04** finish samples directly via the Project Desk dispatch bar below.',
-    suggestSkus: [],
-    escalate: true
-  },
-  {
-    id: 'CAD-DXF-ARCHIVE',
-    keywords: ['autocad', 'dxf', 'dwg', 'cizim', 'cad', 'sartname', 'teknik foy', 'a4', 'svg', 'bim', 'revit', 'sketchup', 'drawing', 'spec sheet', 'datasheet'],
-    titleTr: '1:1 MM AUTOCAD DXF & A4 TEKNİK ŞARTNAME ARŞİVİ',
-    titleEn: '1:1 MM AUTOCAD DXF & A4 SPECIFICATION LIBRARY',
-    answerTr: '14 modelin tamamı için üyeliksiz **42 adet gerçek 1:1 mm AutoCAD R2000 (.DXF)**, **126 ortografik SVG** ve **336 adet tek sayfa A4 Teknik Şartname föyü** hazırdır. Aşağıdaki model kartından **1:1 DXF İndir** veya **A4 Şartname** tuşuna basarak hemen erişebilirsiniz.',
-    answerEn: 'Open, login-free access to **42 true-scale 1:1 mm AutoCAD R2000 (.DXF)** blocks, **126 orthographic SVGs** and **336 printable A4 Spec Sheets**. Use **1:1 DXF** or **A4 Spec** on any card below.',
-    suggestSkus: ['PB-TP-01', 'PB-RX-05'],
-    escalate: false
-  },
-  {
-    id: 'LOG-EXPORT-DELIVERY',
-    keywords: ['teslim', 'teslimat', 'termin', 'kac gun', 'nakliye', 'kargo', 'avrupa', 'almanya', 'ingiltere', 'hollanda', 'fransa', 'ihracat', 'gumruk', 'euro', 'fatura', 'shipping', 'delivery', 'lead time', 'europe', 'germany', 'frankfurt', 'munich', 'uk', 'london', 'export', 'customs', 'invoice'],
-    titleTr: 'ÜRETİM TERMİNİ, TÜRKİYE & AVRUPA SEVKİYATI',
-    titleEn: 'LEAD TIME, TURKEY & EUROPEAN LOGISTICS',
-    answerTr: 'POURBLOCK İzmir üretim merkezinden **Türkiye geneli ve Avrupa** kurumsal projelerine modüler alt gruplar (knock-down) hâlinde sevkiyat yapar. Üretim takvimi, sandıklama ve navlun planı sipariş adedi ile teslim şehrine göre Proje Masası tarafından kesinleştirilir.',
-    answerEn: 'POURBLOCK manufactures in Izmir, Turkey and ships commercial millwork across **Turkey and Europe** in modular knock-down assemblies. Exact crating, production schedule and freight quote are confirmed per order volume and destination city.',
-    suggestSkus: [],
-    escalate: true
-  },
-  {
-    id: 'COMM-TRADE-PARTNER',
-    keywords: ['bayilik', 'bayi', 'mimar indirimi', 'is birligi', 'yuklenici', 'muteahhit', 'ihale', 'oem', 'dealer', 'distributor', 'architect trade', 'contractor', 'tender', 'partnership'],
-    titleTr: 'MİMAR, YÜKLENİCİ & BAYİ PROJE İŞ BİRLİĞİ',
-    titleEn: 'ARCHITECT, CONTRACTOR & TRADE PARTNERSHIP',
-    answerTr: 'Mimarlık stüdyoları, anahtar teslim ofis/klinik yüklenicileri ve kurumsal bayiler için proje bazlı iş birliği ve 1:1 şartname desteği sunuyoruz. Firma bilginizi aşağıdaki panelden doğrudan Proje Masamıza iletebilirsiniz.',
-    answerEn: 'We support architectural practices, fit-out contractors and trade partners with project-based terms and 1:1 CAD specifications. Share your studio details below.',
-    suggestSkus: [],
-    escalate: true
-  },
-  {
-    id: 'COMM-PRICE-CUSTOM',
-    keywords: ['fiyat', 'fiyati', 'kac tl', 'kac lira', 'kac euro', 'maliyet', 'butce', 'iskonto', 'indirim', 'teklif', 'ozel olcu', 'ozel uretim', 'ozel renk', 'ral', 'duvardan duvara', 'price', 'pricing', 'cost', 'how much', 'quote', 'discount', 'custom size', 'bespoke', 'custom color'],
-    titleTr: 'PROJE FİYATLANDIRMA & ÖZEL ÖLÇÜ MASASI',
-    titleEn: 'COMMERCIAL QUOTATION & BESPOKE MILLWORK DESK',
-    answerTr: 'POURBLOCK’ta perakende liste fiyatı uygulanmaz; her proje seçilen genişlik (**S / M / L**), yüzey (**FIN-01..04**), adet, logo kapsamı ve teslim şehrine göre **B2B proje teklifi** olarak fiyatlandırılır. Standart dışı özel ölçü ve fiyat talepleriniz için özeti aşağıdan **WhatsApp** ile gönderebilir veya iletişim bilginizi bırakabilirsiniz.',
-    answerEn: 'POURBLOCK operates strictly on **project-based B2B quotation** tailored to width (**S / M / L**), finish (**FIN-01..04**), quantity, signage scope and destination city (bespoke dimensions reviewed by engineering). Transmit your brief via **WhatsApp** or leave your contact below.',
-    suggestSkus: [],
-    escalate: true
+function loadCompiledB2bQa(outSourceDir, finishes) {
+  const libPath = path.join(outSourceDir, 'b2b-qa-library.json');
+  if (!fs.existsSync(libPath)) {
+    return { categories: [], packTr: null, packEn: null, fullEntries: [], featuredPreview: {} };
   }
-];
+  const raw = JSON.parse(fs.readFileSync(libPath, 'utf8'));
+  const entries = raw.entries || [];
+
+  const packTr = buildLangPack(entries, 'tr', finishes);
+  const packEn = buildLangPack(entries, 'en', finishes);
+
+  const byId = new Map(entries.map((e) => [e.id, e]));
+  const previewMap = {};
+  for (const cat of (raw.categories || [])) {
+    for (const fid of (cat.featuredIds || []).slice(0, 4)) {
+      const e = byId.get(fid);
+      if (e && !previewMap[fid]) {
+        previewMap[fid] = [e.qTr, e.qEn];
+      }
+    }
+  }
+
+  return {
+    categories: (raw.categories || []).map((c) => ({
+      ...c,
+      count: c.id === 0 ? entries.length : entries.filter((e) => e.section === c.id).length
+    })),
+    packTr,
+    packEn,
+    fullEntries: entries,
+    featuredPreview: previewMap
+  };
+}
 
 function parseTopicSections(rawCorpus) {
   const sections = [];
@@ -698,9 +643,25 @@ function buildConciergeAssets({ DATA, names, modelName, HUBS, llmsEn, llmsTr, ou
   }
 
   const b2bQaBundle = loadCompiledB2bQa(outSourceDir, finishes);
+  const entryById = new Map(b2bQaBundle.fullEntries.map((e) => [e.id, e]));
 
-  const clientPayload = {
-    version: '4.0',
+  // Derive topic answer text directly from b2b-qa-library.json (single source of truth!)
+  const knowledgeTopics = TOPIC_INTENTS.map((ti) => {
+    const src = entryById.get(ti.qaId);
+    return {
+      id: ti.id,
+      qaId: ti.qaId,
+      keywords: ti.keywords,
+      answerTr: src ? src.aTr : '',
+      answerEn: src ? src.aEn : '',
+      suggestSkus: ti.suggestSkus,
+      escalate: ti.escalate
+    };
+  });
+
+  // 1. ULTRA-LIGHT CORE (loaded synchronously: ~22 KB raw / ~6 KB Brotli)
+  const corePayload = {
+    version: '5.0',
     meta: {
       brand: 'POURBLOCK',
       terminalCode: 'PROJECT TERMINAL // 01',
@@ -709,7 +670,7 @@ function buildConciergeAssets({ DATA, names, modelName, HUBS, llmsEn, llmsTr, ou
       whatsapp: '905393333303',
       email: 'info@pourblock.com',
       siteRoot: 'https://pourblock.com/',
-      b2bQaCount: b2bQaBundle.compactEntries.length
+      b2bQaCount: b2bQaBundle.fullEntries.length
     },
     contactEmail: 'info@pourblock.com',
     waNumber: '905393333303',
@@ -719,22 +680,41 @@ function buildConciergeAssets({ DATA, names, modelName, HUBS, llmsEn, llmsTr, ou
     suites,
     faqs,
     phoneticFixes: PHONETIC_FIXES,
-    knowledgeTopics: KNOWLEDGE_TOPICS,
+    topicIntents: TOPIC_INTENTS,
     qaCategories: b2bQaBundle.categories,
-    qaMacros: b2bQaBundle.macros,
-    b2bQa: b2bQaBundle.compactEntries
+    qaFeaturedPreview: b2bQaBundle.featuredPreview
   };
 
   fs.mkdirSync(path.join(outSiteDir, 'js'), { recursive: true });
   fs.writeFileSync(
     path.join(outSiteDir, 'js', 'concierge-kb.js'),
-    'window.PB_CONCIERGE_KB=' + JSON.stringify(clientPayload) + ';\n',
+    'window.PB_CONCIERGE_KB=' + JSON.stringify(corePayload) + ';\n',
     'utf8'
   );
 
-  const { b2bQa: _omitCompact, qaMacros: _omitMacros, ...groundingBase } = clientPayload;
+  // 2. PER-LANGUAGE LAZY-LOADED AUTO-DICTIONARY-COMPRESSED PACKS (0 B on initial paint!)
+  if (b2bQaBundle.packTr) {
+    fs.writeFileSync(
+      path.join(outSiteDir, 'js', 'concierge-qa-tr.js'),
+      'window.PB_QA_PACK_TR=' + JSON.stringify(b2bQaBundle.packTr) + ';window.dispatchEvent&&window.dispatchEvent(new CustomEvent("pb-qa-pack-ready",{detail:"tr"}));\n',
+      'utf8'
+    );
+  }
+  if (b2bQaBundle.packEn) {
+    fs.writeFileSync(
+      path.join(outSiteDir, 'js', 'concierge-qa-en.js'),
+      'window.PB_QA_PACK_EN=' + JSON.stringify(b2bQaBundle.packEn) + ';window.dispatchEvent&&window.dispatchEvent(new CustomEvent("pb-qa-pack-ready",{detail:"en"}));\n',
+      'utf8'
+    );
+  }
+  // Remove obsolete combined pack if present
+  const oldCombined = path.join(outSiteDir, 'js', 'concierge-qa-pack.js');
+  if (fs.existsSync(oldCombined)) fs.unlinkSync(oldCombined);
+
+  // 3. SERVER-SIDE GROUNDING DB (Single source of truth for lead-server.py)
   const groundingPayload = {
-    ...groundingBase,
+    ...corePayload,
+    knowledgeTopics,
     b2bQaFull: b2bQaBundle.fullEntries,
     topicsEn: parseTopicSections(llmsEn),
     topicsTr: parseTopicSections(llmsTr)
