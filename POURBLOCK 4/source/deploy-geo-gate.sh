@@ -24,11 +24,18 @@ if [[ -f "$VERIFY_SEO" ]]; then
   python3 "$VERIFY_SEO" "$SITE" --base-url "$BASE_URL" --allow-external-domain wa.me --allow-external-domain linkedin.com
 fi
 
-echo "[3/5] Atomic rsync deploy to $SSH_TARGET:$REMOTE_WEBROOT..."
+echo "[3/5] Snapshot backup + atomic rsync deploy to $SSH_TARGET:$REMOTE_WEBROOT..."
+BACKUP_DIR="/var/backups/pourblock-site-prev"
+ssh "$SSH_TARGET" "rm -rf '$BACKUP_DIR' && mkdir -p '$BACKUP_DIR' && cp -a '${REMOTE_WEBROOT}.' '$BACKUP_DIR/'"
 rsync -az --delete "$SITE/" "$SSH_TARGET:$REMOTE_WEBROOT"
 
 echo "[4/5] Live verification gates (G11-G13: 304/ETag/Cache-Control + 12 bots + Link headers)..."
-python3 -B tests/verify_llms.py --site site --base-url "$BASE_URL" --live
+if ! python3 -B tests/verify_llms.py --site site --base-url "$BASE_URL" --live; then
+  echo "LIVE_GATE_FAILED -> AUTOMATIC ROLLBACK FROM $BACKUP_DIR" >&2
+  ssh "$SSH_TARGET" "rsync -a --delete '$BACKUP_DIR/' '$REMOTE_WEBROOT'"
+  echo "ROLLBACK_COMPLETE" >&2
+  exit 1
+fi
 
 echo "[5/5] Idempotent SHA-256 diff IndexNow broadcast (changed canonical URLs only)..."
 python3 - "$SITE" "$STATE_FILE" "$HOST" <<'PY'

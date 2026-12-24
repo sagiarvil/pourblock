@@ -1,7 +1,7 @@
 # ENTERPRISE GEO / AEO / LLMO & `llms.txt` Otorite Anayasası (`v2.0`)
 
 > **Belge Kodu:** `ELM-ARCH-2026-V2` *(v1.0’daki tüm `-10` puanlık eksikler kapatıldı)*  
-> **Yürütme Standartları:** `REAL-SEO-2026` + Transformer/RAG Parçalama Fiziği + E-E-A-T Doğrulanabilir Varlık Mimarisi + Off-Site Corroboration + Çalıştırılabilir `G0–G13` Kalite Kapısı (`verify_llms.py`) + 40-Sorgulu AI Share-of-Voice (SoV) Protokolü + n8n Olay Güdümlü DAG  
+> **Yürütme Standartları:** `REAL-SEO-2026` + Transformer/RAG Parçalama Fiziği + E-E-A-T Doğrulanabilir Varlık Mimarisi + Off-Site Corroboration + Çalıştırılabilir `G0–G13` Kalite Kapısı (`verify_llms.py`) + 40-Sorgulu AI Share-of-Voice (SoV) Protokolü + Yerel `bash` / `systemd timer` Otomasyonu *(n8n veya harici orkestratör kullanılmaz)*  
 > **Temel Gerçeklik İlkesi:** *"Hiçbir `.txt` dosyası AI motorlarını tek başına otorite görmeye zorlayamaz. Otorite = **Kusursuz Site İçi Makine Okunabilirliği (%40–45)** + **Doğrulanmış Birinci Taraf Kanıt & Site Dışı Harici Teyit (%55–60)**."*
 
 ---
@@ -111,21 +111,25 @@ Bu standardın gerçek çalıştırılabilir Python 3 (stdlib-only, `pip` bağı
 
 ---
 
-## 7. Endüstriyel n8n Olay Güdümlü DAG (Saf Beyaz `#FFFFFF` Zemin)
+## 7. Yerel UNIX Dağıtım, Otomatik Rollback & Haftalık İzleme (Sıfır Harici Araç / n8n Yok)
+
+Harici orkestratör (n8n vb.) kurulmaz; tüm yaşam döngüsü tek dosya `bash` (`source/deploy-geo-gate.sh`) ve sunucudaki yerel `systemd timer` (`pourblock-geo-check.timer`) + Postfix ile çalışır:
 
 ```mermaid
 %%{init: {'theme':'base','themeVariables':{'background':'#FFFFFF','primaryColor':'#F8FAFC','primaryTextColor':'#0F172A','primaryBorderColor':'#1E293B','lineColor':'#334155','secondaryColor':'#EFF6FF','tertiaryColor':'#F1F5F9','edgeLabelBackground':'#FFFFFF'}}}%%
 flowchart LR
-  T1["Git Push / CMS Publish\n(Webhook)"] --> B1["Build Compiler\n(HTML + Sitemap + llms*.txt)"]
-  B1 --> H1["SHA-256 Diff\n(Idempotency)"]
-  H1 --> G1{"verify_llms.py (G0-G10)\n+ verify_seo.py (10/10)"}
-  G1 -- "FAIL" --> DLQ["Dead-Letter Queue (DLQ)\n+ Telegram/Mail Alarm"]
-  G1 -- "PASS" --> D1["Atomic Deploy\n+ Nginx Reload"]
-  D1 --> L1{"verify_llms.py --live\n(G11-G13: ETag + 4 Bots)"}
-  L1 -- "FAIL" --> RB["Auto Rollback"]
-  RB --> DLQ
-  L1 -- "PASS" --> I1["IndexNow Broadcast\n(Changed URLs Only)"]
-  I1 --> M1["Monthly 40-Query SoV\n+ /api/lead AI Attribution"]
+  T1["deploy-geo-gate.sh\n(Manual / Git Hook)"] --> B1["Build Compiler\n(HTML + Sitemap + llms*.txt)"]
+  B1 --> G1{"checkfiles + G0-G10\n+ verify_seo.py (10/10)"}
+  G1 -- "FAIL" --> STOP["Abort Before Deploy\n(EXIT 1)"]
+  G1 -- "PASS" --> BK["Snapshot Backup\n(/var/backups/pourblock-prev)"]
+  BK --> D1["Atomic Rsync Deploy"]
+  D1 --> L1{"verify_llms.py --live\n(G11-G13: 304 + 12 Bots)"}
+  L1 -- "FAIL" --> RB["Auto Rollback from\n/var/backups/pourblock-prev"]
+  RB --> ALERT["Postfix Alert Email\n(Only on Failure)"]
+  L1 -- "PASS" --> I1["SHA-256 Diff IndexNow\n(Changed URLs Only)"]
+  W1["systemd timer\n(Weekly Mon 08:00 UTC)"] --> L2{"verify_llms.py --live"}
+  L2 -- "FAIL" --> ALERT
+  L2 -- "PASS" --> OK["Silent Log (0 Spam)"]
 ```
 
 ---
@@ -138,7 +142,7 @@ flowchart LR
 | **E-E-A-T & Birinci Taraf Kanıt** | 15 | Doğrulanmış `Person` (`#founder`, `rel="me"`), `reviewedBy`, tarihli vaka çalışmaları ve gerçek sertifika bağlantıları |
 | **Off-Site Entity & Trust Corroboration** | 30 | Çoklu bağımsız sektörel dizinler, yayın/PR atıfları, doğrulanmış `sameAs` profilleri, tutarlı NAP |
 | **AI Share-of-Voice (SoV) & Attribution Döngüsü** | 15 | `40` altın sorgu aylık gerçek ölçüm + `/api/lead` AI kaynak takibi |
-| **n8n Otomasyonu, `ETag`/Cache & IndexNow** | 10 | SHA-256 idempotent dağıtım, `304`/Brotli, değişim bazlı IndexNow `200`, DLQ |
+| **Otomatik Dağıtım, Rollback, İzleme & IndexNow** | 10 | `deploy-geo-gate.sh` otomatik rollback, aktif haftalık `systemd timer` Postfix uyarısı, `304`/Brotli, değişim bazlı IndexNow `200` |
 | **TOPLAM** | **100** | *`Site içi tavan tek başına en fazla ~55–65/100’dür; gerçek `90–100` yalnızca Off-Site + Vaka Çalışması + Ölçülmüş SoV ile kazanılır.* |
 
 ---
