@@ -37,22 +37,37 @@
     min-height: 76px;
     border-radius: 7px;
     overflow: hidden;
+    isolation: isolate;
     background: var(--pbt-obsidian);
+    background-clip: padding-box;
     color: var(--pbt-stone);
-    border: 1px solid rgba(196, 168, 119, 0.46);
+    border: 1px solid transparent;
     box-shadow: 0 18px 42px rgba(8, 7, 6, 0.44);
     text-decoration: none;
     box-sizing: border-box;
-    transition: transform 0.26s var(--pbt-ease), border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.26s ease, bottom 0.24s ease, opacity 0.2s ease;
+    transition: transform 0.26s var(--pbt-ease), background-color 0.22s ease, box-shadow 0.26s ease, bottom 0.24s ease, opacity 0.2s ease;
+  }
+  a#corpWa.corpWaDock::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: 7px;
+    border: 1px solid rgba(196, 168, 119, 0.46);
+    pointer-events: none;
+    z-index: 3;
+    transition: border-color 0.22s ease;
   }
   a#corpWa.corpWaDock * { box-sizing: border-box; }
   a#corpWa.corpWaDock:hover,
   a#corpWa.corpWaDock:focus-visible {
     color: #ffffff;
     background: #161512;
-    border-color: rgba(214, 186, 136, 0.8);
     transform: translateY(-2px);
     box-shadow: 0 22px 52px rgba(8, 7, 6, 0.56);
+  }
+  a#corpWa.corpWaDock:hover::after,
+  a#corpWa.corpWaDock:focus-visible::after {
+    border-color: rgba(214, 186, 136, 0.8);
   }
   a#corpWa.corpWaDock:focus-visible { outline: 2px solid var(--pbt-brass); outline-offset: 4px; }
 
@@ -64,8 +79,8 @@
     min-height: 74px;
     flex: none;
     border-radius: 6px 0 0 6px;
-    background-clip: padding-box;
     background: var(--pbt-chamber);
+    background-clip: padding-box;
     border-right: 1px solid rgba(196, 168, 119, 0.16);
     transition: background-color 0.22s ease;
   }
@@ -124,7 +139,7 @@
   a#corpWa.corpWaDock.pbtCollapsed { min-height: 54px; }
   a#corpWa.corpWaDock.pbtCollapsed .corpWaCopy,
   a#corpWa.corpWaDock.pbtCollapsed .corpWaArrow { display: none; }
-  a#corpWa.corpWaDock.pbtCollapsed .corpWaEmblem { width: 54px; min-height: 52px; border-right: 0; }
+  a#corpWa.corpWaDock.pbtCollapsed .corpWaEmblem { width: 54px; min-height: 52px; border-right: 0; border-radius: 6px; }
   a#corpWa.corpWaDock.pbtCollapsed .waMark { width: 28px; height: 28px; }
 
   html.locked a#corpWa.corpWaDock,
@@ -287,7 +302,9 @@
   .pbtCatBar {
     display: flex; flex-wrap: nowrap; gap: 5px; min-width: 0;
     overflow-x: auto; overflow-y: hidden; scrollbar-width: none;
-    -webkit-overflow-scrolling: touch; padding: 1px 0 3px;
+    -webkit-overflow-scrolling: touch; padding: 1px 22px 3px 0;
+    -webkit-mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
   }
   .pbtCatBar::-webkit-scrollbar { display: none; }
   .pbtCatPill {
@@ -501,8 +518,10 @@
    * ===================================================================== */
   @media (max-width: 768px) {
     a#corpWa.corpWaDock { min-height: 60px; border-radius: 6px; right: max(14px, env(safe-area-inset-right, 0px)); bottom: max(14px, env(safe-area-inset-bottom, 0px)); }
+    a#corpWa.corpWaDock::after { border-radius: 6px; }
     body:has(.orderDock:not([hidden])) a#corpWa.corpWaDock { bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
-    a#corpWa.corpWaDock .corpWaEmblem { width: 56px; min-height: 58px; }
+    a#corpWa.corpWaDock .corpWaEmblem { width: 56px; min-height: 58px; border-radius: 5px 0 0 5px; }
+    a#corpWa.corpWaDock.pbtCollapsed .corpWaEmblem { border-radius: 5px; }
     a#corpWa.corpWaDock .waMark { width: 30px; height: 30px; }
     a#corpWa.corpWaDock .corpWaCopy { padding: 8px 6px 8px 12px; }
     a#corpWa.corpWaDock .corpWaBrand { font-size: 8.5px; letter-spacing: 0.16em; }
@@ -531,7 +550,7 @@
   @media (max-width: 370px) {
     a#corpWa.corpWaDock .corpWaCopy, a#corpWa.corpWaDock .corpWaArrow { display: none; }
     a#corpWa.corpWaDock { min-height: 52px; }
-    a#corpWa.corpWaDock .corpWaEmblem { width: 52px; min-height: 52px; border-right: 0; border-radius: 6px; }
+    a#corpWa.corpWaDock .corpWaEmblem { width: 52px; min-height: 52px; border-right: 0; border-radius: 5px; }
   }
   @media (prefers-reduced-motion: reduce) {
     a#corpWa.corpWaDock, .pbtTerminal, .pbtBackdrop { transition: none !important; animation: none !important; }

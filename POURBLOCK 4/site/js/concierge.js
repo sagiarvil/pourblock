@@ -1486,7 +1486,7 @@
     var bEl = dock.querySelector('.corpWaBrand');
     var lEl = dock.querySelector('.corpWaLead');
     var mEl = dock.querySelector('.corpWaMeta span');
-    if (bEl) { bEl.textContent = brandText; bEl.setAttribute('translate', 'no'); }
+    if (bEl) { bEl.textContent = brandText; bEl.setAttribute('translate', 'no'); bEl.classList.add('notranslate'); }
     if (lEl) lEl.textContent = leadText;
     if (mEl) mEl.textContent = UI[activeLang].dockSub;
     dock.href = buildWhatsAppUrl('');
@@ -1913,11 +1913,11 @@
           '</div>' +
           '<div class="pbtUnitBody">' +
             '<div class="pbtUnitHeadRow">' +
-              '<h4 class="pbtUnitName" translate="no">' + escHtml(activeLang === 'tr' ? m.nameTr : m.nameEn) + '</h4>' +
-              '<span class="pbtUnitCode" translate="no">' + escHtml(m.sku + ' · ' + v.finish) + '</span>' +
+              '<h4 class="pbtUnitName notranslate" translate="no">' + escHtml(activeLang === 'tr' ? m.nameTr : m.nameEn) + '</h4>' +
+              '<span class="pbtUnitCode notranslate" translate="no">' + escHtml(m.sku + ' · ' + v.finish) + '</span>' +
             '</div>' +
             '<p class="pbtUnitSub">' + escHtml((activeLang === 'tr' ? m.subTr : m.subEn) + ' · ' + (activeLang === 'tr' ? finObj.nameTr : finObj.nameEn)) + '</p>' +
-            '<p class="pbtUnitDim" translate="no"><span>' + wCm + ' × ' + m.depth + ' × ' + m.height + ' cm</span></p>' +
+            '<p class="pbtUnitDim notranslate" translate="no"><span>' + wCm + ' × ' + m.depth + ' × ' + m.height + ' cm</span></p>' +
             '<div class="pbtInlineConfig">' +
               '<div class="pbtChoices">' + szHtml + '</div>' +
               '<div class="pbtSwatchesRow">' + finHtml + '</div>' +
@@ -2224,7 +2224,7 @@
 
     deskEl.innerHTML =
       '<header class="pbtHead">' +
-        '<span class="pbtBrand" translate="no">POURBLOCK</span>' +
+        '<span class="pbtBrand notranslate" translate="no">POURBLOCK</span>' +
         '<div class="pbtHeadControls">' +
           '<button type="button" class="pbtMiniBtn" data-term-lang-toggle translate="no"></button>' +
           '<button type="button" class="pbtMiniBtn" data-term-close>×</button>' +

@@ -686,7 +686,7 @@ function buildFaqGuidePage({ lang, domain, base, assetVer, icon, DATA, names, mo
   <a id="corpWa" class="corpWaDock" href="${waHref}" target="_blank" rel="noopener noreferrer" aria-label="${en ? 'POURBLOCK · Let’s discuss your project · WhatsApp Project Desk' : 'POURBLOCK · Projenizi konuşalım · WhatsApp Proje Masası'}">
     <span class="corpWaEmblem">${staticWaIcon}</span>
     <span class="corpWaCopy">
-      <span class="corpWaBrand" translate="no">POURBLOCK</span>
+      <span class="corpWaBrand notranslate" translate="no">POURBLOCK</span>
       <span class="corpWaLead">${en ? 'Let’s discuss your project.' : 'Projenizi konuşalım.'}</span>
       <span class="corpWaMeta"><i class="corpWaStatusDot" aria-hidden="true"></i><span>${en ? 'WhatsApp · Project desk' : 'WhatsApp · Proje masası'}</span></span>
     </span>
