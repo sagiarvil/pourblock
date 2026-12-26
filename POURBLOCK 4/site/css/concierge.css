@@ -547,7 +547,7 @@
   @media (max-width: 340px) {
     .pbtBtnRow, .pbtDocLinks { grid-template-columns: minmax(0, 1fr); }
   }
-  @media (max-width: 370px) {
+  @media (max-width: 640px) {
     a#corpWa.corpWaDock .corpWaCopy, a#corpWa.corpWaDock .corpWaArrow { display: none; }
     a#corpWa.corpWaDock { min-height: 52px; }
     a#corpWa.corpWaDock .corpWaEmblem { width: 52px; min-height: 52px; border-right: 0; border-radius: 5px; }

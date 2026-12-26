@@ -316,13 +316,19 @@ function rfq(){
 function summary(){saveFile('POURBLOCK-Catalogue.html',printable('POURBLOCK',`<div class="document">${mark()}<h2>${t('Koleksiyon','Collection')}</h2>${grouped(cfg.map(({f,s},i)=>({f,s,i,q:1})))}</div>`))}
 function trade(){return `<section class="start"><div class="titlebar"><h2>${t('Mimar & bayi','Trade library')}</h2><a class="light" href="#/${semanticRoute('arsiv')}">${t('Teknik arşivi aç','Open technical library')} ↗</a>${button('summary()',t('Katalog özeti','Catalogue summary')+' ↓','dark')}</div><div class="columns"><div><p class="fine">${note()}</p>${each(cats,c=>groupTitle(c,P.filter(p=>p.category===c).length)+each(P,(p,i)=>p.category!==c?'':`<div class="tradeitem">${productLink(i,img(src(i),title(i))+'<span>'+title(i)+'<small>'+dim(i)+'</small></span>','mini')}${link('sartname/'+sku(i),'A4 <svg class="ne" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M3 3h10v10" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>')}${button('downloadCAD('+i+')','DXF ↓')}</div>`))}</div>${form(true)}</div></section>`}
 const HUB_PATHS={kahve:['/tr/kahve-koseleri.html','/office-coffee-stations.html'],bankolar:['/tr/karsilama-bankolari.html','/reception-desks.html'],sektorler:['/tr/sektorler.html','/sectors.html'],'self-servis-servanti':['/tr/cafeler-icin-self-servis-servanti.html','/condiment-and-waste-stations.html'],'garson-servanti':['/tr/restaurantlar-icin-garson-servanti.html','/waiter-and-service-stations.html'],'kahve-servis-bankosu':['/tr/cafeler-icin-kahve-servis-bankosu.html','/coffee-bar-and-service-counters.html'],'ilac-kongre':['/tr/ilac-medikal-ve-kongre-stantlari.html','/pharma-medical-and-congress-bars.html'],'saglik-turizmi':['/tr/saglik-turizmi-klinik-mobilyalari.html','/health-tourism-clinic-furniture.html'],'gayrimenkul-satis':['/tr/gayrimenkul-ve-satis-ofisi-mobilyalari.html','/real-estate-sales-office-furniture.html'],'otomotiv-havacilik':['/tr/otomotiv-showroom-yat-ve-havacilik.html','/automotive-yacht-and-aviation-lounges.html'],'otel-kongre':['/tr/bes-yildizli-oteller-ve-kongre-merkezleri.html','/five-star-hotels-and-congress-centers.html'],'finans-plaza':['/tr/finans-hukuk-teknoloji-ve-plaza-ofisleri.html','/finance-law-tech-and-plaza-offices.html'],'otomat-distrib':['/tr/kahve-makinesi-ve-otomat-kabinleri.html','/coffee-machine-and-vending-kiosks.html'],'fabrika-osb':['/tr/fabrika-osb-ve-arge-kampus-bankolari.html','/factory-osb-and-rd-campus-counters.html'],malzemeler:['/tr/mimari-yuzeyler.html','/architectural-finishes.html'],paketler:['/tr/proje-paketleri.html','/project-suites.html'],'bayi-portali':['/tr/mimar-ve-bayi-kutuphanesi.html','/trade-and-cad-library.html']};
-function sectorRibbonHtml(activeKey){
+function sectorBottomNavHtml(activeKey){
  const secs=sectorItems();
  const allHref=pageHref('sectors.html','sektorler.html');
  const allAct=activeKey==='sektorler';
- return `<div class="pbSectorRibbon" role="navigation" aria-label="${t('Ticari Sektörler','Commercial Sectors')}"><a class="pbSecPill pbSecPillAll${allAct?' is-active':''}" href="${allHref}"${allAct?' aria-current="page"':''}>${t('Tüm Sektörler (11)','All 11 Sectors')}</a>`
+ return `<section class="pbBottomSectors" aria-label="${t('Tüm Ticari Sektörler','All Commercial Sectors')}"><div class="pbBottomSectorsHead"><h2>${t('Tüm Ticari Sektör Sayfaları','All Commercial Sector Pages')}</h2><span class="code">11 ${t('SEKTÖR · AYRI ŞARTNAME','SECTORS · DEDICATED PAGES')}</span></div><div class="pbSectorRibbon"><a class="pbSecPill pbSecPillAll${allAct?' is-active':''}" href="${allHref}"${allAct?' aria-current="page"':''}>${t('Tüm Sektörler (11)','All 11 Sectors')}</a>`
   +each(secs,([sKey,sLabel,,sEn,sTr],k)=>`<a class="pbSecPill${activeKey===sKey?' is-active':''}" href="${pageHref(sEn,sTr)}"${activeKey===sKey?' aria-current="page"':''}><span>${String(k+1).padStart(2,'0')}</span>${esc(sLabel)}</a>`)
-  +`</div>`;
+  +`</div></section>`;
+}
+function sectorPagerHtml(activeKey){
+ const secs=sectorItems(),pos=secs.findIndex(x=>x[0]===activeKey);
+ if(pos<0)return `<div class="pbSectorPager"><span class="pbPagerCount">11 ${t('SEKTÖR','SECTORS')} · 22 MODEL</span></div>`;
+ const prev=secs[(pos-1+secs.length)%secs.length],next=secs[(pos+1)%secs.length];
+ return `<div class="pbSectorPager"><a href="${pageHref(prev[3],prev[4])}" title="${esc(prev[1])}">← ${t('Önceki','Prev')}</a><span class="pbPagerCount">${String(pos+1).padStart(2,'0')} / ${secs.length}</span><a href="${pageHref(next[3],next[4])}" title="${esc(next[1])}">${t('Sonraki','Next')} →</a></div>`;
 }
 function sectorAuthorityTail(key,catName,faqs){
  const sd=typeof window!=='undefined'&&window.PB_SECTORS_DATA;
@@ -341,7 +347,7 @@ function sectorAuthorityTail(key,catName,faqs){
  const secLabel=sd.hubs[key]?(en?sd.hubs[key].enNav:sd.hubs[key].trNav):'POURBLOCK';
  const waMsg=t(`Merhaba POURBLOCK Proje Ekibi, ${secLabel} sektörel mimari mobilya çözümleriniz ve kurumsal proje teklifi hakkında görüşmek istiyorum.`,`Hello POURBLOCK Project Desk, I would like to discuss your ${secLabel} architectural millwork solutions and request a project quotation.`);
  const guaranteeHtml=`<section class="pbGuaranteeBar"><div class="pbGuaranteeMeta"><span class="eyebrow">POURBLOCK · ${t('İZMİR ÜRETİM MERKEZİ & E-E-A-T DOĞRULAMASI','IZMIR MANUFACTURING BASE & E-E-A-T REVIEW')}</span><strong>${t('Doğrudan Üretici Güvencesi ve 1:1 Mimari Teknik Onay','Direct Manufacturer Accountability & 1:1 CAD Verification')}</strong><p>${t('Mühendislik ve şartname incelemesi:','Engineering & specification review:')} <a href="https://www.linkedin.com/in/barisbagirlar" rel="me noopener noreferrer" target="_blank">Barış Bağırlar (${t('Kurucu · LinkedIn ↗','Founder · LinkedIn ↗')})</a> · ${PB_EMAIL}</p></div><div class="pbGuaranteeActions"><a class="corpWaInline" href="${waUrl(waMsg)}" target="_blank" rel="noopener noreferrer">${corpWaIcon()}<span>${t('WhatsApp Proje Masası','WhatsApp Project Desk')}</span></a><a class="light" href="${pageHref('contact.html','iletisim.html')}">${t('İletişim & Özel Ölçü','Contact & Bespoke Quote')} →</a></div></section>`;
- return trustHtml+chapHtml+suiteHtml+faqHtml+guaranteeHtml;
+ return trustHtml+chapHtml+suiteHtml+faqHtml+guaranteeHtml+sectorBottomNavHtml(key);
 }
 function sectorDedicatedPage(sKey){
  const sd=typeof window!=='undefined'&&window.PB_SECTORS_DATA;
@@ -354,20 +360,22 @@ function sectorDedicatedPage(sKey){
  const badgeTxt=ed?(en?ed.badgeEn:ed.badgeTr):'POURBLOCK';
  const chips=en?['100% 18/36 mm Grade-1 MDFLAM','Zero Particleboard Mandate','38 mm HPL & 2 mm PUR ABS','Free 1:1 mm AutoCAD DXF']:['%100 18/36 mm 1. Sınıf MDFLAM','Sıfır Suntalam Garantisi','38 mm HPL & 2 mm PUR ABS','Ücretsiz 1:1 mm AutoCAD DXF'];
  const roomCards=each(list,i=>{
-  const p=P[i],mW=width(i);
+  const p=P[i];
   return `<article class="pbRoomCard"><div class="pbRoomMeta"><span class="code">${sku(i)} · ${F[cfg[i].f].code}</span><span>${p.sizes.map(len).join(' / ')} × ${len(p.d)} × ${len(p.h)} ${unitText()}</span></div><a class="pbRoomFrame" href="${pageHref(p.enSlug+'.html',p.trSlug+'.html')}">${img(room(i),title(i)+' · '+txt(i,1))}</a><h3><a href="${pageHref(p.enSlug+'.html',p.trSlug+'.html')}">${title(i)} — ${txt(i,1)}</a></h3><p>${esc(en?p.enDesc:p.trDesc)}</p><div class="pbRoomActions"><a class="dark" href="${pageHref(p.enSlug+'.html',p.trSlug+'.html')}">${t('Ürün Sayfası','Model Page')} →</a>${button('downloadCAD('+i+')','1:1 DXF ↓','light')}<a class="light" href="${BASE}technical/sheets/${t('tr','en')}-${sku(i)}-${p.sizes[1]}cm-${p.defaultFinish}.html" target="_blank" rel="noopener">A4 ${t('Şartname','Spec')} ↗</a></div></article>`;
  });
  const rows=each(list,i=>{
   const p=P[i];
-  return `<tr><td><a href="${pageHref(p.enSlug+'.html',p.trSlug+'.html')}"><strong>${esc(title(i))}</strong></a></td><td>${sku(i)}</td><td>${esc(txt(i,1))}</td><td>${p.sizes.join(' / ')} cm (${p.sizes.map(w=>w*10).join('/')} mm)</td><td>${p.d} × ${p.h} cm</td><td>${esc(en?p.carcassEN:p.carcassTR)}</td><td>${p.defaultFinish}</td></tr>`;
+  return `<tr><td><a href="${pageHref(p.enSlug+'.html',p.trSlug+'.html')}"><strong>${esc(title(i))}</strong></a></td><td class="nowrap">${sku(i)}</td><td>${esc(txt(i,1))}</td><td>${p.sizes.join(' / ')} cm</td><td class="nowrap">${p.d} × ${p.h} cm</td><td>${esc(en?p.carcassEN:p.carcassTR)}</td><td class="nowrap">${p.defaultFinish}</td></tr>`;
  });
- const matrixHtml=`<section class="pbMatrixSection"><h2>${t('Karşılaştırmalı Teknik Ölçü, Karkas ve CAD Şartname Tablosu','Comparative Engineering & CAD Specification Matrix')}</h2><div class="table-wrap" style="overflow-x:auto"><table><thead><tr><th>Model</th><th>SKU</th><th>${t('Mimari Kurgusu','Architectural Role')}</th><th>${t('Genişlik S/M/L','Widths S/M/L')}</th><th>${t('D × Y','D × H')}</th><th>${t('Karkas ve Gövde Standardı','Carcass & Structure')}</th><th>${t('Yüzey','Finish')}</th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
+ const matrixHtml=`<section class="pbMatrixSection"><h2>${t('Karşılaştırmalı Teknik Ölçü, Karkas ve CAD Şartname Tablosu','Comparative Engineering & CAD Specification Matrix')}</h2><div class="table-wrap"><table><thead><tr><th>Model</th><th>SKU</th><th>${t('Mimari Kurgusu','Architectural Role')}</th><th>${t('Genişlik S/M/L','Widths S/M/L')}</th><th>${t('D × Y','D × H')}</th><th>${t('Karkas ve Gövde Standardı','Carcass & Structure')}</th><th>${t('Yüzey','Finish')}</th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
  const faqs=hub?(en?hub.faqsEn:hub.faqsTr):[];
- return `<section class="pbSectorPage">${sectorRibbonHtml(sKey)}`
-  +`<div class="pbSectorHero"><div><div class="pbBreadcrumb"><a href="${pageHref('index.html','index.html')}">POURBLOCK</a><span>/</span><a href="${pageHref('sectors.html','sektorler.html')}">${t('Sektörler','Sectors')}</a><span>/</span><span>${esc(sLabel)}</span></div><span class="eyebrow">${esc(badgeTxt)}</span><h1>${esc(h1Txt)}</h1></div><div class="pbSectorHeroRight"><p>${esc(introTxt)}</p><div class="pbQualityChips">${each(chips,c=>`<div class="pbQualityChip">✓ ${esc(c)}</div>`)}</div></div></div>`
+ return `<section class="pbSectorPage">`
+  +`<div class="pbCompactBar"><div class="pbBreadcrumb"><a href="${pageHref('index.html','index.html')}">POURBLOCK</a><span>/</span><a href="${pageHref('sectors.html','sektorler.html')}">${t('Sektörler','Sectors')}</a><span>/</span><span>${esc(sLabel)}</span></div>${sectorPagerHtml(sKey)}</div>`
+  +`<div class="pbSectorHero"><div class="pbSectorHeroLeft"><span class="eyebrow">${esc(badgeTxt)}</span><h1>${esc(h1Txt)}</h1></div><div class="pbSectorHeroRight"><p>${esc(introTxt)}</p></div></div>`
+  +`<div class="pbQualityStrip">${each(chips,c=>`<div class="pbQualityItem"><i aria-hidden="true">✓</i><span>${esc(c)}</span></div>`)}</div>`
   +`<div class="pbSectorProductsHead"><div><span class="eyebrow">POURBLOCK · ${t('SEKTÖREL ÜRÜN STÜDYOSU','SECTOR PRODUCT STUDIO')}</span><h2>${esc(sLabel)} — ${list.length} ${t('Özel Mimari Model','Dedicated Models')}</h2></div><div id="globalmode">${pill([0,1,2].map(gallery),'allViews',globalMode)}</div></div>`
   +cardList(list)
-  +`<div class="pbRoomDualGrid">${roomCards}</div>`
+  +`<section class="pbRoomSection"><div class="pbRoomSectionHead"><span class="eyebrow">POURBLOCK · ${t('MİMARİ MEKÂN UYGULAMALARI','INTERIOR ARCHITECTURAL REFERENCES')}</span><h2>${t('Uygulama Görselleri ve Teknik Dosyalar','Interior Visuals & Technical Downloads')}</h2></div><div class="pbRoomDualGrid">${roomCards}</div></section>`
   +matrixHtml
   +sectorAuthorityTail(sKey,catName,faqs)
   +`</section>`;
@@ -377,7 +385,7 @@ function sectorsHubPage(){
  const secs=sectorItems(),hub=sd?.hubs?.sektorler,ed=sd?.editorial?.sektorler;
  const h1Txt=hub?(en?hub.enH1:hub.trH1):t('11 Ticari Sektöre Özel Mimari Mobilya, Banko ve İkram Çözümleri','11 Commercial Sector Architectural Millwork & Hospitality Programs');
  const introTxt=hub?(en?hub.enIntro:hub.trIntro):'';
- const chips=en?['11 Dedicated Sector Pages','100% 18/36 mm Grade-1 MDFLAM','Zero Particleboard Mandate','Open 1:1 mm AutoCAD DXF']:['11 Ayrı Sektör Sayfası','%100 18/36 mm 1. Sınıf MDFLAM','Sıfır Suntalam Garantisi','Ücretsiz 1:1 mm AutoCAD DXF'];
+ const chips=en?['11 Dedicated Sector Pages','100% 18/36 mm Grade-1 MDFLAM','Zero Particleboard Mandate','Free 1:1 mm AutoCAD DXF']:['11 Ayrı Sektör Sayfası','%100 18/36 mm 1. Sınıf MDFLAM','Sıfır Suntalam Garantisi','Ücretsiz 1:1 mm AutoCAD DXF'];
  const cards=each(secs,([sKey,sLabel,catName,sEn,sTr,rIdx],k)=>{
   const sHub=sd?.hubs?.[sKey],mList=modelOrder.filter(i=>P[i].category===catName),sHref=pageHref(sEn,sTr);
   const descTxt=sHub?(en?sHub.enIntro:sHub.trIntro):'';
@@ -388,13 +396,15 @@ function sectorsHubPage(){
   const sHref=pageHref(sEn,sTr);
   return each(modelOrder.filter(i=>P[i].category===catName),i=>{
    const p=P[i];
-   return `<tr><td><a href="${sHref}">${esc(sLabel)}</a></td><td><a href="${pageHref(p.enSlug+'.html',p.trSlug+'.html')}"><strong>${esc(title(i))}</strong></a></td><td>${sku(i)}</td><td>${p.sizes.join(' / ')} cm</td><td>${p.d} × ${p.h} cm</td><td>${p.defaultFinish}</td></tr>`;
+   return `<tr><td><a href="${sHref}">${esc(sLabel)}</a></td><td class="nowrap"><a href="${pageHref(p.enSlug+'.html',p.trSlug+'.html')}"><strong>${esc(title(i))}</strong></a></td><td class="nowrap">${sku(i)}</td><td>${p.sizes.join(' / ')} cm</td><td class="nowrap">${p.d} × ${p.h} cm</td><td class="nowrap">${p.defaultFinish}</td></tr>`;
   });
  });
- const matrixHtml=`<section class="pbMatrixSection"><h2>${t('11 Sektör ve 22 Model — Karşılaştırmalı Teknik Ölçü Cetveli','11 Sectors & 22 Models — Master Dimensional Matrix')}</h2><div class="table-wrap" style="overflow-x:auto"><table><thead><tr><th>${t('Sektör Sayfası','Sector Page')}</th><th>Model</th><th>SKU</th><th>${t('Genişlik (S / M / L)','Widths (S / M / L)')}</th><th>${t('D × Y','D × H')}</th><th>${t('Yüzey','Finish')}</th></tr></thead><tbody>${masterRows}</tbody></table></div></section>`;
+ const matrixHtml=`<section class="pbMatrixSection"><h2>${t('11 Sektör ve 22 Model — Karşılaştırmalı Teknik Ölçü Cetveli','11 Sectors & 22 Models — Master Dimensional Matrix')}</h2><div class="table-wrap"><table><thead><tr><th>${t('Sektör Sayfası','Sector Page')}</th><th>Model</th><th>SKU</th><th>${t('Genişlik (S / M / L)','Widths (S / M / L)')}</th><th>${t('D × Y','D × H')}</th><th>${t('Yüzey','Finish')}</th></tr></thead><tbody>${masterRows}</tbody></table></div></section>`;
  const faqs=hub?(en?hub.faqsEn:hub.faqsTr):[];
- return `<section class="pbSectorPage">${sectorRibbonHtml('sektorler')}`
-  +`<div class="pbSectorHero"><div><div class="pbBreadcrumb"><a href="${pageHref('index.html','index.html')}">POURBLOCK</a><span>/</span><span>${t('Sektörler','Sectors')}</span></div><span class="eyebrow">${esc(ed?(en?ed.badgeEn:ed.badgeTr):'POURBLOCK')}</span><h1>${esc(h1Txt)}</h1></div><div class="pbSectorHeroRight"><p>${esc(introTxt)}</p><div class="pbQualityChips">${each(chips,c=>`<div class="pbQualityChip">✓ ${esc(c)}</div>`)}</div></div></div>`
+ return `<section class="pbSectorPage">`
+  +`<div class="pbCompactBar"><div class="pbBreadcrumb"><a href="${pageHref('index.html','index.html')}">POURBLOCK</a><span>/</span><span>${t('Sektörler','Sectors')}</span></div>${sectorPagerHtml('sektorler')}</div>`
+  +`<div class="pbSectorHero"><div class="pbSectorHeroLeft"><span class="eyebrow">${esc(ed?(en?ed.badgeEn:ed.badgeTr):'POURBLOCK')}</span><h1>${esc(h1Txt)}</h1></div><div class="pbSectorHeroRight"><p>${esc(introTxt)}</p></div></div>`
+  +`<div class="pbQualityStrip">${each(chips,c=>`<div class="pbQualityItem"><i aria-hidden="true">✓</i><span>${esc(c)}</span></div>`)}</div>`
   +`<div class="pbSectorDirGrid">${cards}</div>`
   +matrixHtml
   +sectorAuthorityTail('sektorler',null,faqs)

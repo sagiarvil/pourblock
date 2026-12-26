@@ -184,17 +184,21 @@ function revealCards(root){
  if(!root||reduced.matches||typeof IntersectionObserver==='undefined')return;
  if(!observer)observer=new IntersectionObserver((entries,source)=>{
   entries.filter(e=>e.isIntersecting).forEach(({target},j)=>{
-   target.style.setProperty('--delay',Math.min(j,3)*105+'ms');target.classList.add('arrived');source.unobserve(target)
+   target.style.setProperty('--delay',Math.min(j,3)*80+'ms');target.classList.add('arrived');source.unobserve(target)
   })
- },{rootMargin:'0px 0px -4% 0px'});
+ },{rootMargin:'0px 0px -2% 0px'});
  root.querySelectorAll('.featureTile,.series,.seriesHead,.matgrid article,.suite,.card,.shortcuts a,.wideRoom,.detailsGrid figure,.materialBand,.tradeitem,.brandBloc,.storyPart,.pbTrustCard,.pbChapter,.pbSectorDirCard,.pbRoomCard,.pbFaqCard,.pbSuiteCallout,.pbGuaranteeBar').forEach(node=>{
+  const r=node.getBoundingClientRect();
+  if(r.top<window.innerHeight*1.02&&r.bottom>0){node.classList.add('arrived');return}
   if(!node.classList.contains('arrived')){node.classList.add('enter');observer.observe(node)}
  })
 }
 function scene(){
  frame=0;toggleDock();
  const y=Math.max(0,window.scrollY),hero=$('.cinema'),header=$('#head'),h=hero?.offsetHeight||0;
- header.classList.toggle('pinned',y>Math.max(95,h-10));
+ const pinThreshold=hero?Math.max(95,h-10):24;
+ const shouldPin=y>pinThreshold;
+ if(header.classList.contains('pinned')!==shouldPin)header.classList.toggle('pinned',shouldPin);
  if(y<lastScroll-2||y<100)header.classList.add('returnBar');else if(y>lastScroll+2)header.classList.remove('returnBar');
  lastScroll=y;
  const clamp=x=>Math.min(1,Math.max(0,x));

@@ -1,60 +1,115 @@
-/* POURBLOCK — Persistent Architectural Menu Bar, Zero-Disappearing Sectors Dropdown & Dedicated Sector Monograph System
+/* POURBLOCK — Constant-Height Zero-Jitter Header, Persistent Menu Bar & Executive Symmetrical Sector Pages
  * Quiet-Luxury Obsidian (#12110f / #191917), Warm Stone (#f6f5f1), Pure White (#ffffff) & Champagne Brass (#8c643d / #c4a877).
- * Strictly enforces SYMMETRY-GATE (equal-ratio 50/50 & 25/25/25/25 grids, 0 clipped labels, overflow-x === 0 across 320px..2560px).
+ * ZERO scroll height thrash (constant 68px + 42px = 110px on desktop; 58px + 40px = 98px on mobile).
+ * Strictly enforces SYMMETRY-GATE (0.85 <= L/R <= 1.18, 0 clipped labels, 0 orphans, overflow-x === 0).
  */
 @media screen {
+  :root {
+    --pb-head-top: 68px;
+    --pb-head-nav: 42px;
+    --pb-head-total: 110px;
+  }
+  @media (max-width: 1024px) {
+    :root {
+      --pb-head-top: 58px;
+      --pb-head-nav: 40px;
+      --pb-head-total: 98px;
+    }
+  }
+
   /* =====================================================================
-   * 01. PERSISTENT NON-DISAPPEARING HEADER & HORIZONTAL MENU BAR
+   * 01. CONSTANT-HEIGHT ZERO-JITTER HEADER & PERSISTENT HORIZONTAL MENU BAR
    * ===================================================================== */
+  html {
+    scroll-padding-top: calc(var(--pb-head-total) + 18px + env(safe-area-inset-top, 0px)) !important;
+  }
+
+  /* Non-landing pages: 100% locked height at ALL scroll positions (zero layout shift / zero jitter) */
   body:not(.landing) #head {
     position: sticky;
     top: 0;
     z-index: 45;
-    height: auto !important;
-    min-height: 0 !important;
-    background: rgba(255, 255, 255, 0.97);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border-bottom: 1px solid var(--line);
-    box-shadow: 0 2px 16px rgba(18, 17, 15, 0.04);
+    height: calc(var(--pb-head-total) + env(safe-area-inset-top, 0px)) !important;
+    min-height: calc(var(--pb-head-total) + env(safe-area-inset-top, 0px)) !important;
+    max-height: calc(var(--pb-head-total) + env(safe-area-inset-top, 0px)) !important;
+    background: #ffffff;
+    border-bottom: 1px solid #e4e2da;
+    box-shadow: 0 1px 0 rgba(18, 17, 15, 0.03);
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    transform: translateZ(0);
   }
-  #head.pinned .top {
-    position: static !important;
-    transform: none !important;
-    box-shadow: none !important;
-    background: transparent !important;
+  body:not(.landing) #head.pinned {
+    border-bottom-color: #d7d4ca;
+    box-shadow: 0 6px 22px rgba(18, 17, 15, 0.08);
+  }
+  body:not(.landing) #head .top,
+  body:not(.landing) #head.pinned .top {
+    position: relative !important;
+    inset: auto !important;
+    height: calc(var(--pb-head-top) + env(safe-area-inset-top, 0px)) !important;
+    min-height: calc(var(--pb-head-top) + env(safe-area-inset-top, 0px)) !important;
+    max-height: calc(var(--pb-head-top) + env(safe-area-inset-top, 0px)) !important;
+    background: #ffffff !important;
     backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  /* Landing page keeps full-bleed hero overlay, switching cleanly to solid white when pinned */
+  body.landing #head {
+    z-index: 45;
   }
   body.landing #head.pinned {
     position: fixed;
     inset: 0 0 auto;
-    z-index: 45;
+    height: auto !important;
+    min-height: 0 !important;
     color: #181816;
-    background: rgba(255, 255, 255, 0.97);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border-bottom: 1px solid var(--line);
-    box-shadow: 0 6px 24px rgba(18, 17, 15, 0.08);
+    background: #ffffff;
+    border-bottom: 1px solid #d7d4ca;
+    box-shadow: 0 6px 22px rgba(18, 17, 15, 0.09);
+  }
+  body.landing #head.pinned .top {
+    position: relative !important;
+    inset: auto !important;
+    height: calc(var(--pb-head-top) + env(safe-area-inset-top, 0px)) !important;
+    min-height: 0 !important;
+    background: #ffffff !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+
+  #head .top .wordmark {
+    font-size: clamp(19px, 1.75vw, 27px);
+  }
+  #head .menukey,
+  #head .language,
+  #head .tools .cart {
+    min-height: 44px;
+    font-size: clamp(14px, 1vw, 16px);
   }
 
   .pbMenuBar {
     position: relative;
     width: 100%;
-    max-width: 100%;
+    height: var(--pb-head-nav);
+    min-height: var(--pb-head-nav);
+    max-height: var(--pb-head-nav);
     border-top: 1px solid #ecebe6;
     background: #faf9f6;
     color: #191917;
     z-index: 46;
   }
   body.landing #head:not(.pinned) .pbMenuBar {
-    background: rgba(18, 17, 15, 0.58);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    background: rgba(18, 17, 15, 0.56);
     border-top: 1px solid rgba(255, 255, 255, 0.14);
     border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     color: #f4f1ea;
   }
-  /* Preserve 100% hero video clearances on mobile/short landing viewports until pinned */
   @media (max-width: 1099px), (max-height: 699px) {
     body.landing #head:not(.pinned) .pbMenuBar {
       display: none;
@@ -68,7 +123,7 @@
     align-items: center;
     justify-content: center;
     position: relative;
-    min-height: 46px;
+    height: 100%;
   }
   .pbMenuTrack {
     display: flex;
@@ -77,6 +132,7 @@
     gap: clamp(4px, 1.15vw, 18px);
     min-width: 0;
     max-width: 100%;
+    height: 100%;
   }
   .pbMenuLink,
   .pbSecTriggerLink,
@@ -84,15 +140,16 @@
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    min-height: 42px;
-    padding: 0 clamp(8px, 0.8vw, 13px);
-    font: 500 13.5px/1.2 Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    height: 100%;
+    min-height: 40px;
+    padding: 0 clamp(8px, 0.85vw, 13px);
+    font: 500 13px/1.2 Inter, -apple-system, BlinkMacSystemFont, sans-serif;
     letter-spacing: -0.01em;
     white-space: nowrap;
     color: inherit;
     text-decoration: none;
     border-bottom: 2px solid transparent;
-    transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+    transition: color 0.16s ease, border-color 0.16s ease;
   }
   .pbMenuLink:hover,
   .pbMenuLink:focus-visible,
@@ -106,43 +163,45 @@
     color: #dfc391;
   }
   .pbMenuLink.is-active,
-  .pbSecMenu.is-current .pbSecTriggerLink {
+  .pbSecMenu.is-current .pbSecTriggerLink,
+  .pbSecMenu.is-current .pbSecTriggerBtn {
     color: #8c643d;
     border-bottom-color: #8c643d;
     font-weight: 600;
   }
   body.landing #head:not(.pinned) .pbMenuLink.is-active,
-  body.landing #head:not(.pinned) .pbSecMenu.is-current .pbSecTriggerLink {
+  body.landing #head:not(.pinned) .pbSecMenu.is-current .pbSecTriggerLink,
+  body.landing #head:not(.pinned) .pbSecMenu.is-current .pbSecTriggerBtn {
     color: #f3d59b;
     border-bottom-color: #c4a877;
   }
 
-  /* Zero-Disappearing Sectors Dropdown (Continuous Padding Bridge + JS Grace Timer) */
+  /* Zero-Disappearing Sectors Dropdown */
   .pbSecMenu {
     position: relative;
     display: inline-flex;
     align-items: center;
+    height: 100%;
   }
   .pbSecTriggerWrap {
     display: inline-flex;
     align-items: center;
-    gap: 0;
+    height: 100%;
   }
   .pbSecTriggerLink {
     padding-right: 4px;
   }
   .pbSecTriggerBtn {
     padding: 0 7px 0 3px;
-    min-width: 28px;
+    min-width: 26px;
     cursor: pointer;
   }
   .pbSecTriggerBtn svg {
-    width: 14px;
-    height: 14px;
-    transition: transform 0.22s ease;
+    width: 13px;
+    height: 13px;
+    transition: transform 0.2s ease;
   }
-  .pbSecMenu.is-open .pbSecTriggerBtn svg,
-  .pbSecMenu:focus-within .pbSecTriggerBtn svg {
+  .pbSecMenu.is-open .pbSecTriggerBtn svg {
     transform: rotate(180deg);
   }
   .pbSecCount {
@@ -151,7 +210,7 @@
     justify-content: center;
     padding: 2px 6px;
     border-radius: 999px;
-    font: 600 10.5px/1 var(--mono);
+    font: 600 10px/1 var(--mono);
     background: rgba(140, 100, 61, 0.13);
     color: #8c643d;
     margin-left: 3px;
@@ -161,24 +220,18 @@
     color: #f3d59b;
   }
 
-  /* Outer bridge has ZERO overflow clipping so padding-top: 10px forms an unbroken hover hit-box */
   .pbSecBridge {
     display: none;
     position: absolute;
     top: 100%;
     left: 50%;
     transform: translateX(-50%);
-    padding-top: 10px;
+    padding-top: 8px;
     z-index: 95;
     width: min(820px, 92vw);
   }
   .pbSecMenu.is-open .pbSecBridge {
     display: block;
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .pbSecMenu:hover .pbSecBridge {
-      display: block;
-    }
   }
 
   .pbSecPanel {
@@ -187,9 +240,9 @@
     border: 1px solid #d8d6ce;
     border-top: 2px solid #8c643d;
     border-radius: 10px;
-    box-shadow: 0 24px 58px rgba(18, 17, 15, 0.18);
+    box-shadow: 0 22px 54px rgba(18, 17, 15, 0.18);
     padding: 16px 18px 18px;
-    max-height: min(76vh, 660px);
+    max-height: min(76vh, 640px);
     overflow-y: auto;
     overscroll-behavior: contain;
   }
@@ -199,32 +252,15 @@
     justify-content: space-between;
     gap: 12px;
     padding-bottom: 10px;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
     border-bottom: 1px solid #ecebe6;
     flex-wrap: wrap;
   }
   .pbSecPanelHead span {
     font: 600 11px/1.3 var(--mono);
-    letter-spacing: 0.11em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: #63635f;
-  }
-  .pbSecAllLink {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font: 600 13px/1.2 Inter, sans-serif;
-    color: #8c643d !important;
-    text-decoration: none;
-    padding: 6px 12px;
-    border-radius: 6px;
-    background: #f6f3ec;
-    border: 1px solid rgba(140, 100, 61, 0.26);
-  }
-  .pbSecAllLink:hover {
-    background: #191917;
-    color: #ffffff !important;
-    border-color: #191917;
   }
   .pbSecGrid {
     display: grid;
@@ -243,7 +279,13 @@
     color: #191917 !important;
     text-decoration: none;
     min-height: 52px;
-    transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    transition: background-color 0.16s ease, border-color 0.16s ease;
+  }
+  .pbSecCardLink:hover,
+  .pbSecCardLink:focus-visible,
+  .pbSecCardLink.is-active {
+    background: #f5f1e8;
+    border-color: #c4a877;
   }
   .pbSecCardLinkAll {
     background: #191917;
@@ -260,11 +302,12 @@
     color: #dfc391;
   }
   .pbSecCardLinkAll:hover,
-  .pbSecCardLinkAll:focus-visible {
-    background: #2b2720;
-    border-color: #8c643d;
+  .pbSecCardLinkAll:focus-visible,
+  .pbSecCardLinkAll.is-active {
+    background: #27241e;
+    border-color: #c4a877;
   }
-  .pbSecCardLinkAll .pbSecAllBadge {
+  .pbSecAllBadge {
     display: grid;
     place-items: center;
     width: 58px;
@@ -274,19 +317,6 @@
     border: 1px solid rgba(196, 168, 119, 0.42);
     font: 600 13px/1 var(--mono);
     color: #dfc391;
-    letter-spacing: 0.04em;
-  }
-  .pbSecCardLink:hover,
-  .pbSecCardLink:focus-visible,
-  .pbSecCardLink.is-active {
-    background: #f5f1e8;
-    border-color: #c4a877;
-  }
-  .pbSecCardLinkAll:hover,
-  .pbSecCardLinkAll:focus-visible,
-  .pbSecCardLinkAll.is-active {
-    background: #24211b;
-    border-color: #c4a877;
   }
   .pbSecCardLink img {
     width: 58px;
@@ -325,7 +355,7 @@
   @media (max-width: 1024px) {
     .pbMenuInner {
       width: 100%;
-      padding: 0 max(14px, env(safe-area-inset-left, 0px)) 0 max(14px, env(safe-area-inset-right, 0px));
+      padding: 0 max(12px, env(safe-area-inset-right, 0px)) 0 max(12px, env(safe-area-inset-left, 0px));
       justify-content: flex-start;
     }
     .pbMenuTrack {
@@ -345,25 +375,24 @@
     .pbMenuLink,
     .pbSecTriggerLink,
     .pbSecTriggerBtn {
-      min-height: 44px;
-      font-size: 13px;
-      padding-inline: 9px;
+      font-size: 12.5px;
+      padding-inline: 8px;
     }
     .pbSecTriggerLink {
       padding-right: 3px;
     }
     .pbSecTriggerBtn {
-      min-width: 34px;
-      padding-inline: 6px;
+      min-width: 30px;
+      padding-inline: 5px;
     }
     .pbSecBridge {
       position: fixed;
-      top: calc(72px + 45px + env(safe-area-inset-top, 0px));
+      top: calc(var(--pb-head-total) + env(safe-area-inset-top, 0px));
       left: 12px;
       right: 12px;
       width: auto;
       transform: none;
-      padding-top: 4px;
+      padding-top: 6px;
     }
   }
   @media (max-width: 660px) {
@@ -377,78 +406,32 @@
   }
 
   /* =====================================================================
-   * 02. DEDICATED SECTOR PAGE & MASTER SECTORS HUB ARCHITECTURE
+   * 02. DEDICATED SECTOR PAGE — ABOVE-THE-FOLD ARCHITECTURAL HIERARCHY
    * ===================================================================== */
   .pbSectorPage {
-    padding: 26px 0 36px;
-  }
-  .pbSectorRibbon {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 8px;
-    padding: 12px;
-    margin-bottom: 28px;
-    background: #f6f5f1;
-    border: 1px solid #dfdfd9;
-    border-radius: 8px;
-  }
-  .pbSecPill {
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 7px;
-    min-height: 44px;
-    padding: 8px 11px;
-    border-radius: 6px;
-    border: 1px solid #dad8d0;
-    background: #ffffff;
-    color: #1b1b19;
-    font: 500 12.5px/1.25 Inter, sans-serif;
-    text-decoration: none;
-    min-width: 0;
-    transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
-  }
-  .pbSecPill span {
-    font: 600 10.5px/1 var(--mono);
-    color: #8c643d;
-    flex: none;
-  }
-  .pbSecPill:hover,
-  .pbSecPill:focus-visible {
-    border-color: #8c643d;
-    color: #8c643d;
-  }
-  .pbSecPill.is-active {
-    background: #191917;
-    border-color: #191917;
-    color: #ffffff;
-  }
-  .pbSecPill.is-active span {
-    color: #dfc391;
-  }
-  .pbSecPillAll {
-    font-weight: 600;
-    border-color: #c4a877;
-    justify-content: center;
+    padding: 18px 0 36px;
   }
 
-  .pbSectorHero {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(24px, 3.5vw, 56px);
-    align-items: end;
-    padding: 8px 0 32px;
-    margin-bottom: 32px;
-    border-bottom: 1px solid var(--line);
+  /* Compact single-row breadcrumb + sector prev/next bar (replaces cluttered 3-row box at top) */
+  .pbCompactBar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 36px;
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid #ecebe6;
+    font: 500 12px/1.3 var(--mono);
+    color: #63635f;
+    flex-wrap: wrap;
   }
   .pbBreadcrumb {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px;
-    font: 500 12px/1.4 var(--mono);
-    color: #63635f;
-    margin-bottom: 12px;
+    gap: 7px;
+    min-width: 0;
   }
   .pbBreadcrumb a {
     color: #8c643d;
@@ -457,70 +440,177 @@
   .pbBreadcrumb a:hover {
     text-decoration: underline;
   }
-  .pbSectorHero h1 {
-    font-size: clamp(30px, 3.4vw, 54px);
-    line-height: 1.08;
-    letter-spacing: -0.042em;
-    margin: 10px 0 0;
+  .pbSectorPager {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: none;
+  }
+  .pbSectorPager a {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 34px;
+    padding: 0 10px;
+    border: 1px solid #dfdfd9;
+    background: #faf9f6;
     color: #191917;
+    font: 500 11.5px/1 var(--mono);
+    text-decoration: none;
+    transition: border-color 0.16s ease, color 0.16s ease;
+  }
+  .pbSectorPager a:hover {
+    border-color: #8c643d;
+    color: #8c643d;
+  }
+  .pbSectorPager .pbPagerCount {
+    font: 600 11.5px/1 var(--mono);
+    color: #8c643d;
+    white-space: nowrap;
+  }
+
+  /* Compact, razor-aligned 50/50 Hero */
+  .pbSectorHero {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(24px, 4vw, 60px);
+    align-items: center;
+    padding: 4px 0 22px;
+    margin-bottom: 18px;
+  }
+  .pbSectorHeroLeft {
+    min-width: 0;
+  }
+  .pbSectorHeroLeft .eyebrow {
+    color: #8c643d;
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.13em;
+    margin-bottom: 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .pbSectorHeroLeft h1 {
+    font-size: clamp(26px, 2.55vw, 39px);
+    line-height: 1.12;
+    letter-spacing: -0.038em;
+    margin: 0;
+    color: #191917;
+    text-wrap: balance;
   }
   .pbSectorHeroRight {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
+    min-width: 0;
+    padding-left: clamp(0px, 2vw, 28px);
+    border-left: 1px solid #e4e2da;
   }
   .pbSectorHeroRight p {
     margin: 0;
-    font-size: clamp(15px, 1.15vw, 18px);
+    font-size: clamp(14.5px, 1.05vw, 16px);
     line-height: 1.62;
     color: #3f3e39;
   }
-  .pbQualityChips {
+
+  /* Clean 4-column hairline specification strip (replaces boxy pills inside hero) */
+  .pbQualityStrip {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px 20px;
+    padding: 12px 0;
+    margin-bottom: 26px;
+    border-block: 1px solid #e4e2da;
   }
-  .pbQualityChip {
+  .pbQualityItem {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 8px;
-    padding: 9px 12px;
-    background: #f6f5f1;
-    border: 1px solid #e2e0d8;
-    border-left: 3px solid #8c643d;
-    font: 500 12px/1.3 var(--mono);
-    color: #191917;
+    font: 500 11.8px/1.3 var(--mono);
+    color: #2b2a26;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .pbQualityItem i {
+    font-style: normal;
+    color: #8c643d;
+    font-weight: 700;
   }
 
-  /* Product Visuals Section Above Editorial Content */
+  /* Product Studio Header (balanced, never crowds the toggle) */
   .pbSectorProductsHead {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 16px;
     flex-wrap: wrap;
-    margin-bottom: 22px;
+    margin-bottom: 18px;
+  }
+  .pbSectorProductsHead .eyebrow {
+    color: #8c643d;
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    margin-bottom: 4px;
   }
   .pbSectorProductsHead h2 {
-    font-size: clamp(24px, 2.4vw, 38px);
-    margin: 4px 0 0;
+    font-size: clamp(20px, 1.9vw, 28px);
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    margin: 0;
   }
 
+  /* Tighten product card spacing so full photos sit above the fold on 1440×820 */
+  .pbSectorPage .cards.cards-2 {
+    margin-top: 0;
+    gap: 28px clamp(24px, 3vw, 44px);
+    align-items: stretch;
+  }
+  .pbSectorPage .card {
+    padding-top: 14px;
+    height: 100%;
+  }
+  .pbSectorPage .card .gallery {
+    margin: 10px 0 16px;
+  }
+
+  /* Architectural Interior Reference Showcase */
+  .pbRoomSection {
+    margin: 44px 0 12px;
+    padding-top: 32px;
+    border-top: 1px solid #e4e2da;
+  }
+  .pbRoomSectionHead {
+    margin-bottom: 20px;
+  }
+  .pbRoomSectionHead .eyebrow {
+    color: #8c643d;
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    margin-bottom: 6px;
+  }
+  .pbRoomSectionHead h2 {
+    font-size: clamp(21px, 2vw, 30px);
+    line-height: 1.18;
+    letter-spacing: -0.032em;
+    margin: 0;
+  }
   .pbRoomDualGrid,
   .pbStaticProdGrid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(20px, 2.6vw, 40px);
-    margin: 38px 0 12px;
+    gap: clamp(20px, 2.6vw, 38px);
+    align-items: stretch;
   }
   .pbRoomCard,
   .pbStaticProdCard {
     display: flex;
     flex-direction: column;
     background: #faf9f6;
-    border: 1px solid #dfdfd9;
-    padding: clamp(16px, 2vw, 24px);
+    border: 1px solid #e2e0d8;
+    padding: clamp(16px, 1.8vw, 22px);
     min-width: 0;
+    height: 100%;
   }
   .pbRoomFrame,
   .pbStaticRoomFrame,
@@ -537,7 +627,7 @@
     height: auto;
     aspect-ratio: 16 / 9;
     object-fit: cover;
-    transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition: transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
   }
   .pbStaticStudioFrame img {
     width: 100%;
@@ -546,7 +636,7 @@
     object-fit: contain;
   }
   .pbRoomCard:hover .pbRoomFrame img {
-    transform: scale(1.025);
+    transform: scale(1.022);
   }
   .pbRoomMeta,
   .pbStaticProdHead {
@@ -555,14 +645,15 @@
     justify-content: space-between;
     gap: 10px;
     flex-wrap: wrap;
-    margin-bottom: 8px;
-    font: 500 12px/1.4 var(--mono);
+    margin-bottom: 10px;
+    font: 500 11.5px/1.3 var(--mono);
     color: #63635f;
   }
   .pbRoomCard h3,
   .pbStaticProdCard h3 {
-    font-size: clamp(20px, 1.65vw, 27px);
-    margin: 4px 0 8px;
+    font-size: clamp(19px, 1.5vw, 24px);
+    line-height: 1.22;
+    margin: 2px 0 8px;
   }
   .pbRoomCard p,
   .pbStaticProdCard p {
@@ -586,14 +677,16 @@
     font-size: 12.5px;
     text-align: center;
     justify-content: center;
+    white-space: nowrap;
   }
 
   /* Master Sectors Overview 11-Card Grid */
   .pbSectorDirGrid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(22px, 2.6vw, 38px);
-    margin: 24px 0 48px;
+    gap: clamp(22px, 2.5vw, 36px);
+    margin: 12px 0 44px;
+    align-items: stretch;
   }
   .pbSectorDirCard {
     display: flex;
@@ -602,11 +695,12 @@
     background: #ffffff;
     overflow: hidden;
     min-width: 0;
-    transition: border-color 0.22s ease, box-shadow 0.22s ease;
+    height: 100%;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
   }
   .pbSectorDirCard:hover {
     border-color: #8c643d;
-    box-shadow: 0 16px 38px rgba(18, 17, 15, 0.08);
+    box-shadow: 0 14px 34px rgba(18, 17, 15, 0.08);
   }
   .pbSectorDirCard:last-child:nth-child(odd) {
     grid-column: 1 / -1;
@@ -624,36 +718,37 @@
     height: 100%;
     aspect-ratio: 16 / 9;
     object-fit: cover;
-    transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition: transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
   }
   .pbSectorDirCard:hover .pbSectorDirMedia img {
-    transform: scale(1.03);
+    transform: scale(1.028);
   }
   .pbSectorDirBody {
     display: flex;
     flex-direction: column;
-    padding: clamp(18px, 2.2vw, 28px);
+    padding: clamp(18px, 2vw, 26px);
     flex: 1;
     min-width: 0;
   }
   .pbSectorDirBody h3 {
-    font-size: clamp(22px, 1.9vw, 30px);
+    font-size: clamp(21px, 1.8vw, 28px);
+    line-height: 1.2;
     margin: 6px 0 10px;
   }
   .pbSectorDirBody p {
-    margin: 0 0 16px;
-    font-size: 15px;
+    margin: 0 0 14px;
+    font-size: 14.5px;
     line-height: 1.6;
     color: #4a4943;
   }
   .pbSectorDirModels {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px 12px;
-    padding: 12px 0;
+    gap: 6px 12px;
+    padding: 11px 0;
     margin-top: auto;
     border-top: 1px solid #ecebe6;
-    font: 500 12.5px/1.4 var(--mono);
+    font: 500 12px/1.4 var(--mono);
     color: #8c643d;
   }
   .pbSectorDirModels a {
@@ -663,162 +758,197 @@
   .pbSectorDirBtn {
     margin-top: 12px;
     width: 100%;
-    min-height: 46px;
+    min-height: 44px;
   }
 
   /* =====================================================================
-   * 03. INSTITUTIONAL TRUST PILLARS & 5,000+ CHAR SEO MONOGRAPH
+   * 03. COMPARATIVE MATRIX TABLE (CLEAN SWISS SCHEDULE, NO CRAMPED WRAPS)
+   * ===================================================================== */
+  .pbMatrixSection {
+    margin: 44px 0;
+  }
+  .pbMatrixSection h2 {
+    font-size: clamp(21px, 2vw, 30px);
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    margin-bottom: 16px;
+  }
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #dfdfd9;
+    background: #ffffff;
+  }
+  .table-wrap table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    line-height: 1.48;
+  }
+  .table-wrap th,
+  .table-wrap td {
+    padding: 13px 15px;
+    text-align: left;
+    border-bottom: 1px solid #ecebe6;
+    vertical-align: middle;
+  }
+  .table-wrap tbody tr:last-child td {
+    border-bottom: 0;
+  }
+  .table-wrap tbody tr:hover td {
+    background: #faf9f6;
+  }
+  .table-wrap th {
+    background: #f6f5f1;
+    font: 600 11px/1.3 var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: #191917;
+    white-space: nowrap;
+  }
+  .table-wrap td.nowrap,
+  .table-wrap td:nth-child(2),
+  .pbMatrixSection .table-wrap td:nth-child(4),
+  .table-wrap td:nth-child(5),
+  .table-wrap td:nth-child(7) {
+    white-space: nowrap;
+    font-family: var(--mono);
+    font-size: 12.5px;
+  }
+  .table-wrap td:first-child {
+    min-width: 128px;
+    white-space: nowrap;
+  }
+  .table-wrap td a {
+    color: #8c643d;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  /* =====================================================================
+   * 04. TRUST PILLARS, 5,000+ CHAR MONOGRAPH, FAQ & BOTTOM DIRECTORY
    * ===================================================================== */
   .pbTrustBand {
-    margin: 56px 0 48px;
-    padding: clamp(28px, 3.6vw, 48px);
+    margin: 48px 0 44px;
+    padding: clamp(26px, 3.2vw, 42px);
     background: #f6f5f1;
     border: 1px solid #dfdfd9;
   }
   .pbSecHead {
-    max-width: 920px;
-    margin-bottom: 28px;
+    max-width: 900px;
+    margin-bottom: 24px;
   }
   .pbSecHead .eyebrow {
     color: #8c643d;
     display: block;
+    font-size: 11px;
+    letter-spacing: 0.14em;
     margin-bottom: 8px;
   }
   .pbSecHead h2 {
-    font-size: clamp(26px, 2.7vw, 44px);
-    line-height: 1.12;
-    letter-spacing: -0.04em;
+    font-size: clamp(24px, 2.4vw, 38px);
+    line-height: 1.14;
+    letter-spacing: -0.036em;
     color: #191917;
+    margin: 0;
   }
   .pbEditorialLead {
-    font-size: clamp(16px, 1.25vw, 19.5px);
+    font-size: clamp(15.5px, 1.15vw, 18px);
     line-height: 1.62;
     color: #363530;
-    margin: 14px 0 0;
+    margin: 12px 0 0;
   }
   .pbTrustGrid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 18px;
+    gap: 16px;
+    align-items: stretch;
   }
   .pbTrustCard {
     background: #ffffff;
     border: 1px solid #e2e0d8;
-    border-top: 3px solid #8c643d;
+    border-top: 2px solid #8c643d;
     padding: 20px 18px;
     display: flex;
     flex-direction: column;
     gap: 8px;
     min-width: 0;
+    height: 100%;
   }
   .pbTrustCard .code {
     color: #8c643d;
     font-weight: 600;
   }
   .pbTrustCard h3 {
-    font-size: 17.5px;
-    line-height: 1.28;
+    font-size: 17px;
+    line-height: 1.3;
     letter-spacing: -0.02em;
     color: #191917;
   }
   .pbTrustCard p {
     margin: 0;
     font-size: 13.8px;
-    line-height: 1.58;
+    line-height: 1.6;
     color: #4f4e48;
   }
 
   .pbEditorialWrap {
-    margin: 52px 0;
-    padding-top: 12px;
+    margin: 48px 0;
   }
   .pbChapterList {
     display: flex;
     flex-direction: column;
-    gap: 0;
   }
-  /* Strictly 50/50 symmetrical 2-column editorial chapters (ratio === 1.00) */
+  /* Strictly 50/50 symmetrical editorial chapters with sticky left heading */
   .pbChapter {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(28px, 4.5vw, 72px);
-    padding: clamp(32px, 4vw, 52px) 0;
-    border-top: 1px solid var(--line);
+    gap: clamp(28px, 4.5vw, 68px);
+    padding: clamp(28px, 3.6vw, 46px) 0;
+    border-top: 1px solid #e4e2da;
     align-items: start;
   }
   .pbChapterMeta {
     min-width: 0;
+    position: sticky;
+    top: calc(var(--pb-head-total) + 26px);
   }
   .pbChapterMeta .eyebrow {
     color: #8c643d;
     display: block;
+    font-size: 11px;
+    letter-spacing: 0.14em;
     margin-bottom: 10px;
   }
   .pbChapterMeta h3 {
-    font-size: clamp(23px, 2.2vw, 34px);
+    font-size: clamp(22px, 2.05vw, 32px);
     line-height: 1.18;
-    letter-spacing: -0.035em;
+    letter-spacing: -0.032em;
     color: #191917;
     text-wrap: balance;
   }
   .pbChapterBody {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 15px;
     min-width: 0;
   }
   .pbChapterBody p {
     margin: 0;
-    font-size: 15.8px;
+    font-size: 15.5px;
     line-height: 1.72;
     color: #2f2e2a;
   }
 
-  /* Comparative Matrix Table */
-  .pbMatrixSection {
-    margin: 48px 0;
-  }
-  .pbMatrixSection h2 {
-    font-size: clamp(24px, 2.3vw, 36px);
-    margin-bottom: 18px;
-  }
-  .table-wrap table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 13.5px;
-    background: #ffffff;
-    border: 1px solid #dfdfd9;
-  }
-  .table-wrap th,
-  .table-wrap td {
-    padding: 12px 14px;
-    text-align: left;
-    border-bottom: 1px solid #ecebe6;
-    vertical-align: top;
-  }
-  .table-wrap th {
-    background: #f6f5f1;
-    font: 600 11.5px/1.3 var(--mono);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: #191917;
-    white-space: nowrap;
-  }
-  .table-wrap td a {
-    color: #8c643d;
-    font-weight: 500;
-    text-decoration: underline;
-    text-underline-offset: 2px;
-  }
-
-  /* Turnkey Suite Callout */
+  /* Suite Callout — exact 50/50 split */
   .pbSuiteCallout {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 28px;
     align-items: center;
-    margin: 44px 0;
-    padding: clamp(24px, 3vw, 38px);
+    margin: 40px 0;
+    padding: clamp(24px, 3vw, 36px);
     background: #191917;
     color: #f4f1ea;
     border: 1px solid rgba(196, 168, 119, 0.4);
@@ -826,10 +956,12 @@
   .pbSuiteCallout .eyebrow {
     color: #c4a877;
     display: block;
+    font-size: 11px;
+    letter-spacing: 0.14em;
     margin-bottom: 8px;
   }
   .pbSuiteCallout h3 {
-    font-size: clamp(22px, 2vw, 30px);
+    font-size: clamp(21px, 1.9vw, 28px);
     color: #ffffff;
     margin-bottom: 10px;
   }
@@ -860,18 +992,20 @@
   .pbSuiteActions .light {
     border-color: rgba(196, 168, 119, 0.45);
     color: #f4f1ea;
+    justify-content: center;
   }
 
   /* Symmetrical 2x2 Visible Sector FAQ Grid */
   .pbFaqSection {
-    margin: 52px 0 44px;
-    padding-top: 36px;
-    border-top: 1px solid var(--line);
+    margin: 44px 0 38px;
+    padding-top: 32px;
+    border-top: 1px solid #e4e2da;
   }
   .pbFaqGrid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
+    gap: 16px;
+    align-items: stretch;
   }
   .pbFaqCard {
     background: #faf9f6;
@@ -879,9 +1013,12 @@
     border-left: 3px solid #8c643d;
     padding: 20px 22px;
     min-width: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
   }
   .pbFaqCard h3 {
-    font-size: 17px;
+    font-size: 16.5px;
     line-height: 1.35;
     letter-spacing: -0.02em;
     color: #191917;
@@ -894,16 +1031,16 @@
     color: #3d3c37;
   }
 
-  /* Founder E-E-A-T Verification & Direct Corporate Project Desk Guarantee Bar */
+  /* Guarantee Bar — exact 50/50 split */
   .pbGuaranteeBar {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 24px;
     align-items: center;
-    padding: clamp(22px, 2.8vw, 34px);
+    padding: clamp(22px, 2.5vw, 32px);
     background: #f6f5f1;
     border: 1px solid #d5d2c8;
-    margin-top: 36px;
+    margin-top: 32px;
   }
   .pbGuaranteeMeta {
     display: flex;
@@ -936,9 +1073,81 @@
     justify-content: center;
   }
 
-  /* Responsive Breakpoints (1120px / 960px / 760px / 390px — Zero Overflow, Zero Orphans) */
-  @media (max-width: 1120px) {
+  /* Clean Bottom 4×3 Symmetrical Sector Navigation Grid (Zero clutter at top, full SEO internal links at bottom) */
+  .pbBottomSectors {
+    margin: 44px 0 12px;
+    padding-top: 32px;
+    border-top: 1px solid #e4e2da;
+  }
+  .pbBottomSectorsHead {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .pbBottomSectorsHead h2 {
+    font-size: clamp(20px, 1.8vw, 26px);
+    letter-spacing: -0.028em;
+    margin: 0;
+  }
+  .pbSectorRibbon {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .pbSecPill {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid #dfdfd9;
+    background: #faf9f6;
+    color: #1b1b19;
+    font: 500 12.5px/1.25 Inter, sans-serif;
+    text-decoration: none;
+    min-width: 0;
+    transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+  }
+  .pbSecPill span {
+    font: 600 10.5px/1 var(--mono);
+    color: #8c643d;
+    flex: none;
+  }
+  .pbSecPill:hover,
+  .pbSecPill:focus-visible {
+    border-color: #8c643d;
+    background: #ffffff;
+    color: #8c643d;
+  }
+  .pbSecPill.is-active {
+    background: #191917;
+    border-color: #191917;
+    color: #ffffff;
+  }
+  .pbSecPill.is-active span {
+    color: #dfc391;
+  }
+  .pbSecPillAll {
+    font-weight: 600;
+    border-color: #c4a877;
+    justify-content: center;
+  }
+
+  /* Bottom clearance so fixed #corpWa dock never covers footer links */
+  #foot {
+    padding-bottom: max(92px, calc(76px + env(safe-area-inset-bottom, 0px)));
+  }
+
+  /* Responsive Breakpoints (1180px / 960px / 760px / 390px) */
+  @media (max-width: 1180px) {
     .pbTrustGrid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .pbQualityStrip {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .pbSectorRibbon {
@@ -951,10 +1160,22 @@
     .pbSuiteCallout,
     .pbGuaranteeBar {
       grid-template-columns: minmax(0, 1fr);
-      gap: 20px;
+      gap: 18px;
+    }
+    .pbSectorHeroRight {
+      padding-left: 0;
+      border-left: 0;
+      padding-top: 12px;
+      border-top: 1px solid #ecebe6;
+    }
+    .pbChapterMeta {
+      position: static;
     }
     .pbSectorDirCard:last-child:nth-child(odd) {
       grid-template-columns: minmax(0, 1fr);
+    }
+    .pbSectorHeroLeft .eyebrow {
+      white-space: normal;
     }
   }
   @media (max-width: 760px) {
@@ -963,30 +1184,41 @@
     .pbSectorDirGrid,
     .pbFaqGrid,
     .pbTrustGrid,
-    .pbQualityChips,
+    .pbQualityStrip,
     .pbSuiteActions,
-    .pbGuaranteeActions {
-      grid-template-columns: minmax(0, 1fr);
-    }
+    .pbGuaranteeActions,
     .pbRoomActions,
     .pbStaticProdLinks {
       grid-template-columns: minmax(0, 1fr);
     }
+    .pbQualityItem {
+      justify-content: flex-start;
+      text-align: left;
+      white-space: normal;
+    }
     .pbSectorRibbon {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      padding: 10px;
       gap: 6px;
     }
     .pbSecPill {
       font-size: 11.8px;
-      padding: 7px 9px;
+      padding: 8px 9px;
       min-height: 44px;
+    }
+    .pbSectorPager {
+      width: 100%;
+      justify-content: space-between;
+    }
+    .pbSectorPager a {
+      flex: 1;
+      justify-content: center;
     }
   }
 }
 @media print {
   .pbMenuBar,
-  .pbSectorRibbon {
+  .pbBottomSectors,
+  .pbSectorPager {
     display: none !important;
   }
 }

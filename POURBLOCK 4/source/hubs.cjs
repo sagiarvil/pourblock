@@ -679,8 +679,8 @@ function buildHubStatic(hub, { en, domain, base, DATA, STUDIO, ASSETS, names, mo
       const isAct = activeKey === sk;
       return `<a class="pbSecPill${isAct ? ' is-active' : ''}" href="${shHref}"${isAct ? ' aria-current="page"' : ''}><span>${String(idx + 1).padStart(2, '0')}</span>${escXml(en ? sh.enNav : sh.trNav)}</a>`;
     }).join('');
-    return `<div class="pbSectorRibbon" role="navigation" aria-label="${en ? 'Commercial Sectors' : 'Ticari Sektörler'}">`
-      + `<a class="pbSecPill pbSecPillAll${allActive ? ' is-active' : ''}" href="${allHref}"${allActive ? ' aria-current="page"' : ''}>${en ? 'All 11 Sectors' : 'Tüm Sektörler (11)'}</a>${items}</div>`;
+    return `<section class="pbBottomSectors" aria-label="${en ? 'All Commercial Sectors' : 'Tüm Ticari Sektörler'}"><div class="pbBottomSectorsHead"><h2>${en ? 'All Commercial Sector Pages' : 'Tüm Ticari Sektör Sayfaları'}</h2><span class="code">11 ${en ? 'SECTORS · DEDICATED PAGES' : 'SEKTÖR · AYRI ŞARTNAME'}</span></div><div class="pbSectorRibbon">`
+      + `<a class="pbSecPill pbSecPillAll${allActive ? ' is-active' : ''}" href="${allHref}"${allActive ? ' aria-current="page"' : ''}>${en ? 'All 11 Sectors' : 'Tüm Sektörler (11)'}</a>${items}</div></section>`;
   };
 
   if (hub.key === 'sektorler') {
@@ -713,15 +713,15 @@ function buildHubStatic(hub, { en, domain, base, DATA, STUDIO, ASSETS, names, mo
       const shHref = en ? sh.enSlug : sh.trSlug.slice(3);
       return displayOrder.filter(i => P[i].category === cName).map(i => {
         const p = P[i], mW = p.sizes[1];
-        return `<tr><td><a href="${shHref}">${escXml(en ? sh.enNav : sh.trNav)}</a></td><td><a href="${pFile(p)}"><strong>${escXml(modelName(i, en))}</strong></a></td><td>${p.sku}</td><td>${p.sizes.join(' / ')} cm</td><td>${p.d} × ${p.h} cm</td><td>${p.defaultFinish}</td><td><a href="${base}technical/dxf/${p.sku}-${mW}cm.dxf">1:1 DXF</a></td></tr>`;
+        return `<tr><td><a href="${shHref}">${escXml(en ? sh.enNav : sh.trNav)}</a></td><td class="nowrap"><a href="${pFile(p)}"><strong>${escXml(modelName(i, en))}</strong></a></td><td class="nowrap">${p.sku}</td><td>${p.sizes.join(' / ')} cm</td><td class="nowrap">${p.d} × ${p.h} cm</td><td class="nowrap">${p.defaultFinish}</td><td class="nowrap"><a href="${base}technical/dxf/${p.sku}-${mW}cm.dxf">1:1 DXF</a></td></tr>`;
       });
     }).join('');
-    bodyHtml = renderSectorRibbon('sektorler')
-      + `<h2>${en ? '11 Dedicated Commercial Sector Pages & Product Visuals' : '11 Ayrı Ticari Sektör Sayfası ve Ürün Çözümleri'}</h2>`
+    bodyHtml = `<h2>${en ? '11 Dedicated Commercial Sector Pages & Product Visuals' : '11 Ayrı Ticari Sektör Sayfası ve Ürün Çözümleri'}</h2>`
       + `<div class="pbSectorDirGrid">${secCards}</div>`
       + renderTrustAndEditorial(ed, null)
       + `<h2>${en ? '22 Sector-Engineered Models — Master Dimensional Matrix' : '11 Sektör ve 22 Model — Karşılaştırmalı Teknik Ölçü Cetveli'}</h2>`
-      + `<div class="table-wrap" style="overflow-x:auto"><table><thead><tr><th>${en ? 'Sector Page' : 'Sektör Sayfası'}</th><th>Model</th><th>SKU</th><th>${en ? 'Widths (S / M / L)' : 'Genişlik (S / M / L)'}</th><th>${en ? 'D × H' : 'D × Y'}</th><th>${en ? 'Finish' : 'Yüzey'}</th><th>CAD</th></tr></thead><tbody>${masterRows}</tbody></table></div>`;
+      + `<div class="table-wrap"><table><thead><tr><th>${en ? 'Sector Page' : 'Sektör Sayfası'}</th><th>Model</th><th>SKU</th><th>${en ? 'Widths (S / M / L)' : 'Genişlik (S / M / L)'}</th><th>${en ? 'D × H' : 'D × Y'}</th><th>${en ? 'Finish' : 'Yüzey'}</th><th>CAD</th></tr></thead><tbody>${masterRows}</tbody></table></div>`
+      + renderSectorRibbon('sektorler');
   } else if (catHubMap[hub.key]) {
     const [catName, enHeading, trHeading] = catHubMap[hub.key];
     const indices = displayOrder.filter(i => P[i].category === catName);
@@ -732,7 +732,7 @@ function buildHubStatic(hub, { en, domain, base, DATA, STUDIO, ASSETS, names, mo
     });
     const rows = indices.map(i => {
       const p = P[i], u = pFile(p), mW = p.sizes[1];
-      return `<tr><td><a href="${u}"><strong>${escXml(modelName(i, en))}</strong></a></td><td>${p.sku}</td><td>${escXml(names[i][en ? 2 : 1])}</td><td>${p.sizes.join(' / ')} cm (${p.sizes.map(w => w * 10).join('/')} mm)</td><td>${p.d} × ${p.h} cm</td><td>${escXml(en ? p.carcassEN : p.carcassTR)}</td><td>${p.defaultFinish}</td><td><a href="${base}technical/dxf/${p.sku}-${mW}cm.dxf">1:1 DXF</a></td></tr>`;
+      return `<tr><td><a href="${u}"><strong>${escXml(modelName(i, en))}</strong></a></td><td class="nowrap">${p.sku}</td><td>${escXml(names[i][en ? 2 : 1])}</td><td>${p.sizes.join(' / ')} cm</td><td class="nowrap">${p.d} × ${p.h} cm</td><td>${escXml(en ? p.carcassEN : p.carcassTR)}</td><td class="nowrap">${p.defaultFinish}</td><td class="nowrap"><a href="${base}technical/dxf/${p.sku}-${mW}cm.dxf">1:1 DXF</a></td></tr>`;
     }).join('');
     if (ed) {
       const prodCardsHtml = indices.map((i, k) => {
@@ -752,12 +752,12 @@ function buildHubStatic(hub, { en, domain, base, DATA, STUDIO, ASSETS, names, mo
           + `</article>`;
       }).join('');
       const suiteBundle = B.find(b => b.category === catName) || null;
-      bodyHtml = renderSectorRibbon(hub.key)
-        + `<h2>${en ? enHeading : trHeading}</h2>`
+      bodyHtml = `<h2>${en ? enHeading : trHeading}</h2>`
         + `<div class="pbStaticProdGrid">${prodCardsHtml}</div>`
         + renderTrustAndEditorial(ed, suiteBundle)
         + `<h2>${en ? 'Comparative Engineering & CAD Specification Matrix' : 'Karşılaştırmalı Teknik Ölçü, Karkas ve CAD Şartname Tablosu'}</h2>`
-        + `<div class="table-wrap" style="overflow-x:auto"><table><thead><tr><th>Model</th><th>SKU</th><th>${en ? 'Architectural Role' : 'Mimari Kurgusu'}</th><th>${en ? 'Widths S/M/L' : 'Genişlik S/M/L'}</th><th>${en ? 'D × H' : 'D × Y'}</th><th>${en ? 'Carcass & Structure' : 'Karkas ve Gövde Standardı'}</th><th>${en ? 'Finish' : 'Yüzey'}</th><th>CAD</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+        + `<div class="table-wrap"><table><thead><tr><th>Model</th><th>SKU</th><th>${en ? 'Architectural Role' : 'Mimari Kurgusu'}</th><th>${en ? 'Widths S/M/L' : 'Genişlik S/M/L'}</th><th>${en ? 'D × H' : 'D × Y'}</th><th>${en ? 'Carcass & Structure' : 'Karkas ve Gövde Standardı'}</th><th>${en ? 'Finish' : 'Yüzey'}</th><th>CAD</th></tr></thead><tbody>${rows}</tbody></table></div>`
+        + renderSectorRibbon(hub.key);
     } else {
       const simpleRows = indices.map(i => {
         const p = P[i], u = pFile(p);

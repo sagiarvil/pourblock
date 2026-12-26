@@ -29,9 +29,9 @@
  .seeSeries{margin-top:26px;max-width:max-content;gap:30px;border:1px solid #fff9;padding:10px 20px;background:#2224;backdrop-filter:blur(12px);transition:.35s}
  .series:hover .seeSeries,.discover:hover{background:white;color:#111}
  .edit{padding-top:clamp(55px,7vw,134px)}
- .enter{opacity:0;transform:translateY(58px);transition:transform .82s cubic-bezier(.2,.7,.2,1) var(--delay,0ms),opacity .66s ease var(--delay,0ms)}
+ .enter{opacity:0;transform:translateY(20px);transition:transform .52s cubic-bezier(.22,.61,.36,1) var(--delay,0ms),opacity .44s ease var(--delay,0ms)}
  .enter.arrived,.enter:focus-within{opacity:1;transform:none}
- .featureTile.enter,.series.enter{clip-path:inset(12% 0 0 0);transition-property:transform,opacity,clip-path;transition-duration:.85s,.6s,.85s;transition-delay:var(--delay,0ms)}
+ .featureTile.enter,.series.enter{clip-path:inset(8% 0 0 0);transition-property:transform,opacity,clip-path;transition-duration:.6s,.48s,.6s;transition-delay:var(--delay,0ms)}
  .featureTile.arrived,.series.arrived{clip-path:inset(0)}
  .card .stage img{transition:transform .6s}.card .stage{overflow:hidden}.card .stage:hover img{transform:scale(1.035)}
  .card .sub,.filelinks,.labels,.cardbase,.fine,.thumb,.seg button,.dark,.light,.gallery .seg button{font-size:15px}
