@@ -45,6 +45,22 @@ function drawing(i,s){
  case 17:pl();L(40,0,w-40,0,'FITTING');for(let x of [40,w/2,w-52])R(x,0,12,45,'FITTING');R(0,45,w,45);led(40,98,w-80);R(0,90,36,top-90);R(w-36,90,36,top-90);R(0,top,w,38);ribs(0,top+38,100,B-top-38,28);drawers(100,top+38,w-200,144,4,true);bay(100,top+182,w-770,B-top-182,3,1);glass(w-670,top+182,450,B-top-182);R(w-220,top+182,120,B-top-182);ribs(w-100,top+38,100,B-top-38,28);led(42,B+9,w-84);break;
  case 18:{const v1=Math.round(w*.44),v2=Math.round(w*.64);pl();R(0,top,v2,38);bay(0,top+38,v1,B-top-38,2);glass(v1,60,v2-v1,top+290);for(let k=1;k<3;k++)L(v1+22,60+k*(top+290)/3,v2-22,60+k*(top+290)/3,'HIDDEN');led(v1+22,82,v2-v1-44);R(v1,top+350,v2-v1,B-top-350);R(v2+36,0,w-v2-36,42);R(v2+56,42,w-v2-76,top-42,'JOINT');led(v2+56,top-10,w-v2-76);R(v2,top,w-v2,38);ribs(v2,top+38,w-v2,B-top-38,32);led(42,B+9,w-84);break}
  case 19:{const p1=Math.round(w*.30),v1=Math.round(w*.46),v2=Math.round(w*.64);pl();R(0,0,p1,38);R(24,38,p1-48,top-38,'JOINT');R(0,top,w,38);ribs(0,top+38,w,B-top-38,34);R(220,top+110,w*.60,B-top-180,'JOINT');path([212,B-70,212,top+102,220+w*.60+8,top+102,220+w*.60+8,B-70],'LIGHT');glass(v1,top+20,v2-v1,280);led(v1+20,top+36,v2-v1-40);led(42,B+9,w-84);break}
+ case 20:pl();R(0,top,w,38);ribs(0,top+38,240,B-top-38,26);ribs(w-240,top+38,240,B-top-38,26);bay(240,top+38,w-480,B-top-38,3);R(276,top+74,w-552,B-top-110,'JOINT');led(42,B+9,w-84);break;
+ case 21:{const mods=Math.max(2,Math.round(w/1200));pl();R(0,0,w,36);ribs(0,36,160,B-36,28);ribs(w-160,36,160,B-36,28);bay(160,36,w-320,B-36,mods);for(let m=0;m<mods;m++){let mx=160+m*(w-320)/mods,mw=(w-320)/mods;R(mx+44,120,mw-88,B-220,'JOINT')}led(42,45,w-84);led(42,B+9,w-84);break}
+ case 22:pl();R(0,0,w,36);ribs(0,36,Math.round(w*.34),B-36,34);R(Math.round(w*.34),36,Math.round(w*.66),B-36);R(Math.round(w*.34)+36,72,Math.round(w*.66)-72,B-108,'JOINT');led(Math.round(w*.34)+36,64,Math.round(w*.66)-72);led(42,B+9,w-84);break;
+ case 23:pl();bay(0,0,w,top-590,4);R(0,top-590,w,628);R(36,top-554,w-72,554,'JOINT');led(64,top-540,w-128);bay(0,top+38,w-500,B-top-38,2);glass(w-500,top+38,500,B-top-38);led(42,B+9,w-84);break;
+ case 24:pl();R(0,0,w,36);ribs(0,36,260,B-36,34);ribs(w-260,36,260,B-36,34);R(260,36,w-520,B-36);path([296,B,296,72,w-296,72,w-296,B],'LIGHT');R(308,84,w-616,B-84,'JOINT');led(42,B+9,w-84);break;
+ case 25:R(0,0,w,h);pl();R(0,0,400,B);for(let n=1;n<5;n++)R(18,n*B/5-9,364,18,'JOINT');bay(400,0,w-400,640,4);shelf(400,820,w-400);R(400,top,w-400,38);bay(400,top+38,w-900,B-top-38,3,1);glass(w-500,top+38,500,B-top-38);led(42,B+9,w-84);break;
+ case 26:{const q=w-420;pl();R(0,0,w,B);R(32,0,w-64,310);R(32,310,w-64,top-310);spots(35,314,q-35,2);R(q,310,w-q-32,top-310);for(let j=0;j<3;j++){let y=490+j*270;C(q+200,y,62);C(q+200,y,74,'DETAIL')}R(0,top,w,38);bay(0,top+38,w,B-top-38,2);led(42,B+9,w-84);break}
+ case 27:pl();R(0,0,Math.round(w*.38),36);R(0,36,Math.round(w*.38),top-36,'JOINT');R(0,top,w,38);ribs(0,top+38,180,B-top-38,28);bay(180,top+38,w-960,B-top-38,3,1);glass(w-780,top+38,600,B-top-38);ribs(w-180,top+38,180,B-top-38,28);led(42,B+9,w-84);break;
+ case 28:pl(0,w,80);R(0,0,w,38);ribs(0,38,140,h-118,28);ribs(w-140,38,140,h-118,28);bay(140,38,w-280,h-118,3,1);led(42,h-72,w-84);break;
+ case 29:pl();R(0,0,w,h-100);ribs(0,0,220,B,30);ribs(w-220,0,220,B,30);R(220,36,w-440,B-36,'JOINT');led(236,52,w-472);L(220,Math.round(B*.52),w-220,Math.round(B*.52),'FITTING');led(42,B+9,w-84);break;
+ case 30:R(0,0,w,h);pl();R(36,36,w-72,top-36,'JOINT');ribs(36,36,160,top-36,28);ribs(w-196,36,160,top-36,28);led(196,48,w-392);R(36,top,w-72,38);bay(36,top+38,w-572,B-top-38,3);glass(w-536,top+38,500,B-top-38);led(42,B+9,w-84);break;
+ case 31:pl();R(0,0,w,36);ribs(0,36,220,B-36,30);ribs(w-220,36,220,B-36,30);R(220,36,w-440,B-36);L(220,310,w-220,310,'FITTING');led(230,322,w-460);led(42,B+9,w-84);break;
+ case 32:{const q=w-420;pl();R(0,0,w,B);R(36,0,w-72,320);R(36,320,w-72,top-320);spots(42,326,q-42,2);R(q,320,w-q-36,top-320);for(let j=0;j<3;j++){let y=500+j*260;C(q+195,y,62);C(q+195,y,74,'DETAIL')}R(0,top,w,38);bay(0,top+38,w,B-top-38,2);led(42,B+9,w-84);break}
+ case 33:{const q=w-460;pl();R(0,0,w,B);R(36,0,w-72,310);R(36,310,q-36,top-310,'JOINT');R(q,310,w-q-36,top-310);for(let j=0;j<4;j++){let y=460+j*210;C(q+210,y,54);C(q+210,y,66,'DETAIL')}R(0,top,w,38);bay(0,top+38,w,B-top-38,3);led(42,B+9,w-84);break}
+ case 34:R(0,0,w,40);led(60,46,w-120);for(let x of [0,w-40])R(x,40,40,top-40);R(0,top,w,38);ribs(0,top+38,140,h-top-158,28);ribs(w-140,top+38,140,h-top-158,28);R(140,top+38,w-280,26,'JOINT');bay(140,top+64,w-280,h-top-184,6);for(let n=0;n<=3;n++)R(70+n*(w-176)/3,h-120,36,120,'FITTING');break;
+ case 35:pl();R(0,0,w,38);ribs(0,38,200,B-38,30);ribs(w-200,38,200,B-38,30);R(200,38,w-400,B-38);R(236,74,w-472,B-110,'JOINT');led(236,280,w-472);led(42,B+9,w-84);break;
  }
  dim(0,h,w,h,152);dim(0,0,0,h,-148);
  v=1;
@@ -65,6 +81,11 @@ function drawing(i,s){
  else if(i===17){R(0,0,d,45,'FITTING');R(0,45,d,top-45);R(0,top,d,38);ribs(0,top+38,d,B-top-38,28);R(24,B,d-48,100,'JOINT');led(40,B+9,d-80)}
  else if(i===18){R(d-320,0,320,42);R(d-300,42,280,top-42,'JOINT');R(0,top,d,38);R(0,top+38,d,B-top-38);R(40,B,d-80,100,'JOINT');led(40,B+9,d-80)}
  else if(i===19){R(d-320,0,320,38);R(d-300,38,280,top-38,'JOINT');R(0,top,d,38);R(0,top+38,d,B-top-38);bay(60,top+38,d-860,B-top-38,2);R(40,B,d-80,100,'JOINT');led(40,B+9,d-80)}
+ else if(i>=20){
+  if(h>=1800){ribs(0,0,d,h,34);L(0,top,d,top,'HIDDEN');R(24,B,d-48,100,'JOINT');led(40,B+9,d-80)}
+  else if(i===34){R(0,0,d,40);R(0,40,40,top-40);R(d-40,40,40,top-40);R(0,top,d,38);ribs(0,top+38,d,h-top-158,28);for(let x of [62,d-98])R(x,h-120,36,120,'FITTING')}
+  else{R(0,0,d,38);ribs(0,38,d,B-38,32);R(30,B,d-60,h-B,'JOINT');led(40,B+9,d-80)}
+ }
  else if(i===9||i===7){ribs(0,0,d,h,34);L(0,top,d,top,'HIDDEN');L(0,i===9?316:655,d,i===9?316:655,'HIDDEN')}
  else{
  let cap=[0,0,0,0,0,0,656,655,top-616,316,top-530,0,0][i],U=i===8?300:i===10?310:360;
@@ -91,6 +112,7 @@ function drawing(i,s){
  else if(i===16){path([0,d,0,0,w,0,w,d],'JOINT');R(36,36,w-72,d-36,'DETAIL');C(240,180,30);L(w-300,0,w-300,d,'HIDDEN')}
  else if(i===17){R(0,0,w,260,'JOINT');R(w-670,0,450,d,'HIDDEN');L(w-220,0,w-220,d,'HIDDEN')}
  else if(i===18){const v1=Math.round(w*.44),v2=Math.round(w*.64);R(120,180,260,160,'FITTING');R(100,20,600,d-120,'HIDDEN');R(v1,80,v2-v1,d-160,'JOINT');R(v2+36,d-320,w-v2-36,320,'JOINT');C(Math.round(w*.80),300,28)}
+ else if(i>=20){L(0,d-260,w,d-260,'JOINT');R(36,36,w-72,d-72,'DETAIL')}
  else{let b=i===7?u:0,a=i===6?350:b;bay(a,0,w-b-a,i===8?300:i===10?310:360,i===7?5:4);
  if(i===6||i===7)L(w-b-600,365,w-b-600,d,'HIDDEN');if(i===8)C(w-156,d-109,68);if(i===6)R(0,0,350,d);if(i===7){R(0,0,u,d);R(w-u,0,u,d)}}
  }

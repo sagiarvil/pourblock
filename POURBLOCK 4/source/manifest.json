@@ -959,6 +959,774 @@
     "19-3-2": [
       "media/studio/PB-CB-02-FIN-04-L.webp",
       94
+    ],
+    "20-0-0": [
+      "media/studio/PB-EV-01-FIN-01-S.webp",
+      63
+    ],
+    "20-0-1": [
+      "media/studio/PB-EV-01-FIN-01-M.webp",
+      74
+    ],
+    "20-0-2": [
+      "media/studio/PB-EV-01-FIN-01-L.webp",
+      83
+    ],
+    "20-1-0": [
+      "media/studio/PB-EV-01-FIN-02-S.webp",
+      66
+    ],
+    "20-1-1": [
+      "media/studio/PB-EV-01-FIN-02-M.webp",
+      76
+    ],
+    "20-1-2": [
+      "media/studio/PB-EV-01-FIN-02-L.webp",
+      86
+    ],
+    "20-2-0": [
+      "media/studio/PB-EV-01-FIN-03-S.webp",
+      63
+    ],
+    "20-2-1": [
+      "media/studio/PB-EV-01-FIN-03-M.webp",
+      74
+    ],
+    "20-2-2": [
+      "media/studio/PB-EV-01-FIN-03-L.webp",
+      83
+    ],
+    "20-3-0": [
+      "media/studio/PB-EV-01-FIN-04-S.webp",
+      63
+    ],
+    "20-3-1": [
+      "media/studio/PB-EV-01-FIN-04-M.webp",
+      74
+    ],
+    "20-3-2": [
+      "media/studio/PB-EV-01-FIN-04-L.webp",
+      83
+    ],
+    "21-0-0": [
+      "media/studio/PB-EV-02-FIN-01-S.webp",
+      69
+    ],
+    "21-0-1": [
+      "media/studio/PB-EV-02-FIN-01-M.webp",
+      80
+    ],
+    "21-0-2": [
+      "media/studio/PB-EV-02-FIN-01-L.webp",
+      90
+    ],
+    "21-1-0": [
+      "media/studio/PB-EV-02-FIN-02-S.webp",
+      69
+    ],
+    "21-1-1": [
+      "media/studio/PB-EV-02-FIN-02-M.webp",
+      80
+    ],
+    "21-1-2": [
+      "media/studio/PB-EV-02-FIN-02-L.webp",
+      90
+    ],
+    "21-2-0": [
+      "media/studio/PB-EV-02-FIN-03-S.webp",
+      69
+    ],
+    "21-2-1": [
+      "media/studio/PB-EV-02-FIN-03-M.webp",
+      80
+    ],
+    "21-2-2": [
+      "media/studio/PB-EV-02-FIN-03-L.webp",
+      90
+    ],
+    "21-3-0": [
+      "media/studio/PB-EV-02-FIN-04-S.webp",
+      69
+    ],
+    "21-3-1": [
+      "media/studio/PB-EV-02-FIN-04-M.webp",
+      80
+    ],
+    "21-3-2": [
+      "media/studio/PB-EV-02-FIN-04-L.webp",
+      90
+    ],
+    "22-0-0": [
+      "media/studio/PB-HC-01-FIN-01-S.webp",
+      65
+    ],
+    "22-0-1": [
+      "media/studio/PB-HC-01-FIN-01-M.webp",
+      75
+    ],
+    "22-0-2": [
+      "media/studio/PB-HC-01-FIN-01-L.webp",
+      85
+    ],
+    "22-1-0": [
+      "media/studio/PB-HC-01-FIN-02-S.webp",
+      65
+    ],
+    "22-1-1": [
+      "media/studio/PB-HC-01-FIN-02-M.webp",
+      75
+    ],
+    "22-1-2": [
+      "media/studio/PB-HC-01-FIN-02-L.webp",
+      85
+    ],
+    "22-2-0": [
+      "media/studio/PB-HC-01-FIN-03-S.webp",
+      66
+    ],
+    "22-2-1": [
+      "media/studio/PB-HC-01-FIN-03-M.webp",
+      77
+    ],
+    "22-2-2": [
+      "media/studio/PB-HC-01-FIN-03-L.webp",
+      87
+    ],
+    "22-3-0": [
+      "media/studio/PB-HC-01-FIN-04-S.webp",
+      65
+    ],
+    "22-3-1": [
+      "media/studio/PB-HC-01-FIN-04-M.webp",
+      75
+    ],
+    "22-3-2": [
+      "media/studio/PB-HC-01-FIN-04-L.webp",
+      85
+    ],
+    "23-0-0": [
+      "media/studio/PB-HC-02-FIN-01-S.webp",
+      48
+    ],
+    "23-0-1": [
+      "media/studio/PB-HC-02-FIN-01-M.webp",
+      48
+    ],
+    "23-0-2": [
+      "media/studio/PB-HC-02-FIN-01-L.webp",
+      54
+    ],
+    "23-1-0": [
+      "media/studio/PB-HC-02-FIN-02-S.webp",
+      48
+    ],
+    "23-1-1": [
+      "media/studio/PB-HC-02-FIN-02-M.webp",
+      48
+    ],
+    "23-1-2": [
+      "media/studio/PB-HC-02-FIN-02-L.webp",
+      54
+    ],
+    "23-2-0": [
+      "media/studio/PB-HC-02-FIN-03-S.webp",
+      48
+    ],
+    "23-2-1": [
+      "media/studio/PB-HC-02-FIN-03-M.webp",
+      52
+    ],
+    "23-2-2": [
+      "media/studio/PB-HC-02-FIN-03-L.webp",
+      59
+    ],
+    "23-3-0": [
+      "media/studio/PB-HC-02-FIN-04-S.webp",
+      48
+    ],
+    "23-3-1": [
+      "media/studio/PB-HC-02-FIN-04-M.webp",
+      48
+    ],
+    "23-3-2": [
+      "media/studio/PB-HC-02-FIN-04-L.webp",
+      54
+    ],
+    "24-0-0": [
+      "media/studio/PB-RE-01-FIN-01-S.webp",
+      71
+    ],
+    "24-0-1": [
+      "media/studio/PB-RE-01-FIN-01-M.webp",
+      80
+    ],
+    "24-0-2": [
+      "media/studio/PB-RE-01-FIN-01-L.webp",
+      89
+    ],
+    "24-1-0": [
+      "media/studio/PB-RE-01-FIN-02-S.webp",
+      71
+    ],
+    "24-1-1": [
+      "media/studio/PB-RE-01-FIN-02-M.webp",
+      80
+    ],
+    "24-1-2": [
+      "media/studio/PB-RE-01-FIN-02-L.webp",
+      89
+    ],
+    "24-2-0": [
+      "media/studio/PB-RE-01-FIN-03-S.webp",
+      71
+    ],
+    "24-2-1": [
+      "media/studio/PB-RE-01-FIN-03-M.webp",
+      80
+    ],
+    "24-2-2": [
+      "media/studio/PB-RE-01-FIN-03-L.webp",
+      89
+    ],
+    "24-3-0": [
+      "media/studio/PB-RE-01-FIN-04-S.webp",
+      71
+    ],
+    "24-3-1": [
+      "media/studio/PB-RE-01-FIN-04-M.webp",
+      80
+    ],
+    "24-3-2": [
+      "media/studio/PB-RE-01-FIN-04-L.webp",
+      89
+    ],
+    "25-0-0": [
+      "media/studio/PB-RE-02-FIN-01-S.webp",
+      48
+    ],
+    "25-0-1": [
+      "media/studio/PB-RE-02-FIN-01-M.webp",
+      56
+    ],
+    "25-0-2": [
+      "media/studio/PB-RE-02-FIN-01-L.webp",
+      63
+    ],
+    "25-1-0": [
+      "media/studio/PB-RE-02-FIN-02-S.webp",
+      48
+    ],
+    "25-1-1": [
+      "media/studio/PB-RE-02-FIN-02-M.webp",
+      51
+    ],
+    "25-1-2": [
+      "media/studio/PB-RE-02-FIN-02-L.webp",
+      58
+    ],
+    "25-2-0": [
+      "media/studio/PB-RE-02-FIN-03-S.webp",
+      48
+    ],
+    "25-2-1": [
+      "media/studio/PB-RE-02-FIN-03-M.webp",
+      51
+    ],
+    "25-2-2": [
+      "media/studio/PB-RE-02-FIN-03-L.webp",
+      58
+    ],
+    "25-3-0": [
+      "media/studio/PB-RE-02-FIN-04-S.webp",
+      48
+    ],
+    "25-3-1": [
+      "media/studio/PB-RE-02-FIN-04-M.webp",
+      51
+    ],
+    "25-3-2": [
+      "media/studio/PB-RE-02-FIN-04-L.webp",
+      58
+    ],
+    "26-0-0": [
+      "media/studio/PB-AM-01-FIN-01-S.webp",
+      48
+    ],
+    "26-0-1": [
+      "media/studio/PB-AM-01-FIN-01-M.webp",
+      48
+    ],
+    "26-0-2": [
+      "media/studio/PB-AM-01-FIN-01-L.webp",
+      52
+    ],
+    "26-1-0": [
+      "media/studio/PB-AM-01-FIN-02-S.webp",
+      48
+    ],
+    "26-1-1": [
+      "media/studio/PB-AM-01-FIN-02-M.webp",
+      54
+    ],
+    "26-1-2": [
+      "media/studio/PB-AM-01-FIN-02-L.webp",
+      61
+    ],
+    "26-2-0": [
+      "media/studio/PB-AM-01-FIN-03-S.webp",
+      48
+    ],
+    "26-2-1": [
+      "media/studio/PB-AM-01-FIN-03-M.webp",
+      48
+    ],
+    "26-2-2": [
+      "media/studio/PB-AM-01-FIN-03-L.webp",
+      52
+    ],
+    "26-3-0": [
+      "media/studio/PB-AM-01-FIN-04-S.webp",
+      48
+    ],
+    "26-3-1": [
+      "media/studio/PB-AM-01-FIN-04-M.webp",
+      48
+    ],
+    "26-3-2": [
+      "media/studio/PB-AM-01-FIN-04-L.webp",
+      52
+    ],
+    "27-0-0": [
+      "media/studio/PB-AM-02-FIN-01-S.webp",
+      69
+    ],
+    "27-0-1": [
+      "media/studio/PB-AM-02-FIN-01-M.webp",
+      80
+    ],
+    "27-0-2": [
+      "media/studio/PB-AM-02-FIN-01-L.webp",
+      90
+    ],
+    "27-1-0": [
+      "media/studio/PB-AM-02-FIN-02-S.webp",
+      69
+    ],
+    "27-1-1": [
+      "media/studio/PB-AM-02-FIN-02-M.webp",
+      80
+    ],
+    "27-1-2": [
+      "media/studio/PB-AM-02-FIN-02-L.webp",
+      90
+    ],
+    "27-2-0": [
+      "media/studio/PB-AM-02-FIN-03-S.webp",
+      69
+    ],
+    "27-2-1": [
+      "media/studio/PB-AM-02-FIN-03-M.webp",
+      80
+    ],
+    "27-2-2": [
+      "media/studio/PB-AM-02-FIN-03-L.webp",
+      90
+    ],
+    "27-3-0": [
+      "media/studio/PB-AM-02-FIN-04-S.webp",
+      69
+    ],
+    "27-3-1": [
+      "media/studio/PB-AM-02-FIN-04-M.webp",
+      80
+    ],
+    "27-3-2": [
+      "media/studio/PB-AM-02-FIN-04-L.webp",
+      90
+    ],
+    "28-0-0": [
+      "media/studio/PB-HL-01-FIN-01-S.webp",
+      56
+    ],
+    "28-0-1": [
+      "media/studio/PB-HL-01-FIN-01-M.webp",
+      65
+    ],
+    "28-0-2": [
+      "media/studio/PB-HL-01-FIN-01-L.webp",
+      73
+    ],
+    "28-1-0": [
+      "media/studio/PB-HL-01-FIN-02-S.webp",
+      57
+    ],
+    "28-1-1": [
+      "media/studio/PB-HL-01-FIN-02-M.webp",
+      66
+    ],
+    "28-1-2": [
+      "media/studio/PB-HL-01-FIN-02-L.webp",
+      75
+    ],
+    "28-2-0": [
+      "media/studio/PB-HL-01-FIN-03-S.webp",
+      56
+    ],
+    "28-2-1": [
+      "media/studio/PB-HL-01-FIN-03-M.webp",
+      65
+    ],
+    "28-2-2": [
+      "media/studio/PB-HL-01-FIN-03-L.webp",
+      73
+    ],
+    "28-3-0": [
+      "media/studio/PB-HL-01-FIN-04-S.webp",
+      56
+    ],
+    "28-3-1": [
+      "media/studio/PB-HL-01-FIN-04-M.webp",
+      65
+    ],
+    "28-3-2": [
+      "media/studio/PB-HL-01-FIN-04-L.webp",
+      73
+    ],
+    "29-0-0": [
+      "media/studio/PB-HL-02-FIN-01-S.webp",
+      69
+    ],
+    "29-0-1": [
+      "media/studio/PB-HL-02-FIN-01-M.webp",
+      80
+    ],
+    "29-0-2": [
+      "media/studio/PB-HL-02-FIN-01-L.webp",
+      90
+    ],
+    "29-1-0": [
+      "media/studio/PB-HL-02-FIN-02-S.webp",
+      69
+    ],
+    "29-1-1": [
+      "media/studio/PB-HL-02-FIN-02-M.webp",
+      80
+    ],
+    "29-1-2": [
+      "media/studio/PB-HL-02-FIN-02-L.webp",
+      90
+    ],
+    "29-2-0": [
+      "media/studio/PB-HL-02-FIN-03-S.webp",
+      69
+    ],
+    "29-2-1": [
+      "media/studio/PB-HL-02-FIN-03-M.webp",
+      80
+    ],
+    "29-2-2": [
+      "media/studio/PB-HL-02-FIN-03-L.webp",
+      90
+    ],
+    "29-3-0": [
+      "media/studio/PB-HL-02-FIN-04-S.webp",
+      69
+    ],
+    "29-3-1": [
+      "media/studio/PB-HL-02-FIN-04-M.webp",
+      80
+    ],
+    "29-3-2": [
+      "media/studio/PB-HL-02-FIN-04-L.webp",
+      90
+    ],
+    "30-0-0": [
+      "media/studio/PB-FN-01-FIN-01-S.webp",
+      48
+    ],
+    "30-0-1": [
+      "media/studio/PB-FN-01-FIN-01-M.webp",
+      55
+    ],
+    "30-0-2": [
+      "media/studio/PB-FN-01-FIN-01-L.webp",
+      62
+    ],
+    "30-1-0": [
+      "media/studio/PB-FN-01-FIN-02-S.webp",
+      48
+    ],
+    "30-1-1": [
+      "media/studio/PB-FN-01-FIN-02-M.webp",
+      51
+    ],
+    "30-1-2": [
+      "media/studio/PB-FN-01-FIN-02-L.webp",
+      58
+    ],
+    "30-2-0": [
+      "media/studio/PB-FN-01-FIN-03-S.webp",
+      48
+    ],
+    "30-2-1": [
+      "media/studio/PB-FN-01-FIN-03-M.webp",
+      51
+    ],
+    "30-2-2": [
+      "media/studio/PB-FN-01-FIN-03-L.webp",
+      58
+    ],
+    "30-3-0": [
+      "media/studio/PB-FN-01-FIN-04-S.webp",
+      48
+    ],
+    "30-3-1": [
+      "media/studio/PB-FN-01-FIN-04-M.webp",
+      51
+    ],
+    "30-3-2": [
+      "media/studio/PB-FN-01-FIN-04-L.webp",
+      58
+    ],
+    "31-0-0": [
+      "media/studio/PB-FN-02-FIN-01-S.webp",
+      69
+    ],
+    "31-0-1": [
+      "media/studio/PB-FN-02-FIN-01-M.webp",
+      80
+    ],
+    "31-0-2": [
+      "media/studio/PB-FN-02-FIN-01-L.webp",
+      90
+    ],
+    "31-1-0": [
+      "media/studio/PB-FN-02-FIN-02-S.webp",
+      69
+    ],
+    "31-1-1": [
+      "media/studio/PB-FN-02-FIN-02-M.webp",
+      80
+    ],
+    "31-1-2": [
+      "media/studio/PB-FN-02-FIN-02-L.webp",
+      90
+    ],
+    "31-2-0": [
+      "media/studio/PB-FN-02-FIN-03-S.webp",
+      69
+    ],
+    "31-2-1": [
+      "media/studio/PB-FN-02-FIN-03-M.webp",
+      80
+    ],
+    "31-2-2": [
+      "media/studio/PB-FN-02-FIN-03-L.webp",
+      90
+    ],
+    "31-3-0": [
+      "media/studio/PB-FN-02-FIN-04-S.webp",
+      69
+    ],
+    "31-3-1": [
+      "media/studio/PB-FN-02-FIN-04-M.webp",
+      80
+    ],
+    "31-3-2": [
+      "media/studio/PB-FN-02-FIN-04-L.webp",
+      90
+    ],
+    "32-0-0": [
+      "media/studio/PB-VD-01-FIN-01-S.webp",
+      48
+    ],
+    "32-0-1": [
+      "media/studio/PB-VD-01-FIN-01-M.webp",
+      48
+    ],
+    "32-0-2": [
+      "media/studio/PB-VD-01-FIN-01-L.webp",
+      49
+    ],
+    "32-1-0": [
+      "media/studio/PB-VD-01-FIN-02-S.webp",
+      48
+    ],
+    "32-1-1": [
+      "media/studio/PB-VD-01-FIN-02-M.webp",
+      50
+    ],
+    "32-1-2": [
+      "media/studio/PB-VD-01-FIN-02-L.webp",
+      57
+    ],
+    "32-2-0": [
+      "media/studio/PB-VD-01-FIN-03-S.webp",
+      48
+    ],
+    "32-2-1": [
+      "media/studio/PB-VD-01-FIN-03-M.webp",
+      48
+    ],
+    "32-2-2": [
+      "media/studio/PB-VD-01-FIN-03-L.webp",
+      49
+    ],
+    "32-3-0": [
+      "media/studio/PB-VD-01-FIN-04-S.webp",
+      48
+    ],
+    "32-3-1": [
+      "media/studio/PB-VD-01-FIN-04-M.webp",
+      48
+    ],
+    "32-3-2": [
+      "media/studio/PB-VD-01-FIN-04-L.webp",
+      49
+    ],
+    "33-0-0": [
+      "media/studio/PB-VD-02-FIN-01-S.webp",
+      60
+    ],
+    "33-0-1": [
+      "media/studio/PB-VD-02-FIN-01-M.webp",
+      70
+    ],
+    "33-0-2": [
+      "media/studio/PB-VD-02-FIN-01-L.webp",
+      79
+    ],
+    "33-1-0": [
+      "media/studio/PB-VD-02-FIN-02-S.webp",
+      49
+    ],
+    "33-1-1": [
+      "media/studio/PB-VD-02-FIN-02-M.webp",
+      57
+    ],
+    "33-1-2": [
+      "media/studio/PB-VD-02-FIN-02-L.webp",
+      65
+    ],
+    "33-2-0": [
+      "media/studio/PB-VD-02-FIN-03-S.webp",
+      49
+    ],
+    "33-2-1": [
+      "media/studio/PB-VD-02-FIN-03-M.webp",
+      57
+    ],
+    "33-2-2": [
+      "media/studio/PB-VD-02-FIN-03-L.webp",
+      65
+    ],
+    "33-3-0": [
+      "media/studio/PB-VD-02-FIN-04-S.webp",
+      49
+    ],
+    "33-3-1": [
+      "media/studio/PB-VD-02-FIN-04-M.webp",
+      57
+    ],
+    "33-3-2": [
+      "media/studio/PB-VD-02-FIN-04-L.webp",
+      65
+    ],
+    "34-0-0": [
+      "media/studio/PB-IN-01-FIN-01-S.webp",
+      71
+    ],
+    "34-0-1": [
+      "media/studio/PB-IN-01-FIN-01-M.webp",
+      80
+    ],
+    "34-0-2": [
+      "media/studio/PB-IN-01-FIN-01-L.webp",
+      89
+    ],
+    "34-1-0": [
+      "media/studio/PB-IN-01-FIN-02-S.webp",
+      71
+    ],
+    "34-1-1": [
+      "media/studio/PB-IN-01-FIN-02-M.webp",
+      80
+    ],
+    "34-1-2": [
+      "media/studio/PB-IN-01-FIN-02-L.webp",
+      89
+    ],
+    "34-2-0": [
+      "media/studio/PB-IN-01-FIN-03-S.webp",
+      71
+    ],
+    "34-2-1": [
+      "media/studio/PB-IN-01-FIN-03-M.webp",
+      80
+    ],
+    "34-2-2": [
+      "media/studio/PB-IN-01-FIN-03-L.webp",
+      89
+    ],
+    "34-3-0": [
+      "media/studio/PB-IN-01-FIN-04-S.webp",
+      71
+    ],
+    "34-3-1": [
+      "media/studio/PB-IN-01-FIN-04-M.webp",
+      80
+    ],
+    "34-3-2": [
+      "media/studio/PB-IN-01-FIN-04-L.webp",
+      89
+    ],
+    "35-0-0": [
+      "media/studio/PB-IN-02-FIN-01-S.webp",
+      69
+    ],
+    "35-0-1": [
+      "media/studio/PB-IN-02-FIN-01-M.webp",
+      80
+    ],
+    "35-0-2": [
+      "media/studio/PB-IN-02-FIN-01-L.webp",
+      90
+    ],
+    "35-1-0": [
+      "media/studio/PB-IN-02-FIN-02-S.webp",
+      69
+    ],
+    "35-1-1": [
+      "media/studio/PB-IN-02-FIN-02-M.webp",
+      80
+    ],
+    "35-1-2": [
+      "media/studio/PB-IN-02-FIN-02-L.webp",
+      90
+    ],
+    "35-2-0": [
+      "media/studio/PB-IN-02-FIN-03-S.webp",
+      69
+    ],
+    "35-2-1": [
+      "media/studio/PB-IN-02-FIN-03-M.webp",
+      80
+    ],
+    "35-2-2": [
+      "media/studio/PB-IN-02-FIN-03-L.webp",
+      90
+    ],
+    "35-3-0": [
+      "media/studio/PB-IN-02-FIN-04-S.webp",
+      69
+    ],
+    "35-3-1": [
+      "media/studio/PB-IN-02-FIN-04-M.webp",
+      80
+    ],
+    "35-3-2": [
+      "media/studio/PB-IN-02-FIN-04-L.webp",
+      90
     ]
   },
   "ASSETS": {
@@ -985,6 +1753,22 @@
     "PB-WS-01_2": "media/rooms/PB-WS-01_2.webp",
     "PB-WS-02_2": "media/rooms/PB-WS-02_2.webp",
     "PB-CB-01_2": "media/rooms/PB-CB-01_2.webp",
-    "PB-CB-02_2": "media/rooms/PB-CB-02_2.webp"
+    "PB-CB-02_2": "media/rooms/PB-CB-02_2.webp",
+    "PB-EV-01_2": "media/rooms/PB-EV-01_2.webp",
+    "PB-EV-02_2": "media/rooms/PB-EV-02_2.webp",
+    "PB-HC-01_2": "media/rooms/PB-HC-01_2.webp",
+    "PB-HC-02_2": "media/rooms/PB-HC-02_2.webp",
+    "PB-RE-01_2": "media/rooms/PB-RE-01_2.webp",
+    "PB-RE-02_2": "media/rooms/PB-RE-02_2.webp",
+    "PB-AM-01_2": "media/rooms/PB-AM-01_2.webp",
+    "PB-AM-02_2": "media/rooms/PB-AM-02_2.webp",
+    "PB-HL-01_2": "media/rooms/PB-HL-01_2.webp",
+    "PB-HL-02_2": "media/rooms/PB-HL-02_2.webp",
+    "PB-FN-01_2": "media/rooms/PB-FN-01_2.webp",
+    "PB-FN-02_2": "media/rooms/PB-FN-02_2.webp",
+    "PB-VD-01_2": "media/rooms/PB-VD-01_2.webp",
+    "PB-VD-02_2": "media/rooms/PB-VD-02_2.webp",
+    "PB-IN-01_2": "media/rooms/PB-IN-01_2.webp",
+    "PB-IN-02_2": "media/rooms/PB-IN-02_2.webp"
   }
 }

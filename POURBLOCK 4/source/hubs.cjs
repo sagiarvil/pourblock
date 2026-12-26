@@ -178,6 +178,254 @@ const HUBS = [
     ]
   },
   {
+    key: 'ilac-kongre',
+    route: 'ilac-kongre',
+    enRoute: 'pharma-medical-and-congress-bars',
+    trRoute: 'ilac-medikal-ve-kongre-stantlari',
+    enSlug: 'pharma-medical-and-congress-bars.html',
+    trSlug: 'tr/ilac-medikal-ve-kongre-stantlari.html',
+    visual: 'media/rooms/PB-EV-01_2.webp',
+    imgW: 1920,
+    imgH: 1080,
+    enNav: 'Pharma & Congress',
+    trNav: 'İlaç, Medikal & Kongre',
+    enTitle: 'Pharma, Medical & Congress Coffee Bars & Desks',
+    trTitle: 'İlaç, Medikal & Kongre/Fuar Kahve Barı ve Bankoları',
+    enDesc: 'Knock-down modular congress coffee bars and 120 cm expandable accreditation desks with magnetic brand panels, concealed casters and 1:1 CAD DXF.',
+    trDesc: 'İlaç kongreleri ve fuar ajansları için sandıklanabilir modüler kahve barları, 120 cm uzayabilen akreditasyon bankoları ve mıknatıslı logo panelleri.',
+    enH1: 'Pharmaceutical, Medical Congress & Exhibition Modular Bars & Desks',
+    trH1: 'İlaç, Medikal ve Kongre/Fuar Ajansları İçin Modüler Bar & Kayıt Bankoları',
+    enAlt: 'Event Block 240 — Modular knock-down congress coffee bar by POURBLOCK',
+    trAlt: 'Event Block 240 — POURBLOCK modüler ilaç kongresi ve fuar kahve barı',
+    enIntro: 'Built for pharmaceutical launches, medical congresses and exhibition agencies demanding fast setup, visual authority and reusable ROI: Event Block 240 breaks down into 3 cratable cassettes on concealed lockable casters, while Accredit 360 locks 120 cm flat-cut modules into 240, 360 or 480 cm registration lines with magnetic swappable sponsor panels.',
+    trIntro: 'İlaç firmalarının yıllık kongre, lansman ve fuar bütçelerinde hız, görsel etki ve marka uyumu için geliştirilen seri: Event Block 240 gizli tekerlekli ve 3 parçalı sandıklanabilir kaset gövde sunarken, Accredit 360 120 cm standart modüllerle 240, 360 veya 480 cm’ye uzayan mıknatıslı logolu akreditasyon bankosu sağlar.',
+    faqsEn: [
+      ['Can Event Block 240 be disassembled and crated between medical congresses?', 'Yes. Its 3-cassette flat-cut chassis unlocks with concealed cam latches for flight-case crating and reassembles on site within minutes without tools damaging the finish.'],
+      ['How are sponsor or pharmaceutical brand logos swapped on site?', 'Both Event Block 240 and Accredit 360 incorporate flush front magnetic/rail branding channels so agencies swap printed or raised sponsor panels between every event.']
+    ],
+    faqsTr: [
+      ['Event Block 240 fuar ve ilaç kongresi bitince sökülüp sandıklanabiliyor mu?', 'Evet. Üç parçalı 90° düz kesim kaset şasi gizli eksantrik kilitlerle ayrılıp taşıma sandığına girer ve bir sonraki kongrede dakikalarda yeniden kurulur.'],
+      ['Her kongrede farklı ilaç veya sponsor logosu nasıl uygulanıyor?', 'Her iki modelin ön cephesindeki mıknatıslı/raylı logo çerçevesi sayesinde gövdeye zarar vermeden her etkinlikte yeni marka paneli takılabilir.']
+    ]
+  },
+  {
+    key: 'saglik-turizmi',
+    route: 'saglik-turizmi',
+    enRoute: 'health-tourism-clinic-furniture',
+    trRoute: 'saglik-turizmi-klinik-mobilyalari',
+    enSlug: 'health-tourism-clinic-furniture.html',
+    trSlug: 'tr/saglik-turizmi-klinik-mobilyalari.html',
+    visual: 'media/rooms/PB-HC-01_2.webp',
+    imgW: 1920,
+    imgH: 1080,
+    enNav: 'Health Tourism Clinics',
+    trNav: 'Sağlık Turizmi Klinikleri',
+    enTitle: 'Health Tourism Dental, Aesthetic & Clinic Furniture',
+    trTitle: 'Sağlık Turizmi Klinikleri Banko ve VIP İkram Serisi',
+    enDesc: 'Sculptural reception desks and matching enclosed VIP patient refreshment pods for dental, aesthetic and hair-transplant clinics in FIN-01..04.',
+    trDesc: 'Diş, estetik ve saç ekim klinikleri için ilk 5 saniyede güven kuran heykelsi karşılama bankoları ve aynı dokuda VIP hasta bekleme ikram istasyonları.',
+    enH1: 'Health Tourism Clinic Reception Desks & VIP Patient Lounge Pods',
+    trH1: 'Sağlık Turizmi Klinikleri (Diş, Estetik, Saç Ekim) Banko ve İkram Serisi',
+    enAlt: 'Louvera 280 — Sculptural health-tourism clinic reception desk by POURBLOCK',
+    trAlt: 'Louvera 280 — POURBLOCK heykelsi sağlık turizmi kliniği karşılama bankosu',
+    enIntro: 'International patients judge a dental, aesthetic or hair-transplant clinic within the first five seconds of arrival. Louvera 280 pairs vertical fluted timber slats with sanitizer-tolerant matte surfaces, while Aesthetic Pod 180 matches the exact finish code with handleless enclosed doors and a concealed cooler bay.',
+    trIntro: 'Döviz bazlı çalışan diş, estetik ve saç ekim kliniklerinde yabancı hastanın kapıdan girdiği ilk 5 saniyedeki güven algısı doğrudan dönüşümü belirler. Louvera 280 heykelsi karşılama bankosu ile birebir aynı yüzey kodundaki Aesthetic Pod 180 ikili paket hâlinde kliniğe tam mimari bütünlük kazandırır.',
+    faqsEn: [
+      ['Can Louvera 280 and Aesthetic Pod 180 be ordered as one matched clinic suite?', 'Yes. Both units share identical FIN-01 to FIN-04 batch specifications and are available together as the HC-SUITE-01 turnkey clinic package.'],
+      ['Are the surfaces suitable for daily clinical disinfectant wiping?', 'Yes. Grade-1 18 mm MDFLAM sealed with 2 mm PUR ABS edging and 38 mm HPL tops resist alcohol-free clinical surface sanitizers with zero open dust shelves.']
+    ],
+    faqsTr: [
+      ['Louvera 280 banko ile Aesthetic Pod 180 ikram istasyonu ikili paket olarak alınabilir mi?', 'Evet. Her iki model aynı kartela koduyla (HC-SUITE-01) tek faturada eşleştirilmiş klinik giriş + VIP bekleme paketi olarak sunulur.'],
+      ['Yüzeyler klinik hijyen ve günlük dezenfektan silimine uygun mu?', 'Evet. Açık toz rafı barındırmayan kulpsuz bas-aç tasarım, 2 mm PUR ABS kenar bandı ve 38 mm HPL tezgâh günlük hijyen protokollerine tam uyumludur.']
+    ]
+  },
+  {
+    key: 'gayrimenkul-satis',
+    route: 'gayrimenkul-satis',
+    enRoute: 'real-estate-sales-office-furniture',
+    trRoute: 'gayrimenkul-ve-satis-ofisi-mobilyalari',
+    enSlug: 'real-estate-sales-office-furniture.html',
+    trSlug: 'tr/gayrimenkul-ve-satis-ofisi-mobilyalari.html',
+    visual: 'media/rooms/PB-RE-01_2.webp',
+    imgW: 1920,
+    imgH: 1080,
+    enNav: 'Real Estate & Sales',
+    trNav: 'Gayrimenkul & Satış Ofisleri',
+    enTitle: 'Real Estate Developer & Sales Gallery Furniture',
+    trTitle: 'Gayrimenkul Geliştiricileri & Satış Ofisi Mobilyaları',
+    enDesc: '300 cm+ monolithic sales office reception desks and architectural library hospitality consoles for luxury residential and villa sales galleries.',
+    trDesc: 'Lüks konut ve villa satış ofisleri için 300 cm+ prestij karşılama bankoları ve maket/görüşme salonu için ışıklı kitaplıklı servis konsolları.',
+    enH1: 'Real Estate Sales Gallery Reception Desks & Consultation Consoles',
+    trH1: 'Gayrimenkul Geliştiricileri ve Satış Ofisleri İçin Prestij Banko & Konsollar',
+    enAlt: 'Monument 340 — 340 cm real-estate sales gallery reception desk by POURBLOCK',
+    trAlt: 'Monument 340 — POURBLOCK 340 cm gayrimenkul satış ofisi karşılama bankosu',
+    enIntro: 'Luxury residential and villa developers operate on tight pre-launch fit-out schedules where showroom prestige drives high-ticket sales. Monument 340 delivers a 300–380 cm Roman travertine and smoked oak reception anchor, paired with the Galleria 260 architectural library and espresso console.',
+    trIntro: 'Lüks konut ve villa projelerini satan gayrimenkul geliştiricileri için kısa tadilat takviminde hazır mimari prestij kritik önemdedir. Monument 340 (300–380 cm) traverten karşılama bankosu ile proje katalogları ve VIP ikramı birleştiren Galleria 260 servis konsolu satış ofisine anında kurumsal ağırlık katar.',
+    faqsEn: [
+      ['How many sales advisors can work behind Monument 340?', 'Monument 340 accommodates 2–3 advisors simultaneously with three keyed brochure/contract pedestals and concealed floor-box power routing.'],
+      ['What fits inside the left illuminated library bay of Galleria 260?', 'The 400 mm wide backlit shelving bay holds large architectural monographs, stone/timber finish boards and scale-model presentation materials beside the espresso counter.']
+    ],
+    faqsTr: [
+      ['Monument 340 banko arkasında kaç satış danışmanı çalışabilir?', '300, 340 ve 380 cm genişlik seçenekleriyle 2–3 satış danışmanı için ayrı kilitli sözleşme/broşür çekmeceleri ve gizli kablo kanalları sunar.'],
+      ['Galleria 260 sol kitaplık bölümüne proje katalogları ve numuneler sığar mı?', 'Evet. 400 mm genişliğindeki LED aydınlatmalı kitaplık büyük boy proje katalogları, malzeme kartelaları ve maket sunum dosyaları için tasarlanmıştır.']
+    ]
+  },
+  {
+    key: 'otomotiv-havacilik',
+    route: 'otomotiv-havacilik',
+    enRoute: 'automotive-yacht-and-aviation-lounges',
+    trRoute: 'otomotiv-showroom-yat-ve-havacilik',
+    enSlug: 'automotive-yacht-and-aviation-lounges.html',
+    trSlug: 'tr/otomotiv-showroom-yat-ve-havacilik.html',
+    visual: 'media/rooms/PB-AM-02_2.webp',
+    imgW: 1920,
+    imgH: 1080,
+    enNav: 'Automotive, Yacht & Aviation',
+    trNav: 'Otomotiv, Yat & Havacılık',
+    enTitle: 'Automotive Showroom, Yacht & Aviation Lounges',
+    trTitle: 'Otomotiv Showroomları, Yat & Havacılık Mobilyaları',
+    enDesc: 'Multi-branch dealership self-service waiting stations with cup dispensers and VIP vehicle/yacht handover coffee bars with smoked-glass chillers.',
+    trDesc: 'Otomotiv showroomları, yat ve özel havacılık salonları için çok şubeli bardak dispenserli bekleme istasyonları ve VIP teslimat kahve barları.',
+    enH1: 'Automotive Showrooms, Yacht Galleries & Private Aviation Lounges',
+    trH1: 'Otomotiv Showroomları, Yat ve Havacılık İçin Bekleme & VIP Teslimat Barları',
+    enAlt: 'Hangar 280 — Automotive & private aviation VIP handover coffee bar by POURBLOCK',
+    trAlt: 'Hangar 280 — POURBLOCK otomotiv ve özel havacılık VIP teslimat kahve barı',
+    enIntro: 'Engineered for global automotive dealership standards, yacht showrooms and private aviation FBO terminals: Veloce 180 standardizes unattended service-lounge hospitality across multi-branch roll-outs with three cup dispensers, while Hangar 280 merges VIP handover reception with a commercial espresso bar.',
+    trIntro: 'Global marka standartları ve yoğun müşteri bekleme trafiğine sahip otomotiv showroomları, yat galerileri ve özel havacılık terminalleri için çok şubeli (roll-out) üretime hazır çözümler: Veloce 180 bardak dispenserli self-servis bekleme istasyonu ve Hangar 280 servis kabul / VIP teslimat kahve barı.',
+    faqsEn: [
+      ['Can Veloce 180 be manufactured consistently for multi-branch dealership roll-outs?', 'Yes. CNC-cut 18 mm MDFLAM components and locked FIN-01..04 finish codes ensure identical dimensions and brand alignment across 5 to 50+ dealership locations.'],
+      ['Does Hangar 280 house both a commercial espresso machine and a beverage chiller?', 'Yes. Hangar 280 includes a 600 mm smoked-glass chiller bay, espresso MEP utility chase and a dedicated service-acceptance workstation.']
+    ],
+    faqsTr: [
+      ['Veloce 180 çok şubeli otomotiv bayileri için aynı standartta seri üretilebiliyor mu?', 'Evet. CNC kesim 18 mm MDFLAM standardı ve kilitli kartela kodlarıyla 5’ten 50+ şubeye kadar tüm bayilerde birebir aynı ölçü ve renk tutarlılığı korunur.'],
+      ['Hangar 280 üzerinde hem espresso makinesi hem içecek soğutucu yer alıyor mu?', 'Evet. 600 mm füme camlı soğutucu yuvası, espresso tesisat şaftı ve VIP teslimat/servis kabul çalışma alanı tek gövdede birleşir.']
+    ]
+  },
+  {
+    key: 'otel-kongre',
+    route: 'otel-kongre',
+    enRoute: 'five-star-hotels-and-congress-centers',
+    trRoute: 'bes-yildizli-oteller-ve-kongre-merkezleri',
+    enSlug: 'five-star-hotels-and-congress-centers.html',
+    trSlug: 'tr/bes-yildizli-oteller-ve-kongre-merkezleri.html',
+    visual: 'media/rooms/PB-HL-02_2.webp',
+    imgW: 1920,
+    imgH: 1080,
+    enNav: '5-Star Hotels & Congress',
+    trNav: '5 Yıldızlı Oteller & Kongre',
+    enTitle: '5-Star Hotel Concierge & Mobile Coffee Break Units',
+    trTitle: '5 Yıldızlı Oteller & Kongre Merkezleri Mobilyaları',
+    enDesc: 'Concealed-caster mobile hotel coffee break stations and Roman travertine concierge/VIP check-in desks for 5-star hotels and convention centers.',
+    trDesc: '5 yıldızlı oteller ve kongre merkezleri için gizli tekerlekli kilitlenebilir mobil coffee break istasyonları ve traverten VIP concierge bankoları.',
+    enH1: '5-Star Hotels & Congress Centers — Mobile Coffee Break & Concierge',
+    trH1: '5 Yıldızlı Oteller ve Kongre Merkezleri İçin Mobil İkram & Concierge Bankoları',
+    enAlt: 'Concierge 240 — 5-star hotel concierge & VIP check-in desk by POURBLOCK',
+    trAlt: 'Concierge 240 — POURBLOCK 5 yıldızlı otel concierge ve VIP check-in bankosu',
+    enIntro: 'Five-star hotels and convention centers run year-round seminars, banquets and VIP arrivals. Banquet Roll 180 moves effortlessly between ballrooms on four concealed lockable casters with single-plug 230V power, while Concierge 240 elevates lobby check-in with Roman travertine and brushed champagne brass.',
+    trIntro: 'Yıl boyu toplantı, seminer ve coffee break organizasyonu yürüten 5 yıldızlı oteller ve kongre merkezleri için geliştirilen seri: Banquet Roll 180 gizli frenli tekerleklerle salonlar arası sessizce taşınır; Concierge 240 ise traverten ve pirinç derzli yapısıyla VIP check-in alanına beş yıldızlı prestij kazandırır.',
+    faqsEn: [
+      ['Are the casters on Banquet Roll 180 hidden during banquet service?', 'Yes. Four heavy-duty lockable polyurethane casters sit completely behind the recessed 3000K LED plinth so the station reads as permanent millwork in the foyer.'],
+      ['Does Concierge 240 conceal hotel PMS terminals and room-card encoders?', 'Yes. Its 112 cm privacy riser, keyed keycard/cash drawers and floor cable spine hide all check-in hardware from arriving guests.']
+    ],
+    faqsTr: [
+      ['Banquet Roll 180 üzerindeki tekerlekler servis sırasında dışarıdan görünür mü?', 'Hayır. 4 adet ağır hizmet frenli tekerlek 3000K LED’li içerlek baza arkasında tamamen gizlenir; fuayede sabit mimari mobilya görünümü verir.'],
+      ['Concierge 240 otel PMS terminali ve oda kartı okuyucularını gizliyor mu?', 'Evet. 112 cm ön siperlik, kilitli kart/kasa çekmeceleri ve zemin data geçişi tüm resepsiyon ekipmanını misafir gözünden saklar.']
+    ]
+  },
+  {
+    key: 'finans-plaza',
+    route: 'finans-plaza',
+    enRoute: 'finance-law-tech-and-plaza-offices',
+    trRoute: 'finans-hukuk-teknoloji-ve-plaza-ofisleri',
+    enSlug: 'finance-law-tech-and-plaza-offices.html',
+    trSlug: 'tr/finans-hukuk-teknoloji-ve-plaza-ofisleri.html',
+    visual: 'media/rooms/PB-FN-01_2.webp',
+    imgW: 1920,
+    imgH: 1080,
+    enNav: 'Finance, Law & Plaza',
+    trNav: 'Finans, Hukuk & Plaza',
+    enTitle: 'Finance, Law, Tech & Plaza Acoustic Pods & Desks',
+    trTitle: 'Finans, Hukuk, Teknoloji & Plaza Ofis Mobilyaları',
+    enDesc: 'Sound-insulated acoustic office coffee pods with PET felt and walnut slats plus executive floor monolithic reception desks for Class-A plazas.',
+    trDesc: 'Finans, hukuk ve teknoloji plazaları için ses yalıtımlı akustik ofis kahve hücresi (pod) ve yönetim katı prestij resepsiyon bankoları.',
+    enH1: 'Finance, Law, Technology & Plaza — Acoustic Coffee Pods & Desks',
+    trH1: 'Finans, Hukuk, Teknoloji ve Plaza Ofisleri İçin Akustik Pod & Bankolar',
+    enAlt: 'Acoustic Pod 220 — Sound-insulated open-plan office coffee pod by POURBLOCK',
+    trAlt: 'Acoustic Pod 220 — POURBLOCK açık ofis için ses yalıtımlı akustik kahve hücresi',
+    enIntro: 'Class-A finance, law and technology headquarters balance executive gravitas with acoustic calm on open-plan floors. Acoustic Pod 220 absorbs grinder noise via charcoal PET felt and vertical walnut slats inside a self-lit alcove, while Totem 240 anchors executive lobbies in matte anthracite and brass.',
+    trIntro: 'Yönetici katı prestiji ve çalışan bağlılığı (office perk) bütçeleri yüksek finans, hukuk ve teknoloji plazaları için: Acoustic Pod 220 açık ofislerde öğütücü sesini akustik keçe ve dikey ahşap çıtalarla yutan bağımsız bir kahve hücresi, Totem 240 ise keskin 90° mimarili yönetim katı resepsiyon bankosudur.',
+    faqsEn: [
+      ['How does Acoustic Pod 220 reduce coffee grinder noise in open-plan offices?', 'Its 95 cm deep enclosed shell lines side and rear walls with acoustic PET felt behind vertical walnut timber slats plus an anti-vibration counter pad.'],
+      ['Can Acoustic Pod 220 and Totem 240 be ordered in the same finish for one floor?', 'Yes. Suite FN-SUITE-01 pairs both models in identical FIN-01..04 finishes for turnkey executive floor fit-outs.']
+    ],
+    faqsTr: [
+      ['Acoustic Pod 220 açık ofislerde kahve makinesi ve öğütücü sesini nasıl azaltır?', '95 cm derinliğindeki kabuk içi yan ve arka duvarlarda akustik PET keçe + dikey ceviz çıta ve tezgâhta titreşim önleyici ped ile ses yansımasını emer.'],
+      ['Acoustic Pod 220 ile Totem 240 aynı katta ikili paket olarak kurulabilir mi?', 'Evet. FN-SUITE-01 paketi her iki ürünü tek yüzey kodunda yönetim katı + açık ofis kurulumu için birleştirir.']
+    ]
+  },
+  {
+    key: 'otomat-distrib',
+    route: 'otomat-distrib',
+    enRoute: 'coffee-machine-and-vending-kiosks',
+    trRoute: 'kahve-makinesi-ve-otomat-kabinleri',
+    enSlug: 'coffee-machine-and-vending-kiosks.html',
+    trSlug: 'tr/kahve-makinesi-ve-otomat-kabinleri.html',
+    visual: 'media/rooms/PB-VD-01_2.webp',
+    imgW: 1920,
+    imgH: 1080,
+    enNav: 'Vending & Distributors',
+    trNav: 'Kahve Makinesi & Otomat',
+    enTitle: 'Coffee Machine & Vending Distributor Kiosks',
+    trTitle: 'Kahve Makinesi & Otomat Distribütör Kabinleri',
+    enDesc: 'Freestanding wall-free self-service kiosks and POS/cup-dispenser vending cabinets engineered for 5–20+ unit commercial distributor roll-outs.',
+    trDesc: 'Kahve makinesi ve otomat distribütörleri için 5–20+ adetlik seri siparişe uygun serbest duran self-servis kiosklar ve POS/dispenserli otomat kabinleri.',
+    enH1: 'Coffee Machine & Vending Distributors — Freestanding Kiosks & Cabinets',
+    trH1: 'Kahve Makinesi ve Otomat Distribütörleri İçin Serbest Kiosk & Kabinler',
+    enAlt: 'Monolith C-160 — Freestanding wall-free self-service coffee kiosk by POURBLOCK',
+    trAlt: 'Monolith C-160 — POURBLOCK serbest duran duvarsız self-servis kahve kiosku',
+    enIntro: 'Commercial coffee machine and vending distributors close faster when machines sit inside refined architectural cabinetry. Monolith C-160 stands 360° finished away from walls, while Vendpro 180 integrates touchscreen brewers, contactless POS readers and 4 cup/lid dispensers for 5–20+ unit roll-outs.',
+    trIntro: 'Ticari kahve makinesi ve otomat satıcıları için makineyi satılabilir kılan en güçlü unsur şık ve dayanıklı mobilyadır. Monolith C-160 duvarsız kurulabilen 360° bitmiş serbest gövdesiyle, Vendpro 180 ise POS ve 4 bardak dispenserli yapısıyla 5–20+ adetlik seri siparişlere hazırdır.',
+    faqsEn: [
+      ['Do Monolith C-160 and Vendpro 180 support custom CNC cutouts for our machine brand?', 'Yes. Submit your Franke, WMF, Jura, Necta or Evoca machine footprint and POS reader dimensions for precision CNC cutouts across batch orders.'],
+      ['Can Monolith C-160 be installed in the center of a mall corridor without a back wall?', 'Yes. Its rear elevation is fully finished in matching 18 mm MDFLAM with concealed ventilation and lockable maintenance access.']
+    ],
+    faqsTr: [
+      ['Seri siparişlerde kendi kahve makinesi ve POS ölçümüze göre CNC kesim yapılıyor mu?', 'Evet. Distribütörlüğünü yaptığınız makine ve temassız POS okuyucu şablonuna göre 5–20+ adetlik partilerde milimetrik CNC kesim uygulanır.'],
+      ['Monolith C-160 arkasında duvar olmayan AVM veya plaza ortasına kurulabilir mi?', 'Evet. Dört cephesi de bitmiş kendi kendini taşıyan gövde sayesinde duvar desteği olmadan bağımsız konumlanır.']
+    ]
+  },
+  {
+    key: 'fabrika-osb',
+    route: 'fabrika-osb',
+    enRoute: 'factory-osb-and-rd-campus-counters',
+    trRoute: 'fabrika-osb-ve-arge-kampus-bankolari',
+    enSlug: 'factory-osb-and-rd-campus-counters.html',
+    trSlug: 'tr/fabrika-osb-ve-arge-kampus-bankolari.html',
+    visual: 'media/rooms/PB-IN-01_2.webp',
+    imgW: 1920,
+    imgH: 1080,
+    enNav: 'Factories (OSB) & R&D',
+    trNav: 'Fabrikalar (OSB) & Ar-Ge',
+    enTitle: 'Large Factory (OSB) & R&D Campus Counters & Desks',
+    trTitle: 'Büyük Fabrikalar (OSB) & Ar-Ge Kampüs Bankoları',
+    enDesc: 'Dual-sided 300+ cm heavy-duty industrial breakroom counters with granite compact tops and kick-resistant factory entrance security reception desks.',
+    trDesc: 'OSB fabrikaları ve Ar-Ge kampüsleri için çift yönlü 300+ cm granit kompakt tezgâhlı mola bankoları ve darbe dayanımlı giriş/güvenlik bankoları.',
+    enH1: 'Large Factories (OSB) & R&D Campuses — Breakroom & Security Counters',
+    trH1: 'Büyük Fabrikalar (OSB) ve Ar-Ge Kampüsleri İçin Mola & Giriş Bankoları',
+    enAlt: 'Campus 340 — Dual-sided heavy-duty industrial breakroom counter by POURBLOCK',
+    trAlt: 'Campus 340 — POURBLOCK çift yönlü 340 cm endüstriyel fabrika mola bankosu',
+    enIntro: 'At shift change, hundreds of staff need rapid queue-free tea and coffee service while main factory gates require durable security reception. Campus 340 pairs a dual-sided 38 mm granite compact top with a 40×40 steel LED gantry and 120 mm washdown legs; Gateway 260 anchors plant entrances in steel and travertine.',
+    trIntro: 'Mola saatlerinde yüzlerce çalışanın kuyruk olmadan hızlı çay-kahve alması gereken büyük OSB fabrikaları ve Ar-Ge kampüsleri için: Campus 340 çift yönlü 38 mm granit kompakt tezgâh ve 120 mm yıkama ayaklarıyla ağır kullanıma dayanır; Gateway 260 ise fabrika girişinde güvenlik ve misafir karşılamasını prestijle birleştirir.',
+    faqsEn: [
+      ['How does Campus 340 eliminate shift-change queuing in large factories?', 'Its 300–380 cm dual-sided counter and central overhead steel LED gantry let staff draw tea and coffee simultaneously from both sides with end waste chutes.'],
+      ['Is Gateway 260 ready for turnstile, CCTV and visitor-pass wiring?', 'Yes. Its heavy-duty steel plinth and internal cable chase route turnstile controls, dual security monitors and visitor badge printers cleanly.']
+    ],
+    faqsTr: [
+      ['Campus 340 vardiya molalarındaki çay-kahve kuyruğunu nasıl önler?', '300–380 cm çift yönlü erişimli tezgâh, merkezi çelik LED köprü ve iki uçtaki atık şaftlarıyla personelin aynı anda iki taraftan servis almasını sağlar.'],
+      ['Gateway 260 turnike, CCTV ve ziyaretçi kart sistemlerine uyumlu mu?', 'Evet. Darbe dayanımlı çelik baza ve gizli kablo şaftı üzerinden turnike, CCTV monitörleri ve ziyaretçi kayıt yazıcıları düzenli biçimde bağlanır.']
+    ]
+  },
+  {
     key: 'malzemeler',
     route: 'malzemeler',
     enRoute: 'architectural-finishes',
@@ -305,7 +553,15 @@ function buildHubStatic(hub, { en, domain, base, DATA, STUDIO, ASSETS, names, mo
     bankolar: ['reception', '6 Architectural Reception Desk Models', '6 Mimari Karşılama Bankosu Modeli'],
     'self-servis-servanti': ['condiment', 'Cafe Condiment & Waste Station Models', 'Cafeler İçin Self Servis Servantı Modelleri'],
     'garson-servanti': ['waiter', 'Restaurant Waiter & Service Station Models', 'Restaurantlar İçin Garson Servantı Modelleri'],
-    'kahve-servis-bankosu': ['bar', 'Cafe Coffee Bar & Service Counter Models', 'Cafeler İçin Kahve Servis Bankosu Modelleri']
+    'kahve-servis-bankosu': ['bar', 'Cafe Coffee Bar & Service Counter Models', 'Cafeler İçin Kahve Servis Bankosu Modelleri'],
+    'ilac-kongre': ['pharma', 'Pharma, Medical & Congress Models', 'İlaç, Medikal & Kongre/Fuar Modelleri'],
+    'saglik-turizmi': ['clinic-vip', 'Health Tourism Clinic Models', 'Sağlık Turizmi Klinikleri Modelleri'],
+    'gayrimenkul-satis': ['realestate', 'Real Estate & Sales Office Models', 'Gayrimenkul & Satış Ofisi Modelleri'],
+    'otomotiv-havacilik': ['automotive', 'Automotive, Yacht & Aviation Models', 'Otomotiv, Yat & Havacılık Modelleri'],
+    'otel-kongre': ['hotel', '5-Star Hotel & Congress Models', '5 Yıldızlı Otel & Kongre Modelleri'],
+    'finans-plaza': ['finance', 'Finance, Law, Tech & Plaza Models', 'Finans, Hukuk, Teknoloji & Plaza Modelleri'],
+    'otomat-distrib': ['vending-pro', 'Coffee Machine & Vending Kiosk Models', 'Kahve Makinesi & Otomat Kabini Modelleri'],
+    'fabrika-osb': ['campus', 'Factory (OSB) & R&D Campus Models', 'Büyük Fabrika (OSB) & Ar-Ge Modelleri']
   };
   if (catHubMap[hub.key]) {
     const [catName, enHeading, trHeading] = catHubMap[hub.key];

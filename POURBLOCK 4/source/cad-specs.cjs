@@ -141,6 +141,102 @@ const MODEL_CAD_SPECS = {
     cadTr: w => `1:1 CAD İç Milimetre Geometrisi (${w * 10} × 2000 × 1100 mm L-plan): Ana ön cephede sol ${Math.round(w * 10 * 0.30)} mm kasa etejeri (1100 mm), 3 kenar 3000K COB LED çerçeveli içerlek traverten ön blok ve ${Math.round(w * 10 * 0.18)} mm gömme cam teşhir vitrini; 90° dik dönen 2000 × 800 mm barista kolunda 900 mm espresso hazırlık tezgâhı, posa şaftı, temiz/pis su kanalı ve 600 mm süt soğutucu dolabı.`,
     recEn: 'Recommend for urban corner specialty cafes, roasteries, and hotel coffee bars wanting to physically separate checkout/display flow on the main facade from barista espresso production on the 200 cm return wing.',
     recTr: 'Köşe cepheli kafeler ve otel kahve barlarında ödeme-teşhir sırası ile 200 cm dönüş kolundaki barista espresso üretimini birbirinden ayırmak için önerilir (280–380 × 200 cm).'
+  },
+  'PB-EV-01': {
+    cadEn: w => `Internal 1:1 CAD Geometry (${w * 10} × 750 × 1100 mm): 100% 18 mm Grade-1 MDFLAM 3-Cassette Carcass · 40×40 mm Steel Chassis · 38 mm HPL Top; Concealed Heavy Lockable Casters · Quick-Release Cam Locks · Magnetic/Rail Front Logo Panel; Under-Plinth & Brass Trim 3000K Warm White COB LED; Concealed 19 L Fresh/Waste Water Tanks + Quick-Plug 230V/380V Distribution Box.`,
+    cadTr: w => `1:1 CAD İç Milimetre Geometrisi (${w * 10} × 750 × 1100 mm): %100 18 mm 1. Sınıf MDFLAM 3 Parçalı Kaset Gövde · 40×40 mm Çelik Şasi · 38 mm HPL Tezgâh; Gizli Frenli Ağır Tekerlekler · Eksantrik Hızlı Kilit · Mıknatıslı/Raylı Ön Logo Paneli; Baza Altı & Pirinç Çerçeve 3000K Sıcak Beyaz COB LED; Gizli 19 L Temiz/Atık Su Tankı + 230V/380V Hızlı Soketli Elektrik Dağıtım Kutusu.`,
+    recEn: 'Three-cassette knock-down exhibition coffee bar engineered for pharmaceutical congresses and trade-show agencies, featuring concealed lockable casters, crate-ready disassembly and magnetic/rail interchangeable front brand panels.',
+    recTr: 'İlaç kongreleri ve fuar ajansları için 3 parçalı kaset sistemle hızlı kurulup sandıklanabilen, gizli tekerlekli, kilitli depolu ve ön yüzü mıknatıslı/raylı değiştirilebilir logolu mobil kahve barı.'
+  },
+  'PB-EV-02': {
+    cadEn: w => `Internal 1:1 CAD Geometry (${w * 10} × 750 × 1100 mm): 100% 18 mm & 36 mm Grade-1 MDFLAM · 120 cm Modular Cassettes · 2 mm ABS Edging; Concealed Module Interlock Latches · Magnetic Front Logo Frames · Keyed Drawers; Under-Overhang & Continuous Plinth 3000K Linear LED; Per-120 cm Module Badge-Printer Cable Spine and Grounded Power Strip.`,
+    cadTr: w => `1:1 CAD İç Milimetre Geometrisi (${w * 10} × 750 × 1100 mm): %100 18 mm & 36 mm 1. Sınıf MDFLAM · 120 cm Modüler Kasetler · 2 mm ABS Kenar; Gizli Modül Birleşim Kilitleri · Mıknatıslı Ön Logo Çerçeveleri · Kilitli Çekmeceler; Üst Tabla Altı & Gömme Baza Boyu 3000K Lineer LED; Her 120 cm Modülde Barkod/Kart Yazıcı Kablo Kanalı ve Topraklı Priz Bloğu.`,
+    recEn: 'Expandable registration system locking 120 cm flat-cut modules seamlessly into 240, 360 or 480 cm runs, equipped with magnetic interchangeable sponsor logo frames and concealed badge-printer cable raceways.',
+    recTr: '120 cm standart modüllerin gizli kilitlerle yan yana birleşerek 240, 360 veya 480 cm genişliğe ulaştığı, ön yüzü mıknatıslı değiştirilebilir sponsor/etkinlik panelli akreditasyon bankosu.'
+  },
+  'PB-HC-01': {
+    cadEn: w => `Internal 1:1 CAD Geometry (${w * 10} × 850 × 1120 mm): 100% 18 mm & 36 mm Grade-1 MDFLAM · Vertical Fluted Timber Facade · 2 mm PUR ABS; Brushed Champagne Brass Reveal · Dual Keyed Patient-File Pedestals · Soft-Close Runners; Upper Mitre Reveal & Perimeter Plinth 3000K Warm White COB LED; Concealed Passport/POS Scanner Cable Trough and Floor Power Entry.`,
+    cadTr: w => `1:1 CAD İç Milimetre Geometrisi (${w * 10} × 850 × 1120 mm): %100 18 mm & 36 mm 1. Sınıf MDFLAM · Dikey Ahşap Çıta Cephe · 2 mm PUR ABS; Fırçalı Şampanya Pirinç Derz · Çift Kilitli Hasta Dosya Çekmecesi · Samet Frenli Ray; Üst Gönye Derzi & Baza Çevresi 3000K Sıcak Beyaz COB LED; Gizli Pasaport/POS Tarayıcı Kablo Tavası ve Zemin Priz Geçişi.`,
+    recEn: 'Sculptural vertical-fluted reception desk built for international dental, aesthetic and hair-transplant clinics, delivering immediate clinical authority, sanitizer-tolerant matte surfaces and dual coordinator workstations.',
+    recTr: 'Uluslararası hastanın kapıdan girdiği ilk 5 saniyede klinik güvenini pekiştiren, dikey çıtalı heykelsi cepheli, dezenfektan dayanımlı çift operatörlü sağlık turizmi karşılama bankosu.'
+  },
+  'PB-HC-02': {
+    cadEn: w => `Internal 1:1 CAD Geometry (${w * 10} × 650 × 2200 mm): 100% 18 mm Grade-1 MDFLAM · Sanitizer-Resistant Finish · 38 mm HPL Worktop; Handleless Push-to-Open Doors · Flush Stainless Waste Ring · 50 cm Cooler Bay; Preparation Niche Ceiling & Under-Plinth 3000K Warm White LED; Plumbing-Free 19 L Water Tank + Pump Bay and 230V Power Strip.`,
+    cadTr: w => `1:1 CAD İç Milimetre Geometrisi (${w * 10} × 650 × 2200 mm): %100 18 mm 1. Sınıf MDFLAM · Dezenfektan Dayanımlı Yüzey · 38 mm HPL Tezgâh; Kulpsuz Bas-Aç Kapaklar · Gömme Paslanmaz Atık Halkası · 50 cm Soğutucu Yuvası; Hazırlık Nişi Tavanı & Baza Altı 3000K Sıcak Beyaz LED; Sabit Tesisatsız 19 L Damacana + Pompa Bölmesi ve 230V Çoklu Priz.`,
+    recEn: 'Coordinated in the exact finish language of Louvera, this enclosed VIP clinic refreshment station eliminates dust-collecting open shelves with flush push-to-open cabinets, a lit espresso niche and concealed cooler bay.',
+    recTr: 'Louvera banko ile birebir aynı yüzey dilinde üretilen, açık toz rafı barındırmayan kulpsuz bas-aç kapalı üst dolaplı ve gizli soğutucu bölmeli VIP klinik ikram istasyonu.'
+  },
+  'PB-RE-01': {
+    cadEn: w => `Internal 1:1 CAD Geometry (${w * 10} × 900 × 1120 mm): 100% 18 mm & 36 mm Grade-1 MDFLAM · Travertine Monolith Face · Steel Reinforcement; 3× Keyed Contract Drawers · Champagne Brass Trim · Concealed Cable Trough; Three-Sided Recessed Frame Halo & Plinth 3000K COB LED; Dual/Triple Monitor, Floor Power Box and Presentation Display Cable Chase.`,
+    cadTr: w => `1:1 CAD İç Milimetre Geometrisi (${w * 10} × 900 × 1120 mm): %100 18 mm & 36 mm 1. Sınıf MDFLAM · Traverten Dokulu Ön Blok · Çelik Takviye; 3× Kilitli Broşür/Sözleşme Çekmecesi · Şampanya Pirinç Profil · Gizli Kablo Tavası; Üç Kenarlı Gömme Çerçeve Halo & Baza 3000K COB LED; Çift/Üçlü Monitör, Zemin Priz Kutusu ve Sunum Ekranı Kablo Bacası.`,
+    recEn: 'Monumental 300–380 cm architectural reception desk for luxury property sales galleries, combining Roman travertine panels, 36 mm mitred smoked oak framing, brass LED reveals and 2–3 advisor bays.',
+    recTr: 'Lüks konut ve villa satış ofislerinde ilk adımda prestij algısı kuran, 300–380 cm monolitik traverten cepheli, 36 mm gönye çerçeveli ve 2–3 danışman kapasiteli karşılama bankosu.'
+  },
+  'PB-RE-02': {
+    cadEn: w => `Internal 1:1 CAD Geometry (${w * 10} × 650 × 2200 mm): 100% 18 mm Grade-1 MDFLAM · Fluted Walnut Sides · 38 mm Quartz-Look HPL Top; Brushed Brass Edge Pulls · 50 cm Glass Chiller Bay · Soft-Close Hinges; Left Library Shelves, Floating Cup Shelf & Plinth 3000K LED; Espresso 230V Power Strip, Concealed Water Tank & Ventilated Chiller Louver.`,
+    cadTr: w => `1:1 CAD İç Milimetre Geometrisi (${w * 10} × 650 × 2200 mm): %100 18 mm 1. Sınıf MDFLAM · Çıtalı Ceviz Yanlar · 38 mm Kuvars Desen HPL Tezgâh; Fırçalı Pirinç Kenar Kulplar · 50 cm İçecek Soğutucu Yuvası · Frenli Menteşe; Sol Kitaplık Rafları, Yüzer Fincan Rafı & Baza 3000K LED; Espresso Makinesi 230V Priz Bloğu, Gizli Damacana & Soğutucu Havalandırma Menfezi.`,
+    recEn: 'Property sales salon hospitality console uniting an illuminated left architectural library bay for project brochures and material samples with a 38 mm quartz-look coffee bar and 50 cm glass-door chiller.',
+    recTr: 'Proje kataloğu ve mimari numuneler için sol aydınlatmalı vitrin kitaplığı, sağda 50 cm cam kapaklı içecek soğutucusu ve 38 mm kuvars desenli tezgâhıyla satış ofisi ikram konsolu.'
+  },
+  'PB-AM-01': {
+    cadEn: w => `Internal 1:1 CAD Geometry (${w * 10} × 650 × 2200 mm): 100% 18 mm Grade-1 MDFLAM · Matte Anthracite & Walnut Slats · 38 mm HPL Top; 3× Ø124 mm Spring Cup Dispensers · Flush Waste Chute · Keyed Service Doors; Canopy Twin Spots & Perimeter Plinth 3000K Warm White LED; Dual 19 L Fresh/Waste Tanks or Optional Mains Filtration + 230V Power.`,
+    cadTr: w => `1:1 CAD İç Milimetre Geometrisi (${w * 10} × 650 × 2200 mm): %100 18 mm 1. Sınıf MDFLAM · Mat Antrasit & Ceviz Çıta · 38 mm HPL Tezgâh; 3× Ø124 mm Yaylı Bardak Dispenseri · Gömme Çöp Şaftı · Kilitli İkmal Kapakları; Üst Taç 2× Spot & Baza Çevresi 3000K Sıcak Beyaz LED; Çift 19 L Su/Atık Tankı veya Opsiyonel Şebeke Arıtma Geçişi + 230V Priz.`,
+    recEn: 'Built for multi-branch automotive dealership roll-outs, integrating three vertical stainless cup dispensers, a bean-to-cup machine bay, flush stainless waste chute and keyed replenishment doors.',
+    recTr: 'Global otomotiv marka standartlarına uygun, çok şubeli roll-out kurulumlar için 3 paslanmaz bardak dispenseri, gömme atık şaftı ve kilitli alt deposuyla self-servis bekleme istasyonu.'
+  },
+  'PB-AM-02': {
+    cadEn: w => `Internal 1:1 CAD Geometry (${w * 10} × 800 × 1120 mm): 100% 18 mm & 36 mm Grade-1 MDFLAM · Fluted American Walnut · 38 mm Stone HPL; 600 mm Smoked-Glass Chiller Bay · Keyed Handover Drawers · Dark Steel Plinth; Under-Ledge & Dark Steel Plinth 3000K Linear LED; Espresso Water/Drain/380V Chase + Advisor Workstation Cable Spine.`,
+    cadTr: w => `1:1 CAD İç Milimetre Geometrisi (${w * 10} × 800 × 1120 mm): %100 18 mm & 36 mm 1. Sınıf MDFLAM · Çıtalı Amerikan Ceviz · 38 mm Taş HPL; 600 mm Füme Camlı Soğutucu Yuvası · Kilitli Evrak Çekmeceleri · Çelik Baza; Üst Etejer Altı & Koyu Çelik Baza 3000K Lineer LED; Espresso Su/Gider/380V Tesisat Şaftı + Danışma Bilgisayar Kablo Kanalı.`,
+    recEn: 'Architectural hospitality counter for vehicle handover bays, yacht galleries and private aviation FBO lounges, merging a service-acceptance ledge with a commercial espresso station and smoked-glass chiller.',
+    recTr: 'Araç/yat VIP teslimat salonları ve özel havacılık terminalleri için danışma-teslimat yüzeyi ile espresso barı ve füme camlı içecek soğutucusunu tek mimari hatta birleştiren prestij barı.'
+  },
+  'PB-HL-01': {
+    cadEn: w => `Internal 1:1 CAD Geometry (${w * 10} × 750 × 950 mm): 100% 18 mm Grade-1 MDFLAM · Internal Steel Frame · 38 mm Stain-Resistant HPL; 4× Concealed Lockable PU Casters · Keyed Service Doors · Brushed Brass Pulls; Recessed Under-Plinth 3000K Warm White LED (Single 230V Plug); Single-Cord 230V 16A Heavy Supply + Concealed Dual 19 L Water Tanks.`,
+    cadTr: w => `1:1 CAD İç Milimetre Geometrisi (${w * 10} × 750 × 950 mm): %100 18 mm 1. Sınıf MDFLAM · Çelik İç Taşıyıcı Şasi · 38 mm Leke Tutmaz HPL; 4× Gizli Frenli Poliüretan Tekerlek · Kilitli Çift Kapak · Pirinç Kenar Kulplar; Gömme Baza Altı 3000K Sıcak Beyaz LED (230V Tek Fişli); Tek Kablo Makaralı 230V 16A Endüstriyel Besleme + Gizli 2×19 L Su Haznesi.`,
+    recEn: 'Purpose-built for 5-star hotel conference foyers, gliding smoothly between ballrooms on four concealed lockable heavy-duty casters beneath a 3000K LED-lit plinth with keyed cup and urn storage.',
+    recTr: 'Yıl boyu seminer ve coffee break düzenleyen 5 yıldızlı oteller için 4 adet gizli frenli ağır tekerlekle salonlar arası tek kişiyle taşınabilen, kilitli alt depolu mobil ikram istasyonu.'
+  },
+  'PB-HL-02': {
+    cadEn: w => `Internal 1:1 CAD Geometry (${w * 10} × 850 × 1120 mm): 100% 18 mm & 36 mm Grade-1 MDFLAM · Roman Travertine & Fluted Smoked Oak; 12 mm Champagne Brass Reveal · Keyed Keycard/Cash Drawer · Soft-Close Runners; Recessed Frame 3000K COB Halo & Bronze Under-Plinth Glow; Hotel PMS/POS Terminal, Passport Scanner & Floor Data/Power Entry.`,
+    cadTr: w => `1:1 CAD İç Milimetre Geometrisi (${w * 10} × 850 × 1120 mm): %100 18 mm & 36 mm 1. Sınıf MDFLAM · Traverten Ön Panel & Füme Meşe Çıta; 12 mm Şampanya Pirinç Şerit · Kilitli Oda Kartı/Kasa Çekmecesi · Sessiz Ray; Çerçeve İçi 3000K COB Halo & Bronz Baza Altı Işık; Otel PMS/POS Terminali, Pasaport Okuyucu ve Zemin Data/Elektrik Geçişi.`,
+    recEn: 'Architectural concierge and VIP check-in desk for 5-star hotel lobbies, uniting a recessed Roman travertine fascia, 36 mm mitred smoked oak frame, 12 mm champagne brass reveal and concealed key/POS storage.',
+    recTr: 'İçerlek Roma traverten ön paneli, 36 mm gönye füme meşe çerçevesi ve 12 mm fırçalı şampanya pirinç şeridiyle 5 yıldızlı otel lobileri için VIP check-in ve concierge bankosu.'
+  },
+  'PB-FN-01': {
+    cadEn: w => `Internal 1:1 CAD Geometry (${w * 10} × 950 × 2250 mm): 100% 18 mm & 36 mm Grade-1 MDFLAM · Acoustic PET Felt + Walnut Slats · 38 mm HPL; Push-to-Open Base Doors · 50 cm Smoked-Glass Cooler Bay · Flush Waste Ring; Integrated Pod Ceiling 3000K Linear LED & Plinth Glow; 95 cm Acoustic Depth, Anti-Vibration Counter Pad & 230V/Water Pass-Through.`,
+    cadTr: w => `1:1 CAD İç Milimetre Geometrisi (${w * 10} × 950 × 2250 mm): %100 18 mm & 36 mm 1. Sınıf MDFLAM · Akustik PET Keçe + Dikey Ceviz Çıta · 38 mm HPL; Bas-Aç Alt Dolaplar · 50 cm Füme Cam Soğutucu Yuvası · Gizli Atık Halkası; Hücre Tavanı Gömme 3000K Lineer LED & Baza Işığı; 95 cm Akustik Derinlik, Sessiz Titreşim Önleyici Tezgâh Pedi ve 230V/Su Geçişi.`,
+    recEn: 'Freestanding "room-within-a-room" acoustic coffee pod for open-plan finance, law and tech floors, absorbing grinder noise via charcoal acoustic felt behind vertical walnut slats under an illuminated canopy.',
+    recTr: 'Açık ofislerde kahve öğütücü ve buhar sesini emen, iç yan/arka duvarları akustik keçe + dikey ceviz çıtalı, kendi tavan aydınlatmalı bağımsız "oda içinde oda" kahve hücresi.'
+  },
+  'PB-FN-02': {
+    cadEn: w => `Internal 1:1 CAD Geometry (${w * 10} × 850 × 1120 mm): 100% 18 mm & 36 mm Grade-1 MDFLAM · 36 mm Mitred Top · Fluted End Pilasters; Horizontal Brass Shadow Reveal · Dual Keyed Pedestals · Concealed Cable Tray; Horizontal Brass Reveal & Under-Plinth 3000K COB LED; 1–2 Operator 750 mm Worktop, Floor Box & Visitor Access-Card Routing.`,
+    cadTr: w => `1:1 CAD İç Milimetre Geometrisi (${w * 10} × 850 × 1120 mm): %100 18 mm & 36 mm 1. Sınıf MDFLAM · 36 mm Gönye Üst Tabla · Çıtalı Pilastrlar; Yatay Pirinç Gölge Derzi · Çift Kilitli Keson · Gizli Kablo Tavası; Yatay Pirinç Derz İçi & Baza Altı 3000K COB LED; 1–2 Operatör 750 mm Çalışma Kotu, Zemin Buat ve Ziyaretçi Kart Sistemi Geçişi.`,
+    recEn: 'Monolithic matte anthracite reception desk tailored for finance, law and technology executive floors, framed by vertical American walnut fluted pilasters and a brushed brass illuminated horizontal reveal.',
+    recTr: 'Yönetici katı prestiji için monolitik mat antrasit ön blok, iki yanda dikey Amerikan ceviz çıtalı pilastrlar ve fırçalı pirinç yatay ışık derziyle tasarlanan resepsiyon bankosu.'
+  },
+  'PB-VD-01': {
+    cadEn: w => `Internal 1:1 CAD Geometry (${w * 10} × 750 × 2200 mm): 100% 18 mm Grade-1 MDFLAM · Finished 360° Self-Supporting Carcass · 38 mm HPL; 3× Ø124 mm Cup Dispensers · Recessed POS Housing · Keyed Louvered Service Doors; Canopy Recessed Downlights & Perimeter Plinth 3000K Warm White LED; Dual 19 L Fresh/Waste Tanks, Flush Waste Chute & Fused 230V Power Box.`,
+    cadTr: w => `1:1 CAD İç Milimetre Geometrisi (${w * 10} × 750 × 2200 mm): %100 18 mm 1. Sınıf MDFLAM · Dört Cephesi Bitmiş Kendi Taşıyıcı Gövde · 38 mm HPL; 3× Ø124 mm Bardak Dispenseri · Gömme POS Yuvası · Kilitli Menfezli Servis Kapakları; Üst Taç Gömme Spotlar & Baza Çevresi 3000K Sıcak Beyaz LED; Çift 19 L Temiz/Atık Su Bidonu, Gömme Çöp Şaftı ve 230V Sigortalı Priz Kutusu.`,
+    recEn: 'Self-supporting wall-free commercial coffee kiosk built for 5–20+ unit distributor roll-outs, with a fully finished rear elevation, three vertical cup dispensers, contactless POS housing and keyed tank bay.',
+    recTr: 'Duvardan bağımsız her koridor ve AVM ortasına kurulabilen, arka cephesi bitmiş, 3 dikey bardak dispenseri, POS yuvası ve kilitli ikmal dolabıyla seri siparişe uygun self-servis kiosk.'
+  },
+  'PB-VD-02': {
+    cadEn: w => `Internal 1:1 CAD Geometry (${w * 10} × 750 × 2250 mm): 100% 18 mm Grade-1 MDFLAM · Fluted Natural Walnut Sides · 38 mm Compact/HPL; 4× Stainless Cup/Lid Dispensers · Contactless POS Bay · Master-Keyed Service Doors; Header Fascia & Under-Plinth 3000K Warm White LED; Vending Cooling Louvers, 40 L Waste Bin & 230V/Water Filtration Prep.`,
+    cadTr: w => `1:1 CAD İç Milimetre Geometrisi (${w * 10} × 750 × 2250 mm): %100 18 mm 1. Sınıf MDFLAM · Çıtalı Doğal Ceviz Yanlar · 38 mm Kompakt/HPL; 4× Paslanmaz Bardak/Kapak Dispenseri · Temassız POS Yuvası · Master Kilitli Kapaklar; Üst Alınlık & Baza Altı 3000K Sıcak Beyaz LED; Otomat Havalandırma Menfezleri, 40 L Atık Haznesi ve 230V/Su Arıtma Hazırlığı.`,
+    recEn: 'Turnkey architectural enclosure for touchscreen commercial coffee vending machines, integrating a flush contactless POS reader, four vertical cup/lid dispensers, waste chute and high-capacity keyed service bay.',
+    recTr: 'Dokunmatik otomatik kahve otomatları için özel kesimli, temassız kart/POS okuyucu yuvalı, 4 dikey bardak-kapak dispenserli ve kilitli yüksek kapasiteli bakım dolaplı kurumsal otomat kabini.'
+  },
+  'PB-IN-01': {
+    cadEn: w => `Internal 1:1 CAD Geometry (${w * 10} × 850 × 1380 mm): 100% 18 mm Grade-1 MDFLAM · 40×40 mm Steel Box Gantry · 38 mm Granite Compact Top; Horizontal Aluminium Gola Rail · 6 Heavy-Duty Doors · 120 mm Washdown Steel Legs; Overhead Steel Gantry Dual-Side IP44 3000K Linear LED; 380V/230V Power, Water Supply & Dual End Waste Chutes for Twin Urns & Brewers.`,
+    cadTr: w => `1:1 CAD İç Milimetre Geometrisi (${w * 10} × 850 × 1380 mm): %100 18 mm 1. Sınıf MDFLAM · 40×40 mm Kutu Profil Çelik Köprü · 38 mm Granit Kompakt; Yatay Alüminyum Gola Kulp · 6 Ağır Hizmet Kapak · 120 mm Paslanmaz/Çelik Ayaklar; Çelik Köprü İçi Çift Yönlü IP44 3000K Lineer LED; Çift Çay Kazanı + Çift Kahve Makinesi İçin 380V/230V Güç, Su ve Çift Atık Şaftı.`,
+    recEn: 'High-throughput 300–380 cm dual-sided factory breakroom counter with a 38 mm granite-look compact worktop, 40×40 mm steel LED gantry, twin waste chutes, Gola doors and 120 mm washdown legs.',
+    recTr: 'Mola saatlerinde yüzlerce çalışanın kuyruk olmadan çift yönden çay ve kahve alabilmesi için 38 mm granit desenli kompakt tezgâhlı, 40×40 çelik ışık köprülü ve ıslak zemin ayaklı endüstriyel banko.'
+  },
+  'PB-IN-02': {
+    cadEn: w => `Internal 1:1 CAD Geometry (${w * 10} × 850 × 1120 mm): 100% 18 mm & 36 mm Grade-1 MDFLAM · Roman Travertine Face · 38 mm Compact Ledge; Kick-Resistant Steel Plinth · Dual Keyed Security Pedestals · Brass LED Reveal; Horizontal Brass Reveal & Under-Steel-Plinth 3000K COB LED; Turnstile/Card-Reader, CCTV Monitor & Visitor Management Cable Chase.`,
+    cadTr: w => `1:1 CAD İç Milimetre Geometrisi (${w * 10} × 850 × 1120 mm): %100 18 mm & 36 mm 1. Sınıf MDFLAM · Traverten Ön Panel · 38 mm Kompakt Ledge; Darbe Dayanımlı Çelik Baza · Çift Kilitli Güvenlik Kesonu · Pirinç Işık Derzi; Yatay Pirinç Derz & Çelik Baza Altı 3000K COB LED; Turnike/Kart Okuyucu, CCTV Monitör ve Ziyaretçi Kayıt Sistemi Kablo Şaftı.`,
+    recEn: 'Heavy-duty entrance and security reception desk for industrial plants and R&D campuses, featuring a kick-resistant dark steel plinth, 38 mm compact visitor check-in ledge and dual security workstations.',
+    recTr: 'OSB fabrika ve Ar-Ge kampüs girişleri için darbe dayanımlı koyu çelik bazalı, 38 mm kompakt ziyaretçi kontrol tablalı, çift güvenlik/danışma operatörlü kurumsal giriş bankosu.'
   }
 };
 

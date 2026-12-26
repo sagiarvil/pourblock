@@ -68,11 +68,27 @@ function buildContactPage({ lang, domain, base, assetVer, icon, DATA, names, mod
   const sectorSubItems = en ? [
     ['condiment-and-waste-stations.html', 'Condiment & Waste Stations'],
     ['waiter-and-service-stations.html', 'Waiter & Service Stations'],
-    ['coffee-bar-and-service-counters.html', 'Coffee Bar & Service Counters']
+    ['coffee-bar-and-service-counters.html', 'Coffee Bar & Service Counters'],
+    ['pharma-medical-and-congress-bars.html', 'Pharma, Medical & Congress'],
+    ['health-tourism-clinic-furniture.html', 'Health Tourism Clinics'],
+    ['real-estate-sales-office-furniture.html', 'Real Estate & Sales Galleries'],
+    ['automotive-yacht-and-aviation-lounges.html', 'Automotive, Yacht & Aviation'],
+    ['five-star-hotels-and-congress-centers.html', '5-Star Hotels & Congress'],
+    ['finance-law-tech-and-plaza-offices.html', 'Finance, Law, Tech & Plaza'],
+    ['coffee-machine-and-vending-kiosks.html', 'Coffee Machine & Vending'],
+    ['factory-osb-and-rd-campus-counters.html', 'Factories (OSB) & R&D Campuses']
   ] : [
     ['cafeler-icin-self-servis-servanti.html', 'Cafeler için Self Servis Servantı'],
     ['restaurantlar-icin-garson-servanti.html', 'Restaurantlar için Garson Servantı'],
-    ['cafeler-icin-kahve-servis-bankosu.html', 'Cafeler için Kahve Servis Bankosu']
+    ['cafeler-icin-kahve-servis-bankosu.html', 'Cafeler için Kahve Servis Bankosu'],
+    ['ilac-medikal-ve-kongre-stantlari.html', 'İlaç, Medikal & Kongre/Fuar'],
+    ['saglik-turizmi-klinik-mobilyalari.html', 'Sağlık Turizmi Klinikleri'],
+    ['gayrimenkul-ve-satis-ofisi-mobilyalari.html', 'Gayrimenkul & Satış Ofisleri'],
+    ['otomotiv-showroom-yat-ve-havacilik.html', 'Otomotiv, Yat & Havacılık'],
+    ['bes-yildizli-oteller-ve-kongre-merkezleri.html', '5 Yıldızlı Oteller & Kongre'],
+    ['finans-hukuk-teknoloji-ve-plaza-ofisleri.html', 'Finans, Hukuk, Teknoloji & Plaza'],
+    ['kahve-makinesi-ve-otomat-kabinleri.html', 'Kahve Makinesi & Otomat'],
+    ['fabrika-osb-ve-arge-kampus-bankolari.html', 'Büyük Fabrikalar (OSB) & Ar-Ge']
   ];
 
   const navItems = en ? [
@@ -264,7 +280,7 @@ function buildContactPage({ lang, domain, base, assetVer, icon, DATA, names, mod
   .nav-drop.open .nav-drop-btn svg { transform: rotate(180deg); }
   .nav-drop-panel {
     display: none; position: absolute; top: calc(100% + 14px); left: 50%; transform: translateX(-50%);
-    min-width: 320px; background: #ffffff; border: 1px solid var(--pb-line); border-radius: 14px;
+    min-width: 340px; max-height: 70vh; overflow-y: auto; background: #ffffff; border: 1px solid var(--pb-line); border-radius: 14px;
     padding: 6px 18px; box-shadow: 0 18px 44px rgba(18, 17, 15, 0.16); z-index: 100;
   }
   .nav-drop-panel::before {

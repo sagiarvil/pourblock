@@ -1,6 +1,18 @@
 const reduced=matchMedia('(prefers-reduced-motion: reduce)'),compact=matchMedia('(max-width:1024px)');
 let activeMenu=0,fade,hoverDelay,observer,lastScroll=0,frame=0;
-const sectorItems=()=>[['self-servis-servanti',t('Cafeler için Self Servis Servantı','Condiment & Waste Stations'),'condiment'],['garson-servanti',t('Restaurantlar için Garson Servantı','Waiter & Service Stations'),'waiter'],['kahve-servis-bankosu',t('Cafeler için Kahve Servis Bankosu','Coffee Bar & Service Counters'),'bar']];
+const sectorItems=()=>[
+ ['self-servis-servanti',t('Cafeler için Self Servis Servantı','Condiment & Waste Stations'),'condiment'],
+ ['garson-servanti',t('Restaurantlar için Garson Servantı','Waiter & Service Stations'),'waiter'],
+ ['kahve-servis-bankosu',t('Cafeler için Kahve Servis Bankosu','Coffee Bar & Service Counters'),'bar'],
+ ['ilac-kongre',t('İlaç, Medikal & Kongre/Fuar','Pharma, Medical & Congress'),'pharma'],
+ ['saglik-turizmi',t('Sağlık Turizmi Klinikleri','Health Tourism Clinics'),'clinic-vip'],
+ ['gayrimenkul-satis',t('Gayrimenkul & Satış Ofisleri','Real Estate & Sales Galleries'),'realestate'],
+ ['otomotiv-havacilik',t('Otomotiv, Yat & Havacılık','Automotive, Yacht & Aviation'),'automotive'],
+ ['otel-kongre',t('5 Yıldızlı Oteller & Kongre','5-Star Hotels & Congress'),'hotel'],
+ ['finans-plaza',t('Finans, Hukuk, Teknoloji & Plaza','Finance, Law, Tech & Plaza'),'finance'],
+ ['otomat-distrib',t('Kahve Makinesi & Otomat','Coffee Machine & Vending'),'vending-pro'],
+ ['fabrika-osb',t('Büyük Fabrikalar (OSB) & Ar-Ge','Factories (OSB) & R&D Campuses'),'campus']
+];
 const parts=()=>[['kahve',t('Kahve Köşesi','Coffee stations')],['bankolar',cat('reception')],['sektorler',t('Sektörler','Sectors')],['katalog',t('Tüm modeller','All models')],['malzemeler',t('Yüzeyler','Finishes')],['paketler',t('Proje paketleri','Project suites')],['bayi-portali',t('Mimar ve bayi','Trade library')]];
 const footDocs=()=>each(en?[['sitemap.xml','Sitemap'],['sitemap-en.xml','Sitemap (EN)'],['sitemap-tr.xml','Sitemap (TR)'],['llms.txt','LLMs.txt'],['llms-en.txt','LLMs (EN)'],['llms-tr.txt','LLMs (TR)']]:[['sitemap.xml','Site Haritası'],['sitemap-tr.xml','Site Haritası (TR)'],['sitemap-en.xml','Site Haritası (EN)'],['llms.txt','LLMs.txt'],['llms-tr.txt','LLM Külliyatı (TR)'],['llms-en.txt','LLM Külliyatı (EN)']],([f,label])=>`<a href="${BASE}${f}">${label}</a>`);
 function topbar(){
@@ -9,8 +21,9 @@ function topbar(){
  document.documentElement.classList.remove('locked');
  document.body.classList.toggle('landing',!page);
  const labels=parts(),name=t('Menü','Menu');
- const catRouteMap={coffee:'kahve',reception:'bankolar',condiment:'sektorler',waiter:'sektorler',bar:'sektorler'};
- const pageMenuUrl=['self-servis-servanti','garson-servanti','kahve-servis-bankosu'].includes(page)?'sektorler':page;
+ const catRouteMap={coffee:'kahve',reception:'bankolar',condiment:'sektorler',waiter:'sektorler',bar:'sektorler',pharma:'sektorler','clinic-vip':'sektorler',realestate:'sektorler',automotive:'sektorler',hotel:'sektorler',finance:'sektorler','vending-pro':'sektorler',campus:'sektorler'};
+ const sectorRoutes=sectorItems().map(x=>x[0]);
+ const pageMenuUrl=sectorRoutes.includes(page)?'sektorler':page;
  activeMenu=['urun','sartname'].includes(page)?Math.max(0,labels.findIndex(([u])=>u===catRouteMap[P[idx].category])):Math.max(0,labels.findIndex(([url])=>pageMenuUrl===url));
  $('#head').innerHTML=`<div class="top">
  <button class="menukey" aria-label="${name}" aria-expanded="false" aria-controls="directory" aria-haspopup="dialog" onclick="menuToggle(true)"><i class="hamburger" aria-hidden="true"><b></b><b></b><b></b></i><span>${name}</span></button>
@@ -77,7 +90,9 @@ function panel(n,enter=false){
    let list=modelOrder.filter(i=>!catKey||P[i].category===catKey);
    out=`<div class="tiles">${each(list,i=>productLink(i,`<div>${img(src(i),'')}</div><strong>${title(i)}${ico('next')}</strong>`))}</div>`
   }else if(url==='sektorler'){
-   const curSector=(['urun','sartname'].includes(page)&&['condiment','waiter','bar'].includes(P[idx]?.category))?P[idx].category:({'self-servis-servanti':'condiment','garson-servanti':'waiter','kahve-servis-bankosu':'bar'}[page]||'condiment');
+   const sMap=Object.fromEntries(sectorItems().map(([u,,c])=>[u,c]));
+   const sCats=sectorItems().map(x=>x[2]);
+   const curSector=(['urun','sartname'].includes(page)&&sCats.includes(P[idx]?.category))?P[idx].category:(sMap[page]||'condiment');
    const prefix=(typeof document!=='undefined'&&document.body?.dataset?.staticPage==='1')?'index.html':'';
    out=`<div class="menuSectors" role="list">${each(sectorItems(),([sUrl,sLabel,sCat])=>`<a class="menuSectorItem${sCat===curSector?' is-active':''}" role="listitem" data-sector-cat="${sCat}" href="${prefix}#/${semanticRoute(sUrl)}" onpointerenter="if(event.pointerType==='mouse')previewSector('${sCat}')" onfocus="previewSector('${sCat}')"><span>${sLabel}</span>${ico('chevron')}</a>`)}</div><div id="sectorTiles" class="tiles" data-cat="${curSector}">${sectorTilesHtml(curSector)}</div>`
   }else if(url==='malzemeler'){
@@ -133,7 +148,7 @@ function showcase(){
   [18,'kahve-servis-bankosu',2,t('Kahve hazırlama, ödeme, ürün teşhiri ve sipariş teslimi için.','For espresso prep, POS checkout, display and pickup.')]
  ];
  return `<section id="families"><div class="highlights">${each([7,14,16,18],i=>productLink(i,`<div class="roomFrame">${img(room(i),title(i))}</div><span>${title(i)}${ico('next')}</span>`,'featureTile'))}</div>
- <div class="seriesHead"><span class="eyebrow">POURBLOCK　/　${t('KOLEKSİYONLAR','COLLECTIONS')}</span><h2>${t('Beş koleksiyon, 20 model.','Five collections, 20 models.')}</h2></div>
+ <div class="seriesHead"><span class="eyebrow">POURBLOCK　/　${t('KOLEKSİYONLAR','COLLECTIONS')}</span><h2>${t('On üç koleksiyon, 36 model.','Thirteen collections, 36 models.')}</h2></div>
  <div class="seriesGrid">${each(seriesDefs,([i,slug,cnt,descText],j)=>`<a href="#/${semanticRoute(slug)}" class="series ${j>=2?'seriesSub':''}"><div class="roomFrame">${img(room(i),title(i))}</div><div class="seriesInfo"><span class="eyebrow">0${j+1}　/　${cnt} ${t('MODEL','MODELS')}</span>
  <h2>${cat(P[i].category)}</h2><p>${descText}</p>
  <span class="seeSeries">${t('Modelleri gör','View models')}${ico('next')}</span></div></a>`)}</div></section>`

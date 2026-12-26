@@ -186,7 +186,15 @@ function buildFaqGuidePage({ lang, domain, base, assetVer, icon, DATA, names, mo
       reception: en ? 'Reception Desk' : 'Karşılama Bankosu',
       condiment: en ? 'Condiment & Waste Station' : 'Self Servis Servantı',
       waiter: en ? 'Waiter & Service Station' : 'Garson Servantı',
-      bar: en ? 'Coffee Bar & Service Counter' : 'Kahve Servis Bankosu'
+      bar: en ? 'Coffee Bar & Service Counter' : 'Kahve Servis Bankosu',
+      pharma: en ? 'Pharma & Congress' : 'İlaç, Medikal & Kongre',
+      'clinic-vip': en ? 'Health Tourism Clinic' : 'Sağlık Turizmi Kliniği',
+      realestate: en ? 'Real Estate Sales Office' : 'Gayrimenkul Satış Ofisi',
+      automotive: en ? 'Automotive & Aviation' : 'Otomotiv, Yat & Havacılık',
+      hotel: en ? '5-Star Hotel & Congress' : '5 Yıldızlı Otel & Kongre',
+      finance: en ? 'Finance, Law & Plaza' : 'Finans, Hukuk & Plaza',
+      'vending-pro': en ? 'Vending & Distributors' : 'Kahve Makinesi & Otomat',
+      campus: en ? 'Factory (OSB) & R&D' : 'Fabrika (OSB) & Ar-Ge'
     })[p.category] || (en ? 'Coffee Station' : 'Kahve Köşesi');
     return `<tr>
       <td><a href="${mHref}" class="tbl-link"><strong>${escXml(modelName(i, en))}</strong></a></td>
@@ -327,11 +335,27 @@ function buildFaqGuidePage({ lang, domain, base, assetVer, icon, DATA, names, mo
   const sectorSubItems = en ? [
     ['condiment-and-waste-stations.html', 'Condiment & Waste Stations'],
     ['waiter-and-service-stations.html', 'Waiter & Service Stations'],
-    ['coffee-bar-and-service-counters.html', 'Coffee Bar & Service Counters']
+    ['coffee-bar-and-service-counters.html', 'Coffee Bar & Service Counters'],
+    ['pharma-medical-and-congress-bars.html', 'Pharma, Medical & Congress'],
+    ['health-tourism-clinic-furniture.html', 'Health Tourism Clinics'],
+    ['real-estate-sales-office-furniture.html', 'Real Estate & Sales Galleries'],
+    ['automotive-yacht-and-aviation-lounges.html', 'Automotive, Yacht & Aviation'],
+    ['five-star-hotels-and-congress-centers.html', '5-Star Hotels & Congress'],
+    ['finance-law-tech-and-plaza-offices.html', 'Finance, Law, Tech & Plaza'],
+    ['coffee-machine-and-vending-kiosks.html', 'Coffee Machine & Vending'],
+    ['factory-osb-and-rd-campus-counters.html', 'Factories (OSB) & R&D Campuses']
   ] : [
     ['cafeler-icin-self-servis-servanti.html', 'Cafeler için Self Servis Servantı'],
     ['restaurantlar-icin-garson-servanti.html', 'Restaurantlar için Garson Servantı'],
-    ['cafeler-icin-kahve-servis-bankosu.html', 'Cafeler için Kahve Servis Bankosu']
+    ['cafeler-icin-kahve-servis-bankosu.html', 'Cafeler için Kahve Servis Bankosu'],
+    ['ilac-medikal-ve-kongre-stantlari.html', 'İlaç, Medikal & Kongre/Fuar'],
+    ['saglik-turizmi-klinik-mobilyalari.html', 'Sağlık Turizmi Klinikleri'],
+    ['gayrimenkul-ve-satis-ofisi-mobilyalari.html', 'Gayrimenkul & Satış Ofisleri'],
+    ['otomotiv-showroom-yat-ve-havacilik.html', 'Otomotiv, Yat & Havacılık'],
+    ['bes-yildizli-oteller-ve-kongre-merkezleri.html', '5 Yıldızlı Oteller & Kongre'],
+    ['finans-hukuk-teknoloji-ve-plaza-ofisleri.html', 'Finans, Hukuk, Teknoloji & Plaza'],
+    ['kahve-makinesi-ve-otomat-kabinleri.html', 'Kahve Makinesi & Otomat'],
+    ['fabrika-osb-ve-arge-kampus-bankolari.html', 'Büyük Fabrikalar (OSB) & Ar-Ge']
   ];
 
   const navItems = en ? [
@@ -438,7 +462,7 @@ function buildFaqGuidePage({ lang, domain, base, assetVer, icon, DATA, names, mo
   .nav-drop:hover .nav-drop-btn svg, .nav-drop:focus-within .nav-drop-btn svg, .nav-drop.open .nav-drop-btn svg { transform: rotate(180deg); }
   .nav-drop-panel {
     display: none; position: absolute; top: calc(100% + 14px); left: 50%; transform: translateX(-50%);
-    min-width: 316px; background: #ffffff; border: 1px solid var(--pb-line); border-radius: 12px;
+    min-width: 340px; max-height: 70vh; overflow-y: auto; background: #ffffff; border: 1px solid var(--pb-line); border-radius: 12px;
     padding: 6px 18px; box-shadow: 0 18px 40px rgba(25, 25, 23, 0.14); z-index: 100;
   }
   .nav-drop-panel::before { content: ''; position: absolute; left: 0; right: 0; top: -16px; height: 16px; }

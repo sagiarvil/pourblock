@@ -115,7 +115,7 @@ function staticProduct(i,en,visual,url,base){
  const mName=modelName(i,en),subTitle=names[i][en?2:1],desc=names[i][en?4:3];
  const homeFile='index.html';
  const homeUrl=domain+(en?'':'tr/');
- const catHubMap={coffee:'kahve',reception:'bankolar',condiment:'self-servis-servanti',waiter:'garson-servanti',bar:'kahve-servis-bankosu'};
+ const catHubMap={coffee:'kahve',reception:'bankolar',condiment:'self-servis-servanti',waiter:'garson-servanti',bar:'kahve-servis-bankosu',pharma:'ilac-kongre','clinic-vip':'saglik-turizmi',realestate:'gayrimenkul-satis',automotive:'otomotiv-havacilik',hotel:'otel-kongre',finance:'finans-plaza','vending-pro':'otomat-distrib',campus:'fabrika-osb'};
  const catHub=HUBS.find(h=>h.key===catHubMap[p.category]);
  const catHref=en?catHub.enSlug:catHub.trSlug.slice(3);
  const catLabel=en?catHub.enNav:catHub.trNav;
@@ -256,14 +256,22 @@ function staticHome(en,visual,url,title,desc,base){
  const switchHref=en?'tr/index.html':'../index.html';
  const switchLabel=en?'Turkish (TR)':'English (EN)';
  const intro=en
-  ?'POURBLOCK is an Izmir-based B2B architectural furniture manufacturer producing 20 commercial models across five collections: 8 office coffee stations, 6 reception desks, 2 cafe condiment & waste stations, 2 restaurant waiter stations, and 2 cafe coffee bar & service counters, each configurable in three widths (S/M/L) and four finishes (FIN-01 to FIN-04) with 1:1 mm DXF and orthographic SVG drawings.'
-  :'POURBLOCK, İzmir merkezli B2B mimari mobilya üreticisidir; beş kurumsal koleksiyonda (8 kahve köşesi, 6 karşılama bankosu, 2 cafe self servis servantı, 2 restoran garson servantı, 2 cafe kahve servis bankosu) 20 modeli üç standart genişlikte (S/M/L) ve dört yüzey seçeneğinde (FIN-01–FIN-04) 1:1 mm DXF ve SVG teknik çizimlerle üretir.';
+  ?'POURBLOCK is an Izmir-based B2B architectural furniture manufacturer producing 36 commercial models across thirteen collections and commercial sectors (office coffee stations, reception desks, cafe condiment/bar counters, restaurant waiter stations, pharma/congress bars, health-tourism clinics, real-estate sales galleries, automotive/aviation lounges, 5-star hotels, finance/plaza acoustic pods, vending kiosks and OSB factory counters), each configurable in 3 widths (S/M/L) and 4 finishes (FIN-01..04) with 1:1 mm DXF and SVG drawings.'
+  :'POURBLOCK, İzmir merkezli B2B mimari mobilya üreticisidir; on üç kurumsal koleksiyon ve ticari sektörde (kahve köşeleri, karşılama bankoları, cafe/restoran servant ve bankoları, ilaç-kongre, sağlık turizmi, gayrimenkul satış ofisi, otomotiv-havacılık, 5 yıldızlı otel, finans-plaza akustik pod, otomat kabinleri ve OSB fabrika bankoları) 36 modeli üç standart genişlikte (S/M/L) ve dört yüzeyde (FIN-01–FIN-04) 1:1 mm DXF ve SVG çizimlerle üretir.';
  const catLabelMap={
   coffee:en?'Coffee station':'Kahve köşesi',
   reception:en?'Reception desk':'Karşılama bankosu',
   condiment:en?'Condiment & Waste Station':'Self Servis Servantı',
   waiter:en?'Waiter & Service Station':'Garson Servantı',
-  bar:en?'Coffee Bar & Service Counter':'Kahve Servis Bankosu'
+  bar:en?'Coffee Bar & Service Counter':'Kahve Servis Bankosu',
+  pharma:en?'Pharma & Congress':'İlaç, Medikal & Kongre',
+  'clinic-vip':en?'Health Tourism Clinic':'Sağlık Turizmi Kliniği',
+  realestate:en?'Real Estate Sales Office':'Gayrimenkul Satış Ofisi',
+  automotive:en?'Automotive & Aviation':'Otomotiv, Yat & Havacılık',
+  hotel:en?'5-Star Hotel & Congress':'5 Yıldızlı Otel & Kongre',
+  finance:en?'Finance, Law & Plaza':'Finans, Hukuk & Plaza',
+  'vending-pro':en?'Vending & Distributors':'Kahve Makinesi & Otomat',
+  campus:en?'Factory (OSB) & R&D':'Fabrika (OSB) & Ar-Ge'
  };
  const tableRows=displayOrder.map(i=>{
   const p=P[i],u=pFile(p),catLabel=catLabelMap[p.category]||catLabelMap.coffee;
@@ -346,7 +354,7 @@ function make(file,route,title,desc,visual,lang='en',imgW=1536,imgH=864,opts={})
    title:`${mName} (${p.sku}) — ${en?'Architectural interior reference':'Mimari mekân uygulaması'} (${p.d} × ${p.h} cm) | POURBLOCK`
   });
  }
- const tierMap={coffee:'03-coffee',reception:'04-reception',condiment:'05-condiment',waiter:'06-waiter',bar:'07-bar'};
+ const tierMap={coffee:'03-coffee',reception:'04-reception',condiment:'05-condiment',waiter:'06-waiter',bar:'07-bar',pharma:'08-sectors','clinic-vip':'08-sectors',realestate:'08-sectors',automotive:'08-sectors',hotel:'08-sectors',finance:'08-sectors','vending-pro':'08-sectors',campus:'08-sectors'};
  const entry={url,enUrl,trUrl,images,videos,tier:opts.hub?'02-hub':(model<0?'01-root':(tierMap[P[model].category]||'03-coffee'))};
  if(en)enEntries.push(entry);else trEntries.push(entry);
  const markup=fallback.match(/<script type="application\/ld\+json">.*?<\/script>/)?.[0]||'';
@@ -443,7 +451,8 @@ const tierHeaders={
  '04-reception':'  <!-- 04. ARCHITECTURAL RECEPTION DESKS COLLECTION (6 MODELS) -->',
  '05-condiment':'  <!-- 05. CAFE CONDIMENT & WASTE STATIONS COLLECTION (2 MODELS) -->',
  '06-waiter':'  <!-- 06. RESTAURANT WAITER & SERVICE STATIONS COLLECTION (2 MODELS) -->',
- '07-bar':'  <!-- 07. CAFE COFFEE BAR & SERVICE COUNTERS COLLECTION (2 MODELS) -->'
+ '07-bar':'  <!-- 07. CAFE COFFEE BAR & SERVICE COUNTERS COLLECTION (2 MODELS) -->',
+ '08-sectors':'  <!-- 08. 8 HIGH-MARGIN COMMERCIAL SECTOR COLLECTIONS (16 MODELS) -->'
 };
 
 const renderUrlset=(entries,langCode)=>{

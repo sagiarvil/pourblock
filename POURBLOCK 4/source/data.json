@@ -32,8 +32,48 @@
   "SECTORS": [
     {
       "id": "all",
-      "tr": "Tüm Sektörler (20)",
-      "en": "All Sectors (20)"
+      "tr": "Tüm Sektörler (36)",
+      "en": "All Sectors (36)"
+    },
+    {
+      "id": "pharma",
+      "tr": "İlaç, Medikal & Kongre",
+      "en": "Pharma, Medical & Congress"
+    },
+    {
+      "id": "clinic",
+      "tr": "Sağlık Turizmi & Klinik",
+      "en": "Health Tourism & Clinic"
+    },
+    {
+      "id": "realestate",
+      "tr": "Gayrimenkul & Satış Ofisi",
+      "en": "Real Estate & Sales Gallery"
+    },
+    {
+      "id": "automotive",
+      "tr": "Otomotiv, Yat & Havacılık",
+      "en": "Automotive, Yacht & Aviation"
+    },
+    {
+      "id": "showroom",
+      "tr": "5 Yıldızlı Otel & Kongre",
+      "en": "5-Star Hotel & Congress"
+    },
+    {
+      "id": "plaza",
+      "tr": "Finans, Hukuk, Teknoloji & Plaza",
+      "en": "Finance, Law, Tech & Plaza"
+    },
+    {
+      "id": "vending",
+      "tr": "Kahve Makinesi & Otomat",
+      "en": "Coffee Machine & Vending"
+    },
+    {
+      "id": "industrial",
+      "tr": "Büyük Fabrika (OSB) & Ar-Ge",
+      "en": "Factory (OSB) & R&D Campus"
     },
     {
       "id": "cafe",
@@ -46,34 +86,9 @@
       "en": "Restaurant & Bistro"
     },
     {
-      "id": "plaza",
-      "tr": "Plaza & Holding",
-      "en": "Plaza & Holding"
-    },
-    {
-      "id": "clinic",
-      "tr": "Klinik & Sağlık",
-      "en": "Clinic & Healthcare"
-    },
-    {
-      "id": "showroom",
-      "tr": "Showroom & Otel",
-      "en": "Showroom & Hotel"
-    },
-    {
       "id": "office",
-      "tr": "Hukuk & Ofis",
-      "en": "Law & Office"
-    },
-    {
-      "id": "vending",
-      "tr": "Otomat & AVM",
-      "en": "Vending & Mall"
-    },
-    {
-      "id": "industrial",
-      "tr": "Fabrika & Kampüs",
-      "en": "Factory & Campus"
+      "tr": "Ofis & Tasarım Stüdyosu",
+      "en": "Office & Design Studio"
     }
   ],
   "PRODUCTS": [
@@ -696,6 +711,486 @@
       "ledEN": "3-Sided Travertine COB LED Halo + Illuminated Glass Vitrine & Plinth 3000K LED",
       "infraTR": "Dönüş Kolunda Espresso Su/Gider/380V Tesisat Kanalı + 600 mm Menfezli Süt Soğutucu Yuvası",
       "infraEN": "Dedicated Barista Wing Plumbing/Drain/Power Chase + 600 mm Ventilated Milk Fridge Bay"
+    },
+    {
+      "sku": "PB-EV-01",
+      "trSlug": "event-block-240-moduler-kongre-ve-fuar-kahve-bari",
+      "enSlug": "event-block-240-modular-congress-coffee-bar",
+      "category": "pharma",
+      "sector": "pharma",
+      "name": "EVENT BLOCK 240",
+      "trSub": "Modüler Kongre & Fuar Kahve Barı",
+      "enSub": "Modular Knock-Down Congress & Exhibition Coffee Bar",
+      "sectorContextTR": "İlaç, Medikal Kongre & Kurumsal Fuar Stantları",
+      "sectorContextEN": "Pharmaceutical, Medical Congress & Exhibition Agencies",
+      "sizes": [
+        180,
+        240,
+        300
+      ],
+      "d": 75,
+      "h": 110,
+      "defaultFinish": "FIN-02",
+      "trDesc": "İlaç kongreleri ve fuar ajansları için 3 parçalı kaset sistemle hızlı kurulup sandıklanabilen, gizli tekerlekli, kilitli depolu ve ön yüzü mıknatıslı/raylı değiştirilebilir logolu mobil kahve barı.",
+      "enDesc": "Three-cassette knock-down exhibition coffee bar engineered for pharmaceutical congresses and trade-show agencies, featuring concealed lockable casters, crate-ready disassembly and magnetic/rail interchangeable front brand panels.",
+      "carcassTR": "%100 18 mm 1. Sınıf MDFLAM 3 Parçalı Kaset Gövde · 40×40 mm Çelik Şasi · 38 mm HPL Tezgâh",
+      "carcassEN": "100% 18 mm Grade-1 MDFLAM 3-Cassette Carcass · 40×40 mm Steel Chassis · 38 mm HPL Top",
+      "hardwareTR": "Gizli Frenli Ağır Tekerlekler · Eksantrik Hızlı Kilit · Mıknatıslı/Raylı Ön Logo Paneli",
+      "hardwareEN": "Concealed Heavy Lockable Casters · Quick-Release Cam Locks · Magnetic/Rail Front Logo Panel",
+      "ledTR": "Baza Altı & Pirinç Çerçeve 3000K Sıcak Beyaz COB LED",
+      "ledEN": "Under-Plinth & Brass Trim 3000K Warm White COB LED",
+      "infraTR": "Gizli 19 L Temiz/Atık Su Tankı + 230V/380V Hızlı Soketli Elektrik Dağıtım Kutusu",
+      "infraEN": "Concealed 19 L Fresh/Waste Water Tanks + Quick-Plug 230V/380V Distribution Box"
+    },
+    {
+      "sku": "PB-EV-02",
+      "trSlug": "accredit-360-uzayabilen-akreditasyon-ve-kayit-bankosu",
+      "enSlug": "accredit-360-expandable-accreditation-registration-desk",
+      "category": "pharma",
+      "sector": "pharma",
+      "name": "ACCREDIT 360",
+      "trSub": "Uzayabilen Akreditasyon & Kayıt Bankosu",
+      "enSub": "Expandable Modular Accreditation & Registration Desk",
+      "sectorContextTR": "Tıp Kongreleri, Fuar Kayıt Holleri & Özel Hastaneler",
+      "sectorContextEN": "Medical Congresses, Exhibition Registration & Private Hospitals",
+      "sizes": [
+        240,
+        360,
+        480
+      ],
+      "d": 75,
+      "h": 110,
+      "defaultFinish": "FIN-03",
+      "trDesc": "120 cm standart modüllerin gizli kilitlerle yan yana birleşerek 240, 360 veya 480 cm genişliğe ulaştığı, ön yüzü mıknatıslı değiştirilebilir sponsor/etkinlik panelli akreditasyon bankosu.",
+      "enDesc": "Expandable registration system locking 120 cm flat-cut modules seamlessly into 240, 360 or 480 cm runs, equipped with magnetic interchangeable sponsor logo frames and concealed badge-printer cable raceways.",
+      "carcassTR": "%100 18 mm & 36 mm 1. Sınıf MDFLAM · 120 cm Modüler Kasetler · 2 mm ABS Kenar",
+      "carcassEN": "100% 18 mm & 36 mm Grade-1 MDFLAM · 120 cm Modular Cassettes · 2 mm ABS Edging",
+      "hardwareTR": "Gizli Modül Birleşim Kilitleri · Mıknatıslı Ön Logo Çerçeveleri · Kilitli Çekmeceler",
+      "hardwareEN": "Concealed Module Interlock Latches · Magnetic Front Logo Frames · Keyed Drawers",
+      "ledTR": "Üst Tabla Altı & Gömme Baza Boyu 3000K Lineer LED",
+      "ledEN": "Under-Overhang & Continuous Plinth 3000K Linear LED",
+      "infraTR": "Her 120 cm Modülde Barkod/Kart Yazıcı Kablo Kanalı ve Topraklı Priz Bloğu",
+      "infraEN": "Per-120 cm Module Badge-Printer Cable Spine and Grounded Power Strip"
+    },
+    {
+      "sku": "PB-HC-01",
+      "trSlug": "louvera-280-heykelsi-saglik-turizmi-karsilama-bankosu",
+      "enSlug": "louvera-280-sculptural-health-tourism-reception-desk",
+      "category": "clinic-vip",
+      "sector": "clinic",
+      "name": "LOUVERA 280",
+      "trSub": "Heykelsi Sağlık Turizmi Karşılama Bankosu",
+      "enSub": "Sculptural Health-Tourism Clinic Reception Desk",
+      "sectorContextTR": "Sağlık Turizmi Diş, Estetik & Saç Ekim Klinikleri",
+      "sectorContextEN": "Health-Tourism Dental, Aesthetic & Hair-Transplant Clinics",
+      "sizes": [
+        240,
+        280,
+        320
+      ],
+      "d": 85,
+      "h": 112,
+      "defaultFinish": "FIN-03",
+      "trDesc": "Uluslararası hastanın kapıdan girdiği ilk 5 saniyede klinik güvenini pekiştiren, dikey çıtalı heykelsi cepheli, dezenfektan dayanımlı çift operatörlü sağlık turizmi karşılama bankosu.",
+      "enDesc": "Sculptural vertical-fluted reception desk built for international dental, aesthetic and hair-transplant clinics, delivering immediate clinical authority, sanitizer-tolerant matte surfaces and dual coordinator workstations.",
+      "carcassTR": "%100 18 mm & 36 mm 1. Sınıf MDFLAM · Dikey Ahşap Çıta Cephe · 2 mm PUR ABS",
+      "carcassEN": "100% 18 mm & 36 mm Grade-1 MDFLAM · Vertical Fluted Timber Facade · 2 mm PUR ABS",
+      "hardwareTR": "Fırçalı Şampanya Pirinç Derz · Çift Kilitli Hasta Dosya Çekmecesi · Samet Frenli Ray",
+      "hardwareEN": "Brushed Champagne Brass Reveal · Dual Keyed Patient-File Pedestals · Soft-Close Runners",
+      "ledTR": "Üst Gönye Derzi & Baza Çevresi 3000K Sıcak Beyaz COB LED",
+      "ledEN": "Upper Mitre Reveal & Perimeter Plinth 3000K Warm White COB LED",
+      "infraTR": "Gizli Pasaport/POS Tarayıcı Kablo Tavası ve Zemin Priz Geçişi",
+      "infraEN": "Concealed Passport/POS Scanner Cable Trough and Floor Power Entry"
+    },
+    {
+      "sku": "PB-HC-02",
+      "trSlug": "aesthetic-pod-180-vip-klinik-ikram-ve-kahve-istasyonu",
+      "enSlug": "aesthetic-pod-180-vip-clinic-refreshment-station",
+      "category": "clinic-vip",
+      "sector": "clinic",
+      "name": "AESTHETIC POD 180",
+      "trSub": "VIP Konsültasyon & Hasta Bekleme İkram İstasyonu",
+      "enSub": "VIP Consultation & Patient Waiting Lounge Refreshment Pod",
+      "sectorContextTR": "Estetik, Diş & Saç Ekim Klinikleri VIP Bekleme Salonları",
+      "sectorContextEN": "Aesthetic, Dental & Hair-Transplant VIP Waiting Lounges",
+      "sizes": [
+        150,
+        180,
+        220
+      ],
+      "d": 65,
+      "h": 220,
+      "defaultFinish": "FIN-03",
+      "trDesc": "Louvera banko ile birebir aynı yüzey dilinde üretilen, açık toz rafı barındırmayan kulpsuz bas-aç kapalı üst dolaplı ve gizli soğutucu bölmeli VIP klinik ikram istasyonu.",
+      "enDesc": "Coordinated in the exact finish language of Louvera, this enclosed VIP clinic refreshment station eliminates dust-collecting open shelves with flush push-to-open cabinets, a lit espresso niche and concealed cooler bay.",
+      "carcassTR": "%100 18 mm 1. Sınıf MDFLAM · Dezenfektan Dayanımlı Yüzey · 38 mm HPL Tezgâh",
+      "carcassEN": "100% 18 mm Grade-1 MDFLAM · Sanitizer-Resistant Finish · 38 mm HPL Worktop",
+      "hardwareTR": "Kulpsuz Bas-Aç Kapaklar · Gömme Paslanmaz Atık Halkası · 50 cm Soğutucu Yuvası",
+      "hardwareEN": "Handleless Push-to-Open Doors · Flush Stainless Waste Ring · 50 cm Cooler Bay",
+      "ledTR": "Hazırlık Nişi Tavanı & Baza Altı 3000K Sıcak Beyaz LED",
+      "ledEN": "Preparation Niche Ceiling & Under-Plinth 3000K Warm White LED",
+      "infraTR": "Sabit Tesisatsız 19 L Damacana + Pompa Bölmesi ve 230V Çoklu Priz",
+      "infraEN": "Plumbing-Free 19 L Water Tank + Pump Bay and 230V Power Strip"
+    },
+    {
+      "sku": "PB-RE-01",
+      "trSlug": "monument-340-prestij-satis-ofisi-karsilama-bankosu",
+      "enSlug": "monument-340-prestige-sales-office-reception-desk",
+      "category": "realestate",
+      "sector": "realestate",
+      "name": "MONUMENT 340",
+      "trSub": "300 cm+ Prestij Satış Ofisi Karşılama Bankosu",
+      "enSub": "300 cm+ Prestige Real-Estate Sales Gallery Reception Desk",
+      "sectorContextTR": "Lüks Konut, Villa Projeleri & Gayrimenkul Satış Ofisleri",
+      "sectorContextEN": "Luxury Residential Developers & Property Sales Galleries",
+      "sizes": [
+        300,
+        340,
+        380
+      ],
+      "d": 90,
+      "h": 112,
+      "defaultFinish": "FIN-04",
+      "trDesc": "Lüks konut ve villa satış ofislerinde ilk adımda prestij algısı kuran, 300–380 cm monolitik traverten cepheli, 36 mm gönye çerçeveli ve 2–3 danışman kapasiteli karşılama bankosu.",
+      "enDesc": "Monumental 300–380 cm architectural reception desk for luxury property sales galleries, combining Roman travertine panels, 36 mm mitred smoked oak framing, brass LED reveals and 2–3 advisor bays.",
+      "carcassTR": "%100 18 mm & 36 mm 1. Sınıf MDFLAM · Traverten Dokulu Ön Blok · Çelik Takviye",
+      "carcassEN": "100% 18 mm & 36 mm Grade-1 MDFLAM · Travertine Monolith Face · Steel Reinforcement",
+      "hardwareTR": "3× Kilitli Broşür/Sözleşme Çekmecesi · Şampanya Pirinç Profil · Gizli Kablo Tavası",
+      "hardwareEN": "3× Keyed Contract Drawers · Champagne Brass Trim · Concealed Cable Trough",
+      "ledTR": "Üç Kenarlı Gömme Çerçeve Halo & Baza 3000K COB LED",
+      "ledEN": "Three-Sided Recessed Frame Halo & Plinth 3000K COB LED",
+      "infraTR": "Çift/Üçlü Monitör, Zemin Priz Kutusu ve Sunum Ekranı Kablo Bacası",
+      "infraEN": "Dual/Triple Monitor, Floor Power Box and Presentation Display Cable Chase"
+    },
+    {
+      "sku": "PB-RE-02",
+      "trSlug": "galleria-260-satis-ofisi-gorusme-salonu-servis-konsolu",
+      "enSlug": "galleria-260-sales-gallery-hospitality-console",
+      "category": "realestate",
+      "sector": "realestate",
+      "name": "GALLERIA 260",
+      "trSub": "Satış Görüşme Salonu & Maket Çevresi Servis Konsolu",
+      "enSub": "Sales Consultation Salon & Model-Gallery Service Console",
+      "sectorContextTR": "Gayrimenkul Satış Ofisi VIP Görüşme & Maket Salonları",
+      "sectorContextEN": "Real-Estate Sales VIP Consultation & Scale-Model Galleries",
+      "sizes": [
+        220,
+        260,
+        300
+      ],
+      "d": 65,
+      "h": 220,
+      "defaultFinish": "FIN-01",
+      "trDesc": "Proje kataloğu ve mimari numuneler için sol aydınlatmalı vitrin kitaplığı, sağda 50 cm cam kapaklı içecek soğutucusu ve 38 mm kuvars desenli tezgâhıyla satış ofisi ikram konsolu.",
+      "enDesc": "Property sales salon hospitality console uniting an illuminated left architectural library bay for project brochures and material samples with a 38 mm quartz-look coffee bar and 50 cm glass-door chiller.",
+      "carcassTR": "%100 18 mm 1. Sınıf MDFLAM · Çıtalı Ceviz Yanlar · 38 mm Kuvars Desen HPL Tezgâh",
+      "carcassEN": "100% 18 mm Grade-1 MDFLAM · Fluted Walnut Sides · 38 mm Quartz-Look HPL Top",
+      "hardwareTR": "Fırçalı Pirinç Kenar Kulplar · 50 cm İçecek Soğutucu Yuvası · Frenli Menteşe",
+      "hardwareEN": "Brushed Brass Edge Pulls · 50 cm Glass Chiller Bay · Soft-Close Hinges",
+      "ledTR": "Sol Kitaplık Rafları, Yüzer Fincan Rafı & Baza 3000K LED",
+      "ledEN": "Left Library Shelves, Floating Cup Shelf & Plinth 3000K LED",
+      "infraTR": "Espresso Makinesi 230V Priz Bloğu, Gizli Damacana & Soğutucu Havalandırma Menfezi",
+      "infraEN": "Espresso 230V Power Strip, Concealed Water Tank & Ventilated Chiller Louver"
+    },
+    {
+      "sku": "PB-AM-01",
+      "trSlug": "veloce-180-showroom-bardak-dispenserli-bekleme-istasyonu",
+      "enSlug": "veloce-180-showroom-self-service-waiting-station",
+      "category": "automotive",
+      "sector": "automotive",
+      "name": "VELOCE 180",
+      "trSub": "Bardak Dispenserli Self-Servis Bekleme İstasyonu",
+      "enSub": "Showroom Cup-Dispenser Self-Service Waiting Station",
+      "sectorContextTR": "Otomotiv Showroomları, Yetkili Servisler & Marina Salonları",
+      "sectorContextEN": "Automotive Dealerships, Service Lounges & Yacht Marinas",
+      "sizes": [
+        150,
+        180,
+        220
+      ],
+      "d": 65,
+      "h": 220,
+      "defaultFinish": "FIN-02",
+      "trDesc": "Global otomotiv marka standartlarına uygun, çok şubeli roll-out kurulumlar için 3 paslanmaz bardak dispenseri, gömme atık şaftı ve kilitli alt deposuyla self-servis bekleme istasyonu.",
+      "enDesc": "Built for multi-branch automotive dealership roll-outs, integrating three vertical stainless cup dispensers, a bean-to-cup machine bay, flush stainless waste chute and keyed replenishment doors.",
+      "carcassTR": "%100 18 mm 1. Sınıf MDFLAM · Mat Antrasit & Ceviz Çıta · 38 mm HPL Tezgâh",
+      "carcassEN": "100% 18 mm Grade-1 MDFLAM · Matte Anthracite & Walnut Slats · 38 mm HPL Top",
+      "hardwareTR": "3× Ø124 mm Yaylı Bardak Dispenseri · Gömme Çöp Şaftı · Kilitli İkmal Kapakları",
+      "hardwareEN": "3× Ø124 mm Spring Cup Dispensers · Flush Waste Chute · Keyed Service Doors",
+      "ledTR": "Üst Taç 2× Spot & Baza Çevresi 3000K Sıcak Beyaz LED",
+      "ledEN": "Canopy Twin Spots & Perimeter Plinth 3000K Warm White LED",
+      "infraTR": "Çift 19 L Su/Atık Tankı veya Opsiyonel Şebeke Arıtma Geçişi + 230V Priz",
+      "infraEN": "Dual 19 L Fresh/Waste Tanks or Optional Mains Filtration + 230V Power"
+    },
+    {
+      "sku": "PB-AM-02",
+      "trSlug": "hangar-280-servis-kabul-ve-vip-teslimat-kahve-bari",
+      "enSlug": "hangar-280-service-acceptance-and-vip-delivery-bar",
+      "category": "automotive",
+      "sector": "automotive",
+      "name": "HANGAR 280",
+      "trSub": "Servis Kabul & VIP Teslimat Alanı Kahve Barı",
+      "enSub": "Service Acceptance Desk & VIP Handover Lounge Coffee Bar",
+      "sectorContextTR": "Otomotiv VIP Teslimat, Özel Havacılık (FBO) & Yat Showroomları",
+      "sectorContextEN": "Automotive VIP Handover, Private Aviation (FBO) & Yacht Lounges",
+      "sizes": [
+        240,
+        280,
+        320
+      ],
+      "d": 80,
+      "h": 112,
+      "defaultFinish": "FIN-02",
+      "trDesc": "Araç/yat VIP teslimat salonları ve özel havacılık terminalleri için danışma-teslimat yüzeyi ile espresso barı ve füme camlı içecek soğutucusunu tek mimari hatta birleştiren prestij barı.",
+      "enDesc": "Architectural hospitality counter for vehicle handover bays, yacht galleries and private aviation FBO lounges, merging a service-acceptance ledge with a commercial espresso station and smoked-glass chiller.",
+      "carcassTR": "%100 18 mm & 36 mm 1. Sınıf MDFLAM · Çıtalı Amerikan Ceviz · 38 mm Taş HPL",
+      "carcassEN": "100% 18 mm & 36 mm Grade-1 MDFLAM · Fluted American Walnut · 38 mm Stone HPL",
+      "hardwareTR": "600 mm Füme Camlı Soğutucu Yuvası · Kilitli Evrak Çekmeceleri · Çelik Baza",
+      "hardwareEN": "600 mm Smoked-Glass Chiller Bay · Keyed Handover Drawers · Dark Steel Plinth",
+      "ledTR": "Üst Etejer Altı & Koyu Çelik Baza 3000K Lineer LED",
+      "ledEN": "Under-Ledge & Dark Steel Plinth 3000K Linear LED",
+      "infraTR": "Espresso Su/Gider/380V Tesisat Şaftı + Danışma Bilgisayar Kablo Kanalı",
+      "infraEN": "Espresso Water/Drain/380V Chase + Advisor Workstation Cable Spine"
+    },
+    {
+      "sku": "PB-HL-01",
+      "trSlug": "banquet-roll-180-gizli-tekerlekli-mobil-coffee-break-istasyonu",
+      "enSlug": "banquet-roll-180-mobile-hotel-coffee-break-station",
+      "category": "hotel",
+      "sector": "showroom",
+      "name": "BANQUET ROLL 180",
+      "trSub": "Gizli Tekerlekli Mobil Coffee Break İstasyonu",
+      "enSub": "Concealed-Caster Mobile Hotel Coffee Break Station",
+      "sectorContextTR": "5 Yıldızlı Otel Balo Salonları, Toplantı & Kongre Fuayeleri",
+      "sectorContextEN": "5-Star Hotel Ballrooms, Conference & Banquet Foyers",
+      "sizes": [
+        150,
+        180,
+        220
+      ],
+      "d": 75,
+      "h": 95,
+      "defaultFinish": "FIN-02",
+      "trDesc": "Yıl boyu seminer ve coffee break düzenleyen 5 yıldızlı oteller için 4 adet gizli frenli ağır tekerlekle salonlar arası tek kişiyle taşınabilen, kilitli alt depolu mobil ikram istasyonu.",
+      "enDesc": "Purpose-built for 5-star hotel conference foyers, gliding smoothly between ballrooms on four concealed lockable heavy-duty casters beneath a 3000K LED-lit plinth with keyed cup and urn storage.",
+      "carcassTR": "%100 18 mm 1. Sınıf MDFLAM · Çelik İç Taşıyıcı Şasi · 38 mm Leke Tutmaz HPL",
+      "carcassEN": "100% 18 mm Grade-1 MDFLAM · Internal Steel Frame · 38 mm Stain-Resistant HPL",
+      "hardwareTR": "4× Gizli Frenli Poliüretan Tekerlek · Kilitli Çift Kapak · Pirinç Kenar Kulplar",
+      "hardwareEN": "4× Concealed Lockable PU Casters · Keyed Service Doors · Brushed Brass Pulls",
+      "ledTR": "Gömme Baza Altı 3000K Sıcak Beyaz LED (230V Tek Fişli)",
+      "ledEN": "Recessed Under-Plinth 3000K Warm White LED (Single 230V Plug)",
+      "infraTR": "Tek Kablo Makaralı 230V 16A Endüstriyel Besleme + Gizli 2×19 L Su Haznesi",
+      "infraEN": "Single-Cord 230V 16A Heavy Supply + Concealed Dual 19 L Water Tanks"
+    },
+    {
+      "sku": "PB-HL-02",
+      "trSlug": "concierge-240-bes-yildizli-otel-concierge-ve-vip-checkin-bankosu",
+      "enSlug": "concierge-240-five-star-hotel-concierge-vip-desk",
+      "category": "hotel",
+      "sector": "showroom",
+      "name": "CONCIERGE 240",
+      "trSub": "5 Yıldızlı Otel Concierge & VIP Check-in Bankosu",
+      "enSub": "5-Star Hotel Concierge & VIP Check-In Desk",
+      "sectorContextTR": "5 Yıldızlı Oteller, Resort Lobileri & Kongre Merkezleri",
+      "sectorContextEN": "5-Star Hotels, Luxury Resorts & Convention Centers",
+      "sizes": [
+        200,
+        240,
+        280
+      ],
+      "d": 85,
+      "h": 112,
+      "defaultFinish": "FIN-04",
+      "trDesc": "İçerlek Roma traverten ön paneli, 36 mm gönye füme meşe çerçevesi ve 12 mm fırçalı şampanya pirinç şeridiyle 5 yıldızlı otel lobileri için VIP check-in ve concierge bankosu.",
+      "enDesc": "Architectural concierge and VIP check-in desk for 5-star hotel lobbies, uniting a recessed Roman travertine fascia, 36 mm mitred smoked oak frame, 12 mm champagne brass reveal and concealed key/POS storage.",
+      "carcassTR": "%100 18 mm & 36 mm 1. Sınıf MDFLAM · Traverten Ön Panel & Füme Meşe Çıta",
+      "carcassEN": "100% 18 mm & 36 mm Grade-1 MDFLAM · Roman Travertine & Fluted Smoked Oak",
+      "hardwareTR": "12 mm Şampanya Pirinç Şerit · Kilitli Oda Kartı/Kasa Çekmecesi · Sessiz Ray",
+      "hardwareEN": "12 mm Champagne Brass Reveal · Keyed Keycard/Cash Drawer · Soft-Close Runners",
+      "ledTR": "Çerçeve İçi 3000K COB Halo & Bronz Baza Altı Işık",
+      "ledEN": "Recessed Frame 3000K COB Halo & Bronze Under-Plinth Glow",
+      "infraTR": "Otel PMS/POS Terminali, Pasaport Okuyucu ve Zemin Data/Elektrik Geçişi",
+      "infraEN": "Hotel PMS/POS Terminal, Passport Scanner & Floor Data/Power Entry"
+    },
+    {
+      "sku": "PB-FN-01",
+      "trSlug": "acoustic-pod-220-ses-yalitimli-akustik-ofis-kahve-hucresi",
+      "enSlug": "acoustic-pod-220-sound-insulated-office-coffee-pod",
+      "category": "finance",
+      "sector": "plaza",
+      "name": "ACOUSTIC POD 220",
+      "trSub": "Açık Ofis İçin Ses Yalıtımlı Akustik Kahve Hücresi",
+      "enSub": "Sound-Insulated Acoustic Office Coffee Pod",
+      "sectorContextTR": "Finans, Hukuk, Teknoloji & A+ Plaza Açık Ofis Katları",
+      "sectorContextEN": "Finance, Law, Technology & Grade-A Open-Plan Plaza Offices",
+      "sizes": [
+        180,
+        220,
+        260
+      ],
+      "d": 95,
+      "h": 225,
+      "defaultFinish": "FIN-01",
+      "trDesc": "Açık ofislerde kahve öğütücü ve buhar sesini emen, iç yan/arka duvarları akustik keçe + dikey ceviz çıtalı, kendi tavan aydınlatmalı bağımsız \"oda içinde oda\" kahve hücresi.",
+      "enDesc": "Freestanding \"room-within-a-room\" acoustic coffee pod for open-plan finance, law and tech floors, absorbing grinder noise via charcoal acoustic felt behind vertical walnut slats under an illuminated canopy.",
+      "carcassTR": "%100 18 mm & 36 mm 1. Sınıf MDFLAM · Akustik PET Keçe + Dikey Ceviz Çıta · 38 mm HPL",
+      "carcassEN": "100% 18 mm & 36 mm Grade-1 MDFLAM · Acoustic PET Felt + Walnut Slats · 38 mm HPL",
+      "hardwareTR": "Bas-Aç Alt Dolaplar · 50 cm Füme Cam Soğutucu Yuvası · Gizli Atık Halkası",
+      "hardwareEN": "Push-to-Open Base Doors · 50 cm Smoked-Glass Cooler Bay · Flush Waste Ring",
+      "ledTR": "Hücre Tavanı Gömme 3000K Lineer LED & Baza Işığı",
+      "ledEN": "Integrated Pod Ceiling 3000K Linear LED & Plinth Glow",
+      "infraTR": "95 cm Akustik Derinlik, Sessiz Titreşim Önleyici Tezgâh Pedi ve 230V/Su Geçişi",
+      "infraEN": "95 cm Acoustic Depth, Anti-Vibration Counter Pad & 230V/Water Pass-Through"
+    },
+    {
+      "sku": "PB-FN-02",
+      "trSlug": "totem-240-yonetim-kati-prestij-resepsiyon-bankosu",
+      "enSlug": "totem-240-executive-floor-prestige-reception-desk",
+      "category": "finance",
+      "sector": "plaza",
+      "name": "TOTEM 240",
+      "trSub": "Yönetim Katı Prestij Resepsiyon Bankosu",
+      "enSub": "Executive Floor Prestige Architectural Reception Desk",
+      "sectorContextTR": "Finans Genel Merkezleri, Hukuk Ortaklıkları & Plaza Yönetim Katları",
+      "sectorContextEN": "Finance Headquarters, Law Partnerships & Plaza Executive Floors",
+      "sizes": [
+        200,
+        240,
+        280
+      ],
+      "d": 85,
+      "h": 112,
+      "defaultFinish": "FIN-02",
+      "trDesc": "Yönetici katı prestiji için monolitik mat antrasit ön blok, iki yanda dikey Amerikan ceviz çıtalı pilastrlar ve fırçalı pirinç yatay ışık derziyle tasarlanan resepsiyon bankosu.",
+      "enDesc": "Monolithic matte anthracite reception desk tailored for finance, law and technology executive floors, framed by vertical American walnut fluted pilasters and a brushed brass illuminated horizontal reveal.",
+      "carcassTR": "%100 18 mm & 36 mm 1. Sınıf MDFLAM · 36 mm Gönye Üst Tabla · Çıtalı Pilastrlar",
+      "carcassEN": "100% 18 mm & 36 mm Grade-1 MDFLAM · 36 mm Mitred Top · Fluted End Pilasters",
+      "hardwareTR": "Yatay Pirinç Gölge Derzi · Çift Kilitli Keson · Gizli Kablo Tavası",
+      "hardwareEN": "Horizontal Brass Shadow Reveal · Dual Keyed Pedestals · Concealed Cable Tray",
+      "ledTR": "Yatay Pirinç Derz İçi & Baza Altı 3000K COB LED",
+      "ledEN": "Horizontal Brass Reveal & Under-Plinth 3000K COB LED",
+      "infraTR": "1–2 Operatör 750 mm Çalışma Kotu, Zemin Buat ve Ziyaretçi Kart Sistemi Geçişi",
+      "infraEN": "1–2 Operator 750 mm Worktop, Floor Box & Visitor Access-Card Routing"
+    },
+    {
+      "sku": "PB-VD-01",
+      "trSlug": "monolith-c160-serbest-duran-self-servis-kahve-kiosku",
+      "enSlug": "monolith-c160-freestanding-self-service-coffee-kiosk",
+      "category": "vending-pro",
+      "sector": "vending",
+      "name": "MONOLITH C-160",
+      "trSub": "Serbest Duran (Duvarsız) Self-Servis Kiosk",
+      "enSub": "Freestanding Wall-Free Self-Service Coffee Kiosk",
+      "sectorContextTR": "Kahve Makinesi & Otomat Distribütörleri (5–20+ Adet Seri Roll-Out)",
+      "sectorContextEN": "Coffee Machine & Vending Distributors (5–20+ Unit Roll-Outs)",
+      "sizes": [
+        130,
+        160,
+        190
+      ],
+      "d": 75,
+      "h": 220,
+      "defaultFinish": "FIN-02",
+      "trDesc": "Duvardan bağımsız her koridor ve AVM ortasına kurulabilen, arka cephesi bitmiş, 3 dikey bardak dispenseri, POS yuvası ve kilitli ikmal dolabıyla seri siparişe uygun self-servis kiosk.",
+      "enDesc": "Self-supporting wall-free commercial coffee kiosk built for 5–20+ unit distributor roll-outs, with a fully finished rear elevation, three vertical cup dispensers, contactless POS housing and keyed tank bay.",
+      "carcassTR": "%100 18 mm 1. Sınıf MDFLAM · Dört Cephesi Bitmiş Kendi Taşıyıcı Gövde · 38 mm HPL",
+      "carcassEN": "100% 18 mm Grade-1 MDFLAM · Finished 360° Self-Supporting Carcass · 38 mm HPL",
+      "hardwareTR": "3× Ø124 mm Bardak Dispenseri · Gömme POS Yuvası · Kilitli Menfezli Servis Kapakları",
+      "hardwareEN": "3× Ø124 mm Cup Dispensers · Recessed POS Housing · Keyed Louvered Service Doors",
+      "ledTR": "Üst Taç Gömme Spotlar & Baza Çevresi 3000K Sıcak Beyaz LED",
+      "ledEN": "Canopy Recessed Downlights & Perimeter Plinth 3000K Warm White LED",
+      "infraTR": "Çift 19 L Temiz/Atık Su Bidonu, Gömme Çöp Şaftı ve 230V Sigortalı Priz Kutusu",
+      "infraEN": "Dual 19 L Fresh/Waste Tanks, Flush Waste Chute & Fused 230V Power Box"
+    },
+    {
+      "sku": "PB-VD-02",
+      "trSlug": "vendpro-180-pos-ve-bardak-dispenserli-otomat-kabini",
+      "enSlug": "vendpro-180-pos-and-cup-dispenser-vending-cabinet",
+      "category": "vending-pro",
+      "sector": "vending",
+      "name": "VENDPRO 180",
+      "trSub": "Ödeme/POS & Bardak Dispenseri Entegreli Otomat Kabini",
+      "enSub": "POS & Cup-Dispenser Integrated Commercial Vending Cabinet",
+      "sectorContextTR": "Otomat Operatörleri, Havalimanı, Üniversite & AVM Zincirleri",
+      "sectorContextEN": "Vending Operators, Airports, Universities & Mall Roll-Outs",
+      "sizes": [
+        150,
+        180,
+        210
+      ],
+      "d": 75,
+      "h": 225,
+      "defaultFinish": "FIN-01",
+      "trDesc": "Dokunmatik otomatik kahve otomatları için özel kesimli, temassız kart/POS okuyucu yuvalı, 4 dikey bardak-kapak dispenserli ve kilitli yüksek kapasiteli bakım dolaplı kurumsal otomat kabini.",
+      "enDesc": "Turnkey architectural enclosure for touchscreen commercial coffee vending machines, integrating a flush contactless POS reader, four vertical cup/lid dispensers, waste chute and high-capacity keyed service bay.",
+      "carcassTR": "%100 18 mm 1. Sınıf MDFLAM · Çıtalı Doğal Ceviz Yanlar · 38 mm Kompakt/HPL",
+      "carcassEN": "100% 18 mm Grade-1 MDFLAM · Fluted Natural Walnut Sides · 38 mm Compact/HPL",
+      "hardwareTR": "4× Paslanmaz Bardak/Kapak Dispenseri · Temassız POS Yuvası · Master Kilitli Kapaklar",
+      "hardwareEN": "4× Stainless Cup/Lid Dispensers · Contactless POS Bay · Master-Keyed Service Doors",
+      "ledTR": "Üst Alınlık & Baza Altı 3000K Sıcak Beyaz LED",
+      "ledEN": "Header Fascia & Under-Plinth 3000K Warm White LED",
+      "infraTR": "Otomat Havalandırma Menfezleri, 40 L Atık Haznesi ve 230V/Su Arıtma Hazırlığı",
+      "infraEN": "Vending Cooling Louvers, 40 L Waste Bin & 230V/Water Filtration Prep"
+    },
+    {
+      "sku": "PB-IN-01",
+      "trSlug": "campus-340-cift-yonlu-endustriyel-mola-ve-ikram-bankosu",
+      "enSlug": "campus-340-dual-sided-industrial-breakroom-counter",
+      "category": "campus",
+      "sector": "industrial",
+      "name": "CAMPUS 340",
+      "trSub": "Çift Yönlü 300+ cm Endüstriyel Mola Bankosu",
+      "enSub": "Dual-Sided 300+ cm Heavy-Duty Industrial Breakroom Counter",
+      "sectorContextTR": "Büyük Fabrikalar (OSB), Üretim Tesisleri & Ar-Ge Kampüsleri",
+      "sectorContextEN": "Large Factories (OSB), Manufacturing Plants & R&D Campuses",
+      "sizes": [
+        300,
+        340,
+        380
+      ],
+      "d": 85,
+      "h": 138,
+      "defaultFinish": "FIN-02",
+      "trDesc": "Mola saatlerinde yüzlerce çalışanın kuyruk olmadan çift yönden çay ve kahve alabilmesi için 38 mm granit desenli kompakt tezgâhlı, 40×40 çelik ışık köprülü ve ıslak zemin ayaklı endüstriyel banko.",
+      "enDesc": "High-throughput 300–380 cm dual-sided factory breakroom counter with a 38 mm granite-look compact worktop, 40×40 mm steel LED gantry, twin waste chutes, Gola doors and 120 mm washdown legs.",
+      "carcassTR": "%100 18 mm 1. Sınıf MDFLAM · 40×40 mm Kutu Profil Çelik Köprü · 38 mm Granit Kompakt",
+      "carcassEN": "100% 18 mm Grade-1 MDFLAM · 40×40 mm Steel Box Gantry · 38 mm Granite Compact Top",
+      "hardwareTR": "Yatay Alüminyum Gola Kulp · 6 Ağır Hizmet Kapak · 120 mm Paslanmaz/Çelik Ayaklar",
+      "hardwareEN": "Horizontal Aluminium Gola Rail · 6 Heavy-Duty Doors · 120 mm Washdown Steel Legs",
+      "ledTR": "Çelik Köprü İçi Çift Yönlü IP44 3000K Lineer LED",
+      "ledEN": "Overhead Steel Gantry Dual-Side IP44 3000K Linear LED",
+      "infraTR": "Çift Çay Kazanı + Çift Kahve Makinesi İçin 380V/230V Güç, Su ve Çift Atık Şaftı",
+      "infraEN": "380V/230V Power, Water Supply & Dual End Waste Chutes for Twin Urns & Brewers"
+    },
+    {
+      "sku": "PB-IN-02",
+      "trSlug": "gateway-260-fabrika-giris-guvenlik-ve-misafir-karsilama-bankosu",
+      "enSlug": "gateway-260-factory-entrance-security-reception-desk",
+      "category": "campus",
+      "sector": "industrial",
+      "name": "GATEWAY 260",
+      "trSub": "Fabrika Giriş / Güvenlik & Misafir Karşılama Bankosu",
+      "enSub": "Factory Entrance, Security & Visitor Reception Desk",
+      "sectorContextTR": "OSB Fabrika Ana Girişleri, Güvenlik Kontrol & Ar-Ge Kampüs Lobileri",
+      "sectorContextEN": "Industrial Plant Entrances, Security Desks & R&D Campus Lobbies",
+      "sizes": [
+        220,
+        260,
+        300
+      ],
+      "d": 85,
+      "h": 112,
+      "defaultFinish": "FIN-04",
+      "trDesc": "OSB fabrika ve Ar-Ge kampüs girişleri için darbe dayanımlı koyu çelik bazalı, 38 mm kompakt ziyaretçi kontrol tablalı, çift güvenlik/danışma operatörlü kurumsal giriş bankosu.",
+      "enDesc": "Heavy-duty entrance and security reception desk for industrial plants and R&D campuses, featuring a kick-resistant dark steel plinth, 38 mm compact visitor check-in ledge and dual security workstations.",
+      "carcassTR": "%100 18 mm & 36 mm 1. Sınıf MDFLAM · Traverten Ön Panel · 38 mm Kompakt Ledge",
+      "carcassEN": "100% 18 mm & 36 mm Grade-1 MDFLAM · Roman Travertine Face · 38 mm Compact Ledge",
+      "hardwareTR": "Darbe Dayanımlı Çelik Baza · Çift Kilitli Güvenlik Kesonu · Pirinç Işık Derzi",
+      "hardwareEN": "Kick-Resistant Steel Plinth · Dual Keyed Security Pedestals · Brass LED Reveal",
+      "ledTR": "Yatay Pirinç Derz & Çelik Baza Altı 3000K COB LED",
+      "ledEN": "Horizontal Brass Reveal & Under-Steel-Plinth 3000K COB LED",
+      "infraTR": "Turnike/Kart Okuyucu, CCTV Monitör ve Ziyaretçi Kayıt Sistemi Kablo Şaftı",
+      "infraEN": "Turnstile/Card-Reader, CCTV Monitor & Visitor Management Cable Chase"
     }
   ],
   "BUNDLES": [
@@ -912,6 +1407,174 @@
           "qty": 1,
           "trNote": "Sıvı Dökme & 3’lü Atık Ayrıştırma Servantı (160 cm)",
           "enNote": "Liquid-Dump & Triple-Stream Condiment Station (160 cm)"
+        }
+      ]
+    },
+    {
+      "id": "bnd-ev-pharma",
+      "code": "EV-SUITE-01 • İLAÇ & KONGRE",
+      "category": "pharma",
+      "finish": "FIN-02",
+      "trTitle": "İlaç Kongresi & Fuar Giriş + İkram Konsept Paketi",
+      "enTitle": "Pharma Congress Accreditation & Modular Coffee Bar Suite",
+      "trDesc": "120 cm modüllerle uzayan akreditasyon kayıt bankosu ve 3 parçalı sandıklanabilir kongre kahve barını tek yüzey ve mıknatıslı logo standardında birleştirir.",
+      "enDesc": "Combines the expandable Accredit 360 modular registration desk with the knock-down Event Block 240 exhibition coffee bar in a unified magnetic-branding system.",
+      "items": [
+        {
+          "sku": "PB-EV-02",
+          "qty": 1,
+          "trNote": "Uzayabilen Akreditasyon & Kayıt Bankosu (360 cm)",
+          "enNote": "Expandable Modular Registration Desk (360 cm)"
+        },
+        {
+          "sku": "PB-EV-01",
+          "qty": 1,
+          "trNote": "Modüler Kongre & Fuar Kahve Barı (240 cm)",
+          "enNote": "Modular Knock-Down Congress Coffee Bar (240 cm)"
+        }
+      ]
+    },
+    {
+      "id": "bnd-hc-clinic",
+      "code": "HC-SUITE-01 • SAĞLIK TURİZMİ",
+      "category": "clinic-vip",
+      "finish": "FIN-03",
+      "trTitle": "Sağlık Turizmi Kliniği Giriş + VIP İkram İkili Paketi",
+      "enTitle": "Health-Tourism Clinic Sculptural Reception & VIP Lounge Suite",
+      "trDesc": "Diş, estetik ve saç ekim kliniklerinde ilk 5 saniyede güven algısı oluşturan Louvera karşılama bankosu ile birebir aynı dokuda Aesthetic Pod bekleme ikram istasyonu.",
+      "enDesc": "Pairs the sculptural Louvera 280 clinic reception desk with the matching enclosed Aesthetic Pod 180 VIP patient lounge refreshment unit in FIN-03 Alabaster & Nordic Oak.",
+      "items": [
+        {
+          "sku": "PB-HC-01",
+          "qty": 1,
+          "trNote": "Heykelsi Sağlık Turizmi Karşılama Bankosu (280 cm)",
+          "enNote": "Sculptural Health-Tourism Reception Desk (280 cm)"
+        },
+        {
+          "sku": "PB-HC-02",
+          "qty": 1,
+          "trNote": "VIP Konsültasyon & Hasta Bekleme İkram İstasyonu (180 cm)",
+          "enNote": "VIP Patient Waiting Lounge Refreshment Pod (180 cm)"
+        }
+      ]
+    },
+    {
+      "id": "bnd-re-sales",
+      "code": "RE-SUITE-01 • GAYRİMENKUL SATIŞ",
+      "category": "realestate",
+      "finish": "FIN-04",
+      "trTitle": "Gayrimenkul Satış Ofisi Prestij Giriş + Görüşme Salonu Paketi",
+      "enTitle": "Luxury Real-Estate Sales Gallery Reception & Console Suite",
+      "trDesc": "Lüks konut ve villa satış ofislerinde Monument 340 karşılama bankosu ile maket ve görüşme salonu için Galleria 260 servis konsolunu tek faturada birleştirir.",
+      "enDesc": "Unites the 340 cm Monument prestige reception desk with the Galleria 260 architectural library and espresso console for turnkey luxury property sales galleries.",
+      "items": [
+        {
+          "sku": "PB-RE-01",
+          "qty": 1,
+          "trNote": "340 cm Prestij Satış Ofisi Karşılama Bankosu",
+          "enNote": "340 cm Prestige Sales Gallery Reception Desk"
+        },
+        {
+          "sku": "PB-RE-02",
+          "qty": 1,
+          "trNote": "Satış Görüşme Salonu & Katalog Servis Konsolu (260 cm)",
+          "enNote": "Sales Salon Hospitality & Library Console (260 cm)"
+        }
+      ]
+    },
+    {
+      "id": "bnd-am-showroom",
+      "code": "AM-SUITE-01 • OTOMOTİV & HAVACILIK",
+      "category": "automotive",
+      "finish": "FIN-02",
+      "trTitle": "Otomotiv Showroom & VIP Teslimat Salonu İkili Paketi",
+      "enTitle": "Automotive Showroom Service Lounge & VIP Delivery Suite",
+      "trDesc": "VIP teslimat alanı için Hangar 280 servis-kahve barı ile müşteri bekleme alanı için bardak dispenserli Veloce 180 self-servis istasyonu.",
+      "enDesc": "Equips dealerships and private aviation lounges with the Hangar 280 VIP handover coffee bar plus the Veloce 180 cup-dispenser waiting station.",
+      "items": [
+        {
+          "sku": "PB-AM-02",
+          "qty": 1,
+          "trNote": "Servis Kabul & VIP Teslimat Kahve Barı (280 cm)",
+          "enNote": "Service Acceptance & VIP Handover Bar (280 cm)"
+        },
+        {
+          "sku": "PB-AM-01",
+          "qty": 1,
+          "trNote": "Bardak Dispenserli Self-Servis Bekleme İstasyonu (180 cm)",
+          "enNote": "Cup-Dispenser Self-Service Waiting Station (180 cm)"
+        }
+      ]
+    },
+    {
+      "id": "bnd-hl-hotel",
+      "code": "HL-SUITE-01 • 5 YILDIZLI OTEL",
+      "category": "hotel",
+      "finish": "FIN-04",
+      "trTitle": "5 Yıldızlı Otel Concierge + Mobil Coffee Break Paketi",
+      "enTitle": "5-Star Hotel Concierge & Mobile Banquet Coffee Break Suite",
+      "trDesc": "Lobi için Concierge 240 VIP check-in bankosu ve konferans fuayeleri için 2 adet gizli tekerlekli Banquet Roll 180 mobil coffee break istasyonu.",
+      "enDesc": "Combines the Concierge 240 travertine lobby desk with two concealed-caster Banquet Roll 180 mobile coffee break stations for 5-star hotels.",
+      "items": [
+        {
+          "sku": "PB-HL-02",
+          "qty": 1,
+          "trNote": "5 Yıldızlı Otel Concierge & VIP Check-in Bankosu (240 cm)",
+          "enNote": "5-Star Hotel Concierge & VIP Desk (240 cm)"
+        },
+        {
+          "sku": "PB-HL-01",
+          "qty": 2,
+          "trNote": "2× Gizli Tekerlekli Mobil Coffee Break İstasyonu (180 cm)",
+          "enNote": "2× Mobile Concealed-Caster Coffee Break Station (180 cm)"
+        }
+      ]
+    },
+    {
+      "id": "bnd-fn-plaza",
+      "code": "FN-SUITE-01 • FİNANS & PLAZA",
+      "category": "finance",
+      "finish": "FIN-02",
+      "trTitle": "Yönetim Katı Resepsiyon + Akustik Kahve Hücresi Paketi",
+      "enTitle": "Executive Floor Totem Reception & Acoustic Coffee Pod Suite",
+      "trDesc": "Finans, hukuk ve teknoloji genel merkezlerinde Totem 240 prestij resepsiyon bankosu ile açık ofis sessizliğini koruyan Acoustic Pod 220 kahve hücresi.",
+      "enDesc": "Pairs the monolithic Totem 240 executive reception desk with the sound-insulated Acoustic Pod 220 open-plan office coffee alcove.",
+      "items": [
+        {
+          "sku": "PB-FN-02",
+          "qty": 1,
+          "trNote": "Yönetim Katı Prestij Resepsiyon Bankosu (240 cm)",
+          "enNote": "Executive Floor Prestige Reception Desk (240 cm)"
+        },
+        {
+          "sku": "PB-FN-01",
+          "qty": 1,
+          "trNote": "Ses Yalıtımlı Akustik Ofis Kahve Hücresi (220 cm)",
+          "enNote": "Sound-Insulated Acoustic Office Coffee Pod (220 cm)"
+        }
+      ]
+    },
+    {
+      "id": "bnd-in-campus",
+      "code": "IN-SUITE-01 • FABRİKA (OSB) & AR-GE",
+      "category": "campus",
+      "finish": "FIN-02",
+      "trTitle": "OSB Fabrika Giriş Güvenlik + Çift Yönlü Mola Bankosu Paketi",
+      "enTitle": "Industrial Plant Gateway Security & Dual-Sided Breakroom Suite",
+      "trDesc": "Fabrika ana girişinde Gateway 260 güvenlik-misafir bankosu ile üretim/Ar-Ge mola alanında 340 cm çift yönlü Campus 340 çay-kahve bankosu.",
+      "enDesc": "Equips large factories and R&D campuses with the heavy-duty Gateway 260 entrance security desk and the dual-sided Campus 340 industrial breakroom counter.",
+      "items": [
+        {
+          "sku": "PB-IN-02",
+          "qty": 1,
+          "trNote": "Fabrika Giriş / Güvenlik & Misafir Bankosu (260 cm)",
+          "enNote": "Factory Entrance Security & Visitor Desk (260 cm)"
+        },
+        {
+          "sku": "PB-IN-01",
+          "qty": 1,
+          "trNote": "Çift Yönlü 340 cm Endüstriyel Mola Bankosu",
+          "enNote": "Dual-Sided 340 cm Industrial Breakroom Counter"
         }
       ]
     }

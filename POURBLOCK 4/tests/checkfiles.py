@@ -45,9 +45,9 @@ child_sitemaps=[el.text for el in sm_index.findall('.//sm:sitemap/sm:loc',NS)]
 assert child_sitemaps==['https://pourblock.com/sitemap-en.xml','https://pourblock.com/sitemap-tr.xml'],child_sitemaps
 en_urls=[el.text for el in XML.parse(root/'sitemap-en.xml').findall('.//sm:url/sm:loc',NS)]
 tr_urls=[el.text for el in XML.parse(root/'sitemap-tr.xml').findall('.//sm:url/sm:loc',NS)]
-assert len(en_urls)==33 and len(tr_urls)==33
+assert len(en_urls)==57 and len(tr_urls)==57
 urls=en_urls+tr_urls
-assert len(set(urls))==len(urls)==66
+assert len(set(urls))==len(urls)==114
 for url in urls:
     check(urlsplit(url).path)
 
@@ -65,7 +65,7 @@ for file in list(root.glob('*.html')) + list((root/'tr').glob('*.html')):
                 check(urlsplit(node['image']).path)
 
 manifest=json.loads(Path('source/manifest.json').read_text(encoding='utf8'))
-assert len(manifest['STUDIO'])==240
+assert len(manifest['STUDIO'])==432
 for file in manifest['ASSETS'].values():
     check(file)
 products=json.loads(Path('source/data.json').read_text(encoding='utf8'))['PRODUCTS']
@@ -96,5 +96,5 @@ for file in ['media/logo.svg','js/print-assets.js','js/concierge-qa-tr.js','js/c
     check(file)
 missing=[f for f in root.rglob('*') if f.is_file() and f not in refs]
 assert not missing,missing
-assert len(pages)==547 and svg==180
-print('Static audit:',len(pages),'HTML documents,',len(urls),'sitemap entries (33 EN + 33 TR),',svg,'SVG sizes,',links,'references,',len(refs),'distinct files. No missing files.')
+assert len(pages)==979 and svg==324
+print('Static audit:',len(pages),'HTML documents,',len(urls),'sitemap entries (57 EN + 57 TR),',svg,'SVG sizes,',links,'references,',len(refs),'distinct files. No missing files.')
