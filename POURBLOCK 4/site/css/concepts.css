@@ -62,7 +62,7 @@
 .pbDimChips span{padding:9px 12px;background:#fff;border:1px solid var(--line);font:500 12px/1.3 var(--mono)}
 
 .pbReading{display:grid;grid-template-columns:minmax(240px,.8fr) minmax(0,1.6fr);gap:clamp(24px,4vw,64px);margin-top:38px;align-items:start}
-.pbReadingAside{position:sticky;top:102px;padding:24px;background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.pbReadingAside{position:sticky;top:calc(var(--pb-head-total,110px) + 20px);padding:24px;background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
 .pbArticle h3{font-size:clamp(24px,2.2vw,34px);margin-bottom:14px}
 .pbArticle>p{font-size:15px;line-height:1.7;margin:0 0 14px}
 .pbAccList{margin:22px 0;border-top:1px solid var(--line)}
@@ -111,6 +111,8 @@ dialog.pbModal::backdrop{background:rgba(15,15,14,.72)}
  .pbConceptTiles,.pbGrid3{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:660px){
+ .pbSwitchBar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:stretch}
+ .pbSwitchBar a{justify-content:center;text-align:center;padding:8px 10px;line-height:1.25;font-size:12px;white-space:normal;min-height:48px;overflow-wrap:break-word}
  .pbConceptTiles,.pbGrid2,.pbGrid3,.pbFormRow2,.pbDimChips{grid-template-columns:1fr}
  .pbThumbBtn{width:74px}
  .pbFormCard{padding:18px}

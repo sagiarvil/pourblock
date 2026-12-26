@@ -84,6 +84,15 @@ for i,p in enumerate(products):
 for name in ['nova','monolith']:
     check('media/film/'+name+'.mp4')
     check('media/film/'+name+'.webp')
+    check('media/film/'+name+'-960.webp')
+    check('media/film/'+name+'-1280.webp')
+for f in sorted((root/'fonts').glob('*.woff2')):
+    check('fonts/'+f.name)
+for sub in ['media/rooms/sm','media/rooms/md','media/finishes/sm','media/finishes/md','media/studio/md']:
+    for f in sorted((root/sub).glob('*.webp')):
+        check(f'{sub}/{f.name}')
+for css_f in ['fonts','style','editorial','motion','stage','story','responsive','concierge','sectors','bundle.min']:
+    check(f'css/{css_f}.css')
 for ck in ['rio','milano','cairo','addis','ny','kyoto','cph','paris','urla']:
     check(f'media/concepts/{ck}-thumb.webp')
     for v in range(3):
@@ -92,7 +101,7 @@ for kv in range(4):
     check(f'media/kiosk/PB-KS-03-{kv}.webp')
     check(f'media/kiosk/PB-KS-03-thumb-{kv}.webp')
 indexnow_key = hashlib.sha256(b'pourblock.com:indexnow:v1').hexdigest()[:32]
-for file in ['media/logo.svg','js/print-assets.js','js/sectors-data.js','css/sectors.css','js/concierge-qa-tr.js','js/concierge-qa-en.js','robots.txt','sitemap.css','sitemap.xml','sitemap-en.xml','sitemap-tr.xml','llms.txt','llms-en.txt','llms-tr.txt','technical/index.html',f'{indexnow_key}.txt']:
+for file in ['media/logo.svg','js/print-assets.js','js/sectors-data.js','js/concierge-kb.js','js/concierge.js','js/concierge-qa-tr.js','js/concierge-qa-en.js','robots.txt','sitemap.css','sitemap.xml','sitemap-en.xml','sitemap-tr.xml','llms.txt','llms-en.txt','llms-tr.txt','technical/index.html',f'{indexnow_key}.txt']:
     check(file)
 missing=[f for f in root.rglob('*') if f.is_file() and f not in refs]
 assert not missing,missing

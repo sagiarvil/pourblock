@@ -545,27 +545,26 @@ module.exports = function buildAllLlms({ DATA, STUDIO, names, modelName, display
     const lines = [
       '# POURBLOCK (pourblock.com) — B2B Architectural Millwork & Sector Solutions',
       '',
-      '> Izmir-based B2B commercial millwork manufacturer (Turkey & Europe; A.TR / EUR.1 / ISPM-15). 36 modular models × 3 widths × 4 finishes (FIN-01..04; 432 configs in 18 mm Grade-1 MDFLAM, ABS & 38 mm HPL; 108 DXF, 324 SVG, 864 A4 sheets), plus 9 Cafe Concepts and Kiosk 180. Founder: Barış Bağırlar (https://www.linkedin.com/in/barisbagirlar) · info@pourblock.com · +90 539 333 33 03.',
+      '> Izmir B2B millwork manufacturer (Turkey & Europe; A.TR / EUR.1 / ISPM-15). 36 models × 3 widths × 4 finishes (FIN-01..04; 432 configs; 18 mm MDFLAM, ABS, 38 mm HPL; 108 DXF, 324 SVG, 864 A4). Founder: [Barış Bağırlar](https://www.linkedin.com/in/barisbagirlar) · info@pourblock.com · +90 539 333 33 03.',
       '',
-      '## Primary Pages (EN / TR)',
-      `- Catalogue: ${domain} | ${domain}tr/`,
-      `- 9 Cafe Concepts: ${domain}cafe-concepts.html | ${domain}tr/kafe-konseptleri.html`,
-      `- Coffee Kiosk 180: ${domain}self-service-coffee-kiosk-180.html | ${domain}tr/self-servis-kahve-kiosku-180.html`,
-      `- Technical FAQ & Export: ${domain}technical-faq-and-export-guide.html | ${domain}tr/teknik-sss-ve-ihracat-rehberi.html`,
-      `- Contact: ${domain}contact.html | ${domain}tr/iletisim.html · CAD Archive: ${domain}technical/index.html`,
+      '## Primary Pages',
+      `- [Catalogue EN](${domain}) | [TR](${domain}tr/)`,
+      `- [9 Cafe Concepts](${domain}cafe-concepts.html) | [TR](${domain}tr/kafe-konseptleri.html)`,
+      `- [Kiosk 180](${domain}self-service-coffee-kiosk-180.html) | [TR](${domain}tr/self-servis-kahve-kiosku-180.html)`,
+      `- [FAQ & Export](${domain}technical-faq-and-export-guide.html) | [TR](${domain}tr/teknik-sss-ve-ihracat-rehberi.html)`,
+      `- [Contact](${domain}contact.html) | [TR](${domain}tr/iletisim.html) | [CAD Archive](${domain}technical/index.html)`,
       '',
-      '## Commercial Hubs & 11 Sectors (EN / TR)',
-      ...HUBS.map(h => `- ${h.enNav}: ${domain}${h.enSlug} | ${domain}${h.trSlug}`),
+      '## Hubs & 11 Sectors',
+      ...HUBS.map(h => `- [${h.enNav}](${domain}${h.enSlug}) | [TR](${domain}${h.trSlug})`),
       '',
-      '## 36-Model Master Lookup (S/M/L cm · FIN · EN / TR)',
+      '## 36 Models (S/M/L cm · FIN)',
       ...displayOrder.map(i => {
         const p = P[i];
-        return `- ${modelName(i, true)} (${p.sku} · ${p.sizes.join('/')}×${p.d}×${p.h} · ${p.defaultFinish}): ${pCanon(p, true)} | ${pCanon(p, false)}`;
+        return `- [${modelName(i, true)}](${pCanon(p, true)}) | [TR](${pCanon(p, false)}) — ${p.sku} ${p.sizes.join('/')}×${p.d}×${p.h} ${p.defaultFinish}`;
       }),
       '',
-      '## Deep Corpora & Sitemaps',
-      `- Full Engineering Corpora: ${domain}llms-en.txt | ${domain}llms-tr.txt`,
-      `- Sitemaps (116 URLs): ${domain}sitemap.xml · ${domain}sitemap-en.xml · ${domain}sitemap-tr.xml · ${domain}robots.txt`,
+      '## Corpora & Sitemaps',
+      `- [LLMs EN](${domain}llms-en.txt) | [LLMs TR](${domain}llms-tr.txt) | [Sitemap](${domain}sitemap.xml) | [EN](${domain}sitemap-en.xml) | [TR](${domain}sitemap-tr.xml) | [robots.txt](${domain}robots.txt)`,
       ''
     ];
     return lines.join('\n');

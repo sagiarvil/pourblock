@@ -24,7 +24,7 @@ function topMenuBarHtml(pageMenuUrl){
  const isSecActive=pageMenuUrl==='sektorler';
  const secHref=pageHref('sectors.html','sektorler.html');
  const secAllCard=`<a class="pbSecCardLink pbSecCardLinkAll${page==='sektorler'?' is-active':''}" href="${secHref}"><span class="pbSecAllBadge" aria-hidden="true">11</span><span class="pbSecCardText"><small>${t('GENEL BAKIŞ','OVERVIEW')}</small><strong>${t('Tüm Sektörler Sayfası (11)','All 11 Commercial Sectors')}</strong></span>${ico('next')}</a>`;
- const secCards=secAllCard+each(sectors,([sKey,sLabel,,sEn,sTr,rIdx],k)=>`<a class="pbSecCardLink${page===sKey?' is-active':''}" href="${pageHref(sEn,sTr)}"><img src="${room(rIdx)}" width="58" height="36" loading="lazy" alt="${esc(sLabel)}"><span class="pbSecCardText"><small>${t('SEKTÖR','SECTOR')} ${String(k+1).padStart(2,'0')}</small><strong>${sLabel}</strong></span>${ico('next')}</a>`);
+ const secCards=secAllCard+each(sectors,([sKey,sLabel,,sEn,sTr,rIdx],k)=>`<a class="pbSecCardLink${page===sKey?' is-active':''}" href="${pageHref(sEn,sTr)}"><img src="${roomParts(rIdx).sm}" width="58" height="36" loading="lazy" decoding="async" alt=""><span class="pbSecCardText"><small>${t('SEKTÖR','SECTOR')} ${String(k+1).padStart(2,'0')}</small><strong>${sLabel}</strong></span>${ico('next')}</a>`);
  return `<div class="pbMenuBar" role="navigation" aria-label="${t('Ana menü dizisi','Primary navigation bar')}"><div class="pbMenuInner"><div class="pbMenuTrack">`
   +`<a class="pbMenuLink${pageMenuUrl==='kahve'?' is-active':''}" href="${pageHref('office-coffee-stations.html','kahve-koseleri.html')}">${t('Kahve Köşeleri','Coffee Stations')}</a>`
   +`<a class="pbMenuLink${pageMenuUrl==='bankolar'?' is-active':''}" href="${pageHref('reception-desks.html','karsilama-bankolari.html')}">${t('Karşılama Bankoları','Reception Desks')}</a>`
@@ -44,7 +44,7 @@ function topbar(){
  clearTimeout(fade);clearTimeout(hoverDelay);
  document.documentElement.lang=t('tr','en');
  document.documentElement.classList.remove('locked');
- document.body.classList.toggle('landing',!page);
+ document.body.classList.toggle('landing',!page&&document.body?.dataset?.staticPage!=='1');
  const labels=parts(),name=t('Menü','Menu');
  const catRouteMap={coffee:'kahve',reception:'bankolar',condiment:'sektorler',waiter:'sektorler',bar:'sektorler',pharma:'sektorler','clinic-vip':'sektorler',realestate:'sektorler',automotive:'sektorler',hotel:'sektorler',finance:'sektorler','vending-pro':'sektorler',campus:'sektorler'};
  const sectorRoutes=sectorItems().map(x=>x[0]);
@@ -100,7 +100,7 @@ function syncCorpWa(){
 function setLang(n){if(+en!==n){const i=activeMenu;switchLocale(!!n);if(!location.protocol.startsWith('http')||/^(127\.0\.0\.1|localhost)$/.test(location.hostname)){activeMenu=i;menuToggle(true)}}}
 function sectorTilesHtml(catKey){
  const list=modelOrder.filter(i=>P[i].category===catKey);
- return each(list,i=>productLink(i,`<div>${img(src(i),'')}</div><strong>${title(i)}${ico('next')}</strong>`))
+ return each(list,i=>productLink(i,`<div>${studioImg(i,cfg[i],'','','180px',true)}</div><strong>${title(i)}${ico('next')}</strong>`))
 }
 function previewSector(catKey){
  const box=$('#sectorTiles');if(!box)return;
@@ -115,18 +115,18 @@ function panel(n,enter=false){
   if(url==='kahve'||url==='bankolar'||url==='katalog'){
    const catKey={kahve:'coffee',bankolar:'reception'}[url];
    let list=modelOrder.filter(i=>!catKey||P[i].category===catKey);
-   out=`<div class="tiles">${each(list,i=>productLink(i,`<div>${img(src(i),'')}</div><strong>${title(i)}${ico('next')}</strong>`))}</div>`
+   out=`<div class="tiles">${each(list,i=>productLink(i,`<div>${studioImg(i,cfg[i],'','','180px',true)}</div><strong>${title(i)}${ico('next')}</strong>`))}</div>`
   }else if(url==='sektorler'){
    const sMap=Object.fromEntries(sectorItems().map(([u,,c])=>[u,c]));
    const sCats=sectorItems().map(x=>x[2]);
    const curSector=(['urun','sartname'].includes(page)&&sCats.includes(P[idx]?.category))?P[idx].category:(sMap[page]||'condiment');
    out=`<div class="menuSectors" role="list">${each(sectorItems(),([sUrl,sLabel,sCat,sEn,sTr])=>`<a class="menuSectorItem${sCat===curSector?' is-active':''}" role="listitem" data-sector-cat="${sCat}" href="${pageHref(sEn,sTr)}" onpointerenter="if(event.pointerType==='mouse')previewSector('${sCat}')" onfocus="previewSector('${sCat}')"><span>${sLabel}</span>${ico('chevron')}</a>`)}</div><div id="sectorTiles" class="tiles" data-cat="${curSector}">${sectorTilesHtml(curSector)}</div>`
   }else if(url==='malzemeler'){
-   out=`<div class="menuFin">${each(F,(m,i)=>`<button onclick="applyFinish(${i})">${img(material(i),'')}<span>${loc(m)}</span>${ico('next')}</button>`)}</div><p>${t('Seçtiğiniz yüzey tüm modellere uygulanır.','Your chosen finish will apply to all models.')}</p>`
+   out=`<div class="menuFin">${each(F,(m,i)=>`<button onclick="applyFinish(${i})">${matImg(i,'','','120px',true)}<span>${loc(m)}</span>${ico('next')}</button>`)}</div><p>${t('Seçtiğiniz yüzey tüm modellere uygulanır.','Your chosen finish will apply to all models.')}</p>`
   }else if(url==='paketler'){
    const suiteCats=cats.filter(c=>B.some(b=>b.category===c));
    const prefix=(typeof document!=='undefined'&&document.body?.dataset?.staticPage==='1')?'index.html':'';
-   out=each(suiteCats,(c,j)=>`<a class="menuPack" href="${prefix}#/${semanticRoute('paketler/'+c)}">${img(room(c==='coffee'?11:(c==='reception'?0:find(B.find(b=>b.category===c).items[0].sku))),'')}<strong>${cat(c)}${ico('next')}</strong></a>`)+`<a class="menuPack" href="${en?BASE+'cafe-concepts.html':(BASE==='../'?'kafe-konseptleri.html':'tr/kafe-konseptleri.html')}">${img(BASE+'media/concepts/rio-thumb.webp','')}<strong>${t('9 Kafe Konsepti','9 Cafe Concepts')}${ico('next')}</strong></a>`
+   out=each(suiteCats,(c,j)=>`<a class="menuPack" href="${prefix}#/${semanticRoute('paketler/'+c)}">${roomThumbImg(c==='coffee'?11:(c==='reception'?0:find(B.find(b=>b.category===c).items[0].sku)),'')}<strong>${cat(c)}${ico('next')}</strong></a>`)+`<a class="menuPack" href="${en?BASE+'cafe-concepts.html':(BASE==='../'?'kafe-konseptleri.html':'tr/kafe-konseptleri.html')}">${img(BASE+'media/concepts/rio-thumb.webp','','',480,270,true)}<strong>${t('9 Kafe Konsepti','9 Cafe Concepts')}${ico('next')}</strong></a>`
   }else{
    out=`<div class="menuTrade">${img(room(6),'')}${link('arsiv',t('Teknik arşiv','Technical archive')+ico('next'))}${link('bayi-portali',t('Katalog ve iş birliği','Catalogue & enquiries')+ico('next'))}<a href="${en?BASE+'self-service-coffee-kiosk-180.html':(BASE==='../'?'self-servis-kahve-kiosku-180.html':'tr/self-servis-kahve-kiosku-180.html')}">${t('Self Servis Kahve Kiosku 180','Self-Service Coffee Kiosk 180')}${ico('next')}</a>${link('teklif-sepeti',t('Teklif listesi','Quote list')+ico('next'))}</div>`
   }
@@ -174,9 +174,9 @@ function showcase(){
   [16,'garson-servanti',2,t('Çatal, bıçak, tabak, peçete ve servis ekipmanları için.','For cutlery, plates, linen and floor service gear.')],
   [18,'kahve-servis-bankosu',2,t('Kahve hazırlama, ödeme, ürün teşhiri ve sipariş teslimi için.','For espresso prep, POS checkout, display and pickup.')]
  ];
- return `<section id="families"><div class="highlights">${each([7,14,16,18],i=>productLink(i,`<div class="roomFrame">${img(room(i),title(i))}</div><span>${title(i)}${ico('next')}</span>`,'featureTile'))}</div>
+ return `<section id="families"><div class="highlights">${each([7,14,16,18],i=>productLink(i,`<div class="roomFrame">${roomImg(i,'','','(max-width:1010px) 50vw, 25vw',true)}</div><span>${title(i)}${ico('next')}</span>`,'featureTile'))}</div>
  <div class="seriesHead"><span class="eyebrow">POURBLOCK　/　${t('KOLEKSİYONLAR','COLLECTIONS')}</span><h2>${t('On üç koleksiyon, 36 model.','Thirteen collections, 36 models.')}</h2></div>
- <div class="seriesGrid">${each(seriesDefs,([i,slug,cnt,descText],j)=>`<a href="#/${semanticRoute(slug)}" class="series ${j>=2?'seriesSub':''}"><div class="roomFrame">${img(room(i),title(i))}</div><div class="seriesInfo"><span class="eyebrow">0${j+1}　/　${cnt} ${t('MODEL','MODELS')}</span>
+ <div class="seriesGrid">${each(seriesDefs,([i,slug,cnt,descText],j)=>`<a href="#/${semanticRoute(slug)}" class="series ${j>=2?'seriesSub':''}"><div class="roomFrame">${roomImg(i,'','','(max-width:800px) 100vw, 50vw',true)}</div><div class="seriesInfo"><span class="eyebrow">0${j+1}　/　${cnt} ${t('MODEL','MODELS')}</span>
  <h2>${cat(P[i].category)}</h2><p>${descText}</p>
  <span class="seeSeries">${t('Modelleri gör','View models')}${ico('next')}</span></div></a>`)}</div></section>`
 }

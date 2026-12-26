@@ -1142,6 +1142,36 @@
     padding-bottom: max(92px, calc(76px + env(safe-area-inset-bottom, 0px)));
   }
 
+  /* Symmetrical Project Suites Filter Grid (3x4 = 12 desktop, 2x6 mobile -> 0 orphans) */
+  .seg.pbSuitesSeg {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    width: 100%;
+    border: 1px solid #dfdfd9;
+    background: #faf9f6;
+  }
+  .seg.pbSuitesSeg button {
+    min-height: 44px;
+    padding: 8px 12px;
+    font-size: 12.5px;
+    line-height: 1.25;
+    border: 0;
+    border-right: 1px solid #ecebe6;
+    border-bottom: 1px solid #ecebe6;
+    text-align: center;
+    justify-content: center;
+  }
+  .seg.pbSuitesSeg button[aria-pressed="true"] {
+    background: #191917;
+    color: #ffffff;
+  }
+  @media (max-width: 960px) {
+    .seg.pbSuitesSeg {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
   /* Responsive Breakpoints (1180px / 960px / 760px / 390px) */
   @media (max-width: 1180px) {
     .pbTrustGrid {

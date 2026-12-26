@@ -29,9 +29,21 @@ function waUrl(customText){
 }
 function ico(name){return `<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.6"><path d="${icons[name]}"/></svg>`}
 function film(){
- return `<section class="cinema" aria-label="${t('Koleksiyonlar','Collections')}">${each(['nova','monolith'],(n,j)=>`<div class="film f${j} ${slide===j?'active':''}"><video muted playsinline preload="none" poster="${BASE}media/film/${n}.webp" src="${BASE}media/film/${n}.mp4" aria-hidden="true"></video></div>`)}
+ return `<section class="cinema" aria-label="${t('Koleksiyonlar','Collections')}">${each(['nova','monolith'],(n,j)=>`<div class="film f${j} ${slide===j?'active':''}"><img class="filmPoster" src="${BASE}media/film/${n}.webp" srcset="${BASE}media/film/${n}-960.webp 960w, ${BASE}media/film/${n}-1280.webp 1280w, ${BASE}media/film/${n}.webp 1672w" sizes="100vw" width="1672" height="941" fetchpriority="${j===0?'high':'low'}" decoding="${j===0?'sync':'async'}" loading="${j===0?'eager':'lazy'}" alt="${j===0?t('POURBLOCK mimari kahve köşesi — Nova Portal','POURBLOCK architectural coffee station — Nova Portal'):t('POURBLOCK mimari karşılama bankosu — Monolith','POURBLOCK architectural reception desk — Monolith')}" draggable="false"><video muted playsinline preload="none" data-src="${BASE}media/film/${n}.mp4" aria-hidden="true"></video></div>`)}
  <div class="filmTitle"></div><div class="reel"><button aria-label="${t('Önceki','Previous')}" onclick="switchFilm()">${ico('prev')}</button><span id="number"></span><span class="track"><i></i></span>02<button aria-label="${t('Sonraki','Next')}" onclick="switchFilm()">${ico('next')}</button></div>
  <button class="descend" aria-label="${t('Koleksiyonlara git','Scroll to collections')}" onclick="document.getElementById('families').scrollIntoView({behavior:reduced.matches?'instant':'smooth'})">${ico('down')}</button><div class="reelRight"><div id="shotModel"></div><button id="motion" onclick="playing=!playing;runFilm()"></button></div></section>`
+}
+function allowHeroVideo(){
+ if(window.__pbVideoReady)return;
+ const conn=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
+ if(conn&&(conn.saveData||/^(slow-)?2g|3g$/.test(conn.effectiveType||'')))return;
+ window.__pbVideoReady=true;
+ if(!page)runFilm();
+}
+if(typeof window!=='undefined'&&window.addEventListener){
+ const arm=()=>{setTimeout(allowHeroVideo,4500)};
+ if(document.readyState==='complete')arm();else window.addEventListener('load',arm,{once:true});
+ ['pointerdown','keydown'].forEach(ev=>window.addEventListener(ev,allowHeroVideo,{once:true,passive:true}));
 }
 function switchFilm(){slide=1-slide;runFilm()}
 function runFilm(){
@@ -50,7 +62,7 @@ function runFilm(){
  $('#shotModel').innerHTML=productLink(i,title(i)+'　↗');$('#number').textContent='0'+(slide+1);
  $('#motion').innerHTML=ico(playing?'pause':'play');$('#motion').setAttribute('aria-label',playing?t('Duraklat','Pause'):t('Oynat','Play'));
  $('.track i').style.animationPlayState=run?'running':'paused';
- document.querySelectorAll('.film').forEach((box,j)=>{box.classList.toggle('active',j===slide);let v=box.firstElementChild;v.muted=true;box.style.setProperty("--play",run?"running":"paused");if(j!==slide||!run){v.pause();if(j!==slide&&v.readyState)v.currentTime=0}else v.play().catch(()=>{if(v.isConnected&&v.error)box.classList.add("posterOnly")})});
+ document.querySelectorAll('.film').forEach((box,j)=>{box.classList.toggle('active',j===slide);let v=box.querySelector('video');if(!v)return;v.muted=true;box.style.setProperty("--play",run?"running":"paused");if(j!==slide||!run){v.pause();if(j!==slide&&v.readyState)v.currentTime=0}else if(window.__pbVideoReady){if(!v.getAttribute('src')&&v.dataset.src){v.addEventListener('playing',()=>box.classList.add('hasVideo'),{once:true});v.src=v.dataset.src}v.play().catch(()=>{if(v.isConnected&&v.error)box.classList.add("posterOnly")})}});
  if(run)timer=setTimeout(switchFilm,cinema.remaining)
 }
 document.addEventListener('visibilitychange',()=>{if(!page)runFilm()});
@@ -58,12 +70,12 @@ function landing(){
  return film()+showcase()+`
  <section class="edit"><div class="eyebrow">${t('ÜRÜN STÜDYOSU','PRODUCT STUDIO')}</div><h2>${t('Yüzeyi ve ölçüyü seçin.','Choose your finish and size.')}</h2></section>
  <div id="featured">${navline(idx)}<section class="hero" id="model${idx}">${hero(idx)}</section></div>
- <section class="materialBand"><div>${img(material(3),loc(F[3]))}</div><div><span class="eyebrow">FIN–01 / FIN–04</span><h2>${t('Malzemeye<br>yakından bakın.','A closer look<br>at materials.')}</h2>${link('malzemeler',t('Yüzeyleri incele','Explore finishes')+ico('next'),'discover')}</div></section>
+ <section class="materialBand"><div>${matImg(3,loc(F[3]),'','(max-width:660px) 100vw, 50vw',true)}</div><div><span class="eyebrow">FIN–01 / FIN–04</span><h2>${t('Malzemeye<br>yakından bakın.','A closer look<br>at materials.')}</h2>${link('malzemeler',t('Yüzeyleri incele','Explore finishes')+ico('next'),'discover')}</div></section>
  <div class="shortcuts">${each([['katalog',t('Tüm modeller','All models')],['paketler',t('Proje paketleri','Project suites')],['bayi-portali',t('Mimar ve bayi arşivi','Trade library')]],([url,label])=>link(url,label+ico('next')))}<a href="${en?BASE+'cafe-concepts.html':(BASE==='../'?'kafe-konseptleri.html':'tr/kafe-konseptleri.html')}">${t('9 Kafe konsepti','9 Cafe concepts')}${ico('next')}</a><a href="${en?BASE+'self-service-coffee-kiosk-180.html':(BASE==='../'?'self-servis-kahve-kiosku-180.html':'tr/self-servis-kahve-kiosku-180.html')}">${t('Self servis kahve kiosku 180','Self-service coffee kiosk 180')}${ico('next')}</a></div>`
 }
 function craft(i){
- const o=cfg[i],phrase=txt(i,5).split(' · '),pic=custom[key(i)]?src(i):i===4||i===6?BASE+'media/film/'+(i===4?'monolith':'nova')+'.webp':room(i);
- return `<section class="craft"><div class="wideRoom">${img(pic,title(i))}</div><div class="row spread"><span class="code">${id(i)}</span><span class="fine">${t('Mekân görseli referans amaçlıdır.','Reference interior.')}</span></div>
+ const o=cfg[i],phrase=txt(i,5).split(' · '),wideEl=custom[key(i)]?studioImg(i,o,title(i),'','100vw',true):i===4||i===6?`<img src="${BASE}media/film/${i===4?'monolith':'nova'}.webp" srcset="${BASE}media/film/${i===4?'monolith':'nova'}-960.webp 960w, ${BASE}media/film/${i===4?'monolith':'nova'}-1280.webp 1280w, ${BASE}media/film/${i===4?'monolith':'nova'}.webp 1672w" sizes="100vw" width="1672" height="941" loading="lazy" decoding="async" alt="${esc(title(i))}" draggable="false">`:roomImg(i,title(i),'','100vw',true);
+ return `<section class="craft"><div class="wideRoom">${wideEl}</div><div class="row spread"><span class="code">${id(i)}</span><span class="fine">${t('Mekân görseli referans amaçlıdır.','Reference interior.')}</span></div>
  ${story(i)}
  <div class="specPanel"><div><span class="eyebrow">${sku(i)}</span><h2>${t('Teknik bilgiler','Specifications')}</h2>${link('sartname/'+sku(i),t('A4 şartname','Data sheet')+' ↗','light')}</div>${specs(i)}</div></section>`
 }

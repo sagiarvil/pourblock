@@ -1,12 +1,12 @@
 @media screen {
  .cinema:before,.wideRoom:after{content:'';position:absolute;inset:0;background:#060606;opacity:var(--veil,0);pointer-events:none;z-index:1}
  .cinema:before{z-index:-1}
- .film{transform:translateY(var(--shift,0))}.wideRoom{position:relative;overflow:hidden}
+ .film{transform:translateY(var(--shift,0))}.film .filmPoster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;opacity:0;transition:opacity .45s ease}.film.hasVideo video{opacity:1}.wideRoom{position:relative;overflow:hidden}
  .filmTitle h1{font-size:clamp(62px,min(6.65vw,11.6vh),132px)}
  .discover,.seeSeries{font-size:17px;font-weight:500;min-height:56px}
  .eyebrow{font-size:13px}
  .filmTitle{animation:panelIn .53s both}.reel,.reelRight{font-size:15px}
- #families{width:100vw;margin-left:calc(50% - 50vw);padding:clamp(52px,6vw,110px) 4.5vw clamp(60px,9vw,185px);background:#101010;color:white;transition:background-color .46s ease-out,color .3s}
+ #families{width:100vw;margin-left:calc(50% - 50vw);padding:clamp(52px,6vw,110px) 4.5vw clamp(60px,9vw,185px);background:#101010;color:white}
  .highlights,.seriesGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.6vw,35px);max-width:1720px;margin:auto}
  .featureTile,.series{position:relative;display:block;overflow:hidden;color:white;isolation:isolate;aspect-ratio:1.36}
  .featureTile img,.series img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.05s cubic-bezier(.2,.7,.2,1)}
