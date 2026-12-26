@@ -8,7 +8,7 @@
   <!-- 01. CANONICAL ROOT ENTRYPOINT -->
   <url>
     <loc>https://pourblock.com/tr/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/"/>
@@ -38,7 +38,7 @@
       <video:description>POURBLOCK Nova Portal (PB-TP-01) ışıklı vitrinli ve 600 mm soğutucu yuvalı ofis kahve köşesi mimari görünümü.</video:description>
       <video:content_loc>https://pourblock.com/media/film/nova.mp4</video:content_loc>
       <video:duration>10</video:duration>
-      <video:publication_date>2026-12-25</video:publication_date>
+      <video:publication_date>2026-12-26</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
     </video:video>
     <video:video>
@@ -47,14 +47,14 @@
       <video:description>POURBLOCK Monolith (PB-RX-05) 3 kenar 3000K COB LED aydınlatmalı traverten karşılama bankosu mimari görünümü.</video:description>
       <video:content_loc>https://pourblock.com/media/film/monolith.mp4</video:content_loc>
       <video:duration>10</video:duration>
-      <video:publication_date>2026-12-25</video:publication_date>
+      <video:publication_date>2026-12-26</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
     </video:video>
   </url>
   <!-- 02. COMMERCIAL CATEGORY & CAD SPECIFICATION HUBS -->
   <url>
     <loc>https://pourblock.com/tr/kahve-koseleri.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/office-coffee-stations.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/kahve-koseleri.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/office-coffee-stations.html"/>
@@ -65,7 +65,7 @@
   </url>
   <url>
     <loc>https://pourblock.com/tr/karsilama-bankolari.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/reception-desks.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/karsilama-bankolari.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/reception-desks.html"/>
@@ -76,7 +76,7 @@
   </url>
   <url>
     <loc>https://pourblock.com/tr/cafeler-icin-self-servis-servanti.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/condiment-and-waste-stations.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/cafeler-icin-self-servis-servanti.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/condiment-and-waste-stations.html"/>
@@ -87,7 +87,7 @@
   </url>
   <url>
     <loc>https://pourblock.com/tr/restaurantlar-icin-garson-servanti.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/waiter-and-service-stations.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/restaurantlar-icin-garson-servanti.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/waiter-and-service-stations.html"/>
@@ -98,7 +98,7 @@
   </url>
   <url>
     <loc>https://pourblock.com/tr/cafeler-icin-kahve-servis-bankosu.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/coffee-bar-and-service-counters.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/cafeler-icin-kahve-servis-bankosu.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/coffee-bar-and-service-counters.html"/>
@@ -109,7 +109,7 @@
   </url>
   <url>
     <loc>https://pourblock.com/tr/mimari-yuzeyler.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/architectural-finishes.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/mimari-yuzeyler.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/architectural-finishes.html"/>
@@ -132,7 +132,7 @@
   </url>
   <url>
     <loc>https://pourblock.com/tr/proje-paketleri.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/project-suites.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/proje-paketleri.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/project-suites.html"/>
@@ -143,7 +143,7 @@
   </url>
   <url>
     <loc>https://pourblock.com/tr/mimar-ve-bayi-kutuphanesi.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/trade-and-cad-library.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/mimar-ve-bayi-kutuphanesi.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/trade-and-cad-library.html"/>
@@ -155,7 +155,7 @@
   <!-- 03. COFFEE STATIONS COLLECTION (8 MODELS) -->
   <url>
     <loc>https://pourblock.com/tr/nova-portal-sogutucu-yuvali-ofis-kahve-kosesi.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/nova-portal-office-coffee-station-with-cooler-bay.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/nova-portal-sogutucu-yuvali-ofis-kahve-kosesi.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/nova-portal-office-coffee-station-with-cooler-bay.html"/>
@@ -214,7 +214,7 @@
   </url>
   <url>
     <loc>https://pourblock.com/tr/monte-linea-citali-yan-panelli-ofis-kahve-kosesi.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/monte-linea-fluted-office-coffee-station.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/monte-linea-citali-yan-panelli-ofis-kahve-kosesi.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/monte-linea-fluted-office-coffee-station.html"/>
@@ -273,7 +273,7 @@
   </url>
   <url>
     <loc>https://pourblock.com/tr/zenith-kapali-depolamali-klinik-kahve-ve-ikram-kosesi.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/zenith-enclosed-clinical-refreshment-station.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/zenith-kapali-depolamali-klinik-kahve-ve-ikram-kosesi.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/zenith-enclosed-clinical-refreshment-station.html"/>
@@ -332,7 +332,7 @@
   </url>
   <url>
     <loc>https://pourblock.com/tr/coffee-point-self-servis-kahve-kiosku.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/coffee-point-self-service-coffee-kiosk.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/coffee-point-self-servis-kahve-kiosku.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/coffee-point-self-service-coffee-kiosk.html"/>
@@ -391,7 +391,7 @@
   </url>
   <url>
     <loc>https://pourblock.com/tr/vitrina-gola-cam-vitrinli-ofis-kahve-kosesi.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/vitrina-gola-glazed-office-coffee-cabinet.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/vitrina-gola-cam-vitrinli-ofis-kahve-kosesi.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/vitrina-gola-glazed-office-coffee-cabinet.html"/>
@@ -450,7 +450,7 @@
   </url>
   <url>
     <loc>https://pourblock.com/tr/atrium-isik-koprulu-ofis-kahve-adasi.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/atrium-freestanding-office-coffee-island.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/atrium-isik-koprulu-ofis-kahve-adasi.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/atrium-freestanding-office-coffee-island.html"/>
@@ -509,7 +509,7 @@
   </url>
   <url>
     <loc>https://pourblock.com/tr/credenza-kitaplikli-toplanti-odasi-kahve-konsolu.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/credenza-boardroom-coffee-and-refreshment-console.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/credenza-kitaplikli-toplanti-odasi-kahve-konsolu.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/credenza-boardroom-coffee-and-refreshment-console.html"/>
@@ -568,7 +568,7 @@
   </url>
   <url>
     <loc>https://pourblock.com/tr/endustri-yuksek-kapasiteli-cay-ve-kahve-istasyonu.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/industry-high-volume-tea-and-coffee-counter.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/endustri-yuksek-kapasiteli-cay-ve-kahve-istasyonu.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/industry-high-volume-tea-and-coffee-counter.html"/>
@@ -628,7 +628,7 @@
   <!-- 04. ARCHITECTURAL RECEPTION DESKS COLLECTION (6 MODELS) -->
   <url>
     <loc>https://pourblock.com/tr/cantilever-konsollu-karsilama-bankosu.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/cantilever-executive-reception-desk.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/cantilever-konsollu-karsilama-bankosu.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/cantilever-executive-reception-desk.html"/>
@@ -687,7 +687,7 @@
   </url>
   <url>
     <loc>https://pourblock.com/tr/clinica-pure-cift-seviyeli-hasta-kabul-bankosu.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/clinica-pure-two-level-patient-reception-desk.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/clinica-pure-cift-seviyeli-hasta-kabul-bankosu.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/clinica-pure-two-level-patient-reception-desk.html"/>
@@ -746,7 +746,7 @@
   </url>
   <url>
     <loc>https://pourblock.com/tr/kinetic-l-donuslu-danisma-bankosu.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/kinetic-l-shaped-reception-desk.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/kinetic-l-donuslu-danisma-bankosu.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/kinetic-l-shaped-reception-desk.html"/>
@@ -805,7 +805,7 @@
   </url>
   <url>
     <loc>https://pourblock.com/tr/strata-dikey-derzli-ofis-karsilama-bankosu.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/strata-fluted-office-reception-desk.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/strata-dikey-derzli-ofis-karsilama-bankosu.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/strata-fluted-office-reception-desk.html"/>
@@ -864,7 +864,7 @@
   </url>
   <url>
     <loc>https://pourblock.com/tr/monolith-icerlek-panelli-lobi-karsilama-bankosu.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/monolith-recessed-panel-lobby-reception-desk.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/monolith-icerlek-panelli-lobi-karsilama-bankosu.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/monolith-recessed-panel-lobby-reception-desk.html"/>
@@ -923,7 +923,7 @@
   </url>
   <url>
     <loc>https://pourblock.com/tr/dual-plaza-cam-etejerli-cift-calisma-bankosu.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/dual-plaza-twin-workstation-glass-reception-desk.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/dual-plaza-cam-etejerli-cift-calisma-bankosu.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/dual-plaza-twin-workstation-glass-reception-desk.html"/>
@@ -983,7 +983,7 @@
   <!-- 05. CAFE CONDIMENT & WASTE STATIONS COLLECTION (2 MODELS) -->
   <url>
     <loc>https://pourblock.com/tr/organizer-120-cafe-self-servis-servanti.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/organizer-120-cafe-condiment-and-waste-station.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/organizer-120-cafe-self-servis-servanti.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/organizer-120-cafe-condiment-and-waste-station.html"/>
@@ -1042,7 +1042,7 @@
   </url>
   <url>
     <loc>https://pourblock.com/tr/sortline-160-ayristirmali-self-servis-servanti.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/sortline-160-dual-stream-condiment-waste-station.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/sortline-160-ayristirmali-self-servis-servanti.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/sortline-160-dual-stream-condiment-waste-station.html"/>
@@ -1102,7 +1102,7 @@
   <!-- 06. RESTAURANT WAITER & SERVICE STATIONS COLLECTION (2 MODELS) -->
   <url>
     <loc>https://pourblock.com/tr/maitre-140-restoran-garson-servanti.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/maitre-140-restaurant-waiter-service-station.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/maitre-140-restoran-garson-servanti.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/maitre-140-restaurant-waiter-service-station.html"/>
@@ -1161,7 +1161,7 @@
   </url>
   <url>
     <loc>https://pourblock.com/tr/bistropass-180-sogutuculu-garson-servanti.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/bistropass-180-chiller-restaurant-service-station.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/bistropass-180-sogutuculu-garson-servanti.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/bistropass-180-chiller-restaurant-service-station.html"/>
@@ -1221,7 +1221,7 @@
   <!-- 07. CAFE COFFEE BAR & SERVICE COUNTERS COLLECTION (2 MODELS) -->
   <url>
     <loc>https://pourblock.com/tr/roastery-300-cafe-kahve-servis-bankosu.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/roastery-300-cafe-coffee-bar-service-counter.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/roastery-300-cafe-kahve-servis-bankosu.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/roastery-300-cafe-coffee-bar-service-counter.html"/>
@@ -1280,7 +1280,7 @@
   </url>
   <url>
     <loc>https://pourblock.com/tr/cornerbar-l340-l-kose-kahve-servis-bankosu.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/cornerbar-l340-l-shaped-coffee-bar-counter.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/cornerbar-l340-l-kose-kahve-servis-bankosu.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/cornerbar-l340-l-shaped-coffee-bar-counter.html"/>
@@ -1340,7 +1340,7 @@
   <!-- 02. COMMERCIAL CATEGORY & CAD SPECIFICATION HUBS -->
   <url>
     <loc>https://pourblock.com/tr/iletisim.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/contact.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/iletisim.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/contact.html"/>
@@ -1351,13 +1351,140 @@
   </url>
   <url>
     <loc>https://pourblock.com/tr/teknik-sss-ve-ihracat-rehberi.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/technical-faq-and-export-guide.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/teknik-sss-ve-ihracat-rehberi.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/technical-faq-and-export-guide.html"/>
     <image:image>
       <image:loc>https://pourblock.com/media/film/nova.webp</image:loc>
       <image:title>Teknik SSS, Ölçü ve İhracat Rehberi — POURBLOCK</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://pourblock.com/tr/kafe-konseptleri.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/cafe-concepts.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/kafe-konseptleri.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/cafe-concepts.html"/>
+    <image:image>
+      <image:loc>https://pourblock.com/media/concepts/rio-0.webp</image:loc>
+      <image:title>Rio de Janeiro — POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/concepts/milano-0.webp</image:loc>
+      <image:title>Milano — POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/concepts/cairo-0.webp</image:loc>
+      <image:title>Kahire — POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/concepts/addis-0.webp</image:loc>
+      <image:title>Addis Ababa — POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/concepts/ny-0.webp</image:loc>
+      <image:title>New York — POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/concepts/kyoto-0.webp</image:loc>
+      <image:title>Kyoto — POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/concepts/cph-0.webp</image:loc>
+      <image:title>Kopenhag — POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/concepts/paris-0.webp</image:loc>
+      <image:title>Paris — POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/concepts/urla-0.webp</image:loc>
+      <image:title>Urla — POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/concepts/rio-1.webp</image:loc>
+      <image:title>Rio de Janeiro (Cephe) — POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/concepts/rio-2.webp</image:loc>
+      <image:title>Rio de Janeiro (Oturum) — POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/concepts/rio-thumb.webp</image:loc>
+      <image:title>Rio de Janeiro — POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/concepts/milano-thumb.webp</image:loc>
+      <image:title>Milano — POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/concepts/cairo-thumb.webp</image:loc>
+      <image:title>Kahire — POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/concepts/addis-thumb.webp</image:loc>
+      <image:title>Addis Ababa — POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/concepts/ny-thumb.webp</image:loc>
+      <image:title>New York — POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/concepts/kyoto-thumb.webp</image:loc>
+      <image:title>Kyoto — POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/concepts/cph-thumb.webp</image:loc>
+      <image:title>Kopenhag — POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/concepts/paris-thumb.webp</image:loc>
+      <image:title>Paris — POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/concepts/urla-thumb.webp</image:loc>
+      <image:title>Urla — POURBLOCK</image:title>
+    </image:image>
+  </url>
+  <!-- 03. COFFEE STATIONS COLLECTION (8 MODELS) -->
+  <url>
+    <loc>https://pourblock.com/tr/self-servis-kahve-kiosku-180.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/self-service-coffee-kiosk-180.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/self-servis-kahve-kiosku-180.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/self-service-coffee-kiosk-180.html"/>
+    <image:image>
+      <image:loc>https://pourblock.com/media/kiosk/PB-KS-03-0.webp</image:loc>
+      <image:title>Self Servis Kahve Kiosku 180 — Perspektif | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/kiosk/PB-KS-03-1.webp</image:loc>
+      <image:title>Self Servis Kahve Kiosku 180 — Ön cephe | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/kiosk/PB-KS-03-2.webp</image:loc>
+      <image:title>Self Servis Kahve Kiosku 180 — İç donanım | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/kiosk/PB-KS-03-3.webp</image:loc>
+      <image:title>Self Servis Kahve Kiosku 180 — Servis detayı | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/kiosk/PB-KS-03-thumb-0.webp</image:loc>
+      <image:title>Self Servis Kahve Kiosku 180 — Perspektif | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/kiosk/PB-KS-03-thumb-1.webp</image:loc>
+      <image:title>Self Servis Kahve Kiosku 180 — Ön cephe | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/kiosk/PB-KS-03-thumb-2.webp</image:loc>
+      <image:title>Self Servis Kahve Kiosku 180 — İç donanım | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/kiosk/PB-KS-03-thumb-3.webp</image:loc>
+      <image:title>Self Servis Kahve Kiosku 180 — Servis detayı | POURBLOCK</image:title>
     </image:image>
   </url>
 </urlset>

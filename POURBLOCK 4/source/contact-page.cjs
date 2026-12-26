@@ -46,7 +46,12 @@ function buildContactPage({ lang, domain, base, assetVer, icon, DATA, names, mod
         description: desc,
         inLanguage: en ? 'en' : 'tr',
         isPartOf: { '@id': domain + '#website' },
+        author: { '@id': domain + '#founder' },
+        reviewedBy: { '@id': domain + '#founder' },
+        lastReviewed: '2026-12-26',
+        mainEntity: { '@id': domain + '#organization' },
         about: { '@id': domain + '#organization' },
+        mentions: [{ '@id': domain + '#founder' }],
         breadcrumb: { '@id': url + '#breadcrumb' }
       },
       {
@@ -60,12 +65,20 @@ function buildContactPage({ lang, domain, base, assetVer, icon, DATA, names, mod
     ]
   };
 
+  const sectorSubItems = en ? [
+    ['condiment-and-waste-stations.html', 'Condiment & Waste Stations'],
+    ['waiter-and-service-stations.html', 'Waiter & Service Stations'],
+    ['coffee-bar-and-service-counters.html', 'Coffee Bar & Service Counters']
+  ] : [
+    ['cafeler-icin-self-servis-servanti.html', 'Cafeler için Self Servis Servantı'],
+    ['restaurantlar-icin-garson-servanti.html', 'Restaurantlar için Garson Servantı'],
+    ['cafeler-icin-kahve-servis-bankosu.html', 'Cafeler için Kahve Servis Bankosu']
+  ];
+
   const navItems = en ? [
     ['office-coffee-stations.html', 'Coffee Stations'],
     ['reception-desks.html', 'Reception Desks'],
-    ['condiment-and-waste-stations.html', 'Condiment & Waste'],
-    ['waiter-and-service-stations.html', 'Waiter Stations'],
-    ['coffee-bar-and-service-counters.html', 'Coffee Bars'],
+    ['#sectors', 'Sectors', false, sectorSubItems],
     ['architectural-finishes.html', 'Finishes'],
     ['project-suites.html', 'Project Suites'],
     ['trade-and-cad-library.html', 'Trade & CAD'],
@@ -73,9 +86,7 @@ function buildContactPage({ lang, domain, base, assetVer, icon, DATA, names, mod
   ] : [
     ['kahve-koseleri.html', 'Kahve Köşeleri'],
     ['karsilama-bankolari.html', 'Karşılama Bankoları'],
-    ['cafeler-icin-self-servis-servanti.html', 'Self Servis Servantı'],
-    ['restaurantlar-icin-garson-servanti.html', 'Garson Servantı'],
-    ['cafeler-icin-kahve-servis-bankosu.html', 'Kahve Servis Bankosu'],
+    ['#sektorler', 'Sektörler', false, sectorSubItems],
     ['mimari-yuzeyler.html', 'Yüzeyler'],
     ['proje-paketleri.html', 'Proje Paketleri'],
     ['mimar-ve-bayi-kutuphanesi.html', 'Mimar & CAD'],
@@ -88,6 +99,7 @@ function buildContactPage({ lang, domain, base, assetVer, icon, DATA, names, mod
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#12110f">
+<meta name="author" content="Barış Bağırlar">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <title>${escXml(title)} | POURBLOCK</title>
 <meta name="description" content="${escXml(desc)}">
@@ -113,6 +125,8 @@ function buildContactPage({ lang, domain, base, assetVer, icon, DATA, names, mod
 <link rel="llms-txt" href="${domain}llms.txt">
 <link rel="llms-txt" hreflang="en" href="${domain}llms-en.txt">
 <link rel="llms-txt" hreflang="tr" href="${domain}llms-tr.txt">
+<link rel="me" href="https://www.linkedin.com/in/barisbagirlar">
+<link rel="author" href="https://www.linkedin.com/in/barisbagirlar">
 <link rel="icon" type="image/svg+xml" href="${base}media/favicon.svg"><link rel="icon" type="image/png" href="${base}media/logo.png"><meta name="theme-color" content="#12110f">
 <link rel="stylesheet" href="${base}css/fonts.css?v=${assetVer}">
 <link rel="stylesheet" href="${base}css/concierge.css?v=${assetVer}">
@@ -230,11 +244,43 @@ function buildContactPage({ lang, domain, base, assetVer, icon, DATA, names, mod
     transition: color 0.18s ease;
   }
   .primary-nav a:hover,
-  .primary-nav a.active {
+  .primary-nav a.active,
+  .nav-drop-btn:hover,
+  .nav-drop.open .nav-drop-btn {
     color: var(--pb-brass);
     font-weight: 600;
   }
   .primary-nav .mobile-contact { display: none; }
+  .nav-drop { position: relative; display: inline-flex; align-items: center; }
+  .nav-drop-btn {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: none; border: 0; padding: 0; cursor: pointer;
+    font-family: inherit; font-size: 13.5px; font-weight: 500;
+    color: var(--pb-ink); white-space: nowrap; transition: color 0.18s ease;
+  }
+  .nav-drop-btn svg { width: 13px; height: 13px; transition: transform 0.2s ease; }
+  .nav-drop:hover .nav-drop-btn svg,
+  .nav-drop:focus-within .nav-drop-btn svg,
+  .nav-drop.open .nav-drop-btn svg { transform: rotate(180deg); }
+  .nav-drop-panel {
+    display: none; position: absolute; top: calc(100% + 14px); left: 50%; transform: translateX(-50%);
+    min-width: 320px; background: #ffffff; border: 1px solid var(--pb-line); border-radius: 14px;
+    padding: 6px 18px; box-shadow: 0 18px 44px rgba(18, 17, 15, 0.16); z-index: 100;
+  }
+  .nav-drop-panel::before {
+    content: ''; position: absolute; left: 0; right: 0; top: -16px; height: 16px;
+  }
+  .nav-drop:hover .nav-drop-panel,
+  .nav-drop:focus-within .nav-drop-panel,
+  .nav-drop.open .nav-drop-panel { display: block; }
+  .nav-drop-panel a {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 14px 0; border-bottom: 1px solid #ecebe6;
+    font-size: 15px; font-weight: 450; letter-spacing: -0.02em; color: #191917;
+  }
+  .nav-drop-panel a:last-child { border-bottom: 0; }
+  .nav-drop-panel a svg { width: 16px; height: 16px; flex: none; transition: transform 0.2s ease; }
+  .nav-drop-panel a:hover svg { transform: translateX(3px); }
 
   .header-tools {
     display: flex;
@@ -697,6 +743,16 @@ function buildContactPage({ lang, domain, base, assetVer, icon, DATA, names, mod
       border-bottom: 1px solid rgba(255, 255, 255, 0.1); font-size: 15px;
     }
     .primary-nav.open a.active { color: var(--pb-brass-light); }
+    .primary-nav.open .nav-drop { flex-direction: column; align-items: stretch; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+    .primary-nav.open .nav-drop-btn { justify-content: space-between; width: 100%; color: #f4f1ea; padding: 13px 0; font-size: 15px; }
+    .primary-nav.open .nav-drop-panel {
+      position: static; transform: none; min-width: 0; background: #ffffff;
+      border-radius: 10px; margin: 0 0 12px; padding: 4px 16px; box-shadow: none; display: none;
+    }
+    .primary-nav.open .nav-drop-panel::before { content: none; }
+    .primary-nav.open .nav-drop.open .nav-drop-panel { display: block; }
+    .primary-nav.open .nav-drop-panel a { color: #191917; border-bottom: 1px solid #ecebe6; padding: 12px 0; font-size: 14.5px; }
+    .primary-nav.open .nav-drop-panel a:last-child { border-bottom: 0; }
     .primary-nav.open .mobile-contact { display: block; color: var(--pb-brass-light); font-weight: 700; border-bottom: 0; }
     .mobile-toggle { display: inline-flex; }
     .header-cta { display: none; }
@@ -731,7 +787,9 @@ function buildContactPage({ lang, domain, base, assetVer, icon, DATA, names, mod
       <div class="header-row">
         <a aria-label="POURBLOCK ${en ? 'Home' : 'Ana sayfa'}" class="brand-link" href="${homeHref}" translate="no">${icon}<span>POURBLOCK</span></a>
         <nav aria-label="${en ? 'Primary navigation' : 'Ana menü'}" class="primary-nav" id="primary-nav">
-          ${navItems.map(([href, label, active]) => `<a href="${href}"${active ? ' class="active" aria-current="page"' : ''}>${escXml(label)}</a>`).join('')}
+          ${navItems.map(([href, label, active, children]) => children
+            ? `<div class="nav-drop"><button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true"><span>${escXml(label)}</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button><div class="nav-drop-panel">${children.map(([chHref, chLbl]) => `<a href="${chHref}"><span>${escXml(chLbl)}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></a>`).join('')}</div></div>`
+            : `<a href="${href}"${active ? ' class="active" aria-current="page"' : ''}>${escXml(label)}</a>`).join('')}
           <a class="mobile-contact" href="${homeHref}#/${en ? 'quote-list' : 'teklif-listesi'}">${en ? 'Request Quote' : 'Teklif Al'}</a>
         </nav>
         <div class="header-tools">
@@ -979,6 +1037,15 @@ function buildContactPage({ lang, domain, base, assetVer, icon, DATA, names, mod
                   <a class="info-sub-link" href="${waHref}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
                 </div>
               </li>
+              <li id="founder">
+                <span class="info-icon" aria-hidden="true">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+                </span>
+                <div class="info-phone-row">
+                  <a href="https://www.linkedin.com/in/barisbagirlar" rel="me noopener noreferrer" target="_blank">Barış Bağırlar</a>
+                  <a class="info-sub-link" href="https://www.linkedin.com/in/barisbagirlar" rel="me noopener noreferrer" target="_blank">${en ? 'Founder · LinkedIn ↗' : 'Kurucu · LinkedIn ↗'}</a>
+                </div>
+              </li>
             </ul>
           </div>
         </div>
@@ -992,8 +1059,8 @@ function buildContactPage({ lang, domain, base, assetVer, icon, DATA, names, mod
             <div class="footer-brand" translate="no">POURBLOCK</div>
             <p class="footer-desc">
               ${en
-                ? 'Izmir-based B2B manufacturer of 14 modular architectural coffee stations and reception desks in 18 mm Grade-1 MDFLAM with 1:1 AutoCAD DXF drawings.'
-                : 'İzmir merkezli üretim tesisinde ofisler, klinikler ve kurumsal lobiler için %100 18 mm 1. sınıf MDFLAM modüler kahve köşeleri ve karşılama bankoları.'}
+                ? 'Izmir-based B2B manufacturer of 20 modular architectural coffee stations, reception desks, cafe condiment/bar counters and waiter stations in 18 mm Grade-1 MDFLAM with 1:1 AutoCAD DXF drawings.'
+                : 'İzmir merkezli üretim tesisinde ofisler, klinikler, cafeler ve restoranlar için %100 18 mm 1. sınıf MDFLAM modüler kahve köşeleri, bankolar ve servantlar.'}
             </p>
           </div>
           <div>
@@ -1001,6 +1068,9 @@ function buildContactPage({ lang, domain, base, assetVer, icon, DATA, names, mod
             <ul class="footer-links">
               <li><a href="${en ? 'office-coffee-stations.html' : 'kahve-koseleri.html'}">${en ? 'Coffee Stations (8)' : 'Kahve Köşeleri (8)'}</a></li>
               <li><a href="${en ? 'reception-desks.html' : 'karsilama-bankolari.html'}">${en ? 'Reception Desks (6)' : 'Karşılama Bankoları (6)'}</a></li>
+              <li><a href="${en ? 'condiment-and-waste-stations.html' : 'cafeler-icin-self-servis-servanti.html'}">${en ? 'Condiment & Waste (2)' : 'Self Servis Servantı (2)'}</a></li>
+              <li><a href="${en ? 'waiter-and-service-stations.html' : 'restaurantlar-icin-garson-servanti.html'}">${en ? 'Waiter Stations (2)' : 'Garson Servantı (2)'}</a></li>
+              <li><a href="${en ? 'coffee-bar-and-service-counters.html' : 'cafeler-icin-kahve-servis-bankosu.html'}">${en ? 'Coffee Bar Counters (2)' : 'Kahve Servis Bankosu (2)'}</a></li>
               <li><a href="${en ? 'architectural-finishes.html' : 'mimari-yuzeyler.html'}">${en ? 'Finishes (FIN-01..04)' : 'Yüzeyler (FIN-01..04)'}</a></li>
               <li><a href="${en ? 'project-suites.html' : 'proje-paketleri.html'}">${en ? 'Project Suites' : 'Proje Paketleri'}</a></li>
             </ul>
@@ -1010,7 +1080,7 @@ function buildContactPage({ lang, domain, base, assetVer, icon, DATA, names, mod
             <ul class="footer-links">
               <li><a href="${en ? 'trade-and-cad-library.html' : 'mimar-ve-bayi-kutuphanesi.html'}">${en ? 'Architect & Trade CAD' : 'Mimar & Bayi Kütüphanesi'}</a></li>
               <li><a href="${en ? 'technical-faq-and-export-guide.html' : 'teknik-sss-ve-ihracat-rehberi.html'}">${en ? 'Technical FAQ & Export' : 'Teknik SSS & İhracat'}</a></li>
-              <li><a href="${base}technical/index.html">${en ? '504-File CAD Archive' : '504 Dosyalık CAD Arşivi'}</a></li>
+              <li><a href="${base}technical/index.html">${en ? '720-File CAD Archive' : '720 Dosyalık CAD Arşivi'}</a></li>
               <li><a href="${homeHref}#/${en ? 'quote-list' : 'teklif-listesi'}">${en ? 'Quote Builder (RFQ)' : 'Teklif Oluşturucu'}</a></li>
               <li><a href="${base}llms.txt">LLMs.txt</a></li>
             </ul>
@@ -1203,6 +1273,24 @@ function buildContactPage({ lang, domain, base, assetVer, icon, DATA, names, mod
         navToggle.setAttribute('aria-expanded', String(isOpen));
       });
     }
+    document.querySelectorAll('.nav-drop').forEach(function (drop) {
+      const btn = drop.querySelector('.nav-drop-btn');
+      if (!btn) return;
+      btn.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        const open = drop.classList.toggle('open');
+        btn.setAttribute('aria-expanded', String(open));
+      });
+    });
+    document.addEventListener('click', function (ev) {
+      document.querySelectorAll('.nav-drop.open').forEach(function (drop) {
+        if (!drop.contains(ev.target)) {
+          drop.classList.remove('open');
+          const btn = drop.querySelector('.nav-drop-btn');
+          if (btn) btn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
 
     const kvkkModal = document.getElementById('kvkkModal');
     const openKvkkBtn = document.getElementById('openKvkkBtn');

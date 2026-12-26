@@ -45,9 +45,9 @@ child_sitemaps=[el.text for el in sm_index.findall('.//sm:sitemap/sm:loc',NS)]
 assert child_sitemaps==['https://pourblock.com/sitemap-en.xml','https://pourblock.com/sitemap-tr.xml'],child_sitemaps
 en_urls=[el.text for el in XML.parse(root/'sitemap-en.xml').findall('.//sm:url/sm:loc',NS)]
 tr_urls=[el.text for el in XML.parse(root/'sitemap-tr.xml').findall('.//sm:url/sm:loc',NS)]
-assert len(en_urls)==31 and len(tr_urls)==31
+assert len(en_urls)==33 and len(tr_urls)==33
 urls=en_urls+tr_urls
-assert len(set(urls))==len(urls)==62
+assert len(set(urls))==len(urls)==66
 for url in urls:
     check(urlsplit(url).path)
 
@@ -84,10 +84,17 @@ for i,p in enumerate(products):
 for name in ['nova','monolith']:
     check('media/film/'+name+'.mp4')
     check('media/film/'+name+'.webp')
+for ck in ['rio','milano','cairo','addis','ny','kyoto','cph','paris','urla']:
+    check(f'media/concepts/{ck}-thumb.webp')
+    for v in range(3):
+        check(f'media/concepts/{ck}-{v}.webp')
+for kv in range(4):
+    check(f'media/kiosk/PB-KS-03-{kv}.webp')
+    check(f'media/kiosk/PB-KS-03-thumb-{kv}.webp')
 indexnow_key = hashlib.sha256(b'pourblock.com:indexnow:v1').hexdigest()[:32]
 for file in ['media/logo.svg','js/print-assets.js','js/concierge-qa-tr.js','js/concierge-qa-en.js','robots.txt','sitemap.css','sitemap.xml','sitemap-en.xml','sitemap-tr.xml','llms.txt','llms-en.txt','llms-tr.txt','technical/index.html',f'{indexnow_key}.txt']:
     check(file)
 missing=[f for f in root.rglob('*') if f.is_file() and f not in refs]
 assert not missing,missing
-assert len(pages)==543 and svg==180
-print('Static audit:',len(pages),'HTML documents,',len(urls),'sitemap entries (31 EN + 31 TR),',svg,'SVG sizes,',links,'references,',len(refs),'distinct files. No missing files.')
+assert len(pages)==547 and svg==180
+print('Static audit:',len(pages),'HTML documents,',len(urls),'sitemap entries (33 EN + 33 TR),',svg,'SVG sizes,',links,'references,',len(refs),'distinct files. No missing files.')

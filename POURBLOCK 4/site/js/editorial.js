@@ -59,7 +59,7 @@ function landing(){
  <section class="edit"><div class="eyebrow">${t('ÜRÜN STÜDYOSU','PRODUCT STUDIO')}</div><h2>${t('Yüzeyi ve ölçüyü seçin.','Choose your finish and size.')}</h2></section>
  <div id="featured">${navline(idx)}<section class="hero" id="model${idx}">${hero(idx)}</section></div>
  <section class="materialBand"><div>${img(material(3),loc(F[3]))}</div><div><span class="eyebrow">FIN–01 / FIN–04</span><h2>${t('Malzemeye<br>yakından bakın.','A closer look<br>at materials.')}</h2>${link('malzemeler',t('Yüzeyleri incele','Explore finishes')+ico('next'),'discover')}</div></section>
- <div class="shortcuts">${each([['katalog',t('Tüm modeller','All models')],['paketler',t('Proje paketleri','Project suites')],['bayi-portali',t('Mimar ve bayi arşivi','Trade library')]],([url,label])=>link(url,label+ico('next')))}</div>`
+ <div class="shortcuts">${each([['katalog',t('Tüm modeller','All models')],['paketler',t('Proje paketleri','Project suites')],['bayi-portali',t('Mimar ve bayi arşivi','Trade library')]],([url,label])=>link(url,label+ico('next')))}<a href="${en?BASE+'cafe-concepts.html':(BASE==='../'?'kafe-konseptleri.html':'tr/kafe-konseptleri.html')}">${t('9 Kafe konsepti','9 Cafe concepts')}${ico('next')}</a><a href="${en?BASE+'self-service-coffee-kiosk-180.html':(BASE==='../'?'self-servis-kahve-kiosku-180.html':'tr/self-servis-kahve-kiosku-180.html')}">${t('Self servis kahve kiosku 180','Self-service coffee kiosk 180')}${ico('next')}</a></div>`
 }
 function craft(i){
  const o=cfg[i],phrase=txt(i,5).split(' · '),pic=custom[key(i)]?src(i):i===4||i===6?BASE+'media/film/'+(i===4?'monolith':'nova')+'.webp':room(i);

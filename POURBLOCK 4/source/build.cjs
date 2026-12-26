@@ -5,6 +5,7 @@ const buildSitemapCss=require('./sitemap-css.cjs');
 const {buildConciergeAssets}=require('./concierge-index.cjs');
 const {buildContactPage}=require('./contact-page.cjs');
 const {buildFaqGuidePage}=require('./faq-guide-page.cjs');
+const {buildConceptsPages,buildKioskPages}=require('./concepts-kiosk-page.cjs');
 const {loadEvidence,buildCaseStudyPages}=require('./evidence-compiler.cjs');
 const EVIDENCE=loadEvidence();
 process.chdir(__dirname+'/../site');
@@ -45,6 +46,27 @@ const displayOrder=vm.runInContext('modelOrder',sandbox);
 const [chapters,finishNotes,projectChecks]=vm.runInContext('[chapters,finishNotes,projectChecks]',sandbox);
 
 const founderLinkedin='https://www.linkedin.com/in/barisbagirlar';
+const founderRef={'@id':domain+'#founder'};
+const founderPerson=en=>({
+ '@type':'Person',
+ '@id':domain+'#founder',
+ name:'Barış Bağırlar',
+ alternateName:'Baris Bagirlar',
+ jobTitle:en?'Founder':'Kurucu',
+ description:en
+  ?'Founder of POURBLOCK overseeing architectural coffee stations, commercial reception desks, hospitality service units, and 1:1 mm AutoCAD DXF millwork engineering in Izmir, Turkey.'
+  :'İzmir merkezli POURBLOCK kurucusu; kurumsal kahve köşesi, karşılama bankosu, servis servantı, kahve servis bankosu ve 1:1 mm AutoCAD DXF mimari mobilya mühendisliği teknik sorumlusu.',
+ url:founderLinkedin,
+ mainEntityOfPage:domain+(en?'contact.html#founder':'tr/iletisim.html#founder'),
+ sameAs:[founderLinkedin],
+ worksFor:{'@id':domain+'#organization'},
+ affiliation:{'@id':domain+'#organization'},
+ homeLocation:{'@type':'Place',name:en?'Izmir, Turkey':'İzmir, Türkiye'},
+ knowsLanguage:['tr','en'],
+ knowsAbout:en
+  ?['Commercial Architectural Millwork','B2B Office Coffee Stations','Corporate & Healthcare Reception Desks','Cafe Condiment, Waiter & Coffee Bar Counters','1:1 Millimeter AutoCAD R2000 DXF CAD Engineering','Commercial Espresso MEP Integration (380V / Water / Drain)','Grade-1 18 mm & 36 mm MDFLAM and 38 mm HPL Joinery']
+  :['Ticari Mimari Mobilya Mühendisliği','Kurumsal Ofis Kahve Köşeleri','Ofis ve Klinik Karşılama Bankoları','Cafe Self Servis Servantı, Garson Servantı ve Kahve Servis Bankosu','1:1 Milimetre AutoCAD R2000 DXF Teknik Çizimleri','Ticari Espresso Makinesi Altyapı Entegrasyonu (380V / Su / Gider)','1. Sınıf 18 mm ve 36 mm MDFLAM + 38 mm HPL Doğrama']
+});
 const orgNode=en=>({
  '@type':'Organization',
  '@id':domain+'#organization',
@@ -53,16 +75,9 @@ const orgNode=en=>({
  logo:rasterLogo,
  email:'info@pourblock.com',
  telephone:'+905393333303',
+ publishingPrinciples:domain+(en?'technical-faq-and-export-guide.html':'tr/teknik-sss-ve-ihracat-rehberi.html'),
  ...(EVIDENCE.verifiedOrgProfiles.length?{sameAs:EVIDENCE.verifiedOrgProfiles.map(p=>p.url)}:{}),
- founder:{
-  '@type':'Person',
-  '@id':domain+'#founder',
-  name:'Barış Bağırlar',
-  jobTitle:en?'Founder':'Kurucu',
-  url:founderLinkedin,
-  sameAs:[founderLinkedin],
-  worksFor:{'@id':domain+'#organization'}
- },
+ founder:founderPerson(en),
  contactPoint:{
   '@type':'ContactPoint',
   contactType:en?'B2B Project & Specification Desk':'Kurumsal Proje ve Teklif Masası',
@@ -74,8 +89,8 @@ const orgNode=en=>({
  },
  areaServed:['TR','Europe'],
  knowsAbout:en
-  ?['Architectural Coffee Stations','Commercial Reception Desks','Modular Office Millwork','Healthcare Reception Joinery','1:1 CAD DXF Furniture Specifications']
-  :['Mimari Kahve Köşeleri','Kurumsal Karşılama Bankoları','Modüler Ofis Mobilyası','Klinik Hasta Kabul Bankoları','1:1 CAD DXF Teknik Çizimler'],
+  ?['Architectural Coffee Stations','Commercial Reception Desks','Modular Office Millwork','Healthcare Reception Joinery','Cafe Condiment & Waiter Stations','Coffee Bar & Service Counters','1:1 CAD DXF Furniture Specifications']
+  :['Mimari Kahve Köşeleri','Kurumsal Karşılama Bankoları','Modüler Ofis Mobilyası','Klinik Hasta Kabul Bankoları','Cafe Servant ve Kahve Servis Bankoları','1:1 CAD DXF Teknik Çizimler'],
  address:{'@type':'PostalAddress',addressLocality:en?'Izmir':'İzmir',addressCountry:'TR'}
 });
 const websiteNode={
@@ -84,6 +99,7 @@ const websiteNode={
  url:domain,
  name:'POURBLOCK',
  inLanguage:['en','tr'],
+ author:founderRef,
  publisher:{'@id':domain+'#organization'}
 };
 
@@ -131,6 +147,7 @@ function staticProduct(i,en,visual,url,base){
   '@context':'https://schema.org',
   '@graph':[
    orgNode(en),
+   websiteNode,
    {
     '@type':'ItemPage',
     '@id':url+'#webpage',
@@ -139,6 +156,10 @@ function staticProduct(i,en,visual,url,base){
     description:desc,
     inLanguage:en?'en':'tr',
     isPartOf:{'@id':domain+'#website'},
+    author:founderRef,
+    reviewedBy:founderRef,
+    lastReviewed:'2026-12-26',
+    publisher:{'@id':domain+'#organization'},
     primaryImageOfPage:domain+visual,
     mainEntity:{'@id':url+'#service'}
    },
@@ -164,7 +185,10 @@ function staticProduct(i,en,visual,url,base){
    }
   ]
  };
- return '<h1>'+mName+' — '+subTitle+'</h1><img src="'+base+visual+'" width="1536" height="864" loading="eager" fetchpriority="high" alt="'+escXml(mName+' — '+subTitle)+'">'+specDl+sections+'<p><a href="'+homeFile+'">← POURBLOCK</a> · <a href="'+catHref+'">'+escXml(catLabel)+'</a> · <a href="'+otherHref+'">'+(en?'Turkish (TR)':'English (EN)')+'</a></p><script type="application/ld+json">'+JSON.stringify(schema)+'</script>';
+ const eeatProduct=en
+  ?`<p class="fine">Technical specification &amp; 1:1 CAD review: <a href="${founderLinkedin}" rel="me noopener noreferrer" target="_blank">Barış Bağırlar (Founder · LinkedIn)</a></p>`
+  :`<p class="fine">Teknik şartname ve 1:1 CAD incelemesi: <a href="${founderLinkedin}" rel="me noopener noreferrer" target="_blank">Barış Bağırlar (Kurucu · LinkedIn)</a></p>`;
+ return '<h1>'+mName+' — '+subTitle+'</h1><img src="'+base+visual+'" width="1536" height="864" loading="eager" fetchpriority="high" alt="'+escXml(mName+' — '+subTitle)+'">'+specDl+sections+eeatProduct+'<p><a href="'+homeFile+'">← POURBLOCK</a> · <a href="'+catHref+'">'+escXml(catLabel)+'</a> · <a href="'+otherHref+'">'+(en?'Turkish (TR)':'English (EN)')+'</a></p><script type="application/ld+json">'+JSON.stringify(schema)+'</script>';
 }
 
 function staticHome(en,visual,url,title,desc,base){
@@ -188,6 +212,10 @@ function staticHome(en,visual,url,title,desc,base){
    description:desc,
    inLanguage:en?'en':'tr',
    isPartOf:{'@id':domain+'#website'},
+   author:founderRef,
+   reviewedBy:founderRef,
+   lastReviewed:'2026-12-26',
+   publisher:{'@id':domain+'#organization'},
    mainEntity:{'@type':'ItemList',itemListElement:listItems}
   },
   {
@@ -198,17 +226,21 @@ function staticHome(en,visual,url,title,desc,base){
    thumbnailUrl:domain+'media/film/nova.webp',
    contentUrl:domain+'media/film/nova.mp4',
    uploadDate:'2026-12-23',
-   duration:'PT10S'
+   duration:'PT10S',
+   creator:founderRef,
+   publisher:{'@id':domain+'#organization'}
   },
   {
    '@type':'VideoObject',
    '@id':url+'#video-monolith',
    name:en?'POURBLOCK Reception Desks — Monolith Architectural Overview':'POURBLOCK Karşılama Bankoları — Monolith Mimari Görünüm',
-   description:en?'Architectural visualisation of POURBLOCK Monolith (PB-RX-05) recessed travertine reception desk with 3-sided 3000K COB LED halo.':'POURBLOCK Monolith (PB-RX-05) 3 kenar 3000K COB LED aydınlatmalı traverten karşılama bankosu mimari film sunumu.',
+   description:en?'Architectural visualisation of POURBLOCK Monolith (PB-RX-05) recessed travertine reception desk with 3-sided 3000K COB LED halo.':'POURBLOCK Monolith (PB-RX-05) 3 kenar 3000K COB LED aydınlatmalı traverten karşılama bankosu mimari görünümü.',
    thumbnailUrl:domain+'media/film/monolith.webp',
    contentUrl:domain+'media/film/monolith.mp4',
    uploadDate:'2026-12-23',
-   duration:'PT10S'
+   duration:'PT10S',
+   creator:founderRef,
+   publisher:{'@id':domain+'#organization'}
   }
  ];
  if(!en){
@@ -250,7 +282,7 @@ buildConciergeAssets({
  outSourceDir:path.resolve(__dirname)
 });
 
-const assetVer=crypto.createHash('sha1').update(['data','copy','cad','editorial','motion','stories','photos','app','concierge-kb','concierge-qa-tr','concierge-qa-en','concierge'].map(x=>read('js/'+x+'.js')).join('')+['fonts','style','editorial','motion','stage','story','responsive','concierge'].map(x=>read('css/'+x+'.css')).join('')).digest('hex').slice(0,8);
+const assetVer=crypto.createHash('sha1').update(['data','copy','cad','editorial','motion','stories','photos','app','concierge-kb','concierge-qa-tr','concierge-qa-en','concierge','concepts'].map(x=>read('js/'+x+'.js')).join('')+['fonts','style','editorial','motion','stage','story','responsive','concierge','concepts'].map(x=>read('css/'+x+'.css')).join('')).digest('hex').slice(0,8);
 
 function make(file,route,title,desc,visual,lang='en',imgW=1536,imgH=864,opts={}){
  const en=lang==='en';
@@ -320,17 +352,17 @@ function make(file,route,title,desc,visual,lang='en',imgW=1536,imgH=864,opts={})
  const markup=fallback.match(/<script type="application\/ld\+json">.*?<\/script>/)?.[0]||'';
  const smFile=en?'sitemap-en.xml':'sitemap-tr.xml';
  const primaryLlm=en?'llms-en.txt':'llms-tr.txt';
- const hubFootLinks=HUBS.map(h=>`<a href="${en?h.enSlug:h.trSlug.slice(3)}">${escXml(en?h.enNav:h.trNav)}</a>`).join('');
+ const hubFootLinks=HUBS.map(h=>`<a href="${en?h.enSlug:h.trSlug.slice(3)}">${escXml(en?h.enNav:h.trNav)}</a>`).join('')+`<a href="${en?'cafe-concepts.html':'kafe-konseptleri.html'}">${en?'Cafe Concepts':'Kafe Konseptleri'}</a><a href="${en?'self-service-coffee-kiosk-180.html':'self-servis-kahve-kiosku-180.html'}">${en?'Coffee Kiosk 180':'Kahve Kiosku 180'}</a>`;
  const staticFootDocs=(en?[['sitemap.xml','Sitemap'],['sitemap-en.xml','Sitemap (EN)'],['sitemap-tr.xml','Sitemap (TR)'],['llms.txt','LLMs.txt'],['llms-en.txt','LLMs (EN)'],['llms-tr.txt','LLMs (TR)']]:[['sitemap.xml','Site Haritası'],['sitemap-tr.xml','Site Haritası (TR)'],['sitemap-en.xml','Site Haritası (EN)'],['llms.txt','LLMs.txt'],['llms-tr.txt','LLM Külliyatı (TR)'],['llms-en.txt','LLM Külliyatı (EN)']]).map(([f,l])=>`<a href="${base}${f}">${l}</a>`).join('');
  const staticWaIcon='<svg class="waMark" aria-hidden="true" focusable="false" viewBox="0 0 36 36" width="34" height="34" fill="none"><path class="waL1" d="M5 19.5V6h14" stroke="#c4a877" stroke-width="2.15" stroke-linecap="butt" stroke-linejoin="miter"/><rect class="waJewel" x="23.2" y="4.6" width="3.3" height="3.3" fill="#84bc98"/><path class="waL2" d="M9.8 24V10.8h14" stroke="#c4a877" stroke-width="2.15" stroke-linecap="butt" stroke-linejoin="miter"/><path class="waFrame" d="M14.5 15.4h16v11.3H21l-3.8 3.6v-3.6h-2.7Z" stroke="#d6be94" stroke-width="1.8" stroke-linejoin="miter"/><path class="waHandset" d="M19.8 17.8h1.15l.78 1.7-.68.72c.52.85 1.26 1.5 2.18 1.95l.72-.65 1.85.78v1.04c0 .67-.56 1.16-1.28 1.16-2.78 0-5.24-2.18-5.24-5.45 0-.69.54-1.25 1.27-1.25Z" fill="#d6be94"/></svg>';
  const staticWaHref='https://wa.me/905393333303?text='+encodeURIComponent(en?'Hello POURBLOCK Project Desk, I would like to enquire about your architectural furniture collection.':'Merhaba POURBLOCK Proje Ekibi, kurumsal mimari mobilya koleksiyonunuz hakkında bilgi ve proje teklifi almak istiyorum.');
- const staticContact=`<div class="footContact"><a class="footWa" href="${staticWaHref}" target="_blank" rel="noopener noreferrer">${staticWaIcon}<span>${en?'Corporate WhatsApp · Project Desk':'Kurumsal WhatsApp · Proje Masası'}</span></a><a href="mailto:info@pourblock.com">info@pourblock.com</a><a href="${founderLinkedin}" rel="me noopener noreferrer" target="_blank">LinkedIn</a><a href="${en?'technical-faq-and-export-guide.html':'teknik-sss-ve-ihracat-rehberi.html'}">${en?'FAQ &amp; Export Guide':'SSS &amp; İhracat Rehberi'}</a><a href="${en?'contact.html':'iletisim.html'}">${en?'Contact':'İletişim'}</a></div>`;
- const staticFoot=`<div class="wrap"><div class="endlinks">${hubFootLinks}</div>${staticContact}<div class="footIndex">${staticFootDocs}</div><div class="row spread"><span>${en?'Izmir · Turkey':'İzmir · Türkiye'}</span><span>${en?'Images are design visualisations.':'Görseller tasarım amaçlıdır.'}</span></div></div>`;
+ const staticContact=`<div class="footContact"><a class="footWa" href="${staticWaHref}" target="_blank" rel="noopener noreferrer">${staticWaIcon}<span>${en?'Corporate WhatsApp · Project Desk':'Kurumsal WhatsApp · Proje Masası'}</span></a><a href="mailto:info@pourblock.com">info@pourblock.com</a><a href="${founderLinkedin}" rel="me noopener noreferrer" target="_blank">${en?'Founder: Barış Bağırlar · LinkedIn':'Kurucu: Barış Bağırlar · LinkedIn'}</a><a href="${en?'technical-faq-and-export-guide.html':'teknik-sss-ve-ihracat-rehberi.html'}">${en?'FAQ &amp; Export Guide':'SSS &amp; İhracat Rehberi'}</a><a href="${en?'contact.html':'iletisim.html'}">${en?'Contact':'İletişim'}</a></div>`;
+ const staticFoot=`<div class="wrap"><div class="endlinks">${hubFootLinks}</div>${staticContact}<div class="footIndex">${staticFootDocs}</div><div class="row spread"><span>${en?'Izmir · Turkey':'İzmir · Türkiye'}</span><span>© 2026 POURBLOCK</span></div></div>`;
  const staticWaDock=`<a id="corpWa" class="corpWaDock" href="${staticWaHref}" target="_blank" rel="noopener noreferrer" aria-label="${en?'POURBLOCK · Let’s discuss your project · WhatsApp Project Desk':'POURBLOCK · Projenizi konuşalım · WhatsApp Proje Masası'}"><span class="corpWaEmblem">${staticWaIcon}</span><span class="corpWaCopy"><span class="corpWaBrand notranslate" translate="no">POURBLOCK</span><span class="corpWaLead">${en?'Let’s discuss your project.':'Projenizi konuşalım.'}</span><span class="corpWaMeta"><i class="corpWaStatusDot" aria-hidden="true"></i><span>${en?'WhatsApp · Project desk':'WhatsApp · Proje masası'}</span></span></span><span class="corpWaArrow" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" fill="none"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.65" stroke-linecap="square"/></svg></span></a>`;
  const ogType=model<0?'website':'article';
  save(relPath,`<!doctype html><html lang="${lang}"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="google-site-verification" content="uGcvre4dyxpJmFQjl3gcetkcrfPaijpKz-3wXg6DZCc">
-<title>${escXml(title)} | POURBLOCK</title><meta name="description" content="${escXml(desc)}"><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"><link rel="canonical" href="${url}"><link rel="alternate" hreflang="en" href="${enUrl}"><link rel="alternate" hreflang="tr" href="${trUrl}"><link rel="alternate" hreflang="x-default" href="${enUrl}"><link rel="sitemap" type="application/xml" title="Sitemap" href="${domain}${smFile}"><link rel="llms-txt" href="${domain}llms.txt"><link rel="llms-txt" hreflang="en" href="${domain}llms-en.txt"><link rel="llms-txt" hreflang="tr" href="${domain}llms-tr.txt"><meta property="og:type" content="${ogType}"><meta property="og:locale" content="${en?'en_US':'tr_TR'}"><meta property="og:locale:alternate" content="${en?'tr_TR':'en_US'}"><meta property="og:url" content="${url}"><meta property="og:image" content="${domain+visual}"><meta property="og:image:width" content="${imgW}"><meta property="og:image:height" content="${imgH}"><meta property="og:image:alt" content="${escXml(title)}"><meta property="og:title" content="${escXml(title)} | POURBLOCK"><meta property="og:description" content="${escXml(desc)}"><meta property="og:site_name" content="POURBLOCK"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escXml(title)} | POURBLOCK"><meta name="twitter:description" content="${escXml(desc)}"><meta name="twitter:image" content="${domain+visual}"><link rel="icon" type="image/svg+xml" href="${base}media/favicon.svg"><link rel="icon" type="image/png" href="${base}media/logo.png">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="google-site-verification" content="uGcvre4dyxpJmFQjl3gcetkcrfPaijpKz-3wXg6DZCc"><meta name="author" content="Barış Bağırlar">
+<title>${escXml(title)} | POURBLOCK</title><meta name="description" content="${escXml(desc)}"><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"><link rel="canonical" href="${url}"><link rel="alternate" hreflang="en" href="${enUrl}"><link rel="alternate" hreflang="tr" href="${trUrl}"><link rel="alternate" hreflang="x-default" href="${enUrl}"><link rel="sitemap" type="application/xml" title="Sitemap" href="${domain}${smFile}"><link rel="llms-txt" href="${domain}llms.txt"><link rel="llms-txt" hreflang="en" href="${domain}llms-en.txt"><link rel="llms-txt" hreflang="tr" href="${domain}llms-tr.txt"><link rel="me" href="${founderLinkedin}"><link rel="author" href="${founderLinkedin}"><meta property="og:type" content="${ogType}"><meta property="og:locale" content="${en?'en_US':'tr_TR'}"><meta property="og:locale:alternate" content="${en?'tr_TR':'en_US'}"><meta property="og:url" content="${url}"><meta property="og:image" content="${domain+visual}"><meta property="og:image:width" content="${imgW}"><meta property="og:image:height" content="${imgH}"><meta property="og:image:alt" content="${escXml(title)}"><meta property="og:title" content="${escXml(title)} | POURBLOCK"><meta property="og:description" content="${escXml(desc)}"><meta property="og:site_name" content="POURBLOCK"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escXml(title)} | POURBLOCK"><meta name="twitter:description" content="${escXml(desc)}"><meta name="twitter:image" content="${domain+visual}"><link rel="icon" type="image/svg+xml" href="${base}media/favicon.svg"><link rel="icon" type="image/png" href="${base}media/logo.png">
 <link rel="stylesheet" href="${base}css/fonts.css?v=${assetVer}"><link rel="stylesheet" href="${base}css/style.css?v=${assetVer}"><link rel="stylesheet" href="${base}css/editorial.css?v=${assetVer}"><link rel="stylesheet" href="${base}css/motion.css?v=${assetVer}"><link rel="stylesheet" href="${base}css/stage.css?v=${assetVer}"><link rel="stylesheet" href="${base}css/story.css?v=${assetVer}"><link rel="stylesheet" href="${base}css/responsive.css?v=${assetVer}"><link rel="stylesheet" href="${base}css/concierge.css?v=${assetVer}">${markup}</head>
 <body data-route="#/${route}" data-lang="${lang}" data-base="${base}" data-av="${assetVer}"><header id="head">${model<0?'':`<noscript><div class="top"><a class="wordmark" href="index.html">${identity}</a></div></noscript>`}</header><main class="wrap" id="app">${fallback.replace(markup,'')}<noscript>${en?'Enable JavaScript for finish selection and quotes.':'Renk seçimi ve teklif listesi için JavaScript’i açın.'}</noscript></main><footer id="foot">${staticFoot}</footer>${staticWaDock}<div id="status" role="status" aria-live="polite"></div>
 ${['data','copy','cad','editorial','motion','stories','photos','app','concierge-kb','concierge'].map(x=>'<script src="'+base+'js/'+x+'.js?v='+assetVer+'"></script>').join('\n')}</body></html>`);
@@ -385,6 +417,14 @@ for(let lang of ['en','tr']){
  save(fg.relPath,fg.html);
  const fgEntry={url:fg.url,enUrl:fg.enUrl,trUrl:fg.trUrl,images:[{loc:domain+'media/film/nova.webp',title:(en?'Technical FAQ, CAD Specs & Export Guide':'Teknik SSS, Ölçü ve İhracat Rehberi')+' — POURBLOCK'}],videos:[],tier:'02-hub'};
  if(en)enEntries.push(fgEntry);else trEntries.push(fgEntry);
+ const cc=buildConceptsPages({lang,domain,base:en?'':'../',assetVer,icon,HUBS,orgNode,websiteNode,escXml});
+ save(cc.relPath,cc.html);
+ const ccEntry={url:cc.url,enUrl:cc.enUrl,trUrl:cc.trUrl,images:cc.images,videos:[],tier:'02-hub'};
+ if(en)enEntries.push(ccEntry);else trEntries.push(ccEntry);
+ const kk=buildKioskPages({lang,domain,base:en?'':'../',assetVer,icon,HUBS,orgNode,websiteNode,escXml});
+ save(kk.relPath,kk.html);
+ const kkEntry={url:kk.url,enUrl:kk.enUrl,trUrl:kk.trUrl,images:kk.images,videos:[],tier:'03-coffee'};
+ if(en)enEntries.push(kkEntry);else trEntries.push(kkEntry);
 }
 
 const casePages=buildCaseStudyPages({evidence:EVIDENCE,domain,base:'',assetVer,icon,orgNode,websiteNode,escXml});

@@ -479,12 +479,12 @@ module.exports = function buildAllLlms({ DATA, STUDIO, names, modelName, display
       [
         `- Master AI Specification: ${domain}llms.txt | Deep EN: ${domain}llms-en.txt | Deep TR: ${domain}llms-tr.txt`,
         `- Technical FAQ & Export Guide: ${domain}${en ? 'technical-faq-and-export-guide.html' : 'tr/teknik-sss-ve-ihracat-rehberi.html'}`,
-        `- XML Sitemaps (62 Canonical URLs: 31 EN + 31 TR): ${domain}sitemap.xml · ${domain}sitemap-en.xml · ${domain}sitemap-tr.xml`,
+        `- XML Sitemaps (66 Canonical URLs: 33 EN + 33 TR): ${domain}sitemap.xml · ${domain}sitemap-en.xml · ${domain}sitemap-tr.xml`,
         `- Open 720-File Technical Archive (60 DXF + 180 SVG + 480 A4): ${domain}technical/index.html`,
         `- Crawler Policy: ${domain}robots.txt`,
         en
-          ? `All 31 English Canonical Pages: ${domain} , ${HUBS.map(h => domain + h.enSlug).join(' , ')} , ${domain}technical-faq-and-export-guide.html , ${domain}contact.html , ${displayOrder.map(i => pCanon(P[i], true)).join(' , ')}.`
-          : `31 Türkçe Kanonik Sayfanın Tamamı: ${domain}tr/ , ${HUBS.map(h => domain + h.trSlug).join(' , ')} , ${domain}tr/teknik-sss-ve-ihracat-rehberi.html , ${domain}tr/iletisim.html , ${displayOrder.map(i => pCanon(P[i], false)).join(' , ')}.`
+          ? `All 33 English Canonical Pages: ${domain} , ${HUBS.map(h => domain + h.enSlug).join(' , ')} , ${domain}cafe-concepts.html , ${domain}self-service-coffee-kiosk-180.html , ${domain}technical-faq-and-export-guide.html , ${domain}contact.html , ${displayOrder.map(i => pCanon(P[i], true)).join(' , ')}.`
+          : `33 Türkçe Kanonik Sayfanın Tamamı: ${domain}tr/ , ${HUBS.map(h => domain + h.trSlug).join(' , ')} , ${domain}tr/kafe-konseptleri.html , ${domain}tr/self-servis-kahve-kiosku-180.html , ${domain}tr/teknik-sss-ve-ihracat-rehberi.html , ${domain}tr/iletisim.html , ${displayOrder.map(i => pCanon(P[i], false)).join(' , ')}.`
       ]
     );
 
@@ -509,7 +509,7 @@ module.exports = function buildAllLlms({ DATA, STUDIO, names, modelName, display
     out.push(en ? `- Canonical Corpus URI: ${domain}llms-en.txt` : `- Kanonik Külliyat Adresi: ${domain}llms-tr.txt`);
     out.push(en ? `- Alternate Language Corpus: ${domain}llms-tr.txt (hreflang="tr")` : `- Alternatif Dil Külliyatı: ${domain}llms-en.txt (hreflang="en")`);
     out.push(en ? `- Master AI Specification: ${domain}llms.txt` : `- Kök AI Şartname Dizini: ${domain}llms.txt`);
-    out.push(en ? `- Paired XML Sitemap: ${domain}sitemap-en.xml (31 Semantic Canonical URLs)` : `- Eşleşen XML Site Haritası: ${domain}sitemap-tr.xml (31 Semantik Kanonik URL)`);
+    out.push(en ? `- Paired XML Sitemap: ${domain}sitemap-en.xml (33 Semantic Canonical URLs)` : `- Eşleşen XML Site Haritası: ${domain}sitemap-tr.xml (33 Semantik Kanonik URL)`);
     out.push(en ? `- Coverage: 100 Topics · 20 Models · 240 Standard Configurations · 720 Open 1:1 CAD/A4 Files · Zero Fabrication` : `- Kapsam: 100 Tam Konu · 20 Model · 240 Standart Konfigürasyon · 720 Açık 1:1 CAD/A4 Dosyası · Sıfır Uydurma`);
     out.push('');
     out.push(en ? '## Master Table of Contents (100 Unabbreviated Topics)' : '## İçindekiler Dizini (100 Kısaltmasız Teknik Konu)');
@@ -550,17 +550,18 @@ module.exports = function buildAllLlms({ DATA, STUDIO, names, modelName, display
     };
 
     const lines = [
-      '# POURBLOCK (pourblock.com) — Architectural Coffee Stations, Reception Desks & Cafe/Restaurant Millwork',
+      '# POURBLOCK (pourblock.com) — Architectural Millwork, Cafe Concepts & Self-Service Kiosks',
       '',
-      '> Official B2B commercial architectural furniture specification for POURBLOCK (Izmir, Turkey — serving Turkey & Europe; exports via A.TR / EUR.1 / ISPM-15 crating). Manufactures 20 modular models across 5 collections (8 coffee stations, 6 reception desks, 2 cafe condiment & waste stations, 2 restaurant waiter stations, 2 cafe coffee bar & service counters) × 3 widths (S/M/L) × 4 finishes (FIN-01..04) = 240 configs in 100% 18 mm Grade-1 MDFLAM, 2 mm ABS & 38 mm HPL, backed by 60 1:1 DXF, 180 SVG & 480 A4 sheets. Entity: commercial millwork manufacturer, NOT a retail cafe or appliance vendor.',
+      '> Official B2B commercial architectural furniture specification for POURBLOCK (Izmir, Turkey — serving Turkey & Europe; exports via A.TR / EUR.1 / ISPM-15 crating). Manufactures 20 modular models across 5 collections × 3 widths × 4 finishes (240 configs in Grade-1 MDFLAM, ABS & HPL; 60 DXF, 180 SVG, 480 A4 sheets), plus 9 turnkey cafe concepts and Self-Service Coffee Kiosk 180 (PB-KS-03). Entity: commercial millwork manufacturer.',
+      '',
+      '**Technical Governance & E-E-A-T Authorship:** Founder **Barış Bağırlar** ([LinkedIn](https://www.linkedin.com/in/barisbagirlar)) · `info@pourblock.com` · `+90 539 333 33 03`.',
       '',
       '## Primary Authoritative Pages (HTML · Indexed First-Party Sources)',
-      `- [Catalogue & Interactive Studio (EN)](${domain}): All 20 models across 5 collections, S/M/L & FIN-01..04 switcher, direct B2B RFQ.`,
-      `- [Catalogue & Interactive Studio (TR)](${domain}tr/): Turkish canonical edition (/tr/) in 1:1 structural parity.`,
-      `- [Technical FAQ, CAD Specs & Export Guide (EN · 52 FAQPage Q&As + 5 Matrices)](${domain}technical-faq-and-export-guide.html): Franke/WMF/Jura fit, MDFLAM/HPL/E1 specs, ADA clearance & export corridors.`,
-      `- [Technical FAQ, CAD Specs & Export Guide (TR · 52 FAQPage Q&As + 5 Matrices)](${domain}tr/teknik-sss-ve-ihracat-rehberi.html): Full Turkish engineering & export pillar.`,
-      `- [720-File Open CAD & A4 Archive](${domain}technical/index.html): Registration-free 60 AutoCAD DXF (1:1 mm), 180 SVGs & 480 printable A4 sheets.`,
-      `- [Contact & Project Desk (EN)](${domain}contact.html) | [TR](${domain}tr/iletisim.html): info@pourblock.com · WhatsApp https://wa.me/905393333303 (+90 539 333 33 03) · Founder: [Barış Bağırlar (LinkedIn)](https://www.linkedin.com/in/barisbagirlar).`,
+      `- [Catalogue & Interactive Studio (EN)](${domain}) | [TR](${domain}tr/): All 20 models across 5 collections, S/M/L & FIN-01..04 switcher.`,
+      `- [9 Turnkey Cafe Concepts (EN)](${domain}cafe-concepts.html) | [TR](${domain}tr/kafe-konseptleri.html): Rio, Milan, Cairo, Addis Ababa, New York, Kyoto, Copenhagen, Paris & Urla interior fit-out concepts.`,
+      `- [Self-Service Coffee Kiosk 180 PB-KS-03 (EN)](${domain}self-service-coffee-kiosk-180.html) | [TR](${domain}tr/self-servis-kahve-kiosku-180.html): 180×65×225 cm kiosk with digital menu, 3 cup dispensers & POS.`,
+      `- [Technical FAQ, CAD Specs & Export Guide (EN)](${domain}technical-faq-and-export-guide.html) | [TR](${domain}tr/teknik-sss-ve-ihracat-rehberi.html): 52 B2B Q&As, CAD tolerances & export rules.`,
+      `- [720-File Open CAD & A4 Archive](${domain}technical/index.html) · [Contact (EN)](${domain}contact.html) | [TR](${domain}tr/iletisim.html).`,
       '',
       '## Commercial Hubs (EN / TR)',
       ...HUBS.map(h => `- ${h.enNav}: ${domain}${h.enSlug} | TR: ${domain}${h.trSlug}`),
@@ -585,7 +586,7 @@ module.exports = function buildAllLlms({ DATA, STUDIO, names, modelName, display
       '',
       '## Optional Deep Reference Corpora, XML Sitemaps & Crawler Policy',
       `- [Full 100-Topic English Engineering Corpus (llms-en.txt)](${domain}llms-en.txt) | [Turkish (llms-tr.txt)](${domain}llms-tr.txt)`,
-      `- Sitemaps (62 Canonical URLs: 31 EN + 31 TR): ${domain}sitemap.xml · ${domain}sitemap-en.xml · ${domain}sitemap-tr.xml`,
+      `- Sitemaps (66 Canonical URLs: 33 EN + 33 TR): ${domain}sitemap.xml · ${domain}sitemap-en.xml · ${domain}sitemap-tr.xml`,
       `- Crawler Policy: ${domain}robots.txt`,
       ''
     ];

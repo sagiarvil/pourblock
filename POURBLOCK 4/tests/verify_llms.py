@@ -175,6 +175,7 @@ def check_static(site: pathlib.Path, base_url: str, tier_a_max: int) -> tuple[li
             g8_errs.append(f"{rel}: missing master <link rel=\"llms-txt\" href=\"{domain}llms.txt\">")
         lds = re.findall(r'<script type="application/ld\+json">(.*?)</script>', html)
         has_founder = False
+        has_page_author = False
         for raw_ld in lds:
             try:
                 data = json.loads(raw_ld)
@@ -183,18 +184,31 @@ def check_static(site: pathlib.Path, base_url: str, tier_a_max: int) -> tuple[li
                 continue
             for node in data.get("@graph", [data]):
                 f = node.get("founder")
-                if isinstance(f, dict) and f.get("@type") == "Person" and any("linkedin.com/in/" in s for s in (f.get("sameAs") or [])):
+                if (
+                    isinstance(f, dict)
+                    and f.get("@type") == "Person"
+                    and f.get("url")
+                    and f.get("worksFor")
+                    and (f.get("knowsAbout") or [])
+                    and any("linkedin.com/in/barisbagirlar" in s for s in (f.get("sameAs") or []))
+                ):
                     has_founder = True
+                if isinstance(node.get("author"), dict) and "#founder" in str(node["author"].get("@id", "")):
+                    has_page_author = True
         if not has_founder:
-            g7_errs.append(f"{rel}: missing Organization.founder Person + sameAs")
-        if 'rel="me noopener noreferrer"' not in html and "linkedin.com/in/" not in html:
-            g7_errs.append(f"{rel}: missing visible rel=\"me\" LinkedIn link")
+            g7_errs.append(f"{rel}: missing enriched Organization.founder Person + sameAs + worksFor + knowsAbout")
+        if not has_page_author:
+            g7_errs.append(f"{rel}: missing page author/#founder JSON-LD link")
+        if '<link rel="me" href="https://www.linkedin.com/in/barisbagirlar">' not in html:
+            g7_errs.append(f"{rel}: missing head <link rel=\"me\">")
+        if 'rel="me noopener noreferrer"' not in html or "Barış Bağırlar" not in html:
+            g7_errs.append(f"{rel}: missing visible rel=\"me\" Barış Bağırlar LinkedIn attribution")
     motion_js = site / "js/motion.js"
     if motion_js.is_file():
         mtxt = motion_js.read_text("utf-8")
-        if "linkedin.com/in/" not in mtxt or 'rel="me noopener noreferrer"' not in mtxt:
-            g7_errs.append("js/motion.js: hydrated #foot missing rel=\"me\" LinkedIn link")
-    results.append(("G7", not g7_errs, f"E-E-A-T #founder Person + sameAs + rel=me (static & motion.js) on {len(all_sm_urls)}/{len(all_sm_urls)}" if not g7_errs else "; ".join(g7_errs[:3])))
+        if "linkedin.com/in/barisbagirlar" not in mtxt or 'rel="me noopener noreferrer"' not in mtxt or "Barış Bağırlar" not in mtxt:
+            g7_errs.append("js/motion.js: hydrated #foot missing rel=\"me\" Barış Bağırlar LinkedIn link")
+    results.append(("G7", not g7_errs, f"E-E-A-T #founder Person + author + <link rel=me> + visible attribution on {len(all_sm_urls)}/{len(all_sm_urls)}" if not g7_errs else "; ".join(g7_errs[:3])))
     results.append(("G8", not g8_errs, f"rel=llms-txt discovery link on {len(all_sm_urls)}/{len(all_sm_urls)}" if not g8_errs else "; ".join(g8_errs[:3])))
     errors.extend(g7_errs + g8_errs)
 

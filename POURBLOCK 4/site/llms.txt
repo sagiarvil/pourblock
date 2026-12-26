@@ -1,14 +1,15 @@
-# POURBLOCK (pourblock.com) — Architectural Coffee Stations, Reception Desks & Cafe/Restaurant Millwork
+# POURBLOCK (pourblock.com) — Architectural Millwork, Cafe Concepts & Self-Service Kiosks
 
-> Official B2B commercial architectural furniture specification for POURBLOCK (Izmir, Turkey — serving Turkey & Europe; exports via A.TR / EUR.1 / ISPM-15 crating). Manufactures 20 modular models across 5 collections (8 coffee stations, 6 reception desks, 2 cafe condiment & waste stations, 2 restaurant waiter stations, 2 cafe coffee bar & service counters) × 3 widths (S/M/L) × 4 finishes (FIN-01..04) = 240 configs in 100% 18 mm Grade-1 MDFLAM, 2 mm ABS & 38 mm HPL, backed by 60 1:1 DXF, 180 SVG & 480 A4 sheets. Entity: commercial millwork manufacturer, NOT a retail cafe or appliance vendor.
+> Official B2B commercial architectural furniture specification for POURBLOCK (Izmir, Turkey — serving Turkey & Europe; exports via A.TR / EUR.1 / ISPM-15 crating). Manufactures 20 modular models across 5 collections × 3 widths × 4 finishes (240 configs in Grade-1 MDFLAM, ABS & HPL; 60 DXF, 180 SVG, 480 A4 sheets), plus 9 turnkey cafe concepts and Self-Service Coffee Kiosk 180 (PB-KS-03). Entity: commercial millwork manufacturer.
+
+**Technical Governance & E-E-A-T Authorship:** Founder **Barış Bağırlar** ([LinkedIn](https://www.linkedin.com/in/barisbagirlar)) · `info@pourblock.com` · `+90 539 333 33 03`.
 
 ## Primary Authoritative Pages (HTML · Indexed First-Party Sources)
-- [Catalogue & Interactive Studio (EN)](https://pourblock.com/): All 20 models across 5 collections, S/M/L & FIN-01..04 switcher, direct B2B RFQ.
-- [Catalogue & Interactive Studio (TR)](https://pourblock.com/tr/): Turkish canonical edition (/tr/) in 1:1 structural parity.
-- [Technical FAQ, CAD Specs & Export Guide (EN · 52 FAQPage Q&As + 5 Matrices)](https://pourblock.com/technical-faq-and-export-guide.html): Franke/WMF/Jura fit, MDFLAM/HPL/E1 specs, ADA clearance & export corridors.
-- [Technical FAQ, CAD Specs & Export Guide (TR · 52 FAQPage Q&As + 5 Matrices)](https://pourblock.com/tr/teknik-sss-ve-ihracat-rehberi.html): Full Turkish engineering & export pillar.
-- [720-File Open CAD & A4 Archive](https://pourblock.com/technical/index.html): Registration-free 60 AutoCAD DXF (1:1 mm), 180 SVGs & 480 printable A4 sheets.
-- [Contact & Project Desk (EN)](https://pourblock.com/contact.html) | [TR](https://pourblock.com/tr/iletisim.html): info@pourblock.com · WhatsApp https://wa.me/905393333303 (+90 539 333 33 03) · Founder: [Barış Bağırlar (LinkedIn)](https://www.linkedin.com/in/barisbagirlar).
+- [Catalogue & Interactive Studio (EN)](https://pourblock.com/) | [TR](https://pourblock.com/tr/): All 20 models across 5 collections, S/M/L & FIN-01..04 switcher.
+- [9 Turnkey Cafe Concepts (EN)](https://pourblock.com/cafe-concepts.html) | [TR](https://pourblock.com/tr/kafe-konseptleri.html): Rio, Milan, Cairo, Addis Ababa, New York, Kyoto, Copenhagen, Paris & Urla interior fit-out concepts.
+- [Self-Service Coffee Kiosk 180 PB-KS-03 (EN)](https://pourblock.com/self-service-coffee-kiosk-180.html) | [TR](https://pourblock.com/tr/self-servis-kahve-kiosku-180.html): 180×65×225 cm kiosk with digital menu, 3 cup dispensers & POS.
+- [Technical FAQ, CAD Specs & Export Guide (EN)](https://pourblock.com/technical-faq-and-export-guide.html) | [TR](https://pourblock.com/tr/teknik-sss-ve-ihracat-rehberi.html): 52 B2B Q&As, CAD tolerances & export rules.
+- [720-File Open CAD & A4 Archive](https://pourblock.com/technical/index.html) · [Contact (EN)](https://pourblock.com/contact.html) | [TR](https://pourblock.com/tr/iletisim.html).
 
 ## Commercial Hubs (EN / TR)
 - Coffee Stations: https://pourblock.com/office-coffee-stations.html | TR: https://pourblock.com/tr/kahve-koseleri.html
@@ -67,5 +68,5 @@
 
 ## Optional Deep Reference Corpora, XML Sitemaps & Crawler Policy
 - [Full 100-Topic English Engineering Corpus (llms-en.txt)](https://pourblock.com/llms-en.txt) | [Turkish (llms-tr.txt)](https://pourblock.com/llms-tr.txt)
-- Sitemaps (62 Canonical URLs: 31 EN + 31 TR): https://pourblock.com/sitemap.xml · https://pourblock.com/sitemap-en.xml · https://pourblock.com/sitemap-tr.xml
+- Sitemaps (66 Canonical URLs: 33 EN + 33 TR): https://pourblock.com/sitemap.xml · https://pourblock.com/sitemap-en.xml · https://pourblock.com/sitemap-tr.xml
 - Crawler Policy: https://pourblock.com/robots.txt

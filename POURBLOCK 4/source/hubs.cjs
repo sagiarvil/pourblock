@@ -383,6 +383,10 @@ function buildHubStatic(hub, { en, domain, base, DATA, STUDIO, ASSETS, names, mo
         description: en ? hub.enDesc : hub.trDesc,
         inLanguage: en ? 'en' : 'tr',
         isPartOf: { '@id': domain + '#website' },
+        author: { '@id': domain + '#founder' },
+        reviewedBy: { '@id': domain + '#founder' },
+        lastReviewed: '2026-12-26',
+        publisher: { '@id': domain + '#organization' },
         primaryImageOfPage: domain + hub.visual,
         mainEntity: { '@type': 'ItemList', itemListElement: listItems }
       },
@@ -410,6 +414,7 @@ function buildHubStatic(hub, { en, domain, base, DATA, STUDIO, ASSETS, names, mo
     + `<h1>${escXml(en ? hub.enH1 : hub.trH1)}</h1>`
     + `<img src="${base}${hub.visual}" width="${hub.imgW}" height="${hub.imgH}" loading="eager" fetchpriority="high" alt="${escXml(en ? hub.enAlt : hub.trAlt)}">`
     + `<p>${escXml(en ? hub.enIntro : hub.trIntro)}</p>`
+    + `<p class="fine">${en ? 'Engineering &amp; Specification Review:' : 'Mühendislik ve Şartname İncelemesi:'} <a href="https://www.linkedin.com/in/barisbagirlar" rel="me noopener noreferrer" target="_blank">Barış Bağırlar (${en ? 'Founder · LinkedIn ↗' : 'Kurucu · LinkedIn ↗'})</a></p>`
     + bodyHtml
     + faqHtml
     + `<script type="application/ld+json">${JSON.stringify(schema)}</script>`;

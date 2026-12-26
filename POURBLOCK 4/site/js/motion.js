@@ -1,6 +1,7 @@
 const reduced=matchMedia('(prefers-reduced-motion: reduce)'),compact=matchMedia('(max-width:1024px)');
 let activeMenu=0,fade,hoverDelay,observer,lastScroll=0,frame=0;
-const parts=()=>[['kahve',t('Kahve Köşesi','Coffee stations')],['bankolar',cat('reception')],['self-servis-servanti',t('Cafeler için Self Servis Servantı','Condiment & Waste Stations')],['garson-servanti',t('Restaurantlar için Garson Servantı','Waiter & Service Stations')],['kahve-servis-bankosu',t('Cafeler için Kahve Servis Bankosu','Coffee Bar & Service Counters')],['katalog',t('Tüm modeller','All models')],['malzemeler',t('Yüzeyler','Finishes')],['paketler',t('Proje paketleri','Project suites')],['bayi-portali',t('Mimar ve bayi','Trade library')]];
+const sectorItems=()=>[['self-servis-servanti',t('Cafeler için Self Servis Servantı','Condiment & Waste Stations'),'condiment'],['garson-servanti',t('Restaurantlar için Garson Servantı','Waiter & Service Stations'),'waiter'],['kahve-servis-bankosu',t('Cafeler için Kahve Servis Bankosu','Coffee Bar & Service Counters'),'bar']];
+const parts=()=>[['kahve',t('Kahve Köşesi','Coffee stations')],['bankolar',cat('reception')],['sektorler',t('Sektörler','Sectors')],['katalog',t('Tüm modeller','All models')],['malzemeler',t('Yüzeyler','Finishes')],['paketler',t('Proje paketleri','Project suites')],['bayi-portali',t('Mimar ve bayi','Trade library')]];
 const footDocs=()=>each(en?[['sitemap.xml','Sitemap'],['sitemap-en.xml','Sitemap (EN)'],['sitemap-tr.xml','Sitemap (TR)'],['llms.txt','LLMs.txt'],['llms-en.txt','LLMs (EN)'],['llms-tr.txt','LLMs (TR)']]:[['sitemap.xml','Site Haritası'],['sitemap-tr.xml','Site Haritası (TR)'],['sitemap-en.xml','Site Haritası (EN)'],['llms.txt','LLMs.txt'],['llms-tr.txt','LLM Külliyatı (TR)'],['llms-en.txt','LLM Külliyatı (EN)']],([f,label])=>`<a href="${BASE}${f}">${label}</a>`);
 function topbar(){
  clearTimeout(fade);clearTimeout(hoverDelay);
@@ -8,8 +9,9 @@ function topbar(){
  document.documentElement.classList.remove('locked');
  document.body.classList.toggle('landing',!page);
  const labels=parts(),name=t('Menü','Menu');
- const catRouteMap={coffee:'kahve',reception:'bankolar',condiment:'self-servis-servanti',waiter:'garson-servanti',bar:'kahve-servis-bankosu'};
- activeMenu=['urun','sartname'].includes(page)?Math.max(0,labels.findIndex(([u])=>u===catRouteMap[P[idx].category])):Math.max(0,labels.findIndex(([url])=>page===url));
+ const catRouteMap={coffee:'kahve',reception:'bankolar',condiment:'sektorler',waiter:'sektorler',bar:'sektorler'};
+ const pageMenuUrl=['self-servis-servanti','garson-servanti','kahve-servis-bankosu'].includes(page)?'sektorler':page;
+ activeMenu=['urun','sartname'].includes(page)?Math.max(0,labels.findIndex(([u])=>u===catRouteMap[P[idx].category])):Math.max(0,labels.findIndex(([url])=>pageMenuUrl===url));
  $('#head').innerHTML=`<div class="top">
  <button class="menukey" aria-label="${name}" aria-expanded="false" aria-controls="directory" aria-haspopup="dialog" onclick="menuToggle(true)"><i class="hamburger" aria-hidden="true"><b></b><b></b><b></b></i><span>${name}</span></button>
  ${homeLogo()}<div class="tools"><button class="language" aria-label="${t('English','Türkçe')}" onclick="switchLocale(${!en})">${t('EN','TR')}</button>
@@ -31,7 +33,8 @@ function topbar(){
   el.onkeydown=e=>{if(e.key==='ArrowRight'){e.preventDefault();panel(n,true)}
   if(['ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();let k=(n+(e.key==='ArrowDown'?1:nodes.length-1))%nodes.length;nodes[k].focus();if(!compact.matches)panel(k)}};
  });
- $('#foot').innerHTML=`<div class="wrap"><div class="endlinks">${homeLogo()}${each(labels,([url,label])=>link(url,label))}<button aria-label="${t('Yukarı dön','Back to top')}" onclick="window.scrollTo({top:0,behavior:reduced.matches?'instant':'smooth'})">↑</button></div><div class="footContact"><a class="footWa" href="${waUrl()}" target="_blank" rel="noopener noreferrer">${corpWaIcon()}<span>${t('Kurumsal WhatsApp · Proje Masası','Corporate WhatsApp · Project Desk')}</span></a><a href="${PB_MAILTO}">${PB_EMAIL}</a><a href="https://www.linkedin.com/in/barisbagirlar" rel="me noopener noreferrer" target="_blank">LinkedIn</a><a href="${en?BASE+'technical-faq-and-export-guide.html':(BASE==='../'?'teknik-sss-ve-ihracat-rehberi.html':'tr/teknik-sss-ve-ihracat-rehberi.html')}">${t('SSS &amp; İhracat Rehberi','FAQ &amp; Export Guide')}</a><a href="${en?BASE+'contact.html':(BASE==='../'?'iletisim.html':'tr/iletisim.html')}">${t('İletişim','Contact')}</a></div><div class="footIndex">${footDocs()}</div><div class="row spread"><span>${t('İzmir · Türkiye','Izmir · Turkey')}</span><span>${t('Görseller tasarım amaçlıdır.','Images are design visualisations.')}</span></div></div>`;
+ const extraPageLink=(slugEn,slugTr,labelEn,labelTr)=>`<a href="${en?BASE+slugEn:(BASE==='../'?slugTr:'tr/'+slugTr)}">${t(labelTr,labelEn)}</a>`;
+ $('#foot').innerHTML=`<div class="wrap"><div class="endlinks">${homeLogo()}${each(labels,([url,label])=>link(url,label))}${extraPageLink('cafe-concepts.html','kafe-konseptleri.html','Cafe Concepts','Kafe Konseptleri')}${extraPageLink('self-service-coffee-kiosk-180.html','self-servis-kahve-kiosku-180.html','Coffee Kiosk 180','Kahve Kiosku 180')}<button aria-label="${t('Yukarı dön','Back to top')}" onclick="window.scrollTo({top:0,behavior:reduced.matches?'instant':'smooth'})">↑</button></div><div class="footContact"><a class="footWa" href="${waUrl()}" target="_blank" rel="noopener noreferrer">${corpWaIcon()}<span>${t('Kurumsal WhatsApp · Proje Masası','Corporate WhatsApp · Project Desk')}</span></a><a href="${PB_MAILTO}">${PB_EMAIL}</a><a href="https://www.linkedin.com/in/barisbagirlar" rel="me noopener noreferrer" target="_blank">${t('Kurucu: Barış Bağırlar · LinkedIn','Founder: Barış Bağırlar · LinkedIn')}</a><a href="${en?BASE+'technical-faq-and-export-guide.html':(BASE==='../'?'teknik-sss-ve-ihracat-rehberi.html':'tr/teknik-sss-ve-ihracat-rehberi.html')}">${t('SSS &amp; İhracat Rehberi','FAQ &amp; Export Guide')}</a><a href="${en?BASE+'contact.html':(BASE==='../'?'iletisim.html':'tr/iletisim.html')}">${t('İletişim','Contact')}</a></div><div class="footIndex">${footDocs()}</div><div class="row spread"><span>${t('İzmir · Türkiye','Izmir · Turkey')}</span><span>© 2026 POURBLOCK</span></div></div>`;
  syncCorpWa();
 }
 function syncCorpWa(){
@@ -55,23 +58,39 @@ function syncCorpWa(){
  document.querySelectorAll('.footWa,.menuWa').forEach(a=>{a.href=href});
 }
 function setLang(n){if(+en!==n){const i=activeMenu;switchLocale(!!n);if(!location.protocol.startsWith('http')||/^(127\.0\.0\.1|localhost)$/.test(location.hostname)){activeMenu=i;menuToggle(true)}}}
+function sectorTilesHtml(catKey){
+ const list=modelOrder.filter(i=>P[i].category===catKey);
+ return each(list,i=>productLink(i,`<div>${img(src(i),'')}</div><strong>${title(i)}${ico('next')}</strong>`))
+}
+function previewSector(catKey){
+ const box=$('#sectorTiles');if(!box)return;
+ if(box.dataset.cat!==catKey){box.innerHTML=sectorTilesHtml(catKey);box.dataset.cat=catKey}
+ document.querySelectorAll('#rightPane .menuSectorItem').forEach(el=>el.classList.toggle('is-active',el.dataset.sectorCat===catKey))
+}
 function panel(n,enter=false){
  const d=$('#directory'),r=$('#rightPane');if(!d.open)return;
  let [url,heading]=parts()[n],out='';
  activeMenu=n;
  if(r.dataset.n!==String(n)){
-  if(n<=5){
-   let list=modelOrder.filter(i=>n===5||P[i].category===cats[n]);
+  if(url==='kahve'||url==='bankolar'||url==='katalog'){
+   const catKey={kahve:'coffee',bankolar:'reception'}[url];
+   let list=modelOrder.filter(i=>!catKey||P[i].category===catKey);
    out=`<div class="tiles">${each(list,i=>productLink(i,`<div>${img(src(i),'')}</div><strong>${title(i)}${ico('next')}</strong>`))}</div>`
-  }else if(n===6){
+  }else if(url==='sektorler'){
+   const curSector=(['urun','sartname'].includes(page)&&['condiment','waiter','bar'].includes(P[idx]?.category))?P[idx].category:({'self-servis-servanti':'condiment','garson-servanti':'waiter','kahve-servis-bankosu':'bar'}[page]||'condiment');
+   const prefix=(typeof document!=='undefined'&&document.body?.dataset?.staticPage==='1')?'index.html':'';
+   out=`<div class="menuSectors" role="list">${each(sectorItems(),([sUrl,sLabel,sCat])=>`<a class="menuSectorItem${sCat===curSector?' is-active':''}" role="listitem" data-sector-cat="${sCat}" href="${prefix}#/${semanticRoute(sUrl)}" onpointerenter="if(event.pointerType==='mouse')previewSector('${sCat}')" onfocus="previewSector('${sCat}')"><span>${sLabel}</span>${ico('chevron')}</a>`)}</div><div id="sectorTiles" class="tiles" data-cat="${curSector}">${sectorTilesHtml(curSector)}</div>`
+  }else if(url==='malzemeler'){
    out=`<div class="menuFin">${each(F,(m,i)=>`<button onclick="applyFinish(${i})">${img(material(i),'')}<span>${loc(m)}</span>${ico('next')}</button>`)}</div><p>${t('Seçtiğiniz yüzey tüm modellere uygulanır.','Your chosen finish will apply to all models.')}</p>`
-  }else if(n===7){
+  }else if(url==='paketler'){
    const suiteCats=cats.filter(c=>B.some(b=>b.category===c));
-   out=each(suiteCats,(c,j)=>`<a class="menuPack" href="#/${semanticRoute('paketler/'+c)}">${img(room(c==='coffee'?11:(c==='reception'?0:find(B.find(b=>b.category===c).items[0].sku))),'')}<strong>${cat(c)}${ico('next')}</strong></a>`)
+   const prefix=(typeof document!=='undefined'&&document.body?.dataset?.staticPage==='1')?'index.html':'';
+   out=each(suiteCats,(c,j)=>`<a class="menuPack" href="${prefix}#/${semanticRoute('paketler/'+c)}">${img(room(c==='coffee'?11:(c==='reception'?0:find(B.find(b=>b.category===c).items[0].sku))),'')}<strong>${cat(c)}${ico('next')}</strong></a>`)+`<a class="menuPack" href="${en?BASE+'cafe-concepts.html':(BASE==='../'?'kafe-konseptleri.html':'tr/kafe-konseptleri.html')}">${img(BASE+'media/concepts/rio-thumb.webp','')}<strong>${t('9 Kafe Konsepti','9 Cafe Concepts')}${ico('next')}</strong></a>`
   }else{
-   out=`<div class="menuTrade">${img(room(6),'')}${link('arsiv',t('Teknik arşiv','Technical archive')+ico('next'))}${link('bayi-portali',t('Katalog ve iş birliği','Catalogue & enquiries')+ico('next'))}${link('teklif-sepeti',t('Teklif listesi','Quote list')+ico('next'))}</div>`
+   out=`<div class="menuTrade">${img(room(6),'')}${link('arsiv',t('Teknik arşiv','Technical archive')+ico('next'))}${link('bayi-portali',t('Katalog ve iş birliği','Catalogue & enquiries')+ico('next'))}<a href="${en?BASE+'self-service-coffee-kiosk-180.html':(BASE==='../'?'self-servis-kahve-kiosku-180.html':'tr/self-servis-kahve-kiosku-180.html')}">${t('Self Servis Kahve Kiosku 180','Self-Service Coffee Kiosk 180')}${ico('next')}</a>${link('teklif-sepeti',t('Teklif listesi','Quote list')+ico('next'))}</div>`
   }
-  r.innerHTML=`<div class="rightInner"><button class="menuBack" onclick="menuBack()">${ico('prev')}${t('Menü','Menu')}</button><h2>${heading}</h2>${link(url,(n<=5?t('Tümünü gör','View all'):t('Bölümü aç','Explore'))+ico('next'),'navAll')}${out}</div>`;
+  const isCollection=['kahve','bankolar','sektorler','katalog'].includes(url);
+  r.innerHTML=`<div class="rightInner"><button class="menuBack" onclick="menuBack()">${ico('prev')}${t('Menü','Menu')}</button><h2>${heading}</h2>${link(url,(isCollection?t('Tümünü gör','View all'):t('Bölümü aç','Explore'))+ico('next'),'navAll')}${out}</div>`;
   r.dataset.n=n;r.scrollTop=0;
  }
  if(enter)d.classList.add('drill');

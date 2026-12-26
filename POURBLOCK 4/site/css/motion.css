@@ -46,7 +46,7 @@
  #directory:not([open]){display:none}
  #directory::backdrop{background:rgb(9 9 8 / 57%);backdrop-filter:blur(14px);animation:veilIn .38s both}
  #directory.leaving::backdrop{animation:veilIn .27s reverse both}
- .drawer{height:100%;display:grid;grid-template-columns:44% 56%;position:relative;animation:drawerIn .48s cubic-bezier(.2,.75,.2,1) both;background:white;box-shadow:16px 0 70px #0002}
+ .drawer{height:100%;display:grid;grid-template-columns:46% 54%;position:relative;animation:drawerIn .48s cubic-bezier(.2,.75,.2,1) both;background:white;box-shadow:16px 0 70px #0002}
  #directory.leaving .drawer{animation:drawerIn .27s ease reverse both}
  .drawerClose{position:absolute;top:22px;left:calc(100% + 20px);color:white;width:50px;height:50px;display:grid;place-items:center}
  .drawerClose svg{width:36px;height:36px;stroke-width:1.35}.drawerClose:hover{background:#ffffff21;color:white}
@@ -78,6 +78,13 @@
  .tiles svg,.menuFin svg{flex:none;width:18px}
  .menuTrade a,.menuFin button{gap:18px;border-bottom:1px solid #d4d4ce;padding:22px 0;font-size:clamp(18px,1.47vw,25px);letter-spacing:-.03em;width:100%;text-align:left}
  .menuFin button{justify-content:flex-start}.menuFin button svg{margin-left:auto}.menuFin img{width:22%;aspect-ratio:1;object-fit:cover}
+ .menuSectors{background:#fff;border:1px solid #e1e0da;padding:4px clamp(16px,2vw,26px);margin-bottom:24px}
+ .menuSectorItem{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:54px;padding:15px 0;border-bottom:1px solid #ecebe6;font-size:clamp(17px,1.42vw,23px);line-height:1.25;letter-spacing:-.035em;font-weight:450;color:#191917;transition:color .2s}
+ .menuSectorItem:last-child{border-bottom:0}
+ .menuSectorItem svg{flex:none;width:20px;height:20px;transition:transform .22s ease,color .22s ease}
+ .menuSectorItem:hover,.menuSectorItem:focus-visible,.menuSectorItem.is-active{color:#111}
+ .menuSectorItem.is-active span{font-weight:530}
+ .menuSectorItem:hover svg,.menuSectorItem:focus-visible svg,.menuSectorItem.is-active svg{transform:translateX(3px);color:#8c643d}
  .menuPack{display:block;margin-bottom:26px}.menuPack img{max-height:31vh;object-fit:cover}.menuBack{display:none}
  @keyframes drawerIn{from{transform:translateX(-102%)}to{transform:none}}
  @keyframes panelIn{from{opacity:.1;transform:translateX(-20px)}to{opacity:1;transform:none}}

@@ -284,7 +284,8 @@ function buildFaqGuidePage({ lang, domain, base, assetVer, icon, DATA, names, mo
         description: desc,
         inLanguage: en ? 'en' : 'tr',
         datePublished: '2026-12-24',
-        dateModified: '2026-12-24',
+        dateModified: '2026-12-26',
+        lastReviewed: '2026-12-26',
         author: { '@id': domain + '#founder' },
         reviewedBy: { '@id': domain + '#founder' },
         publisher: { '@id': domain + '#organization' },
@@ -300,6 +301,9 @@ function buildFaqGuidePage({ lang, domain, base, assetVer, icon, DATA, names, mo
         description: desc,
         inLanguage: en ? 'en' : 'tr',
         isPartOf: { '@id': domain + '#website' },
+        author: { '@id': domain + '#founder' },
+        reviewedBy: { '@id': domain + '#founder' },
+        lastReviewed: '2026-12-26',
         about: { '@id': domain + '#organization' },
         breadcrumb: { '@id': url + '#breadcrumb' }
       },
@@ -320,9 +324,20 @@ function buildFaqGuidePage({ lang, domain, base, assetVer, icon, DATA, names, mo
     ]
   };
 
+  const sectorSubItems = en ? [
+    ['condiment-and-waste-stations.html', 'Condiment & Waste Stations'],
+    ['waiter-and-service-stations.html', 'Waiter & Service Stations'],
+    ['coffee-bar-and-service-counters.html', 'Coffee Bar & Service Counters']
+  ] : [
+    ['cafeler-icin-self-servis-servanti.html', 'Cafeler için Self Servis Servantı'],
+    ['restaurantlar-icin-garson-servanti.html', 'Restaurantlar için Garson Servantı'],
+    ['cafeler-icin-kahve-servis-bankosu.html', 'Cafeler için Kahve Servis Bankosu']
+  ];
+
   const navItems = en ? [
     ['office-coffee-stations.html', 'Coffee Stations'],
     ['reception-desks.html', 'Reception Desks'],
+    ['#sectors', 'Sectors', sectorSubItems],
     ['architectural-finishes.html', 'Finishes'],
     ['project-suites.html', 'Project Suites'],
     ['trade-and-cad-library.html', 'Trade & CAD'],
@@ -330,6 +345,7 @@ function buildFaqGuidePage({ lang, domain, base, assetVer, icon, DATA, names, mo
   ] : [
     ['kahve-koseleri.html', 'Kahve Köşeleri'],
     ['karsilama-bankolari.html', 'Karşılama Bankoları'],
+    ['#sektorler', 'Sektörler', sectorSubItems],
     ['mimari-yuzeyler.html', 'Yüzeyler'],
     ['proje-paketleri.html', 'Proje Paketleri'],
     ['mimar-ve-bayi-kutuphanesi.html', 'Mimar & CAD'],
@@ -342,6 +358,7 @@ function buildFaqGuidePage({ lang, domain, base, assetVer, icon, DATA, names, mo
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#12110f">
+<meta name="author" content="Barış Bağırlar">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <title>${escXml(title)} | POURBLOCK</title>
 <meta name="description" content="${escXml(desc)}">
@@ -367,6 +384,8 @@ function buildFaqGuidePage({ lang, domain, base, assetVer, icon, DATA, names, mo
 <link rel="llms-txt" href="${domain}llms.txt">
 <link rel="llms-txt" hreflang="en" href="${domain}llms-en.txt">
 <link rel="llms-txt" hreflang="tr" href="${domain}llms-tr.txt">
+<link rel="me" href="https://www.linkedin.com/in/barisbagirlar">
+<link rel="author" href="https://www.linkedin.com/in/barisbagirlar">
 <link rel="icon" type="image/svg+xml" href="${base}media/favicon.svg">
 <link rel="icon" type="image/png" href="${base}media/logo.png">
 <link rel="stylesheet" href="${base}css/fonts.css?v=${assetVer}">
@@ -409,7 +428,30 @@ function buildFaqGuidePage({ lang, domain, base, assetVer, icon, DATA, names, mo
   .brand-link svg { width: 22px; height: 22px; display: block; }
   .primary-nav { display: flex; align-items: center; gap: 18px; }
   .nav-link { font-size: 13px; font-weight: 500; text-decoration: none; color: #3d3c37; white-space: nowrap; }
-  .nav-link:hover { color: var(--pb-brass); }
+  .nav-link:hover, .nav-drop-btn:hover, .nav-drop.open .nav-drop-btn { color: var(--pb-brass); }
+  .nav-drop { position: relative; display: inline-flex; align-items: center; }
+  .nav-drop-btn {
+    display: inline-flex; align-items: center; gap: 4px; background: none; border: 0; padding: 0;
+    cursor: pointer; font: 500 13px/1.2 var(--pb-font); color: #3d3c37; white-space: nowrap;
+  }
+  .nav-drop-btn svg { width: 13px; height: 13px; transition: transform 0.2s ease; }
+  .nav-drop:hover .nav-drop-btn svg, .nav-drop:focus-within .nav-drop-btn svg, .nav-drop.open .nav-drop-btn svg { transform: rotate(180deg); }
+  .nav-drop-panel {
+    display: none; position: absolute; top: calc(100% + 14px); left: 50%; transform: translateX(-50%);
+    min-width: 316px; background: #ffffff; border: 1px solid var(--pb-line); border-radius: 12px;
+    padding: 6px 18px; box-shadow: 0 18px 40px rgba(25, 25, 23, 0.14); z-index: 100;
+  }
+  .nav-drop-panel::before { content: ''; position: absolute; left: 0; right: 0; top: -16px; height: 16px; }
+  .nav-drop:hover .nav-drop-panel, .nav-drop:focus-within .nav-drop-panel, .nav-drop.open .nav-drop-panel { display: block; }
+  .nav-drop-panel a {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    padding: 13px 0; border-bottom: 1px solid #ecebe6; text-decoration: none;
+    font: 450 14.5px/1.25 var(--pb-font); letter-spacing: -0.02em; color: #191917; white-space: nowrap;
+  }
+  .nav-drop-panel a:last-child { border-bottom: 0; }
+  .nav-drop-panel a:hover { color: var(--pb-brass); }
+  .nav-drop-panel a svg { width: 16px; height: 16px; flex: none; transition: transform 0.2s ease; }
+  .nav-drop-panel a:hover svg { transform: translateX(3px); }
   .lang-pill {
     display: inline-flex; align-items: center; justify-content: center;
     min-width: 40px; height: 32px; padding: 0 10px; border: 1px solid var(--pb-line);
@@ -508,6 +550,15 @@ function buildFaqGuidePage({ lang, domain, base, assetVer, icon, DATA, names, mo
       flex-direction: column; align-items: stretch; padding: 14px 24px 20px; gap: 12px;
     }
     .primary-nav.open { display: flex; }
+    .primary-nav .nav-drop { flex-direction: column; align-items: stretch; }
+    .primary-nav .nav-drop-btn { justify-content: space-between; width: 100%; padding: 4px 0; font-size: 14px; }
+    .primary-nav .nav-drop-panel {
+      position: static; transform: none; min-width: 0; box-shadow: none;
+      margin-top: 8px; padding: 4px 14px; display: none;
+    }
+    .primary-nav .nav-drop-panel::before { content: none; }
+    .primary-nav .nav-drop.open .nav-drop-panel { display: block; }
+    .primary-nav .nav-drop-panel a { white-space: normal; font-size: 14px; padding: 11px 0; }
   }
   @media (max-width: 560px) {
     .kw-container { padding: 0 16px; }
@@ -525,7 +576,9 @@ function buildFaqGuidePage({ lang, domain, base, assetVer, icon, DATA, names, mo
     <div class="kw-container header-inner">
       <a aria-label="POURBLOCK ${en ? 'Home' : 'Ana sayfa'}" class="brand-link" href="${homeHref}" translate="no">${icon}<span>POURBLOCK</span></a>
       <nav id="primary-nav" class="primary-nav" aria-label="${en ? 'Primary navigation' : 'Ana menü'}">
-        ${navItems.map(([href, label]) => `<a class="nav-link" href="${href}">${escXml(label)}</a>`).join('')}
+        ${navItems.map(([href, label, children]) => children
+          ? `<div class="nav-drop"><button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true"><span>${escXml(label)}</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button><div class="nav-drop-panel">${children.map(([chHref, chLbl]) => `<a href="${chHref}"><span>${escXml(chLbl)}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></a>`).join('')}</div></div>`
+          : `<a class="nav-link" href="${href}">${escXml(label)}</a>`).join('')}
         <a class="lang-pill" href="${otherHref}" hreflang="${en ? 'tr' : 'en'}" translate="no">${en ? 'TR' : 'EN'}</a>
       </nav>
       <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="${en ? 'Toggle menu' : 'Menüyü aç/kapat'}">
@@ -551,7 +604,7 @@ function buildFaqGuidePage({ lang, domain, base, assetVer, icon, DATA, names, mo
           <span>${en ? '20 Models · 240 Configurations' : '20 Model · 240 Konfigürasyon'}</span>
           <span>${en ? '60 DXF · 180 SVG · 480 A4 Sheets' : '60 DXF · 180 SVG · 480 A4 Föy'}</span>
           <span>${en ? `${qCounter} Verified Q&As` : `${qCounter} Doğrulanmış Soru-Cevap`}</span>
-          <span>${en ? 'Updated: 2026-12-24' : 'Güncelleme: 24.12.2026'}</span>
+          <span>${en ? 'Updated: 2026-12-26' : 'Güncelleme: 26.12.2026'}</span>
           <span>${en ? 'Reviewed by:' : 'Hazırlayan:'} <a href="https://www.linkedin.com/in/barisbagirlar" rel="me noopener noreferrer" target="_blank">Barış Bağırlar ↗</a></span>
         </div>
         <nav class="toc-bar" aria-label="${en ? 'Guide sections' : 'Rehber bölümleri'}">${tocLinks}</nav>
@@ -714,6 +767,24 @@ function buildFaqGuidePage({ lang, domain, base, assetVer, icon, DATA, names, mo
         t.setAttribute('aria-expanded', String(open));
       });
     }
+    document.querySelectorAll('.nav-drop').forEach(function (drop) {
+      const btn = drop.querySelector('.nav-drop-btn');
+      if (!btn) return;
+      btn.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        const open = drop.classList.toggle('open');
+        btn.setAttribute('aria-expanded', String(open));
+      });
+    });
+    document.addEventListener('click', function (ev) {
+      document.querySelectorAll('.nav-drop.open').forEach(function (drop) {
+        if (!drop.contains(ev.target)) {
+          drop.classList.remove('open');
+          const btn = drop.querySelector('.nav-drop-btn');
+          if (btn) btn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
   })();
   </script>
   <script src="${base}js/concierge-kb.js?v=${assetVer}"></script>
