@@ -73,6 +73,111 @@ const HUBS = [
     ]
   },
   {
+    key: 'self-servis-servanti',
+    route: 'self-servis-servanti',
+    enRoute: 'condiment-and-waste-stations',
+    trRoute: 'cafeler-icin-self-servis-servanti',
+    enSlug: 'condiment-and-waste-stations.html',
+    trSlug: 'tr/cafeler-icin-self-servis-servanti.html',
+    visual: 'media/rooms/PB-CW-01_2.webp',
+    imgW: 1920,
+    imgH: 1080,
+    enNav: 'Condiment & Waste Stations',
+    trNav: 'Cafeler için Self Servis Servantı',
+    enTitle: 'Cafe Condiment & Waste Stations — Napkin, Lid & Bins',
+    trTitle: 'Cafeler için Self Servis Servantı & Atık Üniteleri',
+    enDesc: 'Commercial cafe self-service condiment and waste stations with recessed napkin, sugar, stirrer, cup-lid bays, ice-dump drains and dual/triple roll-out bins.',
+    trDesc: 'Cafeler için peçete, şeker, karıştırıcı, bardak kapağı düzenleyicili, sıvı dökme ızgaralı ve çek-çıkar ayrıştırmalı çöp hazneli self servis servant modelleri.',
+    enH1: 'Condiment & Waste Stations for Specialty Cafes & Bakeries',
+    trH1: 'Cafeler İçin Self Servis Servantı — Peçete, Şeker, Kapak ve Atık Ünitesi',
+    enAlt: 'Organizer 120 — Cafe self-service condiment and waste station by POURBLOCK',
+    trAlt: 'Organizer 120 — POURBLOCK cafe self servis servantı ve atık ayrıştırma ünitesi',
+    enIntro: 'POURBLOCK Condiment & Waste Stations keep specialty cafe exit counters organized and dry: recessed chutes hold cup lids, folded napkins, wooden stirrers, straws, and sugar sachets above flush stainless waste drops and 50–60 L roll-out bins. Available with optional stainless ice/liquid dump sinks (Sortline PB-CW-02) in 3 widths and 4 MDFLAM finishes.',
+    trIntro: 'POURBLOCK Cafeler için Self Servis Servantı serisi; bardak kapağı, peçete, şeker ve karıştırıcı gözlerini tezgâhtaki paslanmaz çöp kapakları ve çek-çıkar 50–60 L atık kovalarıyla tek mobilyada toplar. Sıvı/buz dökme ızgaralı ve 3’lü atık ayrıştırmalı seçeneklerle 3 genişlik (S/M/L) ve 4 yüzeyde 1:1 CAD çizimleriyle üretilir.',
+    faqsEn: [
+      ['What consumables fit inside POURBLOCK Condiment & Waste Stations?', 'Upper organizer bays accommodate 4 cup-lid/sleeve stacks, folded kraft napkins, wooden stirrers, straws, and sugar/sweetener sachets, customizable to your cup rim diameters prior to fabrication.'],
+      ['How is liquid/ice waste handled in iced-beverage cafes?', 'Sortline (PB-CW-02) integrates a left-hand perforated stainless dump sink piped either to a 20 L internal removable catch tank or directly to a Ø40 mm floor drain so waste bags stay dry.'],
+      ['What capacity waste bins fit inside the lower doors?', 'Organizer (PB-CW-01) houses twin 60 L wheeled bins behind double soft-close doors, while Sortline (PB-CW-02) accommodates three 50 L roll-out sorting containers for cups, lids, and general waste.'],
+      ['How does a Condiment & Waste Station differ from a Coffee Bar Counter?', 'Condiment & Waste Stations are customer-facing self-service finishing and waste-sorting cabinets without espresso machine 380V power, milk fridges, or POS checkout hardware found on Coffee Bar Counters.']
+    ],
+    faqsTr: [
+      ['Self servis servantında hangi tüketim malzemeleri için bölüm bulunur?', 'Üst düzenleyici konsol; bardak kapakları, karton kılıflar, katlı peçete, ahşap karıştırıcı, pipet ve şeker-tatlandırıcı paketleri için ayrılmış gözlere sahiptir ve kapak çapınıza göre uyarlanır.'],
+      ['Buzlu içecek artıkları çöp poşetlerini ıslatmadan nasıl tahliye edilir?', 'Sortline (PB-CW-02) modelinin sol ucundaki paslanmaz delikli dökme ızgarası, kalan buz ve sıvıyı alttaki 20 L tahliye bidonuna veya opsiyonel Ø40 mm zemin giderine aktararak çöp kovalarını kuru tutar.'],
+      ['Alt dolapların içine kaç litrelik çöp konteynerleri sığar?', 'Organizer (PB-CW-01) çift kapak arkasında 2 adet 60 L tekerlekli kova, Sortline (PB-CW-02) ise kâğıt bardak, plastik kapak ve genel atık için 3 adet 50 L raylı ayrıştırma kovası barındırır.'],
+      ['Self servis servantı ile kahve servis bankosu arasındaki fark nedir?', 'Self servis servantı yalnızca müşterinin peçete, şeker, kapak alıp çöpünü ayrıştırdığı ünitedir; kahve servis bankosu ise espresso makinesi, süt soğutucu, pasta vitrini ve kasa altyapısını taşıyan aktif barista bankosudur.']
+    ]
+  },
+  {
+    key: 'garson-servanti',
+    route: 'garson-servanti',
+    enRoute: 'waiter-and-service-stations',
+    trRoute: 'restaurantlar-icin-garson-servanti',
+    enSlug: 'waiter-and-service-stations.html',
+    trSlug: 'tr/restaurantlar-icin-garson-servanti.html',
+    visual: 'media/rooms/PB-WS-01_2.webp',
+    imgW: 1920,
+    imgH: 1080,
+    enNav: 'Waiter & Service Stations',
+    trNav: 'Restaurantlar için Garson Servantı',
+    enTitle: 'Restaurant Waiter Stations — Cutlery & Plate Service',
+    trTitle: 'Restaurantlar için Garson Servantı ve Servis Üniteleri',
+    enDesc: 'Restaurant waiter and service stations with partitioned cutlery drawers, 60 kg plate cupboards, concealed POS rims, tray slots and carafe chillers.',
+    trDesc: 'Restoran ve otel salonları için bölmeli çatal-bıçak çekmeceli, 60 kg tabak raflı, gizli POS bölmeli, dikey tepsi yuvalı ve karaf soğutuculu garson servantları.',
+    enH1: 'Restaurant Waiter Stations & Floor Service Cabinets',
+    trH1: 'Restaurantlar İçin Garson Servantı — Çatal, Bıçak, Tabak ve Servis Ünitesi',
+    enAlt: 'Maitre 140 — Architectural restaurant waiter service station by POURBLOCK',
+    trAlt: 'Maitre 140 — POURBLOCK restoran garson servantı ve salon servis ünitesi',
+    enIntro: 'POURBLOCK Waiter & Service Stations equip restaurant dining rooms for quiet, rapid table turnover: 6-compartment partitioned cutlery drawers, 60 kg heavy-duty plate and stemware shelves, vertical tray/menu slots, concealed POS tablet & receipt-printer rims (Maitre PB-WS-01), and optional 45 cm carafe chiller bays (Bistropass PB-WS-02).',
+    trIntro: 'POURBLOCK Restaurantlar için Garson Servantı koleksiyonu; salonda sessiz ve hızlı masa dönüşü için 6 gözlü çatal-bıçak çekmeceleri, 60 kg ağır porselen tabak rafları, dikey tepsi-menü yuvası, kamaşmasız POS/adisyon siperliği (Maitre PB-WS-01) ve 45 cm karaf soğutucu bölmesi (Bistropass PB-WS-02) sunar.',
+    faqsEn: [
+      ['How are cutlery, steak knives, and cloth napkins organized inside waiter stations?', 'Both waiter stations feature full-extension Samet soft-close drawers with 6-compartment acoustic felt or ABS dividers sized for dinner forks, knives, spoons, dessert cutlery, and folded linen.'],
+      ['Can a restaurant POS tablet and thermal receipt printer be hidden from diners?', 'Yes. Maitre (PB-WS-01) uses a 200 mm three-sided privacy rim with glare-free 3000K task LED and an internal Ø60 mm cable spine so screens never cast bright light into the dining room.'],
+      ['What plate load and glassware capacity do lower cupboards support?', 'Lower cupboards are built from 100% 18 mm Grade-1 MDFLAM with reinforced 60 kg shelf supports sized for heavy ceramic charger plates, side plates, and stemware racks.'],
+      ['Does POURBLOCK offer a waiter station with a chilled water/carafe fridge?', 'Yes. Bistropass (PB-WS-02, 160/180/200 cm) integrates a ventilated 450 mm glass-front under-counter chiller bay beside 4 cutlery drawers and a brass-railed upper service gallery.']
+    ],
+    faqsTr: [
+      ['Garson servantında çatal, bıçak, kaşık ve peçeteler nasıl muhafaza edilir?', 'Her iki garson servantında da yemek çatalı, bıçağı, kaşığı, tatlı takımı ve katlı kumaş peçeteler için 6 gözlü sessiz keçe/ABS bölücülü tam açılım Samet frenli çekmeceler bulunur.'],
+      ['Restoran içi POS adisyon tableti ve fiş yazıcısı misafir gözünden gizlenebiliyor mu?', 'Evet. Maitre (PB-WS-01) modelindeki 20 cm yüksekliğinde üç kenarlı siperlik ve kamaşmasız 3000K iç aydınlatma, ekran ışığının loş yemek salonuna sızmasını önler ve kabloları gizli bacadan zemine indirir.'],
+      ['Alt dolaplar ağır porselen tabak ve kuver stokunu taşıyabiliyor mu?', '%100 18 mm 1. sınıf MDFLAM gövde ve 60 kg yük taşıma kapasiteli takviyeli raflar sayesinde büyük boy servis tabakları, kuver tabakları ve kadeh sepetleri güvenle depolanır.'],
+      ['Soğuk su sürahisi ve şişe için soğutucu yuvalı garson servantı var mı?', 'Evet. Bistropass (PB-WS-02, 160/180/200 cm) modelinde 4 çatal-bıçak çekmecesi ve pirinç korkuluklu servis galerisinin yanında 45 cm menfezli cam kapaklı karaf soğutucu yuvası yer alır.']
+    ]
+  },
+  {
+    key: 'kahve-servis-bankosu',
+    route: 'kahve-servis-bankosu',
+    enRoute: 'coffee-bar-and-service-counters',
+    trRoute: 'cafeler-icin-kahve-servis-bankosu',
+    enSlug: 'coffee-bar-and-service-counters.html',
+    trSlug: 'tr/cafeler-icin-kahve-servis-bankosu.html',
+    visual: 'media/rooms/PB-CB-01_2.webp',
+    imgW: 1920,
+    imgH: 1080,
+    enNav: 'Coffee Bar & Service Counters',
+    trNav: 'Cafeler için Kahve Servis Bankosu',
+    enTitle: 'Cafe Coffee Bar & Service Counters — Espresso & POS',
+    trTitle: 'Cafeler için Kahve Servis Bankosu — Espresso & Kasa',
+    enDesc: 'Cafe coffee bar counters integrating 2-3 group espresso prep, milk-fridge bays, knock-box/rinser plumbing chase, glass pastry showcase and POS pickup.',
+    trDesc: 'Cafeler için espresso hazırlama, süt soğutucu, posa-tesisat kanalı, cam teşhir vitrini, ödeme alma ve sipariş teslimini birleştiren ana bankolar.',
+    enH1: 'Coffee Bar & Service Counters — Active Barista, Display & POS Counters',
+    trH1: 'Cafeler İçin Kahve Servis Bankosu — Hazırlık, Ödeme, Teşhir ve Teslim',
+    enAlt: 'Roastery 300 — Specialty cafe coffee bar and service counter by POURBLOCK',
+    trAlt: 'Roastery 300 — POURBLOCK cafe kahve servis bankosu ve cam teşhir vitrini',
+    enIntro: 'POURBLOCK Coffee Bar & Service Counters are active front-of-house production and retail counters—technically distinct from condiment or waiter stations. Engineered with 80–85 cm working depth, they combine reinforced 90 cm espresso preparation worktops, knock-box and pitcher-rinser cutouts, 380V/water/drain chases, 600 mm milk-fridge bays, illuminated glass pastry showcases, and elevated 110–112 cm POS checkout and order pickup ledges.',
+    trIntro: 'POURBLOCK Cafeler için Kahve Servis Bankosu serisi, teknik donanımı ve iş akışıyla servant ünitelerinden tamamen farklı aktif ana işletme bankolarıdır. 80–85 cm derinlikte; çift gruplu espresso makinesi ve öğütücü tezgâhı, posa çekmecesi/pitcher rinser kesimleri, 380V/su/gider tesisat şaftı, 600 mm süt soğutucu yuvaları, 3000K LED cam teşhir vitrini ve 110–112 cm kasa-teslim etejerini tek mimaride birleştirir.',
+    faqsEn: [
+      ['How is a Coffee Bar & Service Counter technically different from a Servant / Station?', 'Unlike passive condiment or waiter stations, a Coffee Bar Counter is an active production and sales counter carrying commercial espresso machine loads, knock-box and rinser cutouts, 380V/230V/plumbing/drain chases, 600 mm milk-fridge bays, illuminated glass pastry vitrines, and POS checkout + drink pickup ledges.'],
+      ['Can the glass pastry vitrine be ordered as ambient or refrigerated?', 'Yes. Both Roastery (PB-CB-01) and Cornerbar (PB-CB-02) accommodate either an ambient dry-bakery glass showcase or a ventilated chilled display unit coordinated in shop drawings.'],
+      ['How are espresso plumbing, water filtration, drainage, and 380V power routed?', 'Both models include an unobstructed internal MEP service chase behind the barista wing aligned with floor plumbing, drain traps, water filtration cartridges, and 380V/230V circuits.'],
+      ['How does Cornerbar L-340 prevent ordering and drink-pickup queues from colliding?', 'Cornerbar L-340 places POS ordering, payment, and pastry display on the 340 cm front elevation while dedicating the 200 cm perpendicular return wing strictly to barista extraction and pickup flow.']
+    ],
+    faqsTr: [
+      ['Kahve servis bankosu teknik olarak self servis veya garson servantından nasıl ayrılır?', 'Servantlar ikmal, çöp veya ekipman saklama üniteleriyken kahve servis bankosu; 380V/su/gider altyapısı, posa çekmecesi ve pitcher rinser kesimleri, 600 mm süt soğutucu yuvaları, cam pasta teşhir vitrini ve kasa-sipariş teslim etejerini taşıyan aktif üretim ve satış bankosudur.'],
+      ['Bankodaki gömme cam teşhir vitrini kuru pastane veya soğutmalı olarak seçilebilir mi?', 'Evet. Roastery (PB-CB-01) ve Cornerbar (PB-CB-02) modellerindeki gömme temperli cam vitrin, projenize göre kuru teşhir (kuruvasan/kurabiye/paket kahve) veya soğutmalı pasta vitrini altyapısına göre uyarlanır.'],
+      ['Espresso makinesi, arıtma, pis su gideri ve trifaze elektrik hatları nasıl gizlenir?', 'Barista hazırlık kanadının arkasında temiz su, arıtma filtresi, Ø40/50 mm pis su gideri ve 380V/230V elektrik hatlarının zemin buatından doğrudan makine altına ulaştığı gizli tesisat şaftı bulunur.'],
+      ['L-köşe kahve servis bankosu kasa sırası ile kahve bekleyenleri nasıl ayırır?', 'Cornerbar L-340 modelinde ödeme, kasa ve ürün teşhiri 340 cm ana ön cephede konumlanırken barista espresso üretimi ve süt soğutma 200 cm’lik dik dönüş koluna alınarak kalabalık çakışması engellenir.']
+    ]
+  },
+  {
     key: 'malzemeler',
     route: 'malzemeler',
     enRoute: 'architectural-finishes',
@@ -162,8 +267,8 @@ const HUBS = [
     trH1: 'Mimar, İç Mimar ve Proje Paydaşları İçin 1:1 CAD & Şartname Kütüphanesi',
     enAlt: 'Nova Portal architectural interior and CAD specification package by POURBLOCK',
     trAlt: 'Nova Portal mimari uygulama ve POURBLOCK 1:1 CAD teknik şartname paketi',
-    enIntro: 'POURBLOCK provides open, registration-free technical documentation for architects, interior designers, MEP engineers, and fit-out contractors: 42 true-scale 1:1 millimeter AutoCAD R2000 DXF files (14 models × 3 widths), 126 orthographic SVG views (front elevation, side section, plan), and 336 single-page printable A4 specification sheets across all four finishes.',
-    trIntro: 'POURBLOCK; mimarlar, iç mimarlar, mekanik-elektrik proje müellifleri ve uygulama yüklenicileri için üyelik gerektirmeyen açık teknik arşiv sunar: 14 modelin 3 genişliği için 42 adet gerçek 1:1 milimetre ölçekli AutoCAD R2000 DXF çizimi, 126 adet ortografik SVG görünüş (ön, yan, plan) ve 4 yüzey için 336 adet tek sayfa A4 teknik şartname föyü.',
+    enIntro: 'POURBLOCK provides open, registration-free technical documentation for architects, interior designers, MEP engineers, and fit-out contractors: 60 true-scale 1:1 millimeter AutoCAD R2000 DXF files (20 models × 3 widths), 180 orthographic SVG views (front elevation, side section, plan), and 480 single-page printable A4 specification sheets across all four finishes.',
+    trIntro: 'POURBLOCK; mimarlar, iç mimarlar, mekanik-elektrik proje müellifleri ve uygulama yüklenicileri için üyelik gerektirmeyen açık teknik arşiv sunar: 20 modelin 3 genişliği için 60 adet gerçek 1:1 milimetre ölçekli AutoCAD R2000 DXF çizimi, 180 adet ortografik SVG görünüş (ön, yan, plan) ve 4 yüzey için 480 adet tek sayfa A4 teknik şartname föyü.',
     faqsEn: [
       ['What layer structure and scale are used in POURBLOCK DXF CAD files?', 'All 42 DXF files are authored in AutoCAD R2000 ASCII format at 1:1 millimeter scale ($INSUNITS = 4) with separated layers for outer geometry, recessed LED channels, appliance clearances, and dimensions.'],
       ['Do architects need to register an account to download CAD drawings or A4 sheets?', 'No. All DXF files, orthographic SVGs, and 336 printable A4 data sheets are directly accessible without paywalls or mandatory registration so specifiers can place blocks straight into tender drawings.'],
@@ -195,8 +300,15 @@ function buildHubStatic(hub, { en, domain, base, DATA, STUDIO, ASSETS, names, mo
   let extraImages = [{ loc: domain + hub.visual, title: (en ? hub.enTitle : hub.trTitle) + ' — POURBLOCK' }];
 
   const pFile = p => (en ? p.enSlug : p.trSlug) + '.html';
-  if (hub.key === 'kahve' || hub.key === 'bankolar') {
-    const catName = hub.key === 'kahve' ? 'coffee' : 'reception';
+  const catHubMap = {
+    kahve: ['coffee', '8 Commercial Coffee Station Models', '8 Kurumsal Kahve Köşesi Modeli'],
+    bankolar: ['reception', '6 Architectural Reception Desk Models', '6 Mimari Karşılama Bankosu Modeli'],
+    'self-servis-servanti': ['condiment', 'Cafe Condiment & Waste Station Models', 'Cafeler İçin Self Servis Servantı Modelleri'],
+    'garson-servanti': ['waiter', 'Restaurant Waiter & Service Station Models', 'Restaurantlar İçin Garson Servantı Modelleri'],
+    'kahve-servis-bankosu': ['bar', 'Cafe Coffee Bar & Service Counter Models', 'Cafeler İçin Kahve Servis Bankosu Modelleri']
+  };
+  if (catHubMap[hub.key]) {
+    const [catName, enHeading, trHeading] = catHubMap[hub.key];
     const indices = displayOrder.filter(i => P[i].category === catName);
     listItems = indices.map((i, pos) => {
       const p = P[i], fName = pFile(p);
@@ -207,7 +319,7 @@ function buildHubStatic(hub, { en, domain, base, DATA, STUDIO, ASSETS, names, mo
       const p = P[i], u = pFile(p);
       return `<tr><td><a href="${u}">${escXml(modelName(i, en))}</a></td><td>${p.sku}</td><td>${escXml(names[i][en ? 2 : 1])}</td><td>${p.sizes.join(' / ')} cm</td><td>${p.d} × ${p.h} cm</td><td>${p.defaultFinish}</td></tr>`;
     }).join('');
-    bodyHtml = `<h2>${en ? (catName === 'coffee' ? '8 Commercial Coffee Station Models' : '6 Architectural Reception Desk Models') : (catName === 'coffee' ? '8 Kurumsal Kahve Köşesi Modeli' : '6 Mimari Karşılama Bankosu Modeli')}</h2>`
+    bodyHtml = `<h2>${en ? enHeading : trHeading}</h2>`
       + `<div class="table-wrap" style="overflow-x:auto"><table><thead><tr><th>Model</th><th>SKU</th><th>${en ? 'Configuration & Role' : 'Mimari Kurgusu'}</th><th>${en ? 'Widths (S / M / L)' : 'Genişlik (S / M / L)'}</th><th>${en ? 'D × H' : 'D × Y'}</th><th>${en ? 'Default' : 'Yüzey'}</th></tr></thead><tbody>${rows}</tbody></table></div>`;
   } else if (hub.key === 'malzemeler') {
     extraImages = F.map(f => ({
@@ -250,8 +362,8 @@ function buildHubStatic(hub, { en, domain, base, DATA, STUDIO, ASSETS, names, mo
       const p = P[i], u = pFile(p), mW = p.sizes[1];
       return `<tr><td><a href="${u}">${escXml(modelName(i, en))}</a></td><td>${p.sku}</td><td>${p.sizes.map(w => w * 10).join('/')}</td><td>${p.d * 10}×${p.h * 10}</td><td><a href="${base}technical/dxf/${p.sku}-${mW}cm.dxf">${mW}cm DXF</a></td></tr>`;
     }).join('');
-    bodyHtml = `<h2>${en ? '1:1 Millimeter AutoCAD DXF & Specification Schedule (14 Models)' : '1:1 Milimetre AutoCAD DXF ve Teknik Şartname Cetveli (14 Model)'}</h2>`
-      + `<p><a href="${base}technical/index.html">${en ? 'Open Complete 504-File Technical Archive (42 DXF + 126 SVG + 336 A4 Sheets) →' : '504 Dosyalık Tam Teknik Arşivi Aç (42 DXF + 126 SVG + 336 A4 Föy) →'}</a></p>`
+    bodyHtml = `<h2>${en ? '1:1 Millimeter AutoCAD DXF & Specification Schedule (20 Models)' : '1:1 Milimetre AutoCAD DXF ve Teknik Şartname Cetveli (20 Model)'}</h2>`
+      + `<p><a href="${base}technical/index.html">${en ? 'Open Complete 720-File Technical Archive (60 DXF + 180 SVG + 480 A4 Sheets) →' : '720 Dosyalık Tam Teknik Arşivi Aç (60 DXF + 180 SVG + 480 A4 Föy) →'}</a></p>`
       + `<div class="table-wrap" style="overflow-x:auto"><table><thead><tr><th>Model</th><th>SKU</th><th>${en ? 'S/M/L (mm)' : 'S/M/L (mm)'}</th><th>${en ? 'D×H (mm)' : 'D×Y (mm)'}</th><th>CAD DXF</th></tr></thead><tbody>${cadRows}</tbody></table></div>`;
   }
 

@@ -63,6 +63,9 @@ function buildContactPage({ lang, domain, base, assetVer, icon, DATA, names, mod
   const navItems = en ? [
     ['office-coffee-stations.html', 'Coffee Stations'],
     ['reception-desks.html', 'Reception Desks'],
+    ['condiment-and-waste-stations.html', 'Condiment & Waste'],
+    ['waiter-and-service-stations.html', 'Waiter Stations'],
+    ['coffee-bar-and-service-counters.html', 'Coffee Bars'],
     ['architectural-finishes.html', 'Finishes'],
     ['project-suites.html', 'Project Suites'],
     ['trade-and-cad-library.html', 'Trade & CAD'],
@@ -70,6 +73,9 @@ function buildContactPage({ lang, domain, base, assetVer, icon, DATA, names, mod
   ] : [
     ['kahve-koseleri.html', 'Kahve Köşeleri'],
     ['karsilama-bankolari.html', 'Karşılama Bankoları'],
+    ['cafeler-icin-self-servis-servanti.html', 'Self Servis Servantı'],
+    ['restaurantlar-icin-garson-servanti.html', 'Garson Servantı'],
+    ['cafeler-icin-kahve-servis-bankosu.html', 'Kahve Servis Bankosu'],
     ['mimari-yuzeyler.html', 'Yüzeyler'],
     ['proje-paketleri.html', 'Proje Paketleri'],
     ['mimar-ve-bayi-kutuphanesi.html', 'Mimar & CAD'],

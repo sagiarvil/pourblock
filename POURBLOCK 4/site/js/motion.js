@@ -1,6 +1,6 @@
 const reduced=matchMedia('(prefers-reduced-motion: reduce)'),compact=matchMedia('(max-width:1024px)');
 let activeMenu=0,fade,hoverDelay,observer,lastScroll=0,frame=0;
-const parts=()=>[['kahve',t('Kahve Köşesi','Coffee stations')],['bankolar',cat('reception')],['katalog',t('Tüm modeller','All models')],['malzemeler',t('Yüzeyler','Finishes')],['paketler',t('Proje paketleri','Project suites')],['bayi-portali',t('Mimar ve bayi','Trade library')]];
+const parts=()=>[['kahve',t('Kahve Köşesi','Coffee stations')],['bankolar',cat('reception')],['self-servis-servanti',t('Cafeler için Self Servis Servantı','Condiment & Waste Stations')],['garson-servanti',t('Restaurantlar için Garson Servantı','Waiter & Service Stations')],['kahve-servis-bankosu',t('Cafeler için Kahve Servis Bankosu','Coffee Bar & Service Counters')],['katalog',t('Tüm modeller','All models')],['malzemeler',t('Yüzeyler','Finishes')],['paketler',t('Proje paketleri','Project suites')],['bayi-portali',t('Mimar ve bayi','Trade library')]];
 const footDocs=()=>each(en?[['sitemap.xml','Sitemap'],['sitemap-en.xml','Sitemap (EN)'],['sitemap-tr.xml','Sitemap (TR)'],['llms.txt','LLMs.txt'],['llms-en.txt','LLMs (EN)'],['llms-tr.txt','LLMs (TR)']]:[['sitemap.xml','Site Haritası'],['sitemap-tr.xml','Site Haritası (TR)'],['sitemap-en.xml','Site Haritası (EN)'],['llms.txt','LLMs.txt'],['llms-tr.txt','LLM Külliyatı (TR)'],['llms-en.txt','LLM Külliyatı (EN)']],([f,label])=>`<a href="${BASE}${f}">${label}</a>`);
 function topbar(){
  clearTimeout(fade);clearTimeout(hoverDelay);
@@ -8,7 +8,8 @@ function topbar(){
  document.documentElement.classList.remove('locked');
  document.body.classList.toggle('landing',!page);
  const labels=parts(),name=t('Menü','Menu');
- activeMenu=['urun','sartname'].includes(page)?cats.indexOf(P[idx].category):Math.max(0,labels.findIndex(([url])=>page===url));
+ const catRouteMap={coffee:'kahve',reception:'bankolar',condiment:'self-servis-servanti',waiter:'garson-servanti',bar:'kahve-servis-bankosu'};
+ activeMenu=['urun','sartname'].includes(page)?Math.max(0,labels.findIndex(([u])=>u===catRouteMap[P[idx].category])):Math.max(0,labels.findIndex(([url])=>page===url));
  $('#head').innerHTML=`<div class="top">
  <button class="menukey" aria-label="${name}" aria-expanded="false" aria-controls="directory" aria-haspopup="dialog" onclick="menuToggle(true)"><i class="hamburger" aria-hidden="true"><b></b><b></b><b></b></i><span>${name}</span></button>
  ${homeLogo()}<div class="tools"><button class="language" aria-label="${t('English','Türkçe')}" onclick="switchLocale(${!en})">${t('EN','TR')}</button>
@@ -59,17 +60,18 @@ function panel(n,enter=false){
  let [url,heading]=parts()[n],out='';
  activeMenu=n;
  if(r.dataset.n!==String(n)){
-  if(n<=2){
-   let list=modelOrder.filter(i=>n===2||P[i].category===cats[n]);
+  if(n<=5){
+   let list=modelOrder.filter(i=>n===5||P[i].category===cats[n]);
    out=`<div class="tiles">${each(list,i=>productLink(i,`<div>${img(src(i),'')}</div><strong>${title(i)}${ico('next')}</strong>`))}</div>`
-  }else if(n===3){
+  }else if(n===6){
    out=`<div class="menuFin">${each(F,(m,i)=>`<button onclick="applyFinish(${i})">${img(material(i),'')}<span>${loc(m)}</span>${ico('next')}</button>`)}</div><p>${t('Seçtiğiniz yüzey tüm modellere uygulanır.','Your chosen finish will apply to all models.')}</p>`
-  }else if(n===4){
-   out=each(cats,(c,j)=>`<a class="menuPack" href="#/${semanticRoute('paketler/'+c)}">${img(room(c==='coffee'?11:0),'')}<strong>${cat(c)}${ico('next')}</strong></a>`)
+  }else if(n===7){
+   const suiteCats=cats.filter(c=>B.some(b=>b.category===c));
+   out=each(suiteCats,(c,j)=>`<a class="menuPack" href="#/${semanticRoute('paketler/'+c)}">${img(room(c==='coffee'?11:(c==='reception'?0:find(B.find(b=>b.category===c).items[0].sku))),'')}<strong>${cat(c)}${ico('next')}</strong></a>`)
   }else{
    out=`<div class="menuTrade">${img(room(6),'')}${link('arsiv',t('Teknik arşiv','Technical archive')+ico('next'))}${link('bayi-portali',t('Katalog ve iş birliği','Catalogue & enquiries')+ico('next'))}${link('teklif-sepeti',t('Teklif listesi','Quote list')+ico('next'))}</div>`
   }
-  r.innerHTML=`<div class="rightInner"><button class="menuBack" onclick="menuBack()">${ico('prev')}${t('Menü','Menu')}</button><h2>${heading}</h2>${link(url,(n<=2?t('Tümünü gör','View all'):t('Bölümü aç','Explore'))+ico('next'),'navAll')}${out}</div>`;
+  r.innerHTML=`<div class="rightInner"><button class="menuBack" onclick="menuBack()">${ico('prev')}${t('Menü','Menu')}</button><h2>${heading}</h2>${link(url,(n<=5?t('Tümünü gör','View all'):t('Bölümü aç','Explore'))+ico('next'),'navAll')}${out}</div>`;
   r.dataset.n=n;r.scrollTop=0;
  }
  if(enter)d.classList.add('drill');
@@ -104,10 +106,17 @@ compact.addEventListener?.('change',()=>{
  if(!page)runFilm()
 });
 function showcase(){
- return `<section id="families"><div class="highlights">${each([7,10,0,3],i=>productLink(i,`<div class="roomFrame">${img(room(i),title(i))}</div><span>${title(i)}${ico('next')}</span>`,'featureTile'))}</div>
- <div class="seriesHead"><span class="eyebrow">POURBLOCK　/　${t('KOLEKSİYONLAR','COLLECTIONS')}</span><h2>${t('İki koleksiyon, 14 model.','Two collections, 14 models.')}</h2></div>
- <div class="seriesGrid">${each([11,5],(i,j)=>`<a href="#/${semanticRoute(j?'bankolar':'kahve')}" class="series"><div class="roomFrame">${img(room(i),title(i))}</div><div class="seriesInfo"><span class="eyebrow">0${j+1}　/　${j?6:8} ${t('MODEL','MODELS')}</span>
- <h2>${cat(P[i].category)}</h2><p>${!j?t('Ofis, klinik ve ortak kullanım alanları için.','For offices, clinics and shared spaces.'):t('Lobiler, danışma ve hasta kabul alanları için.','For lobbies, information desks and patient reception.')}</p>
+ const seriesDefs=[
+  [11,'kahve',8,t('Ofis, klinik ve ortak kullanım alanları için.','For offices, clinics and shared spaces.')],
+  [5,'bankolar',6,t('Lobiler, danışma ve hasta kabul alanları için.','For lobbies, information desks and patient reception.')],
+  [14,'self-servis-servanti',2,t('Peçete, şeker, karıştırıcı, bardak kapağı ve çöp ayrıştırma için.','For napkins, sugar, stirrers, lids and waste sorting.')],
+  [16,'garson-servanti',2,t('Çatal, bıçak, tabak, peçete ve servis ekipmanları için.','For cutlery, plates, linen and floor service gear.')],
+  [18,'kahve-servis-bankosu',2,t('Kahve hazırlama, ödeme, ürün teşhiri ve sipariş teslimi için.','For espresso prep, POS checkout, display and pickup.')]
+ ];
+ return `<section id="families"><div class="highlights">${each([7,14,16,18],i=>productLink(i,`<div class="roomFrame">${img(room(i),title(i))}</div><span>${title(i)}${ico('next')}</span>`,'featureTile'))}</div>
+ <div class="seriesHead"><span class="eyebrow">POURBLOCK　/　${t('KOLEKSİYONLAR','COLLECTIONS')}</span><h2>${t('Beş koleksiyon, 20 model.','Five collections, 20 models.')}</h2></div>
+ <div class="seriesGrid">${each(seriesDefs,([i,slug,cnt,descText],j)=>`<a href="#/${semanticRoute(slug)}" class="series ${j>=2?'seriesSub':''}"><div class="roomFrame">${img(room(i),title(i))}</div><div class="seriesInfo"><span class="eyebrow">0${j+1}　/　${cnt} ${t('MODEL','MODELS')}</span>
+ <h2>${cat(P[i].category)}</h2><p>${descText}</p>
  <span class="seeSeries">${t('Modelleri gör','View models')}${ico('next')}</span></div></a>`)}</div></section>`
 }
 function revealCards(root){

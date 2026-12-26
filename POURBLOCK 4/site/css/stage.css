@@ -19,8 +19,10 @@
  :is(.featureTile,.series,.shortcuts a,.navAll,.discover):hover svg{transform:translateX(5px)}
  .seriesHead{max-width:1550px;margin:clamp(88px,10vw,195px) auto clamp(42px,5vw,90px);text-align:center}
  .seriesHead h2{margin-top:18px;font-size:clamp(44px,5.4vw,110px)}
- .seriesGrid{grid-template-columns:1fr 1fr;max-width:1550px}
- .series{aspect-ratio:1/1.04;min-height:390px}
+ .seriesGrid{grid-template-columns:repeat(6,minmax(0,1fr));max-width:1550px}
+ .series{grid-column:span 3;aspect-ratio:1/1.04;min-height:390px}
+ .series.seriesSub{grid-column:span 2;min-height:340px}
+ .series.seriesSub .seriesInfo h2{font-size:clamp(24px,2.2vw,42px)}
  .seriesInfo{position:absolute;inset:auto 7% 7%}
  .seriesInfo h2{font-size:clamp(32px,3.35vw,70px);margin-top:12px}
  .seriesInfo p{font-size:clamp(16px,1.23vw,23px);color:white;line-height:1.4}
@@ -43,7 +45,7 @@
  .archive{margin-bottom:70px}.archive h2{margin:18px 0}
  #foot{background:#151513;color:white;padding:70px 0 46px}
  @media(max-width:1010px){.highlights{grid-template-columns:repeat(2,minmax(0,1fr))}.featureTile{aspect-ratio:1.85}.series{aspect-ratio:auto;height:54vw}.seg button,.filelinks,.cardbase,.cardbase .dark,.thumb{font-size:14px}.archiveRow{grid-template-columns:1fr}}
- @media(max-width:800px){.filmTitle h1{font-size:clamp(47px,10.8vw,68px)}.seriesGrid{grid-template-columns:1fr}.series{min-height:450px;height:86vw}.seriesInfo h2{font-size:clamp(30px,7.8vw,48px)}.seeSeries,.discover{min-height:48px;font-size:16px}.filmTitle{bottom:16%}.reel,.reelRight{font-size:13px}}
+  @media(max-width:800px){.filmTitle h1{font-size:clamp(47px,10.8vw,68px)}.seriesGrid{grid-template-columns:1fr}.series,.series.seriesSub{grid-column:auto;min-height:450px;height:86vw}.seriesInfo h2,.series.seriesSub .seriesInfo h2{font-size:clamp(30px,7.8vw,48px)}.seeSeries,.discover{min-height:48px;font-size:16px}.filmTitle{bottom:16%}.reel,.reelRight{font-size:13px}}
  @media(max-width:570px){.seriesHead h2{font-size:39px;text-wrap:balance}.featureTile{aspect-ratio:.89}.featureTile>span{font-size:16px;line-height:1.1;gap:3px}.featureTile svg{width:19px;flex:none}.highlights{gap:12px}.series{min-height:415px}.eyebrow{font-size:11px}.filmTitle h1{font-size:clamp(40px,11.8vw,62px)}.card .sub{min-height:0}.trail{font-size:14px;gap:4px}.browse{gap:6px}.thumb,.labels span,.code,.filelinks,.seg button,.gallery .seg button{font-size:13px}.labels,.card .sub{font-size:15px}.reelRight{gap:8px}.endlinks{gap:20px 10px}.endlinks a:not(.wordmark){font-size:14px}.reel{gap:3px}.materialBand h2{font-size:34px}}
  @media(max-width:370px){.featureTile>span{font-size:14px}.track{width:24px}.reelRight{font-size:11px}.reel{font-size:11px}.menukey{min-width:35px}.info h1{font-size:36px}.filelinks,.thumb,.labels span,.cardbase,.cardbase .dark,.code{font-size:12px}.browse .mono{font-size:10px}.labels{flex-wrap:wrap}}
  @media(max-height:560px) and (min-width:661px){.cinema{min-height:510px}.filmTitle{bottom:17%}.filmTitle h1{font-size:50px;margin:10px 0 18px}.reel,.reelRight{bottom:2%}}

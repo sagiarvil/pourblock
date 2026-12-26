@@ -38,15 +38,15 @@ sm|urlset::before {
 }
 
 sm|sitemapindex::before {
-  content: "POURBLOCK — MASTER XML SITEMAP INDEX  ·  2 Language Partitions (EN Global + TR Türkiye)  ·  40 Canonical URLs  ·  384 Indexed WebP Images  ·  4 MP4 Video Entries";
+  content: "POURBLOCK — MASTER XML SITEMAP INDEX  ·  2 Language Partitions (EN Global + TR Türkiye)  ·  62 Canonical URLs  ·  578 Indexed WebP Images  ·  4 MP4 Video Entries";
 }
 
 sm|urlset::before {
-  content: "POURBLOCK — ENGLISH CANONICAL XML SITEMAP (EN)  ·  20 Canonical URLs (Root + 5 Commercial Hubs + 14 Models)  ·  Hreflang (en / tr / x-default)  ·  192 WebP Images  ·  2 Architectural MP4 Videos";
+  content: "POURBLOCK — ENGLISH CANONICAL XML SITEMAP (EN)  ·  31 Canonical URLs (Root + 8 Commercial Hubs + Contact + FAQ + 20 Models)  ·  Hreflang (en / tr / x-default)  ·  289 WebP Images  ·  2 Architectural MP4 Videos";
 }
 
 sm|urlset[xml|lang="tr"]::before {
-  content: "POURBLOCK — TÜRKÇE KANONİK XML SİTE HARİTASI (TR)  ·  20 Kanonik URL (Ana Sayfa + 5 Ticari Merkez + 14 Model)  ·  Hreflang (tr / en / x-default)  ·  192 WebP Görsel  ·  2 Mimari MP4 Video";
+  content: "POURBLOCK — TÜRKÇE KANONİK XML SİTE HARİTASI (TR)  ·  31 Kanonik URL (Ana Sayfa + 8 Ticari Merkez + İletişim + SSS + 20 Model)  ·  Hreflang (tr / en / x-default)  ·  289 WebP Görsel  ·  2 Mimari MP4 Video";
 }
 
 sm|sitemap,

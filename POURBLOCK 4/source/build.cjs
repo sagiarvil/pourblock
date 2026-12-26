@@ -99,7 +99,8 @@ function staticProduct(i,en,visual,url,base){
  const mName=modelName(i,en),subTitle=names[i][en?2:1],desc=names[i][en?4:3];
  const homeFile='index.html';
  const homeUrl=domain+(en?'':'tr/');
- const catHub=HUBS.find(h=>h.key===(p.category==='coffee'?'kahve':'bankolar'));
+ const catHubMap={coffee:'kahve',reception:'bankolar',condiment:'self-servis-servanti',waiter:'garson-servanti',bar:'kahve-servis-bankosu'};
+ const catHub=HUBS.find(h=>h.key===catHubMap[p.category]);
  const catHref=en?catHub.enSlug:catHub.trSlug.slice(3);
  const catLabel=en?catHub.enNav:catHub.trNav;
  const catUrl=domain+(en?catHub.enSlug:catHub.trSlug);
@@ -223,10 +224,17 @@ function staticHome(en,visual,url,title,desc,base){
  const switchHref=en?'tr/index.html':'../index.html';
  const switchLabel=en?'Turkish (TR)':'English (EN)';
  const intro=en
-  ?'POURBLOCK is an Izmir-based B2B architectural furniture manufacturer producing 14 commercial models across two collections: 8 modular coffee stations and 6 reception desks, each configurable in three widths (S/M/L) and four finishes (FIN-01 to FIN-04) with 1:1 mm DXF and orthographic SVG drawings.'
-  :'POURBLOCK, İzmir merkezli B2B mimari mobilya üreticisidir; iki kurumsal koleksiyonda her biri üç standart genişlikte (S/M/L) ve dört yüzey seçeneğinde (FIN-01–FIN-04) sunulan 8 modüler kahve köşesi ve 6 karşılama bankosunu 1:1 mm DXF ve SVG teknik çizimlerle üretir.';
+  ?'POURBLOCK is an Izmir-based B2B architectural furniture manufacturer producing 20 commercial models across five collections: 8 office coffee stations, 6 reception desks, 2 cafe condiment & waste stations, 2 restaurant waiter stations, and 2 cafe coffee bar & service counters, each configurable in three widths (S/M/L) and four finishes (FIN-01 to FIN-04) with 1:1 mm DXF and orthographic SVG drawings.'
+  :'POURBLOCK, İzmir merkezli B2B mimari mobilya üreticisidir; beş kurumsal koleksiyonda (8 kahve köşesi, 6 karşılama bankosu, 2 cafe self servis servantı, 2 restoran garson servantı, 2 cafe kahve servis bankosu) 20 modeli üç standart genişlikte (S/M/L) ve dört yüzey seçeneğinde (FIN-01–FIN-04) 1:1 mm DXF ve SVG teknik çizimlerle üretir.';
+ const catLabelMap={
+  coffee:en?'Coffee station':'Kahve köşesi',
+  reception:en?'Reception desk':'Karşılama bankosu',
+  condiment:en?'Condiment & Waste Station':'Self Servis Servantı',
+  waiter:en?'Waiter & Service Station':'Garson Servantı',
+  bar:en?'Coffee Bar & Service Counter':'Kahve Servis Bankosu'
+ };
  const tableRows=displayOrder.map(i=>{
-  const p=P[i],u=pFile(p),catLabel=p.category==='coffee'?(en?'Coffee station':'Kahve köşesi'):(en?'Reception desk':'Karşılama bankosu');
+  const p=P[i],u=pFile(p),catLabel=catLabelMap[p.category]||catLabelMap.coffee;
   return `<tr><td><a href="${u}">${modelName(i,en)}</a></td><td>${p.sku}</td><td>${catLabel}</td><td>${p.sizes.join(' / ')} cm</td><td>${p.d} × ${p.h} cm</td><td>${p.defaultFinish}</td></tr>`;
  }).join('');
  const finishList=Object.values(DATA.FINISHES).map(f=>`<dt>${f.code}</dt><dd>${en?f.en:f.tr}</dd>`).join('');
@@ -264,7 +272,10 @@ function make(file,route,title,desc,visual,lang='en',imgW=1536,imgH=864,opts={})
   fallback=staticHome(en,visual,url,title,desc,base);
   images=[
    {loc:domain+'media/film/nova.webp',title:(en?'Nova Portal — Office coffee station':'Nova Portal — Ofis kahve köşesi')+' — POURBLOCK'},
-   {loc:domain+'media/film/monolith.webp',title:(en?'Monolith — Architectural reception desk':'Monolith — Mimari karşılama bankosu')+' — POURBLOCK'}
+   {loc:domain+'media/film/monolith.webp',title:(en?'Monolith — Architectural reception desk':'Monolith — Mimari karşılama bankosu')+' — POURBLOCK'},
+   {loc:domain+'media/rooms/PB-CW-01_2.webp',title:(en?'Organizer 120 — Cafe condiment & waste station':'Organizer 120 — Cafe self servis servantı')+' — POURBLOCK'},
+   {loc:domain+'media/rooms/PB-WS-01_2.webp',title:(en?'Maitre 140 — Restaurant waiter service station':'Maitre 140 — Restoran garson servantı')+' — POURBLOCK'},
+   {loc:domain+'media/rooms/PB-CB-01_2.webp',title:(en?'Roastery 300 — Cafe coffee bar & service counter':'Roastery 300 — Cafe kahve servis bankosu')+' — POURBLOCK'}
   ];
   videos=[
    {
@@ -303,7 +314,8 @@ function make(file,route,title,desc,visual,lang='en',imgW=1536,imgH=864,opts={})
    title:`${mName} (${p.sku}) — ${en?'Architectural interior reference':'Mimari mekân uygulaması'} (${p.d} × ${p.h} cm) | POURBLOCK`
   });
  }
- const entry={url,enUrl,trUrl,images,videos,tier:opts.hub?'02-hub':(model<0?'01-root':(P[model].category==='coffee'?'03-coffee':'04-reception'))};
+ const tierMap={coffee:'03-coffee',reception:'04-reception',condiment:'05-condiment',waiter:'06-waiter',bar:'07-bar'};
+ const entry={url,enUrl,trUrl,images,videos,tier:opts.hub?'02-hub':(model<0?'01-root':(tierMap[P[model].category]||'03-coffee'))};
  if(en)enEntries.push(entry);else trEntries.push(entry);
  const markup=fallback.match(/<script type="application\/ld\+json">.*?<\/script>/)?.[0]||'';
  const smFile=en?'sitemap-en.xml':'sitemap-tr.xml';
@@ -388,7 +400,10 @@ const tierHeaders={
  '01-root':'  <!-- 01. CANONICAL ROOT ENTRYPOINT -->',
  '02-hub':'  <!-- 02. COMMERCIAL CATEGORY & CAD SPECIFICATION HUBS -->',
  '03-coffee':'  <!-- 03. COFFEE STATIONS COLLECTION (8 MODELS) -->',
- '04-reception':'  <!-- 04. ARCHITECTURAL RECEPTION DESKS COLLECTION (6 MODELS) -->'
+ '04-reception':'  <!-- 04. ARCHITECTURAL RECEPTION DESKS COLLECTION (6 MODELS) -->',
+ '05-condiment':'  <!-- 05. CAFE CONDIMENT & WASTE STATIONS COLLECTION (2 MODELS) -->',
+ '06-waiter':'  <!-- 06. RESTAURANT WAITER & SERVICE STATIONS COLLECTION (2 MODELS) -->',
+ '07-bar':'  <!-- 07. CAFE COFFEE BAR & SERVICE COUNTERS COLLECTION (2 MODELS) -->'
 };
 
 const renderUrlset=(entries,langCode)=>{

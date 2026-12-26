@@ -181,10 +181,17 @@ function buildFaqGuidePage({ lang, domain, base, assetVer, icon, DATA, names, mo
     const mHref = (en ? p.enSlug : p.trSlug) + '.html';
     const dxfHref = `${base}technical/dxf/${p.sku}-${p.sizes[1]}cm.dxf`;
     const sheetHref = `${base}technical/sheets/${en ? 'en' : 'tr'}-${p.sku}-${p.sizes[1]}cm-${p.defaultFinish}.html`;
+    const catLbl = ({
+      coffee: en ? 'Coffee Station' : 'Kahve Köşesi',
+      reception: en ? 'Reception Desk' : 'Karşılama Bankosu',
+      condiment: en ? 'Condiment & Waste Station' : 'Self Servis Servantı',
+      waiter: en ? 'Waiter & Service Station' : 'Garson Servantı',
+      bar: en ? 'Coffee Bar & Service Counter' : 'Kahve Servis Bankosu'
+    })[p.category] || (en ? 'Coffee Station' : 'Kahve Köşesi');
     return `<tr>
       <td><a href="${mHref}" class="tbl-link"><strong>${escXml(modelName(i, en))}</strong></a></td>
       <td class="mono" translate="no">${escXml(p.sku)}</td>
-      <td>${p.category === 'coffee' ? (en ? 'Coffee Station' : 'Kahve Köşesi') : (en ? 'Reception Desk' : 'Karşılama Bankosu')}</td>
+      <td>${catLbl}</td>
       <td class="mono" translate="no">${p.sizes.join(' / ')} cm<br><small>${p.sizes.map(w => `${w * 10} mm`).join(' / ')}</small></td>
       <td class="mono" translate="no">${p.d} × ${p.h} cm<br><small>${toIn(p.d)} × ${toIn(p.h)} in</small></td>
       <td class="mono" translate="no">${escXml(p.defaultFinish)}</td>
@@ -538,11 +545,11 @@ function buildFaqGuidePage({ lang, domain, base, assetVer, icon, DATA, names, mo
         <p class="hero-kicker">${en ? 'First-Party Engineering & Export Reference · Izmir, Turkey' : 'Birinci Taraf Mühendislik ve İhracat Kaynağı · İzmir, Türkiye'}</p>
         <h1>${escXml(en ? 'Technical FAQ, Engineering Specs & Global Export Guide' : 'Teknik SSS, Mühendislik Ölçüleri ve İhracat Rehberi')}</h1>
         <p class="hero-lead">${en
-          ? 'POURBLOCK is a B2B commercial architectural furniture manufacturer (not a retail cafe, roaster, or appliance vendor). This authoritative guide consolidates all 14 modular coffee stations and reception desks (168 standard configurations), Franke/WMF/Jura/Nespresso clearance specs, Grade-1 MDFLAM/HPL material standards, 1:1 AutoCAD DXF policies, A.TR/EUR.1 customs workflows, and 52 verified technical and export answers.'
-          : 'POURBLOCK; perakende kafe, kahve kavurucusu veya beyaz eşya mağazası değil, İzmir merkezli B2B mimari mobilya üreticisidir. Bu kapsamlı rehber 14 modüler kahve köşesi ve karşılama bankosunu (168 standart konfigürasyon), Franke/WMF/Jura/Nespresso cihaz boşluklarını, 1. sınıf MDFLAM/HPL malzeme standartlarını, 1:1 AutoCAD DXF ilkelerini, A.TR/EUR.1 gümrük süreçlerini ve 52 doğrulanmış teknik/ihracat yanıtını tek sayfada sunar.'}</p>
+          ? 'POURBLOCK is a B2B commercial architectural furniture manufacturer (not a retail cafe, roaster, or appliance vendor). This authoritative guide consolidates all 20 modular models across five collections—office coffee stations, reception desks, cafe condiment & waste stations, restaurant waiter stations, and cafe coffee bar counters (240 standard configurations)—plus Franke/WMF/Jura/Nespresso clearance specs, Grade-1 MDFLAM/HPL standards, 1:1 AutoCAD DXF policies, A.TR/EUR.1 customs workflows, and 52 verified technical and export answers.'
+          : 'POURBLOCK; perakende kafe, kahve kavurucusu veya beyaz eşya mağazası değil, İzmir merkezli B2B mimari mobilya üreticisidir. Bu kapsamlı rehber 5 koleksiyondaki 20 modüler modeli—ofis kahve köşeleri, karşılama bankoları, cafe self servis servantları, restoran garson servantları ve cafe kahve servis bankoları (240 standart konfigürasyon)—Franke/WMF/Jura/Nespresso cihaz boşluklarını, 1. sınıf MDFLAM/HPL malzeme standartlarını, 1:1 AutoCAD DXF ilkelerini, A.TR/EUR.1 gümrük süreçlerini ve 52 doğrulanmış teknik/ihracat yanıtını tek sayfada sunar.'}</p>
         <div class="hero-meta">
-          <span>${en ? '14 Models · 168 Configurations' : '14 Model · 168 Konfigürasyon'}</span>
-          <span>${en ? '42 DXF · 126 SVG · 336 A4 Sheets' : '42 DXF · 126 SVG · 336 A4 Föy'}</span>
+          <span>${en ? '20 Models · 240 Configurations' : '20 Model · 240 Konfigürasyon'}</span>
+          <span>${en ? '60 DXF · 180 SVG · 480 A4 Sheets' : '60 DXF · 180 SVG · 480 A4 Föy'}</span>
           <span>${en ? `${qCounter} Verified Q&As` : `${qCounter} Doğrulanmış Soru-Cevap`}</span>
           <span>${en ? 'Updated: 2026-12-24' : 'Güncelleme: 24.12.2026'}</span>
           <span>${en ? 'Reviewed by:' : 'Hazırlayan:'} <a href="https://www.linkedin.com/in/barisbagirlar" rel="me noopener noreferrer" target="_blank">Barış Bağırlar ↗</a></span>
@@ -558,7 +565,7 @@ function buildFaqGuidePage({ lang, domain, base, assetVer, icon, DATA, names, mo
           <p>${en ? 'Structured first-party specifications synchronized directly from the POURBLOCK catalogue database and 1:1 mm AutoCAD archive.' : 'Doğrudan POURBLOCK katalog veritabanı ve 1:1 mm AutoCAD arşivinden üretilen birinci taraf mühendislik tabloları.'}</p>
         </div>
 
-        <h3 class="matrix-sub">${en ? 'Table 1 — 14-Model Dimension & CAD Matrix (S / M / L)' : 'Tablo 1 — 14 Model Ölçü ve CAD Matrisi (S / M / L)'}</h3>
+        <h3 class="matrix-sub">${en ? 'Table 1 — 20-Model Dimension & CAD Matrix (S / M / L)' : 'Tablo 1 — 20 Model Ölçü ve CAD Matrisi (S / M / L)'}</h3>
         <div class="table-wrap">
           <table>
             <thead><tr>
@@ -632,7 +639,7 @@ function buildFaqGuidePage({ lang, domain, base, assetVer, icon, DATA, names, mo
         <div class="cta-actions">
           <a class="cta-btn primary" href="${waHref}" target="_blank" rel="noopener noreferrer">${en ? 'WhatsApp Project Desk' : 'WhatsApp Proje Masası'}</a>
           <a class="cta-btn secondary" href="${en ? 'contact.html' : 'iletisim.html'}">${en ? 'Request B2B Quote' : 'Proje Teklifi İste'}</a>
-          <a class="cta-btn secondary" href="${base}technical/index.html">${en ? 'Open 504-File CAD Archive' : '504 Dosyalık CAD Arşivi'}</a>
+          <a class="cta-btn secondary" href="${base}technical/index.html">${en ? 'Open 720-File CAD Archive' : '720 Dosyalık CAD Arşivi'}</a>
         </div>
       </section>
     </div>
@@ -644,14 +651,17 @@ function buildFaqGuidePage({ lang, domain, base, assetVer, icon, DATA, names, mo
         <div>
           <div class="footer-brand" translate="no">POURBLOCK</div>
           <p class="footer-desc">${en
-            ? 'Izmir-based B2B manufacturer of 14 modular architectural coffee stations and reception desks in 18 mm Grade-1 MDFLAM with 1:1 AutoCAD DXF drawings.'
-            : 'İzmir merkezli üretim tesisinde ofisler, klinikler ve kurumsal lobiler için %100 18 mm 1. sınıf MDFLAM modüler kahve köşeleri ve karşılama bankoları.'}</p>
+            ? 'Izmir-based B2B manufacturer of 20 modular architectural coffee stations, reception desks, cafe condiment/bar counters and waiter stations in 18 mm Grade-1 MDFLAM with 1:1 AutoCAD DXF drawings.'
+            : 'İzmir merkezli üretim tesisinde ofisler, klinikler, cafeler ve restoranlar için %100 18 mm 1. sınıf MDFLAM modüler kahve köşeleri, bankolar ve servantlar.'}</p>
         </div>
         <div>
           <div class="footer-col-title">${en ? 'Collections' : 'Koleksiyonlar'}</div>
           <ul class="footer-links">
             <li><a href="${en ? 'office-coffee-stations.html' : 'kahve-koseleri.html'}">${en ? 'Coffee Stations (8)' : 'Kahve Köşeleri (8)'}</a></li>
             <li><a href="${en ? 'reception-desks.html' : 'karsilama-bankolari.html'}">${en ? 'Reception Desks (6)' : 'Karşılama Bankoları (6)'}</a></li>
+            <li><a href="${en ? 'condiment-and-waste-stations.html' : 'cafeler-icin-self-servis-servanti.html'}">${en ? 'Condiment & Waste Stations (2)' : 'Self Servis Servantı (2)'}</a></li>
+            <li><a href="${en ? 'waiter-and-service-stations.html' : 'restaurantlar-icin-garson-servanti.html'}">${en ? 'Waiter & Service Stations (2)' : 'Garson Servantı (2)'}</a></li>
+            <li><a href="${en ? 'coffee-bar-and-service-counters.html' : 'cafeler-icin-kahve-servis-bankosu.html'}">${en ? 'Coffee Bar Counters (2)' : 'Kahve Servis Bankosu (2)'}</a></li>
             <li><a href="${en ? 'architectural-finishes.html' : 'mimari-yuzeyler.html'}">${en ? 'Finishes (FIN-01..04)' : 'Yüzeyler (FIN-01..04)'}</a></li>
             <li><a href="${en ? 'project-suites.html' : 'proje-paketleri.html'}">${en ? 'Project Suites' : 'Proje Paketleri'}</a></li>
           </ul>
@@ -661,7 +671,7 @@ function buildFaqGuidePage({ lang, domain, base, assetVer, icon, DATA, names, mo
           <ul class="footer-links">
             <li><a href="${en ? 'trade-and-cad-library.html' : 'mimar-ve-bayi-kutuphanesi.html'}">${en ? 'Architect & Trade CAD' : 'Mimar & Bayi Kütüphanesi'}</a></li>
             <li><a href="${en ? 'technical-faq-and-export-guide.html' : 'teknik-sss-ve-ihracat-rehberi.html'}">${en ? 'Technical FAQ & Export' : 'Teknik SSS & İhracat'}</a></li>
-            <li><a href="${base}technical/index.html">${en ? '504-File CAD Archive' : '504 Dosyalık CAD Arşivi'}</a></li>
+            <li><a href="${base}technical/index.html">${en ? '720-File CAD Archive' : '720 Dosyalık CAD Arşivi'}</a></li>
             <li><a href="${base}llms.txt">LLMs.txt</a></li>
           </ul>
         </div>

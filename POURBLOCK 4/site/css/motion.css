@@ -51,10 +51,10 @@
  .drawerClose{position:absolute;top:22px;left:calc(100% + 20px);color:white;width:50px;height:50px;display:grid;place-items:center}
  .drawerClose svg{width:36px;height:36px;stroke-width:1.35}.drawerClose:hover{background:#ffffff21;color:white}
  .leftPane,#rightPane{overflow-y:auto;overscroll-behavior:contain;min-width:0;scrollbar-width:thin}
- .leftPane{display:flex;flex-direction:column;background:#fff;padding:clamp(24px,3vw,52px) clamp(24px,3.1vw,56px) 22px;gap:clamp(26px,6vh,90px)}
+ .leftPane{display:flex;flex-direction:column;background:#fff;padding:clamp(22px,2.6vw,44px) clamp(24px,3.1vw,56px) 22px;gap:clamp(18px,3.2vh,44px)}
  .leftPane .wordmark{font-size:clamp(16px,1.46vw,22px)}
- #directory nav{display:flex;flex-direction:column;gap:3px;justify-content:start;align-items:stretch;order:0;flex:none;width:100%;white-space:normal;overflow:visible}
- #directory nav button{min-height:60px;padding:clamp(12px,1.8vh,23px) 0;font-size:clamp(21px,1.91vw,32px);line-height:1.2;letter-spacing:-.041em;font-weight:450;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;position:relative}
+ #directory nav{display:flex;flex-direction:column;gap:2px;justify-content:start;align-items:stretch;order:0;flex:none;width:100%;white-space:normal;overflow:visible}
+ #directory nav button{min-height:48px;padding:clamp(8px,1.15vh,15px) 0;font-size:clamp(17px,1.45vw,24px);line-height:1.2;letter-spacing:-.035em;font-weight:450;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;position:relative}
  #directory nav button:before{content:'';position:absolute;inset:0 -14px;background:#efefec;transform:scaleX(0);transform-origin:left;transition:transform .26s}
  #directory nav button>*{position:relative}#directory nav button svg{flex:none}
  #directory nav button[aria-expanded=true]:before,#directory nav button:hover:before{transform:scaleX(1)}
@@ -91,7 +91,7 @@
   .rightInner{padding:23px 7% 38px}.drill #rightPane{transform:none}.drill .leftPane{transform:translateX(-40%)}
   .drawerClose{left:auto;right:4%;top:13px;color:#181817}.drawerClose:hover{color:#181817;background:#19191710}
   .leftPane .wordmark{font-size:18px}.menuBack{display:flex;align-items:center;gap:12px;font-size:17px;min-height:34px;margin-bottom:36px}
-  #directory nav button{font-size:clamp(21px,5.7vw,28px);min-height:54px}
+  #directory nav button{font-size:clamp(18px,4.5vw,23px);min-height:46px}
   .navAll{margin-bottom:12px}.tiles{gap:14px}.rightInner h2{font-size:32px}
   .dCart{font-size:17px}.leftPane{gap:28px}
  }
@@ -121,8 +121,8 @@
   .hero .thumbs{gap:8px}
   .hero .thumb{width:23%}
   .hero .thumb span{font-size:clamp(11px,3.1vw,13px)}
-  .filters .seg,.start>.titlebar .seg{display:grid;grid-template-columns:.55fr 1fr 1.28fr;width:100%}
-  .filters .seg button,.start>.titlebar .seg button{padding:7px 3px;line-height:1.2;font-size:13px;min-height:47px}
+  .filters .seg,.start>.titlebar .seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+  .filters .seg button,.start>.titlebar .seg button{padding:7px 6px;line-height:1.2;font-size:12px;min-height:47px}
   .filters input,.filters select{padding:7px 9px;height:45px;flex:1 0 100%;width:100%;max-width:100%}
   .archiveFiles a{min-height:38px}.archiveFiles>div{gap:6px 12px}
   .unitSelect,.units select{font-size:16px}

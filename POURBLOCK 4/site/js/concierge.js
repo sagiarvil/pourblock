@@ -363,7 +363,7 @@
 
     svg += '<rect x="' + x0 + '" y="' + y0 + '" width="' + drawW + '" height="' + drawH + '" fill="' + fin.primary + '" fill-opacity="0.22" stroke="#c4a877" stroke-width="1.4"/>';
 
-    if (model.collection === 'coffee') {
+    if (model.collection === 'coffee' || model.collection === 'condiment' || model.collection === 'waiter' || model.collection === 'bar') {
       var counterH = Math.round(90 * scale);
       var counterY = floorY - counterH;
       var cols = sizeKey === 'S' ? 3 : 4;
@@ -374,11 +374,15 @@
       }
       svg += '<line x1="' + x0 + '" y1="' + counterY + '" x2="' + (x0 + drawW) + '" y2="' + counterY + '" stroke="#f4f1ea" stroke-width="1.5"/>';
 
-      if (model.cadStyle !== 'low_counter') {
+      if (model.collection === 'coffee' && model.cadStyle !== 'low_counter') {
         var portalPad = Math.max(8, Math.round(drawW * 0.11));
         var nicheTop = y0 + Math.max(10, Math.round(drawH * 0.18));
         svg += '<rect x="' + (x0 + portalPad) + '" y="' + nicheTop + '" width="' + (drawW - portalPad * 2) + '" height="' + (counterY - nicheTop) + '" fill="' + fin.secondary + '" fill-opacity="0.34" stroke="#c4a877" stroke-width="1"/>';
         svg += '<line x1="' + (x0 + portalPad + 3) + '" y1="' + (nicheTop + 2) + '" x2="' + (x0 + drawW - portalPad - 3) + '" y2="' + (nicheTop + 2) + '" stroke="#ffe3a3" stroke-width="1.8"/>';
+      }
+      if (model.collection === 'bar') {
+        var vitX = Math.round(x0 + drawW * 0.44), vitW = Math.round(drawW * 0.20);
+        svg += '<rect x="' + vitX + '" y="' + (counterY - 12) + '" width="' + vitW + '" height="24" fill="#d9eef7" fill-opacity="0.32" stroke="#ffe3a3" stroke-width="1"/>';
       }
       if (model.cadStyle === 'island_bridge') {
         svg += '<rect x="' + (x0 + 6) + '" y="' + y0 + '" width="' + (drawW - 12) + '" height="6" fill="#c4a877" fill-opacity="0.5"/>';
@@ -1079,23 +1083,41 @@
     matchedTopics.sort(function (a, b) { return b.score - a.score; });
 
     // Score Models
-    var wantsReception = fuzzyPhraseScore(norm, qWords, 'karsilama') >= 0.78 ||
+    var wantsCondiment = fuzzyPhraseScore(norm, qWords, 'self servis') >= 0.78 ||
+      fuzzyPhraseScore(norm, qWords, 'condiment') >= 0.78 ||
+      fuzzyPhraseScore(norm, qWords, 'cop') >= 0.84 ||
+      fuzzyPhraseScore(norm, qWords, 'pecete') >= 0.8 ||
+      fuzzyPhraseScore(norm, qWords, 'waste station') >= 0.78;
+
+    var wantsWaiter = fuzzyPhraseScore(norm, qWords, 'garson') >= 0.78 ||
+      fuzzyPhraseScore(norm, qWords, 'restoran') >= 0.78 ||
+      fuzzyPhraseScore(norm, qWords, 'restaurant') >= 0.78 ||
+      fuzzyPhraseScore(norm, qWords, 'waiter') >= 0.78 ||
+      fuzzyPhraseScore(norm, qWords, 'catal') >= 0.82;
+
+    var wantsBar = fuzzyPhraseScore(norm, qWords, 'servis bankosu') >= 0.78 ||
+      fuzzyPhraseScore(norm, qWords, 'coffee bar') >= 0.78 ||
+      fuzzyPhraseScore(norm, qWords, 'service counter') >= 0.78 ||
+      fuzzyPhraseScore(norm, qWords, 'barista') >= 0.8 ||
+      fuzzyPhraseScore(norm, qWords, 'pasta vitrini') >= 0.8;
+
+    var wantsReception = !wantsBar && (fuzzyPhraseScore(norm, qWords, 'karsilama') >= 0.78 ||
       fuzzyPhraseScore(norm, qWords, 'banko') >= 0.78 ||
       fuzzyPhraseScore(norm, qWords, 'bankosu') >= 0.78 ||
       fuzzyPhraseScore(norm, qWords, 'danisma') >= 0.8 ||
       fuzzyPhraseScore(norm, qWords, 'resepsiyon') >= 0.78 ||
       fuzzyPhraseScore(norm, qWords, 'hasta kabul') >= 0.78 ||
       fuzzyPhraseScore(norm, qWords, 'reception') >= 0.78 ||
-      fuzzyPhraseScore(norm, qWords, 'desk') >= 0.82;
+      fuzzyPhraseScore(norm, qWords, 'desk') >= 0.82);
 
-    var wantsCoffee = fuzzyPhraseScore(norm, qWords, 'kahve') >= 0.78 ||
+    var wantsCoffee = !wantsBar && !wantsCondiment && (fuzzyPhraseScore(norm, qWords, 'kahve') >= 0.78 ||
       fuzzyPhraseScore(norm, qWords, 'kosesi') >= 0.78 ||
       fuzzyPhraseScore(norm, qWords, 'ikram') >= 0.8 ||
       fuzzyPhraseScore(norm, qWords, 'kiosk') >= 0.8 ||
       fuzzyPhraseScore(norm, qWords, 'ada') >= 0.86 ||
       fuzzyPhraseScore(norm, qWords, 'konsol') >= 0.82 ||
       fuzzyPhraseScore(norm, qWords, 'coffee') >= 0.78 ||
-      fuzzyPhraseScore(norm, qWords, 'refreshment') >= 0.78;
+      fuzzyPhraseScore(norm, qWords, 'refreshment') >= 0.78);
 
     var wantsClinic = fuzzyPhraseScore(norm, qWords, 'klinik') >= 0.78 ||
       fuzzyPhraseScore(norm, qWords, 'hastane') >= 0.78 ||
@@ -1112,6 +1134,9 @@
     state.nicheCm = (dim.cm && !dim.isAppliance && dim.axis === 'width' && dim.mode === 'max') ? dim.cm : null;
 
     var candidateModels = kb.models.filter(function (m) {
+      if (wantsCondiment && m.collection !== 'condiment') return false;
+      if (wantsWaiter && m.collection !== 'waiter') return false;
+      if (wantsBar && m.collection !== 'bar') return false;
       if (wantsReception && !wantsCoffee && m.collection !== 'reception') return false;
       if (wantsCoffee && !wantsReception && m.collection !== 'coffee') return false;
       if (dim.cm && !dim.isAppliance) {
@@ -1373,6 +1398,9 @@
     var map = [
       ['kahve-koseleri', 'office-coffee-stations', 'office-coffee-stations.html', 'kahve-koseleri.html', 'Kahve Köşeleri →', 'Office Coffee Stations →'],
       ['karsilama-bankolari', 'reception-desks', 'reception-desks.html', 'karsilama-bankolari.html', 'Karşılama Bankoları →', 'Reception Desks →'],
+      ['cafeler-icin-self-servis-servanti', 'condiment-and-waste-stations', 'condiment-and-waste-stations.html', 'cafeler-icin-self-servis-servanti.html', 'Cafeler için Self Servis Servantı →', 'Condiment & Waste Stations →'],
+      ['restaurantlar-icin-garson-servanti', 'waiter-and-service-stations', 'waiter-and-service-stations.html', 'restaurantlar-icin-garson-servanti.html', 'Restaurantlar için Garson Servantı →', 'Waiter & Service Stations →'],
+      ['cafeler-icin-kahve-servis-bankosu', 'coffee-bar-and-service-counters', 'coffee-bar-and-service-counters.html', 'cafeler-icin-kahve-servis-bankosu.html', 'Cafeler için Kahve Servis Bankosu →', 'Coffee Bar & Service Counters →'],
       ['mimari-yuzeyler', 'architectural-finishes', 'architectural-finishes.html', 'mimari-yuzeyler.html', 'Mimari Yüzeyler →', 'Architectural Finishes →'],
       ['proje-paketleri', 'project-suites', 'project-suites.html', 'proje-paketleri.html', 'Proje Paketleri →', 'Project Suites →'],
       ['mimar-ve-bayi-kutuphanesi', 'trade-and-cad-library', 'trade-and-cad-library.html', 'mimar-ve-bayi-kutuphanesi.html', 'Mimar & Bayi Kütüphanesi →', 'Architect & Trade Hub →'],
@@ -1449,6 +1477,9 @@
       }
       if (page === 'kahve') { state.contextKey = 'coffee'; state.lockedSku = null; return; }
       if (page === 'bankolar') { state.contextKey = 'reception'; state.lockedSku = null; state.displayedSkus = ['PB-RX-05']; return; }
+      if (page === 'self-servis-servanti') { state.contextKey = 'condiment'; state.lockedSku = null; state.displayedSkus = ['PB-CW-01']; return; }
+      if (page === 'garson-servanti') { state.contextKey = 'waiter'; state.lockedSku = null; state.displayedSkus = ['PB-WS-01']; return; }
+      if (page === 'kahve-servis-bankosu') { state.contextKey = 'bar'; state.lockedSku = null; state.displayedSkus = ['PB-CB-01']; return; }
       if (page === 'malzemeler') { state.contextKey = 'finishes'; state.lockedSku = null; return; }
       if (page === 'arsiv' || page === 'bayi-portali') { state.contextKey = 'technical'; state.lockedSku = null; return; }
     }
@@ -1465,6 +1496,9 @@
       }
       if (pName === 'office-coffee-stations' || pName === 'coffee-stations' || pName === 'kahve-koseleri') { state.contextKey = 'coffee'; state.lockedSku = null; return; }
       if (pName === 'reception-desks' || pName === 'karsilama-bankolari') { state.contextKey = 'reception'; state.lockedSku = null; state.displayedSkus = ['PB-RX-05']; return; }
+      if (pName === 'condiment-and-waste-stations' || pName === 'cafeler-icin-self-servis-servanti') { state.contextKey = 'condiment'; state.lockedSku = null; state.displayedSkus = ['PB-CW-01']; return; }
+      if (pName === 'waiter-and-service-stations' || pName === 'restaurantlar-icin-garson-servanti') { state.contextKey = 'waiter'; state.lockedSku = null; state.displayedSkus = ['PB-WS-01']; return; }
+      if (pName === 'coffee-bar-and-service-counters' || pName === 'cafeler-icin-kahve-servis-bankosu') { state.contextKey = 'bar'; state.lockedSku = null; state.displayedSkus = ['PB-CB-01']; return; }
       if (pName === 'architectural-finishes' || pName === 'finishes' || pName === 'mimari-yuzeyler' || pName === 'yuzeyler') { state.contextKey = 'finishes'; state.lockedSku = null; return; }
       if (pName === 'trade-and-cad-library' || pName === 'trade-library' || pName === 'mimar-ve-bayi-kutuphanesi' || pName === 'mimar-ve-bayi') { state.contextKey = 'technical'; state.lockedSku = null; return; }
     }
@@ -1729,8 +1763,14 @@
     if (primaryModel) {
       if (primaryModel.collection === 'coffee') {
         pushLink(isTr ? '8 Kahve Köşesini Karşılaştır →' : 'Compare All 8 Coffee Models →', buildSiteHref('kahve-koseleri', 'office-coffee-stations', 'office-coffee-stations.html', 'kahve-koseleri.html'), 'class="pbtSmartLink" data-nav-spa="1"');
-      } else {
+      } else if (primaryModel.collection === 'reception') {
         pushLink(isTr ? '6 Banko Modelini Karşılaştır →' : 'Compare All 6 Reception Desks →', buildSiteHref('karsilama-bankolari', 'reception-desks', 'reception-desks.html', 'karsilama-bankolari.html'), 'class="pbtSmartLink" data-nav-spa="1"');
+      } else if (primaryModel.collection === 'condiment') {
+        pushLink(isTr ? 'Self Servis Servantları →' : 'Condiment & Waste Stations →', buildSiteHref('cafeler-icin-self-servis-servanti', 'condiment-and-waste-stations', 'condiment-and-waste-stations.html', 'cafeler-icin-self-servis-servanti.html'), 'class="pbtSmartLink" data-nav-spa="1"');
+      } else if (primaryModel.collection === 'waiter') {
+        pushLink(isTr ? 'Garson Servantları →' : 'Waiter & Service Stations →', buildSiteHref('restaurantlar-icin-garson-servanti', 'waiter-and-service-stations', 'waiter-and-service-stations.html', 'restaurantlar-icin-garson-servanti.html'), 'class="pbtSmartLink" data-nav-spa="1"');
+      } else {
+        pushLink(isTr ? 'Kahve Servis Bankoları →' : 'Coffee Bar & Service Counters →', buildSiteHref('cafeler-icin-kahve-servis-bankosu', 'coffee-bar-and-service-counters', 'coffee-bar-and-service-counters.html', 'cafeler-icin-kahve-servis-bankosu.html'), 'class="pbtSmartLink" data-nav-spa="1"');
       }
     } else {
       pushLink(isTr ? 'Proje Paketleri (6 Takım) →' : 'Project Suites (6 Sets) →', buildSiteHref('proje-paketleri', 'project-suites', 'project-suites.html', 'proje-paketleri.html'), 'class="pbtSmartLink" data-nav-spa="1"');

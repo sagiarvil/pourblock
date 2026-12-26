@@ -32,8 +32,18 @@
   "SECTORS": [
     {
       "id": "all",
-      "tr": "Tüm Sektörler (14)",
-      "en": "All Sectors (14)"
+      "tr": "Tüm Sektörler (20)",
+      "en": "All Sectors (20)"
+    },
+    {
+      "id": "cafe",
+      "tr": "Cafe & Pastane",
+      "en": "Cafe & Patisserie"
+    },
+    {
+      "id": "restaurant",
+      "tr": "Restoran & Bistro",
+      "en": "Restaurant & Bistro"
     },
     {
       "id": "plaza",
@@ -500,6 +510,192 @@
       "ledEN": "Steam-Protected IP44 3000K Countertop Task LED Along 500 mm Backsplash Cap",
       "infraTR": "Çift Çay Kazanı + Ticari Kahve Makinesi Yüküne Uygun, Islak Zemin Yıkamasına Dayanıklı",
       "infraEN": "Rated for Heavy Commercial Tea Urns & Washdown-Safe Industrial Breakroom Floors"
+    },
+    {
+      "sku": "PB-CW-01",
+      "trSlug": "organizer-120-cafe-self-servis-servanti",
+      "enSlug": "organizer-120-cafe-condiment-and-waste-station",
+      "category": "condiment",
+      "sector": "cafe",
+      "name": "ORGANIZER 120",
+      "trSub": "Peçete, Şeker, Kapak & Çift Atık Hazneli Self Servis Servantı",
+      "enSub": "Modular Condiment Organizer & Dual-Chute Cafe Waste Station",
+      "sectorContextTR": "Üçüncü Dalga Cafe, Pastane & Take-Away Çıkış Noktası",
+      "sectorContextEN": "Specialty Cafe, Bakery & Takeaway Exit Station",
+      "trDesc": "Kum beji mat MDFLAM gövde, doğal ceviz çıtalı yan paneller, üstte bardak kapağı, peçete, şeker ve karıştırıcı gözlü düzenleyici konsol, tezgâhta çift paslanmaz atık kapağı ve altta çek-çıkar ikili çöp konteyneri bölmesi.",
+      "enDesc": "Sand matte MDFLAM body with slatted walnut sides, upper condiment organizer for lids, napkins, stirrers and sugars, dual flush stainless waste chutes, and concealed twin bin bays.",
+      "w": 120,
+      "d": 60,
+      "h": 105,
+      "sizes": [
+        100,
+        120,
+        140
+      ],
+      "defaultFinish": "FIN-01",
+      "carcassTR": "%100 18 mm Kum Beji Mat & Doğal Ceviz Çıtalı MDFLAM + 38 mm Taş Desen HPL Tezgâh",
+      "carcassEN": "100% 18 mm Sand Matte & Fluted Walnut MDFLAM + 38 mm Stone-Look HPL Top",
+      "hardwareTR": "Samet Frenli Menteşe, 2× 60L Tekerlekli Çöp Kovası Yuvası, Fırçalı Pirinç Kapak Kulpları",
+      "hardwareEN": "Samet Soft-Close Hinges, Dual 60L Roll-Out Bin Bays, Brushed Brass Edge Pulls",
+      "ledTR": "10 cm Geri Çekilmiş Baza Hattında 3000K Sıcak Beyaz Zemin Yıkama LED Aydınlatması",
+      "ledEN": "3000K Warm White Grazing LED Strip Along 100 mm Recessed Plinth",
+      "infraTR": "4× Kapak/Bardak Kılıfı Gözü, 3× Şeker/Karıştırıcı Haznesi ve 2× Paslanmaz Çöp Klapeli Atık Şaftı",
+      "infraEN": "4× Lid/Sleeve Chutes, 3× Sugar/Stirrer Trays & Dual Stainless Swing-Flap Waste Drops"
+    },
+    {
+      "sku": "PB-CW-02",
+      "trSlug": "sortline-160-ayristirmali-self-servis-servanti",
+      "enSlug": "sortline-160-dual-stream-condiment-waste-station",
+      "category": "condiment",
+      "sector": "cafe",
+      "name": "SORTLINE 160",
+      "trSub": "Sıvı Dökme Izgaralı & 3’lü Atık Ayrıştırmalı Self Servis Servantı",
+      "enSub": "Liquid-Dump Drain & Triple-Stream Cafe Condiment Waste Station",
+      "sectorContextTR": "Yoğun Trafikli Zincir Cafe, AVM & Kampüs Take-Away Alanı",
+      "sectorContextEN": "High-Footfall Specialty Cafe, Mall & Campus Grab-and-Go Zone",
+      "trDesc": "Mat antrasit gövde ve dikey Amerikan ceviz çıtalı kapaklar üzerinde sol uçta buzlu içecek artığı için paslanmaz dökme ızgarası, ortada 3 ayrı geri dönüşüm/çöp şaftı ve üstte 3000K LED’li kapak-peçete-karıştırıcı köprüsü.",
+      "enDesc": "Fluted walnut and matte anthracite cabinet with a left stainless ice-liquid dump sink, 3 color-zoned cup/lid/waste drop chutes, and an elevated 3000K lit condiment bridge.",
+      "w": 160,
+      "d": 65,
+      "h": 112,
+      "sizes": [
+        140,
+        160,
+        180
+      ],
+      "defaultFinish": "FIN-02",
+      "carcassTR": "%100 18 mm Mat Antrasit & Amerikan Ceviz Çıtalı MDFLAM + 38 mm Koyu Mermer HPL Tezgâh",
+      "carcassEN": "100% 18 mm Matte Anthracite & Fluted Walnut MDFLAM + 38 mm Dark Marble HPL Top",
+      "hardwareTR": "3× 50L Raylı Ayrıştırma Kovası, Manyetik Kilitli Servis Kapakları, Sıvı Toplama Tankı",
+      "hardwareEN": "3× 50L Pull-Out Recycling Bins, Keyed Service Doors, Removable Liquid Catch Tank",
+      "ledTR": "Üst Düzenleyici Köprü Altı + Baza Hattı Çift Sıra 3000K Alüminyum Kanallı LED",
+      "ledEN": "Elevated Condiment Bridge Under-Shelf & Plinth 3000K Linear Aluminum LED",
+      "infraTR": "Sol Buz/Sıvı Dökme Izgarası (20L Atık Bidonlu veya Ø40mm Giderli) + 3’lü İkonlu Atık Ağzı",
+      "infraEN": "Perforated Ice/Liquid Drain Sink (20L Internal Tank or Drain) + 3-Stream Waste Chutes"
+    },
+    {
+      "sku": "PB-WS-01",
+      "trSlug": "maitre-140-restoran-garson-servanti",
+      "enSlug": "maitre-140-restaurant-waiter-service-station",
+      "category": "waiter",
+      "sector": "restaurant",
+      "name": "MAITRE 140",
+      "trSub": "POS Bölmeli, Çatal-Bıçak Çekmeceli & Tabak Depolu Garson Servantı",
+      "enSub": "POS-Integrated Cutlery, Plate & Linen Restaurant Waiter Station",
+      "sectorContextTR": "Fine-Dining Restoran, Otel Alakart Salonu & Brasserie",
+      "sectorContextEN": "Fine-Dining Restaurant, Hotel Dining Room & Brasserie",
+      "trDesc": "Füme meşe dikey çıtalı yan paneller, ön yüzde traverten dokulu vurgu bandı, 20 cm siperlik içinde POS/adisyon tableti ve fiş yazıcısı yuvası, 3 adet bölmeli çatal-bıçak çekmecesi, çift tabak dolabı ve sağda dikey tepsi bölmesi.",
+      "enDesc": "Smoked oak fluted cabinet with Roman travertine fascia, 20 cm privacy rim concealing POS tablet & thermal printer, 3 partitioned cutlery drawers, plate cupboards, and vertical tray bay.",
+      "w": 140,
+      "d": 55,
+      "h": 110,
+      "sizes": [
+        120,
+        140,
+        160
+      ],
+      "defaultFinish": "FIN-04",
+      "carcassTR": "%100 18 mm Füme Meşe MDFLAM + Traverten Dokulu HPL Ön Bant + 38 mm Tezgâh",
+      "carcassEN": "100% 18 mm Smoked Oak MDFLAM + Roman Travertine HPL Fascia + 38 mm Worktop",
+      "hardwareTR": "3× 6-Gözlü Keçeli Çatal-Bıçak Çekmecesi, 60 kg Ağır Yük Tabak Rafları, Pirinç Kulplar",
+      "hardwareEN": "3× 6-Bay Felted Cutlery Drawers, 60 kg Heavy-Duty Plate Shelves, Brushed Brass Pulls",
+      "ledTR": "20 cm Siperlik İçi Kamaşmasız 3000K POS Çalışma LED + 10 cm Baza Zemin LED",
+      "ledEN": "Glare-Free 3000K Under-Rim POS Task LED + 100 mm Recessed Plinth Grazing LED",
+      "infraTR": "Gizli POS & Termal Yazıcı Kablo Omurgası (Ø60mm Buat) + Sağ Dikey Tepsi/Menü Yuvası",
+      "infraEN": "Concealed POS & Receipt Printer Cable Spine (Ø60mm Grommet) + Vertical Tray/Menu Bay"
+    },
+    {
+      "sku": "PB-WS-02",
+      "trSlug": "bistropass-180-sogutuculu-garson-servanti",
+      "enSlug": "bistropass-180-chiller-restaurant-service-station",
+      "category": "waiter",
+      "sector": "restaurant",
+      "name": "BISTROPASS 180",
+      "trSub": "Soğutuculu, Pirinç Korkuluklu & Yüksek Kapasiteli Garson Servantı",
+      "enSub": "High-Capacity Restaurant Waiter & Beverage Chiller Service Station",
+      "sectorContextTR": "Yoğun Salonlu Restoran, Steakhouse & Ziyafet Salonu",
+      "sectorContextEN": "High-Cover Restaurant, Brasserie & Hotel Banquet Floor",
+      "trDesc": "Mat antrasit gövde ve Amerikan ceviz çıtalı kanatlar içinde 4 adet çatal-bıçak çekmecesi, 3 kapaklı ağır tabak-kadeh dolabı, sağda 45 cm cam kapaklı sürahi/şişe soğutucu yuvası, dikey tepsi slotu ve üstte pirinç korkuluklu servis galerisi.",
+      "enDesc": "Matte anthracite and fluted walnut floor station with 4 cutlery drawers, 3 plate/glassware cupboards, 45 cm carafe chiller bay, vertical tray slot, and brass-railed service gallery.",
+      "w": 180,
+      "d": 60,
+      "h": 120,
+      "sizes": [
+        160,
+        180,
+        200
+      ],
+      "defaultFinish": "FIN-02",
+      "carcassTR": "%100 18 mm Mat Antrasit & Amerikan Ceviz Çıtalı MDFLAM + 38 mm Koyu Taş HPL Tezgâh",
+      "carcassEN": "100% 18 mm Matte Anthracite & Fluted Walnut MDFLAM + 38 mm Dark Stone HPL Top",
+      "hardwareTR": "4× Samet Frenli Çatal-Bıçak Çekmecesi, Pirinç Üst Korkuluk, Fırçalı Bronz Kulp",
+      "hardwareEN": "4× Samet Soft-Close Cutlery Drawers, Brushed Brass Gallery Rail, Bronze Pulls",
+      "ledTR": "30 cm Üst Servis Galerisi Altında 3000K Sıcak Beyaz LED + Baza Gölge LED",
+      "ledEN": "3000K Warm White LED Beneath 300 mm Service Gallery + Recessed Plinth LED",
+      "infraTR": "45 cm Menfezli Karaf/İçecek Soğutucu Yuvası (Cihaz Hariç) + Dikey Tepsi/Kirli Örtü Yuvası",
+      "infraEN": "450 mm Ventilated Carafe Chiller Bay (Appliance Excl.) + Vertical Tray/Linen Bay"
+    },
+    {
+      "sku": "PB-CB-01",
+      "trSlug": "roastery-300-cafe-kahve-servis-bankosu",
+      "enSlug": "roastery-300-cafe-coffee-bar-service-counter",
+      "category": "bar",
+      "sector": "cafe",
+      "name": "ROASTERY 300",
+      "trSub": "Espresso Hazırlık, Cam Pasta Vitrini & Kasa-Teslim Kahve Servis Bankosu",
+      "enSub": "Espresso Prep, Glass Pastry Showcase & POS Pickup Coffee Bar Counter",
+      "sectorContextTR": "Specialty Coffee Shop, Pastane & Kurumsal Lobi Cafe Barı",
+      "sectorContextEN": "Specialty Coffee Shop, Patisserie & Flagship Lobby Cafe Bar",
+      "trDesc": "Servant ünitelerinden teknik olarak tamamen farklı aktif barista ana bankosu: solda çift gruplu espresso makinesi, öğütücü, posa çekmecesi ve süt soğutucu yuvası; ortada gömme 3000K LED’li cam pasta-içecek vitrini; sağda 112 cm kasa ve sipariş teslim etejeri.",
+      "enDesc": "Active front-of-house coffee bar counter (distinct from passive stations): left dual-group espresso, knock-box & milk-fridge bay; center flush LED pastry showcase; right 112 cm POS checkout & pickup ledge.",
+      "w": 300,
+      "d": 85,
+      "h": 112,
+      "sizes": [
+        260,
+        300,
+        340
+      ],
+      "defaultFinish": "FIN-01",
+      "carcassTR": "%100 18+18 mm Kum Beji Mat & Doğal Ceviz Çıtalı MDFLAM + 38 mm Kompakt/HPL Bar Tezgâhı",
+      "carcassEN": "100% 18+18 mm Sand Matte & Fluted Walnut MDFLAM + 38 mm Moisture-Proof HPL Top",
+      "hardwareTR": "Gömme Paslanmaz Posa/Yıkama Kesimi, Alüminyum Çerçeveli Temperli Cam Vitrin, Samet Donanım",
+      "hardwareEN": "Flush Stainless Knock-Box & Rinser Cutout, Tempered Glass Vitrine, Samet Hardware",
+      "ledTR": "3 Katlı Cam Vitrin İçi + Sağ Kasa Etejeri Altı + 10 cm Baza Hattı 3000K LED",
+      "ledEN": "3-Tier Illuminated Glass Showcase + Pickup Ledge & 100 mm Plinth 3000K Linear LED",
+      "infraTR": "2× 600 mm Süt Soğutucu Yuvası, 380V/230V Espresso & Arıtma/Gider Tesisat Şaftı, POS Omurgası",
+      "infraEN": "Dual 600 mm Milk-Fridge Bays, Espresso Power/Water/Drain Chase & POS Cable Spine"
+    },
+    {
+      "sku": "PB-CB-02",
+      "trSlug": "cornerbar-l340-l-kose-kahve-servis-bankosu",
+      "enSlug": "cornerbar-l340-l-shaped-coffee-bar-counter",
+      "category": "bar",
+      "sector": "cafe",
+      "name": "CORNERBAR L-340",
+      "trSub": "L-Köşe Kasa, Teşhir Vitrini & Barista Hazırlık Kahve Servis Bankosu",
+      "enSub": "L-Shaped Checkout, Pastry Vitrine & Barista Production Coffee Bar",
+      "sectorContextTR": "Köşe Cepheli Kentsel Cafe, Kahve Zinciri & Otel Kahve Barı",
+      "sectorContextEN": "Urban Corner Cafe, Coffee Roastery & Hotel Lobby Coffee Bar",
+      "trDesc": "Sipariş/ödeme ve içecek teslim trafiğini birbirinden ayıran 340×200 cm L-formlu ana kahve servis bankosu: ön cephede traverten blok, yükseltilmiş kasa etejeri ve gömme vitrin; 200 cm dönüş kolunda barista hazırlık tezgâhı, posa şaftı ve süt soğutucu dolabı.",
+      "enDesc": "340×200 cm wrap-around L-corner coffee bar separating checkout/display on the travertine-halo main facade from the dedicated 200 cm barista espresso & milk-cooler production wing.",
+      "w": 340,
+      "d": 200,
+      "h": 110,
+      "sizes": [
+        280,
+        340,
+        380
+      ],
+      "defaultFinish": "FIN-04",
+      "carcassTR": "%100 18+18 mm Füme Meşe Çıtalı MDFLAM + 60 mm İçerlek Traverten Blok + 38 mm HPL Tezgâh",
+      "carcassEN": "100% 18+18 mm Fluted Smoked Oak MDFLAM + Recessed Travertine Panel + 38 mm HPL Top",
+      "hardwareTR": "Pirinç Derz Profili, Modüler 90° Köşe Birleşim, Gömme Cam Teşhir Vitrini, Samet Raylar",
+      "hardwareEN": "Brushed Brass Reveal Trim, Modular 90° Corner Joinery, Flush Glass Vitrine, Samet Slides",
+      "ledTR": "Traverten Blok Çevresi 3 Kenar COB LED Halo + Vitrin İçi & Baza Hattı 3000K LED",
+      "ledEN": "3-Sided Travertine COB LED Halo + Illuminated Glass Vitrine & Plinth 3000K LED",
+      "infraTR": "Dönüş Kolunda Espresso Su/Gider/380V Tesisat Kanalı + 600 mm Menfezli Süt Soğutucu Yuvası",
+      "infraEN": "Dedicated Barista Wing Plumbing/Drain/Power Chase + 600 mm Ventilated Milk Fridge Bay"
     }
   ],
   "BUNDLES": [
@@ -644,6 +840,78 @@
           "qty": 1,
           "trNote": "Çift Yönlü Fabrika & Kampüs Çay-Kahve Bankosu (320 cm)",
           "enNote": "Dual-Queue High-Traffic Tea & Coffee Counter (320 cm)"
+        }
+      ]
+    },
+    {
+      "id": "bnd-cw-cafe",
+      "code": "CB-SUITE-01 • CAFE & ROASTERY",
+      "category": "bar",
+      "finish": "FIN-01",
+      "trTitle": "Cafe Ana Kahve Servis Bankosu & Self Servis Servant Paketi",
+      "enTitle": "Full-Service Cafe Coffee Bar & Condiment-Waste Station Suite",
+      "trDesc": "Barista hazırlık, cam pasta vitrini ve kasa-teslim bankosuyla birlikte müşteri çıkış noktasında peçete, şeker, kapak ve ikili çöp ayrıştırma sağlayan self servis servantı.",
+      "enDesc": "Combines the Roastery 300 espresso, pastry showcase and POS counter with the Organizer 120 self-service condiment and dual-chute waste station.",
+      "items": [
+        {
+          "sku": "PB-CB-01",
+          "qty": 1,
+          "trNote": "Ana Espresso, Vitrin & Kasa Kahve Servis Bankosu (300 cm)",
+          "enNote": "Main Espresso, Showcase & POS Coffee Bar Counter (300 cm)"
+        },
+        {
+          "sku": "PB-CW-01",
+          "qty": 1,
+          "trNote": "Peçete, Şeker, Kapak & Çöp Self Servis Servantı (120 cm)",
+          "enNote": "Customer Condiment & Dual-Chute Waste Station (120 cm)"
+        }
+      ]
+    },
+    {
+      "id": "bnd-ws-restaurant",
+      "code": "WS-SUITE-01 • RESTORAN & BİSTRO",
+      "category": "waiter",
+      "finish": "FIN-02",
+      "trTitle": "Restoran Ana Salon & Teras Garson Servantı Paketi",
+      "enTitle": "Restaurant Dining Room & Brasserie Waiter Station Suite",
+      "trDesc": "Ana salonda soğutuculu ve pirinç korkuluklu yüksek kapasiteli garson servantı ile giriş/teras bölümünde POS bölmeli kompakt garson servantını tek yüzeyde birleştirir.",
+      "enDesc": "Pairs the high-capacity Bistropass 180 chiller waiter station for the main floor with the compact Maitre 140 POS and cutlery station for terrace or secondary zones.",
+      "items": [
+        {
+          "sku": "PB-WS-02",
+          "qty": 1,
+          "trNote": "Soğutuculu & Korkuluklu Ana Salon Garson Servantı (180 cm)",
+          "enNote": "High-Capacity Chiller Floor Waiter Station (180 cm)"
+        },
+        {
+          "sku": "PB-WS-01",
+          "qty": 1,
+          "trNote": "POS & Çatal-Bıçak Bölmeli Garson Servantı (140 cm)",
+          "enNote": "POS & Partitioned Cutlery Waiter Station (140 cm)"
+        }
+      ]
+    },
+    {
+      "id": "bnd-cb-corner",
+      "code": "CB-SUITE-02 • KÖŞE CAFE & TAKE-AWAY",
+      "category": "bar",
+      "finish": "FIN-04",
+      "trTitle": "L-Köşe Kahve Servis Bankosu & 3’lü Atık Ayrıştırma Paketi",
+      "enTitle": "L-Corner Coffee Bar & Triple-Stream Condiment Waste Suite",
+      "trDesc": "Sipariş ve barista hazırlık akışlarını ayıran L-köşe kahve servis bankosu ile sıvı dökme ızgaralı ve 3 ayrı atık gözlü self servis servantı.",
+      "enDesc": "Pairs the Cornerbar L-340 L-shaped coffee bar counter with the Sortline 160 liquid-dump and triple-stream condiment-waste station.",
+      "items": [
+        {
+          "sku": "PB-CB-02",
+          "qty": 1,
+          "trNote": "L-Köşe Espresso, Vitrin & Ödeme Kahve Bankosu (340×200 cm)",
+          "enNote": "L-Corner Espresso, Vitrine & Checkout Bar (340×200 cm)"
+        },
+        {
+          "sku": "PB-CW-02",
+          "qty": 1,
+          "trNote": "Sıvı Dökme & 3’lü Atık Ayrıştırma Servantı (160 cm)",
+          "enNote": "Liquid-Dump & Triple-Stream Condiment Station (160 cm)"
         }
       ]
     }

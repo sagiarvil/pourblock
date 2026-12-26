@@ -8,7 +8,7 @@
   <!-- 01. CANONICAL ROOT ENTRYPOINT -->
   <url>
     <loc>https://pourblock.com/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/"/>
@@ -20,13 +20,25 @@
       <image:loc>https://pourblock.com/media/film/monolith.webp</image:loc>
       <image:title>Monolith — Architectural reception desk — POURBLOCK</image:title>
     </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/rooms/PB-CW-01_2.webp</image:loc>
+      <image:title>Organizer 120 — Cafe condiment &amp; waste station — POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/rooms/PB-WS-01_2.webp</image:loc>
+      <image:title>Maitre 140 — Restaurant waiter service station — POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/rooms/PB-CB-01_2.webp</image:loc>
+      <image:title>Roastery 300 — Cafe coffee bar &amp; service counter — POURBLOCK</image:title>
+    </image:image>
     <video:video>
       <video:thumbnail_loc>https://pourblock.com/media/film/nova.webp</video:thumbnail_loc>
       <video:title>POURBLOCK Coffee Stations — Nova Portal Architectural Overview</video:title>
       <video:description>Architectural visualisation of POURBLOCK modular office coffee station Nova Portal (PB-TP-01) with lit display niche and 600 mm cooler bay.</video:description>
       <video:content_loc>https://pourblock.com/media/film/nova.mp4</video:content_loc>
       <video:duration>10</video:duration>
-      <video:publication_date>2026-12-24</video:publication_date>
+      <video:publication_date>2026-12-25</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
     </video:video>
     <video:video>
@@ -35,14 +47,14 @@
       <video:description>Architectural visualisation of POURBLOCK Monolith (PB-RX-05) recessed travertine reception desk with 3-sided 3000K COB LED halo.</video:description>
       <video:content_loc>https://pourblock.com/media/film/monolith.mp4</video:content_loc>
       <video:duration>10</video:duration>
-      <video:publication_date>2026-12-24</video:publication_date>
+      <video:publication_date>2026-12-25</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
     </video:video>
   </url>
   <!-- 02. COMMERCIAL CATEGORY & CAD SPECIFICATION HUBS -->
   <url>
     <loc>https://pourblock.com/office-coffee-stations.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/office-coffee-stations.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/kahve-koseleri.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/office-coffee-stations.html"/>
@@ -53,7 +65,7 @@
   </url>
   <url>
     <loc>https://pourblock.com/reception-desks.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/reception-desks.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/karsilama-bankolari.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/reception-desks.html"/>
@@ -63,8 +75,41 @@
     </image:image>
   </url>
   <url>
+    <loc>https://pourblock.com/condiment-and-waste-stations.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/condiment-and-waste-stations.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/cafeler-icin-self-servis-servanti.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/condiment-and-waste-stations.html"/>
+    <image:image>
+      <image:loc>https://pourblock.com/media/rooms/PB-CW-01_2.webp</image:loc>
+      <image:title>Cafe Condiment &amp; Waste Stations — Napkin, Lid &amp; Bins — POURBLOCK</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://pourblock.com/waiter-and-service-stations.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/waiter-and-service-stations.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/restaurantlar-icin-garson-servanti.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/waiter-and-service-stations.html"/>
+    <image:image>
+      <image:loc>https://pourblock.com/media/rooms/PB-WS-01_2.webp</image:loc>
+      <image:title>Restaurant Waiter Stations — Cutlery &amp; Plate Service — POURBLOCK</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://pourblock.com/coffee-bar-and-service-counters.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/coffee-bar-and-service-counters.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/cafeler-icin-kahve-servis-bankosu.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/coffee-bar-and-service-counters.html"/>
+    <image:image>
+      <image:loc>https://pourblock.com/media/rooms/PB-CB-01_2.webp</image:loc>
+      <image:title>Cafe Coffee Bar &amp; Service Counters — Espresso &amp; POS — POURBLOCK</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://pourblock.com/architectural-finishes.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/architectural-finishes.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/mimari-yuzeyler.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/architectural-finishes.html"/>
@@ -87,7 +132,7 @@
   </url>
   <url>
     <loc>https://pourblock.com/project-suites.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/project-suites.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/proje-paketleri.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/project-suites.html"/>
@@ -98,7 +143,7 @@
   </url>
   <url>
     <loc>https://pourblock.com/trade-and-cad-library.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/trade-and-cad-library.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/mimar-ve-bayi-kutuphanesi.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/trade-and-cad-library.html"/>
@@ -110,7 +155,7 @@
   <!-- 03. COFFEE STATIONS COLLECTION (8 MODELS) -->
   <url>
     <loc>https://pourblock.com/nova-portal-office-coffee-station-with-cooler-bay.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/nova-portal-office-coffee-station-with-cooler-bay.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/nova-portal-sogutucu-yuvali-ofis-kahve-kosesi.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/nova-portal-office-coffee-station-with-cooler-bay.html"/>
@@ -169,7 +214,7 @@
   </url>
   <url>
     <loc>https://pourblock.com/monte-linea-fluted-office-coffee-station.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/monte-linea-fluted-office-coffee-station.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/monte-linea-citali-yan-panelli-ofis-kahve-kosesi.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/monte-linea-fluted-office-coffee-station.html"/>
@@ -228,7 +273,7 @@
   </url>
   <url>
     <loc>https://pourblock.com/zenith-enclosed-clinical-refreshment-station.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/zenith-enclosed-clinical-refreshment-station.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/zenith-kapali-depolamali-klinik-kahve-ve-ikram-kosesi.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/zenith-enclosed-clinical-refreshment-station.html"/>
@@ -287,7 +332,7 @@
   </url>
   <url>
     <loc>https://pourblock.com/coffee-point-self-service-coffee-kiosk.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/coffee-point-self-service-coffee-kiosk.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/coffee-point-self-servis-kahve-kiosku.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/coffee-point-self-service-coffee-kiosk.html"/>
@@ -346,7 +391,7 @@
   </url>
   <url>
     <loc>https://pourblock.com/vitrina-gola-glazed-office-coffee-cabinet.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/vitrina-gola-glazed-office-coffee-cabinet.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/vitrina-gola-cam-vitrinli-ofis-kahve-kosesi.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/vitrina-gola-glazed-office-coffee-cabinet.html"/>
@@ -405,7 +450,7 @@
   </url>
   <url>
     <loc>https://pourblock.com/atrium-freestanding-office-coffee-island.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/atrium-freestanding-office-coffee-island.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/atrium-isik-koprulu-ofis-kahve-adasi.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/atrium-freestanding-office-coffee-island.html"/>
@@ -464,7 +509,7 @@
   </url>
   <url>
     <loc>https://pourblock.com/credenza-boardroom-coffee-and-refreshment-console.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/credenza-boardroom-coffee-and-refreshment-console.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/credenza-kitaplikli-toplanti-odasi-kahve-konsolu.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/credenza-boardroom-coffee-and-refreshment-console.html"/>
@@ -523,7 +568,7 @@
   </url>
   <url>
     <loc>https://pourblock.com/industry-high-volume-tea-and-coffee-counter.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/industry-high-volume-tea-and-coffee-counter.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/endustri-yuksek-kapasiteli-cay-ve-kahve-istasyonu.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/industry-high-volume-tea-and-coffee-counter.html"/>
@@ -583,7 +628,7 @@
   <!-- 04. ARCHITECTURAL RECEPTION DESKS COLLECTION (6 MODELS) -->
   <url>
     <loc>https://pourblock.com/cantilever-executive-reception-desk.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/cantilever-executive-reception-desk.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/cantilever-konsollu-karsilama-bankosu.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/cantilever-executive-reception-desk.html"/>
@@ -642,7 +687,7 @@
   </url>
   <url>
     <loc>https://pourblock.com/clinica-pure-two-level-patient-reception-desk.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/clinica-pure-two-level-patient-reception-desk.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/clinica-pure-cift-seviyeli-hasta-kabul-bankosu.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/clinica-pure-two-level-patient-reception-desk.html"/>
@@ -701,7 +746,7 @@
   </url>
   <url>
     <loc>https://pourblock.com/kinetic-l-shaped-reception-desk.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/kinetic-l-shaped-reception-desk.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/kinetic-l-donuslu-danisma-bankosu.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/kinetic-l-shaped-reception-desk.html"/>
@@ -760,7 +805,7 @@
   </url>
   <url>
     <loc>https://pourblock.com/strata-fluted-office-reception-desk.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/strata-fluted-office-reception-desk.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/strata-dikey-derzli-ofis-karsilama-bankosu.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/strata-fluted-office-reception-desk.html"/>
@@ -819,7 +864,7 @@
   </url>
   <url>
     <loc>https://pourblock.com/monolith-recessed-panel-lobby-reception-desk.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/monolith-recessed-panel-lobby-reception-desk.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/monolith-icerlek-panelli-lobi-karsilama-bankosu.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/monolith-recessed-panel-lobby-reception-desk.html"/>
@@ -878,7 +923,7 @@
   </url>
   <url>
     <loc>https://pourblock.com/dual-plaza-twin-workstation-glass-reception-desk.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/dual-plaza-twin-workstation-glass-reception-desk.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/dual-plaza-cam-etejerli-cift-calisma-bankosu.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/dual-plaza-twin-workstation-glass-reception-desk.html"/>
@@ -935,10 +980,367 @@
       <image:title>Dual Plaza (PB-RX-06) — Architectural interior reference (95 × 112 cm) | POURBLOCK</image:title>
     </image:image>
   </url>
+  <!-- 05. CAFE CONDIMENT & WASTE STATIONS COLLECTION (2 MODELS) -->
+  <url>
+    <loc>https://pourblock.com/organizer-120-cafe-condiment-and-waste-station.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/organizer-120-cafe-condiment-and-waste-station.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/organizer-120-cafe-self-servis-servanti.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/organizer-120-cafe-condiment-and-waste-station.html"/>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-CW-01-FIN-01-M.webp</image:loc>
+      <image:title>Organizer (PB-CW-01) — M 120 cm (1200 mm) — Sand Matte &amp; Natural Walnut (FIN-01) — Cafe condiment &amp; waste station | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-CW-01-FIN-02-M.webp</image:loc>
+      <image:title>Organizer (PB-CW-01) — M 120 cm (1200 mm) — Matte Anthracite &amp; American Walnut (FIN-02) — Cafe condiment &amp; waste station | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-CW-01-FIN-03-M.webp</image:loc>
+      <image:title>Organizer (PB-CW-01) — M 120 cm (1200 mm) — Alabaster White &amp; Nordic Oak (FIN-03) — Cafe condiment &amp; waste station | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-CW-01-FIN-04-M.webp</image:loc>
+      <image:title>Organizer (PB-CW-01) — M 120 cm (1200 mm) — Roman Travertine &amp; Smoked Oak (FIN-04) — Cafe condiment &amp; waste station | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-CW-01-FIN-01-S.webp</image:loc>
+      <image:title>Organizer (PB-CW-01) — S 100 cm (1000 mm) — Sand Matte &amp; Natural Walnut (FIN-01) — Cafe condiment &amp; waste station | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-CW-01-FIN-02-S.webp</image:loc>
+      <image:title>Organizer (PB-CW-01) — S 100 cm (1000 mm) — Matte Anthracite &amp; American Walnut (FIN-02) — Cafe condiment &amp; waste station | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-CW-01-FIN-03-S.webp</image:loc>
+      <image:title>Organizer (PB-CW-01) — S 100 cm (1000 mm) — Alabaster White &amp; Nordic Oak (FIN-03) — Cafe condiment &amp; waste station | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-CW-01-FIN-04-S.webp</image:loc>
+      <image:title>Organizer (PB-CW-01) — S 100 cm (1000 mm) — Roman Travertine &amp; Smoked Oak (FIN-04) — Cafe condiment &amp; waste station | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-CW-01-FIN-01-L.webp</image:loc>
+      <image:title>Organizer (PB-CW-01) — L 140 cm (1400 mm) — Sand Matte &amp; Natural Walnut (FIN-01) — Cafe condiment &amp; waste station | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-CW-01-FIN-02-L.webp</image:loc>
+      <image:title>Organizer (PB-CW-01) — L 140 cm (1400 mm) — Matte Anthracite &amp; American Walnut (FIN-02) — Cafe condiment &amp; waste station | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-CW-01-FIN-03-L.webp</image:loc>
+      <image:title>Organizer (PB-CW-01) — L 140 cm (1400 mm) — Alabaster White &amp; Nordic Oak (FIN-03) — Cafe condiment &amp; waste station | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-CW-01-FIN-04-L.webp</image:loc>
+      <image:title>Organizer (PB-CW-01) — L 140 cm (1400 mm) — Roman Travertine &amp; Smoked Oak (FIN-04) — Cafe condiment &amp; waste station | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/rooms/PB-CW-01_2.webp</image:loc>
+      <image:title>Organizer (PB-CW-01) — Architectural interior reference (60 × 105 cm) | POURBLOCK</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://pourblock.com/sortline-160-dual-stream-condiment-waste-station.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/sortline-160-dual-stream-condiment-waste-station.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/sortline-160-ayristirmali-self-servis-servanti.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/sortline-160-dual-stream-condiment-waste-station.html"/>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-CW-02-FIN-02-M.webp</image:loc>
+      <image:title>Sortline (PB-CW-02) — M 160 cm (1600 mm) — Matte Anthracite &amp; American Walnut (FIN-02) — Liquid-dump &amp; 3-stream waste station | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-CW-02-FIN-01-M.webp</image:loc>
+      <image:title>Sortline (PB-CW-02) — M 160 cm (1600 mm) — Sand Matte &amp; Natural Walnut (FIN-01) — Liquid-dump &amp; 3-stream waste station | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-CW-02-FIN-03-M.webp</image:loc>
+      <image:title>Sortline (PB-CW-02) — M 160 cm (1600 mm) — Alabaster White &amp; Nordic Oak (FIN-03) — Liquid-dump &amp; 3-stream waste station | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-CW-02-FIN-04-M.webp</image:loc>
+      <image:title>Sortline (PB-CW-02) — M 160 cm (1600 mm) — Roman Travertine &amp; Smoked Oak (FIN-04) — Liquid-dump &amp; 3-stream waste station | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-CW-02-FIN-02-S.webp</image:loc>
+      <image:title>Sortline (PB-CW-02) — S 140 cm (1400 mm) — Matte Anthracite &amp; American Walnut (FIN-02) — Liquid-dump &amp; 3-stream waste station | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-CW-02-FIN-01-S.webp</image:loc>
+      <image:title>Sortline (PB-CW-02) — S 140 cm (1400 mm) — Sand Matte &amp; Natural Walnut (FIN-01) — Liquid-dump &amp; 3-stream waste station | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-CW-02-FIN-03-S.webp</image:loc>
+      <image:title>Sortline (PB-CW-02) — S 140 cm (1400 mm) — Alabaster White &amp; Nordic Oak (FIN-03) — Liquid-dump &amp; 3-stream waste station | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-CW-02-FIN-04-S.webp</image:loc>
+      <image:title>Sortline (PB-CW-02) — S 140 cm (1400 mm) — Roman Travertine &amp; Smoked Oak (FIN-04) — Liquid-dump &amp; 3-stream waste station | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-CW-02-FIN-02-L.webp</image:loc>
+      <image:title>Sortline (PB-CW-02) — L 180 cm (1800 mm) — Matte Anthracite &amp; American Walnut (FIN-02) — Liquid-dump &amp; 3-stream waste station | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-CW-02-FIN-01-L.webp</image:loc>
+      <image:title>Sortline (PB-CW-02) — L 180 cm (1800 mm) — Sand Matte &amp; Natural Walnut (FIN-01) — Liquid-dump &amp; 3-stream waste station | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-CW-02-FIN-03-L.webp</image:loc>
+      <image:title>Sortline (PB-CW-02) — L 180 cm (1800 mm) — Alabaster White &amp; Nordic Oak (FIN-03) — Liquid-dump &amp; 3-stream waste station | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-CW-02-FIN-04-L.webp</image:loc>
+      <image:title>Sortline (PB-CW-02) — L 180 cm (1800 mm) — Roman Travertine &amp; Smoked Oak (FIN-04) — Liquid-dump &amp; 3-stream waste station | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/rooms/PB-CW-02_2.webp</image:loc>
+      <image:title>Sortline (PB-CW-02) — Architectural interior reference (65 × 112 cm) | POURBLOCK</image:title>
+    </image:image>
+  </url>
+  <!-- 06. RESTAURANT WAITER & SERVICE STATIONS COLLECTION (2 MODELS) -->
+  <url>
+    <loc>https://pourblock.com/maitre-140-restaurant-waiter-service-station.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/maitre-140-restaurant-waiter-service-station.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/maitre-140-restoran-garson-servanti.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/maitre-140-restaurant-waiter-service-station.html"/>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-WS-01-FIN-04-M.webp</image:loc>
+      <image:title>Maitre (PB-WS-01) — M 140 cm (1400 mm) — Roman Travertine &amp; Smoked Oak (FIN-04) — Restaurant waiter service station | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-WS-01-FIN-01-M.webp</image:loc>
+      <image:title>Maitre (PB-WS-01) — M 140 cm (1400 mm) — Sand Matte &amp; Natural Walnut (FIN-01) — Restaurant waiter service station | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-WS-01-FIN-02-M.webp</image:loc>
+      <image:title>Maitre (PB-WS-01) — M 140 cm (1400 mm) — Matte Anthracite &amp; American Walnut (FIN-02) — Restaurant waiter service station | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-WS-01-FIN-03-M.webp</image:loc>
+      <image:title>Maitre (PB-WS-01) — M 140 cm (1400 mm) — Alabaster White &amp; Nordic Oak (FIN-03) — Restaurant waiter service station | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-WS-01-FIN-04-S.webp</image:loc>
+      <image:title>Maitre (PB-WS-01) — S 120 cm (1200 mm) — Roman Travertine &amp; Smoked Oak (FIN-04) — Restaurant waiter service station | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-WS-01-FIN-01-S.webp</image:loc>
+      <image:title>Maitre (PB-WS-01) — S 120 cm (1200 mm) — Sand Matte &amp; Natural Walnut (FIN-01) — Restaurant waiter service station | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-WS-01-FIN-02-S.webp</image:loc>
+      <image:title>Maitre (PB-WS-01) — S 120 cm (1200 mm) — Matte Anthracite &amp; American Walnut (FIN-02) — Restaurant waiter service station | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-WS-01-FIN-03-S.webp</image:loc>
+      <image:title>Maitre (PB-WS-01) — S 120 cm (1200 mm) — Alabaster White &amp; Nordic Oak (FIN-03) — Restaurant waiter service station | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-WS-01-FIN-04-L.webp</image:loc>
+      <image:title>Maitre (PB-WS-01) — L 160 cm (1600 mm) — Roman Travertine &amp; Smoked Oak (FIN-04) — Restaurant waiter service station | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-WS-01-FIN-01-L.webp</image:loc>
+      <image:title>Maitre (PB-WS-01) — L 160 cm (1600 mm) — Sand Matte &amp; Natural Walnut (FIN-01) — Restaurant waiter service station | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-WS-01-FIN-02-L.webp</image:loc>
+      <image:title>Maitre (PB-WS-01) — L 160 cm (1600 mm) — Matte Anthracite &amp; American Walnut (FIN-02) — Restaurant waiter service station | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-WS-01-FIN-03-L.webp</image:loc>
+      <image:title>Maitre (PB-WS-01) — L 160 cm (1600 mm) — Alabaster White &amp; Nordic Oak (FIN-03) — Restaurant waiter service station | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/rooms/PB-WS-01_2.webp</image:loc>
+      <image:title>Maitre (PB-WS-01) — Architectural interior reference (55 × 110 cm) | POURBLOCK</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://pourblock.com/bistropass-180-chiller-restaurant-service-station.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/bistropass-180-chiller-restaurant-service-station.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/bistropass-180-sogutuculu-garson-servanti.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/bistropass-180-chiller-restaurant-service-station.html"/>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-WS-02-FIN-02-M.webp</image:loc>
+      <image:title>Bistropass (PB-WS-02) — M 180 cm (1800 mm) — Matte Anthracite &amp; American Walnut (FIN-02) — Chiller restaurant service station | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-WS-02-FIN-01-M.webp</image:loc>
+      <image:title>Bistropass (PB-WS-02) — M 180 cm (1800 mm) — Sand Matte &amp; Natural Walnut (FIN-01) — Chiller restaurant service station | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-WS-02-FIN-03-M.webp</image:loc>
+      <image:title>Bistropass (PB-WS-02) — M 180 cm (1800 mm) — Alabaster White &amp; Nordic Oak (FIN-03) — Chiller restaurant service station | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-WS-02-FIN-04-M.webp</image:loc>
+      <image:title>Bistropass (PB-WS-02) — M 180 cm (1800 mm) — Roman Travertine &amp; Smoked Oak (FIN-04) — Chiller restaurant service station | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-WS-02-FIN-02-S.webp</image:loc>
+      <image:title>Bistropass (PB-WS-02) — S 160 cm (1600 mm) — Matte Anthracite &amp; American Walnut (FIN-02) — Chiller restaurant service station | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-WS-02-FIN-01-S.webp</image:loc>
+      <image:title>Bistropass (PB-WS-02) — S 160 cm (1600 mm) — Sand Matte &amp; Natural Walnut (FIN-01) — Chiller restaurant service station | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-WS-02-FIN-03-S.webp</image:loc>
+      <image:title>Bistropass (PB-WS-02) — S 160 cm (1600 mm) — Alabaster White &amp; Nordic Oak (FIN-03) — Chiller restaurant service station | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-WS-02-FIN-04-S.webp</image:loc>
+      <image:title>Bistropass (PB-WS-02) — S 160 cm (1600 mm) — Roman Travertine &amp; Smoked Oak (FIN-04) — Chiller restaurant service station | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-WS-02-FIN-02-L.webp</image:loc>
+      <image:title>Bistropass (PB-WS-02) — L 200 cm (2000 mm) — Matte Anthracite &amp; American Walnut (FIN-02) — Chiller restaurant service station | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-WS-02-FIN-01-L.webp</image:loc>
+      <image:title>Bistropass (PB-WS-02) — L 200 cm (2000 mm) — Sand Matte &amp; Natural Walnut (FIN-01) — Chiller restaurant service station | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-WS-02-FIN-03-L.webp</image:loc>
+      <image:title>Bistropass (PB-WS-02) — L 200 cm (2000 mm) — Alabaster White &amp; Nordic Oak (FIN-03) — Chiller restaurant service station | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-WS-02-FIN-04-L.webp</image:loc>
+      <image:title>Bistropass (PB-WS-02) — L 200 cm (2000 mm) — Roman Travertine &amp; Smoked Oak (FIN-04) — Chiller restaurant service station | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/rooms/PB-WS-02_2.webp</image:loc>
+      <image:title>Bistropass (PB-WS-02) — Architectural interior reference (60 × 120 cm) | POURBLOCK</image:title>
+    </image:image>
+  </url>
+  <!-- 07. CAFE COFFEE BAR & SERVICE COUNTERS COLLECTION (2 MODELS) -->
+  <url>
+    <loc>https://pourblock.com/roastery-300-cafe-coffee-bar-service-counter.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/roastery-300-cafe-coffee-bar-service-counter.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/roastery-300-cafe-kahve-servis-bankosu.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/roastery-300-cafe-coffee-bar-service-counter.html"/>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-CB-01-FIN-01-M.webp</image:loc>
+      <image:title>Roastery (PB-CB-01) — M 300 cm (3000 mm) — Sand Matte &amp; Natural Walnut (FIN-01) — Cafe coffee bar &amp; service counter | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-CB-01-FIN-02-M.webp</image:loc>
+      <image:title>Roastery (PB-CB-01) — M 300 cm (3000 mm) — Matte Anthracite &amp; American Walnut (FIN-02) — Cafe coffee bar &amp; service counter | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-CB-01-FIN-03-M.webp</image:loc>
+      <image:title>Roastery (PB-CB-01) — M 300 cm (3000 mm) — Alabaster White &amp; Nordic Oak (FIN-03) — Cafe coffee bar &amp; service counter | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-CB-01-FIN-04-M.webp</image:loc>
+      <image:title>Roastery (PB-CB-01) — M 300 cm (3000 mm) — Roman Travertine &amp; Smoked Oak (FIN-04) — Cafe coffee bar &amp; service counter | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-CB-01-FIN-01-S.webp</image:loc>
+      <image:title>Roastery (PB-CB-01) — S 260 cm (2600 mm) — Sand Matte &amp; Natural Walnut (FIN-01) — Cafe coffee bar &amp; service counter | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-CB-01-FIN-02-S.webp</image:loc>
+      <image:title>Roastery (PB-CB-01) — S 260 cm (2600 mm) — Matte Anthracite &amp; American Walnut (FIN-02) — Cafe coffee bar &amp; service counter | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-CB-01-FIN-03-S.webp</image:loc>
+      <image:title>Roastery (PB-CB-01) — S 260 cm (2600 mm) — Alabaster White &amp; Nordic Oak (FIN-03) — Cafe coffee bar &amp; service counter | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-CB-01-FIN-04-S.webp</image:loc>
+      <image:title>Roastery (PB-CB-01) — S 260 cm (2600 mm) — Roman Travertine &amp; Smoked Oak (FIN-04) — Cafe coffee bar &amp; service counter | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-CB-01-FIN-01-L.webp</image:loc>
+      <image:title>Roastery (PB-CB-01) — L 340 cm (3400 mm) — Sand Matte &amp; Natural Walnut (FIN-01) — Cafe coffee bar &amp; service counter | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-CB-01-FIN-02-L.webp</image:loc>
+      <image:title>Roastery (PB-CB-01) — L 340 cm (3400 mm) — Matte Anthracite &amp; American Walnut (FIN-02) — Cafe coffee bar &amp; service counter | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-CB-01-FIN-03-L.webp</image:loc>
+      <image:title>Roastery (PB-CB-01) — L 340 cm (3400 mm) — Alabaster White &amp; Nordic Oak (FIN-03) — Cafe coffee bar &amp; service counter | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-CB-01-FIN-04-L.webp</image:loc>
+      <image:title>Roastery (PB-CB-01) — L 340 cm (3400 mm) — Roman Travertine &amp; Smoked Oak (FIN-04) — Cafe coffee bar &amp; service counter | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/rooms/PB-CB-01_2.webp</image:loc>
+      <image:title>Roastery (PB-CB-01) — Architectural interior reference (85 × 112 cm) | POURBLOCK</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://pourblock.com/cornerbar-l340-l-shaped-coffee-bar-counter.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/cornerbar-l340-l-shaped-coffee-bar-counter.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/cornerbar-l340-l-kose-kahve-servis-bankosu.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/cornerbar-l340-l-shaped-coffee-bar-counter.html"/>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-CB-02-FIN-04-M.webp</image:loc>
+      <image:title>Cornerbar (PB-CB-02) — M 340 cm (3400 mm) — Roman Travertine &amp; Smoked Oak (FIN-04) — L-shaped coffee bar &amp; service counter | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-CB-02-FIN-01-M.webp</image:loc>
+      <image:title>Cornerbar (PB-CB-02) — M 340 cm (3400 mm) — Sand Matte &amp; Natural Walnut (FIN-01) — L-shaped coffee bar &amp; service counter | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-CB-02-FIN-02-M.webp</image:loc>
+      <image:title>Cornerbar (PB-CB-02) — M 340 cm (3400 mm) — Matte Anthracite &amp; American Walnut (FIN-02) — L-shaped coffee bar &amp; service counter | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-CB-02-FIN-03-M.webp</image:loc>
+      <image:title>Cornerbar (PB-CB-02) — M 340 cm (3400 mm) — Alabaster White &amp; Nordic Oak (FIN-03) — L-shaped coffee bar &amp; service counter | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-CB-02-FIN-04-S.webp</image:loc>
+      <image:title>Cornerbar (PB-CB-02) — S 280 cm (2800 mm) — Roman Travertine &amp; Smoked Oak (FIN-04) — L-shaped coffee bar &amp; service counter | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-CB-02-FIN-01-S.webp</image:loc>
+      <image:title>Cornerbar (PB-CB-02) — S 280 cm (2800 mm) — Sand Matte &amp; Natural Walnut (FIN-01) — L-shaped coffee bar &amp; service counter | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-CB-02-FIN-02-S.webp</image:loc>
+      <image:title>Cornerbar (PB-CB-02) — S 280 cm (2800 mm) — Matte Anthracite &amp; American Walnut (FIN-02) — L-shaped coffee bar &amp; service counter | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-CB-02-FIN-03-S.webp</image:loc>
+      <image:title>Cornerbar (PB-CB-02) — S 280 cm (2800 mm) — Alabaster White &amp; Nordic Oak (FIN-03) — L-shaped coffee bar &amp; service counter | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-CB-02-FIN-04-L.webp</image:loc>
+      <image:title>Cornerbar (PB-CB-02) — L 380 cm (3800 mm) — Roman Travertine &amp; Smoked Oak (FIN-04) — L-shaped coffee bar &amp; service counter | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-CB-02-FIN-01-L.webp</image:loc>
+      <image:title>Cornerbar (PB-CB-02) — L 380 cm (3800 mm) — Sand Matte &amp; Natural Walnut (FIN-01) — L-shaped coffee bar &amp; service counter | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-CB-02-FIN-02-L.webp</image:loc>
+      <image:title>Cornerbar (PB-CB-02) — L 380 cm (3800 mm) — Matte Anthracite &amp; American Walnut (FIN-02) — L-shaped coffee bar &amp; service counter | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/studio/PB-CB-02-FIN-03-L.webp</image:loc>
+      <image:title>Cornerbar (PB-CB-02) — L 380 cm (3800 mm) — Alabaster White &amp; Nordic Oak (FIN-03) — L-shaped coffee bar &amp; service counter | POURBLOCK</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pourblock.com/media/rooms/PB-CB-02_2.webp</image:loc>
+      <image:title>Cornerbar (PB-CB-02) — Architectural interior reference (200 × 110 cm) | POURBLOCK</image:title>
+    </image:image>
+  </url>
   <!-- 02. COMMERCIAL CATEGORY & CAD SPECIFICATION HUBS -->
   <url>
     <loc>https://pourblock.com/contact.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/contact.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/iletisim.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/contact.html"/>
@@ -949,7 +1351,7 @@
   </url>
   <url>
     <loc>https://pourblock.com/technical-faq-and-export-guide.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pourblock.com/technical-faq-and-export-guide.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pourblock.com/tr/teknik-sss-ve-ihracat-rehberi.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pourblock.com/technical-faq-and-export-guide.html"/>
