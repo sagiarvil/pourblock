@@ -7,6 +7,7 @@ const {buildContactPage}=require('./contact-page.cjs');
 const {buildFaqGuidePage}=require('./faq-guide-page.cjs');
 const {buildConceptsPages,buildKioskPages}=require('./concepts-kiosk-page.cjs');
 const {loadEvidence,buildCaseStudyPages}=require('./evidence-compiler.cjs');
+const {buildClientSectorsJs}=require('./sector-editorial.cjs');
 const EVIDENCE=loadEvidence();
 process.chdir(__dirname+'/../site');
 const {STUDIO,ASSETS}=require('./manifest.json'),DATA=require('./data.json'),P=DATA.PRODUCTS,F=Object.values(DATA.FINISHES),save=(p,b)=>{fs.mkdirSync(path.dirname(p),{recursive:true});const buf=Buffer.isBuffer(b)?b:Buffer.from(b);if(!fs.existsSync(p)||!fs.readFileSync(p).equals(buf))fs.writeFileSync(p,buf)},read=p=>fs.readFileSync(p,'utf8'),cad=read('js/cad.js'),viewname=v=>['Front','Side','Plan'][v];
@@ -29,6 +30,7 @@ if(fs.existsSync('tr')){
 const icon=read('media/logo.svg').trim().replace('<svg ','<svg aria-hidden="true" focusable="false" ').replace('fill="#191917"','fill="currentColor"');
 const identity=icon+'<span translate="no">POURBLOCK</span>';
 save('js/data.js','const PB_ICON='+JSON.stringify(icon)+',DATA='+JSON.stringify(DATA)+',STUDIO='+JSON.stringify(STUDIO)+',ASSETS='+JSON.stringify(ASSETS)+';');
+save('js/sectors-data.js',buildClientSectorsJs(HUBS));
 let maps={css:read('css/fonts.css')+read('css/style.css')};
 for(let file of [...Object.values(STUDIO).map(r=>r[0]),...Object.values(ASSETS)])maps[file]='data:image/webp;base64,'+fs.readFileSync(file).toString('base64');
 save('js/print-assets.js','window.PB_EXPORT='+JSON.stringify(maps));
@@ -290,7 +292,7 @@ buildConciergeAssets({
  outSourceDir:path.resolve(__dirname)
 });
 
-const assetVer=crypto.createHash('sha1').update(['data','copy','cad','editorial','motion','stories','photos','app','concierge-kb','concierge-qa-tr','concierge-qa-en','concierge','concepts'].map(x=>read('js/'+x+'.js')).join('')+['fonts','style','editorial','motion','stage','story','responsive','concierge','concepts'].map(x=>read('css/'+x+'.css')).join('')).digest('hex').slice(0,8);
+const assetVer=crypto.createHash('sha1').update(['data','sectors-data','copy','cad','editorial','motion','stories','photos','app','concierge-kb','concierge-qa-tr','concierge-qa-en','concierge','concepts'].map(x=>read('js/'+x+'.js')).join('')+['fonts','style','editorial','motion','stage','story','responsive','concierge','concepts','sectors'].map(x=>read('css/'+x+'.css')).join('')).digest('hex').slice(0,8);
 
 function make(file,route,title,desc,visual,lang='en',imgW=1536,imgH=864,opts={}){
  const en=lang==='en';
@@ -371,9 +373,9 @@ function make(file,route,title,desc,visual,lang='en',imgW=1536,imgH=864,opts={})
  save(relPath,`<!doctype html><html lang="${lang}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="google-site-verification" content="uGcvre4dyxpJmFQjl3gcetkcrfPaijpKz-3wXg6DZCc"><meta name="author" content="Barış Bağırlar">
 <title>${escXml(title)} | POURBLOCK</title><meta name="description" content="${escXml(desc)}"><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"><link rel="canonical" href="${url}"><link rel="alternate" hreflang="en" href="${enUrl}"><link rel="alternate" hreflang="tr" href="${trUrl}"><link rel="alternate" hreflang="x-default" href="${enUrl}"><link rel="sitemap" type="application/xml" title="Sitemap" href="${domain}${smFile}"><link rel="llms-txt" href="${domain}llms.txt"><link rel="llms-txt" hreflang="en" href="${domain}llms-en.txt"><link rel="llms-txt" hreflang="tr" href="${domain}llms-tr.txt"><link rel="me" href="${founderLinkedin}"><link rel="author" href="${founderLinkedin}"><meta property="og:type" content="${ogType}"><meta property="og:locale" content="${en?'en_US':'tr_TR'}"><meta property="og:locale:alternate" content="${en?'tr_TR':'en_US'}"><meta property="og:url" content="${url}"><meta property="og:image" content="${domain+visual}"><meta property="og:image:width" content="${imgW}"><meta property="og:image:height" content="${imgH}"><meta property="og:image:alt" content="${escXml(title)}"><meta property="og:title" content="${escXml(title)} | POURBLOCK"><meta property="og:description" content="${escXml(desc)}"><meta property="og:site_name" content="POURBLOCK"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escXml(title)} | POURBLOCK"><meta name="twitter:description" content="${escXml(desc)}"><meta name="twitter:image" content="${domain+visual}"><link rel="icon" type="image/svg+xml" href="${base}media/favicon.svg"><link rel="icon" type="image/png" href="${base}media/logo.png">
-<link rel="stylesheet" href="${base}css/fonts.css?v=${assetVer}"><link rel="stylesheet" href="${base}css/style.css?v=${assetVer}"><link rel="stylesheet" href="${base}css/editorial.css?v=${assetVer}"><link rel="stylesheet" href="${base}css/motion.css?v=${assetVer}"><link rel="stylesheet" href="${base}css/stage.css?v=${assetVer}"><link rel="stylesheet" href="${base}css/story.css?v=${assetVer}"><link rel="stylesheet" href="${base}css/responsive.css?v=${assetVer}"><link rel="stylesheet" href="${base}css/concierge.css?v=${assetVer}">${markup}</head>
+<link rel="stylesheet" href="${base}css/fonts.css?v=${assetVer}"><link rel="stylesheet" href="${base}css/style.css?v=${assetVer}"><link rel="stylesheet" href="${base}css/editorial.css?v=${assetVer}"><link rel="stylesheet" href="${base}css/motion.css?v=${assetVer}"><link rel="stylesheet" href="${base}css/stage.css?v=${assetVer}"><link rel="stylesheet" href="${base}css/story.css?v=${assetVer}"><link rel="stylesheet" href="${base}css/responsive.css?v=${assetVer}"><link rel="stylesheet" href="${base}css/concierge.css?v=${assetVer}"><link rel="stylesheet" href="${base}css/sectors.css?v=${assetVer}">${markup}</head>
 <body data-route="#/${route}" data-lang="${lang}" data-base="${base}" data-av="${assetVer}"><header id="head">${model<0?'':`<noscript><div class="top"><a class="wordmark" href="index.html">${identity}</a></div></noscript>`}</header><main class="wrap" id="app">${fallback.replace(markup,'')}<noscript>${en?'Enable JavaScript for finish selection and quotes.':'Renk seçimi ve teklif listesi için JavaScript’i açın.'}</noscript></main><footer id="foot">${staticFoot}</footer>${staticWaDock}<div id="status" role="status" aria-live="polite"></div>
-${['data','copy','cad','editorial','motion','stories','photos','app','concierge-kb','concierge'].map(x=>'<script src="'+base+'js/'+x+'.js?v='+assetVer+'"></script>').join('\n')}</body></html>`);
+${['data','sectors-data','copy','cad','editorial','motion','stories','photos','app','concierge-kb','concierge'].map(x=>'<script src="'+base+'js/'+x+'.js?v='+assetVer+'"></script>').join('\n')}</body></html>`);
 }
 
 for(let lang of ['en','tr']){

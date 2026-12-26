@@ -1,0 +1,992 @@
+/* POURBLOCK — Persistent Architectural Menu Bar, Zero-Disappearing Sectors Dropdown & Dedicated Sector Monograph System
+ * Quiet-Luxury Obsidian (#12110f / #191917), Warm Stone (#f6f5f1), Pure White (#ffffff) & Champagne Brass (#8c643d / #c4a877).
+ * Strictly enforces SYMMETRY-GATE (equal-ratio 50/50 & 25/25/25/25 grids, 0 clipped labels, overflow-x === 0 across 320px..2560px).
+ */
+@media screen {
+  /* =====================================================================
+   * 01. PERSISTENT NON-DISAPPEARING HEADER & HORIZONTAL MENU BAR
+   * ===================================================================== */
+  body:not(.landing) #head {
+    position: sticky;
+    top: 0;
+    z-index: 45;
+    height: auto !important;
+    min-height: 0 !important;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 2px 16px rgba(18, 17, 15, 0.04);
+  }
+  #head.pinned .top {
+    position: static !important;
+    transform: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    backdrop-filter: none !important;
+  }
+  body.landing #head.pinned {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 45;
+    color: #181816;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 6px 24px rgba(18, 17, 15, 0.08);
+  }
+
+  .pbMenuBar {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    border-top: 1px solid #ecebe6;
+    background: #faf9f6;
+    color: #191917;
+    z-index: 46;
+  }
+  body.landing #head:not(.pinned) .pbMenuBar {
+    background: rgba(18, 17, 15, 0.58);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    color: #f4f1ea;
+  }
+  /* Preserve 100% hero video clearances on mobile/short landing viewports until pinned */
+  @media (max-width: 1099px), (max-height: 699px) {
+    body.landing #head:not(.pinned) .pbMenuBar {
+      display: none;
+    }
+  }
+
+  .pbMenuInner {
+    width: min(91%, 1610px);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    min-height: 46px;
+  }
+  .pbMenuTrack {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(4px, 1.15vw, 18px);
+    min-width: 0;
+    max-width: 100%;
+  }
+  .pbMenuLink,
+  .pbSecTriggerLink,
+  .pbSecTriggerBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 42px;
+    padding: 0 clamp(8px, 0.8vw, 13px);
+    font: 500 13.5px/1.2 Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+  }
+  .pbMenuLink:hover,
+  .pbMenuLink:focus-visible,
+  .pbSecTriggerLink:hover,
+  .pbSecTriggerBtn:hover {
+    color: #8c643d;
+  }
+  body.landing #head:not(.pinned) .pbMenuLink:hover,
+  body.landing #head:not(.pinned) .pbSecTriggerLink:hover,
+  body.landing #head:not(.pinned) .pbSecTriggerBtn:hover {
+    color: #dfc391;
+  }
+  .pbMenuLink.is-active,
+  .pbSecMenu.is-current .pbSecTriggerLink {
+    color: #8c643d;
+    border-bottom-color: #8c643d;
+    font-weight: 600;
+  }
+  body.landing #head:not(.pinned) .pbMenuLink.is-active,
+  body.landing #head:not(.pinned) .pbSecMenu.is-current .pbSecTriggerLink {
+    color: #f3d59b;
+    border-bottom-color: #c4a877;
+  }
+
+  /* Zero-Disappearing Sectors Dropdown (Continuous Padding Bridge + JS Grace Timer) */
+  .pbSecMenu {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+  .pbSecTriggerWrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 0;
+  }
+  .pbSecTriggerLink {
+    padding-right: 4px;
+  }
+  .pbSecTriggerBtn {
+    padding: 0 7px 0 3px;
+    min-width: 28px;
+    cursor: pointer;
+  }
+  .pbSecTriggerBtn svg {
+    width: 14px;
+    height: 14px;
+    transition: transform 0.22s ease;
+  }
+  .pbSecMenu.is-open .pbSecTriggerBtn svg,
+  .pbSecMenu:focus-within .pbSecTriggerBtn svg {
+    transform: rotate(180deg);
+  }
+  .pbSecCount {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px 6px;
+    border-radius: 999px;
+    font: 600 10.5px/1 var(--mono);
+    background: rgba(140, 100, 61, 0.13);
+    color: #8c643d;
+    margin-left: 3px;
+  }
+  body.landing #head:not(.pinned) .pbSecCount {
+    background: rgba(196, 168, 119, 0.24);
+    color: #f3d59b;
+  }
+
+  /* Outer bridge has ZERO overflow clipping so padding-top: 10px forms an unbroken hover hit-box */
+  .pbSecBridge {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding-top: 10px;
+    z-index: 95;
+    width: min(820px, 92vw);
+  }
+  .pbSecMenu.is-open .pbSecBridge {
+    display: block;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .pbSecMenu:hover .pbSecBridge {
+      display: block;
+    }
+  }
+
+  .pbSecPanel {
+    background: #ffffff;
+    color: #191917;
+    border: 1px solid #d8d6ce;
+    border-top: 2px solid #8c643d;
+    border-radius: 10px;
+    box-shadow: 0 24px 58px rgba(18, 17, 15, 0.18);
+    padding: 16px 18px 18px;
+    max-height: min(76vh, 660px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .pbSecPanelHead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #ecebe6;
+    flex-wrap: wrap;
+  }
+  .pbSecPanelHead span {
+    font: 600 11px/1.3 var(--mono);
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: #63635f;
+  }
+  .pbSecAllLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font: 600 13px/1.2 Inter, sans-serif;
+    color: #8c643d !important;
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    background: #f6f3ec;
+    border: 1px solid rgba(140, 100, 61, 0.26);
+  }
+  .pbSecAllLink:hover {
+    background: #191917;
+    color: #ffffff !important;
+    border-color: #191917;
+  }
+  .pbSecGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 12px;
+  }
+  .pbSecCardLink {
+    display: grid;
+    grid-template-columns: 58px minmax(0, 1fr) 16px;
+    align-items: center;
+    gap: 11px;
+    padding: 8px 10px;
+    border-radius: 7px;
+    border: 1px solid #efeee9;
+    background: #fcfcfa;
+    color: #191917 !important;
+    text-decoration: none;
+    min-height: 52px;
+    transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+  }
+  .pbSecCardLinkAll {
+    background: #191917;
+    border-color: #191917;
+    color: #f4f1ea !important;
+  }
+  .pbSecCardLinkAll .pbSecCardText small {
+    color: #c4a877;
+  }
+  .pbSecCardLinkAll .pbSecCardText strong {
+    color: #ffffff;
+  }
+  .pbSecCardLinkAll svg {
+    color: #dfc391;
+  }
+  .pbSecCardLinkAll:hover,
+  .pbSecCardLinkAll:focus-visible {
+    background: #2b2720;
+    border-color: #8c643d;
+  }
+  .pbSecCardLinkAll .pbSecAllBadge {
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 36px;
+    border-radius: 4px;
+    background: rgba(196, 168, 119, 0.16);
+    border: 1px solid rgba(196, 168, 119, 0.42);
+    font: 600 13px/1 var(--mono);
+    color: #dfc391;
+    letter-spacing: 0.04em;
+  }
+  .pbSecCardLink:hover,
+  .pbSecCardLink:focus-visible,
+  .pbSecCardLink.is-active {
+    background: #f5f1e8;
+    border-color: #c4a877;
+  }
+  .pbSecCardLinkAll:hover,
+  .pbSecCardLinkAll:focus-visible,
+  .pbSecCardLinkAll.is-active {
+    background: #24211b;
+    border-color: #c4a877;
+  }
+  .pbSecCardLink img {
+    width: 58px;
+    height: 36px;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 1px solid #e2e0d8;
+    background: #eeede8;
+  }
+  .pbSecCardText {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .pbSecCardText small {
+    margin: 0;
+    font: 600 10px/1.1 var(--mono);
+    letter-spacing: 0.08em;
+    color: #8c643d;
+  }
+  .pbSecCardText strong {
+    font: 500 13.5px/1.25 Inter, sans-serif !important;
+    letter-spacing: -0.015em !important;
+    color: #191917;
+    padding: 0 !important;
+    white-space: normal;
+  }
+  .pbSecCardLink svg {
+    width: 15px;
+    height: 15px;
+    color: #8c643d;
+    flex: none;
+  }
+
+  @media (max-width: 1024px) {
+    .pbMenuInner {
+      width: 100%;
+      padding: 0 max(14px, env(safe-area-inset-left, 0px)) 0 max(14px, env(safe-area-inset-right, 0px));
+      justify-content: flex-start;
+    }
+    .pbMenuTrack {
+      overflow-x: auto;
+      justify-content: flex-start;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      width: 100%;
+      gap: 2px;
+      padding-right: 28px;
+      -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 86%, transparent 100%);
+      mask-image: linear-gradient(90deg, #000 0%, #000 86%, transparent 100%);
+    }
+    .pbMenuTrack::-webkit-scrollbar {
+      display: none;
+    }
+    .pbMenuLink,
+    .pbSecTriggerLink,
+    .pbSecTriggerBtn {
+      min-height: 44px;
+      font-size: 13px;
+      padding-inline: 9px;
+    }
+    .pbSecTriggerLink {
+      padding-right: 3px;
+    }
+    .pbSecTriggerBtn {
+      min-width: 34px;
+      padding-inline: 6px;
+    }
+    .pbSecBridge {
+      position: fixed;
+      top: calc(72px + 45px + env(safe-area-inset-top, 0px));
+      left: 12px;
+      right: 12px;
+      width: auto;
+      transform: none;
+      padding-top: 4px;
+    }
+  }
+  @media (max-width: 660px) {
+    .pbSecGrid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .pbSecPanel {
+      padding: 14px;
+      max-height: 70vh;
+    }
+  }
+
+  /* =====================================================================
+   * 02. DEDICATED SECTOR PAGE & MASTER SECTORS HUB ARCHITECTURE
+   * ===================================================================== */
+  .pbSectorPage {
+    padding: 26px 0 36px;
+  }
+  .pbSectorRibbon {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    padding: 12px;
+    margin-bottom: 28px;
+    background: #f6f5f1;
+    border: 1px solid #dfdfd9;
+    border-radius: 8px;
+  }
+  .pbSecPill {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 7px;
+    min-height: 44px;
+    padding: 8px 11px;
+    border-radius: 6px;
+    border: 1px solid #dad8d0;
+    background: #ffffff;
+    color: #1b1b19;
+    font: 500 12.5px/1.25 Inter, sans-serif;
+    text-decoration: none;
+    min-width: 0;
+    transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+  }
+  .pbSecPill span {
+    font: 600 10.5px/1 var(--mono);
+    color: #8c643d;
+    flex: none;
+  }
+  .pbSecPill:hover,
+  .pbSecPill:focus-visible {
+    border-color: #8c643d;
+    color: #8c643d;
+  }
+  .pbSecPill.is-active {
+    background: #191917;
+    border-color: #191917;
+    color: #ffffff;
+  }
+  .pbSecPill.is-active span {
+    color: #dfc391;
+  }
+  .pbSecPillAll {
+    font-weight: 600;
+    border-color: #c4a877;
+    justify-content: center;
+  }
+
+  .pbSectorHero {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(24px, 3.5vw, 56px);
+    align-items: end;
+    padding: 8px 0 32px;
+    margin-bottom: 32px;
+    border-bottom: 1px solid var(--line);
+  }
+  .pbBreadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font: 500 12px/1.4 var(--mono);
+    color: #63635f;
+    margin-bottom: 12px;
+  }
+  .pbBreadcrumb a {
+    color: #8c643d;
+    text-decoration: none;
+  }
+  .pbBreadcrumb a:hover {
+    text-decoration: underline;
+  }
+  .pbSectorHero h1 {
+    font-size: clamp(30px, 3.4vw, 54px);
+    line-height: 1.08;
+    letter-spacing: -0.042em;
+    margin: 10px 0 0;
+    color: #191917;
+  }
+  .pbSectorHeroRight {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .pbSectorHeroRight p {
+    margin: 0;
+    font-size: clamp(15px, 1.15vw, 18px);
+    line-height: 1.62;
+    color: #3f3e39;
+  }
+  .pbQualityChips {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .pbQualityChip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 12px;
+    background: #f6f5f1;
+    border: 1px solid #e2e0d8;
+    border-left: 3px solid #8c643d;
+    font: 500 12px/1.3 var(--mono);
+    color: #191917;
+  }
+
+  /* Product Visuals Section Above Editorial Content */
+  .pbSectorProductsHead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+  }
+  .pbSectorProductsHead h2 {
+    font-size: clamp(24px, 2.4vw, 38px);
+    margin: 4px 0 0;
+  }
+
+  .pbRoomDualGrid,
+  .pbStaticProdGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(20px, 2.6vw, 40px);
+    margin: 38px 0 12px;
+  }
+  .pbRoomCard,
+  .pbStaticProdCard {
+    display: flex;
+    flex-direction: column;
+    background: #faf9f6;
+    border: 1px solid #dfdfd9;
+    padding: clamp(16px, 2vw, 24px);
+    min-width: 0;
+  }
+  .pbRoomFrame,
+  .pbStaticRoomFrame,
+  .pbStaticStudioFrame {
+    display: block;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #e6e5df;
+    margin-bottom: 14px;
+  }
+  .pbRoomFrame img,
+  .pbStaticRoomFrame img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .pbStaticStudioFrame img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+  }
+  .pbRoomCard:hover .pbRoomFrame img {
+    transform: scale(1.025);
+  }
+  .pbRoomMeta,
+  .pbStaticProdHead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+    font: 500 12px/1.4 var(--mono);
+    color: #63635f;
+  }
+  .pbRoomCard h3,
+  .pbStaticProdCard h3 {
+    font-size: clamp(20px, 1.65vw, 27px);
+    margin: 4px 0 8px;
+  }
+  .pbRoomCard p,
+  .pbStaticProdCard p {
+    font-size: 14.5px;
+    line-height: 1.58;
+    margin: 0 0 16px;
+    color: #4a4943;
+  }
+  .pbRoomActions,
+  .pbStaticProdLinks {
+    margin-top: auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .pbRoomActions a,
+  .pbRoomActions button,
+  .pbStaticProdLinks a {
+    min-height: 42px;
+    padding: 8px 10px;
+    font-size: 12.5px;
+    text-align: center;
+    justify-content: center;
+  }
+
+  /* Master Sectors Overview 11-Card Grid */
+  .pbSectorDirGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(22px, 2.6vw, 38px);
+    margin: 24px 0 48px;
+  }
+  .pbSectorDirCard {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #dfdfd9;
+    background: #ffffff;
+    overflow: hidden;
+    min-width: 0;
+    transition: border-color 0.22s ease, box-shadow 0.22s ease;
+  }
+  .pbSectorDirCard:hover {
+    border-color: #8c643d;
+    box-shadow: 0 16px 38px rgba(18, 17, 15, 0.08);
+  }
+  .pbSectorDirCard:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
+  .pbSectorDirMedia {
+    display: block;
+    overflow: hidden;
+    background: #191917;
+  }
+  .pbSectorDirMedia img {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .pbSectorDirCard:hover .pbSectorDirMedia img {
+    transform: scale(1.03);
+  }
+  .pbSectorDirBody {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(18px, 2.2vw, 28px);
+    flex: 1;
+    min-width: 0;
+  }
+  .pbSectorDirBody h3 {
+    font-size: clamp(22px, 1.9vw, 30px);
+    margin: 6px 0 10px;
+  }
+  .pbSectorDirBody p {
+    margin: 0 0 16px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #4a4943;
+  }
+  .pbSectorDirModels {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    padding: 12px 0;
+    margin-top: auto;
+    border-top: 1px solid #ecebe6;
+    font: 500 12.5px/1.4 var(--mono);
+    color: #8c643d;
+  }
+  .pbSectorDirModels a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .pbSectorDirBtn {
+    margin-top: 12px;
+    width: 100%;
+    min-height: 46px;
+  }
+
+  /* =====================================================================
+   * 03. INSTITUTIONAL TRUST PILLARS & 5,000+ CHAR SEO MONOGRAPH
+   * ===================================================================== */
+  .pbTrustBand {
+    margin: 56px 0 48px;
+    padding: clamp(28px, 3.6vw, 48px);
+    background: #f6f5f1;
+    border: 1px solid #dfdfd9;
+  }
+  .pbSecHead {
+    max-width: 920px;
+    margin-bottom: 28px;
+  }
+  .pbSecHead .eyebrow {
+    color: #8c643d;
+    display: block;
+    margin-bottom: 8px;
+  }
+  .pbSecHead h2 {
+    font-size: clamp(26px, 2.7vw, 44px);
+    line-height: 1.12;
+    letter-spacing: -0.04em;
+    color: #191917;
+  }
+  .pbEditorialLead {
+    font-size: clamp(16px, 1.25vw, 19.5px);
+    line-height: 1.62;
+    color: #363530;
+    margin: 14px 0 0;
+  }
+  .pbTrustGrid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .pbTrustCard {
+    background: #ffffff;
+    border: 1px solid #e2e0d8;
+    border-top: 3px solid #8c643d;
+    padding: 20px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+  }
+  .pbTrustCard .code {
+    color: #8c643d;
+    font-weight: 600;
+  }
+  .pbTrustCard h3 {
+    font-size: 17.5px;
+    line-height: 1.28;
+    letter-spacing: -0.02em;
+    color: #191917;
+  }
+  .pbTrustCard p {
+    margin: 0;
+    font-size: 13.8px;
+    line-height: 1.58;
+    color: #4f4e48;
+  }
+
+  .pbEditorialWrap {
+    margin: 52px 0;
+    padding-top: 12px;
+  }
+  .pbChapterList {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  /* Strictly 50/50 symmetrical 2-column editorial chapters (ratio === 1.00) */
+  .pbChapter {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(28px, 4.5vw, 72px);
+    padding: clamp(32px, 4vw, 52px) 0;
+    border-top: 1px solid var(--line);
+    align-items: start;
+  }
+  .pbChapterMeta {
+    min-width: 0;
+  }
+  .pbChapterMeta .eyebrow {
+    color: #8c643d;
+    display: block;
+    margin-bottom: 10px;
+  }
+  .pbChapterMeta h3 {
+    font-size: clamp(23px, 2.2vw, 34px);
+    line-height: 1.18;
+    letter-spacing: -0.035em;
+    color: #191917;
+    text-wrap: balance;
+  }
+  .pbChapterBody {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+  }
+  .pbChapterBody p {
+    margin: 0;
+    font-size: 15.8px;
+    line-height: 1.72;
+    color: #2f2e2a;
+  }
+
+  /* Comparative Matrix Table */
+  .pbMatrixSection {
+    margin: 48px 0;
+  }
+  .pbMatrixSection h2 {
+    font-size: clamp(24px, 2.3vw, 36px);
+    margin-bottom: 18px;
+  }
+  .table-wrap table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    background: #ffffff;
+    border: 1px solid #dfdfd9;
+  }
+  .table-wrap th,
+  .table-wrap td {
+    padding: 12px 14px;
+    text-align: left;
+    border-bottom: 1px solid #ecebe6;
+    vertical-align: top;
+  }
+  .table-wrap th {
+    background: #f6f5f1;
+    font: 600 11.5px/1.3 var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #191917;
+    white-space: nowrap;
+  }
+  .table-wrap td a {
+    color: #8c643d;
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  /* Turnkey Suite Callout */
+  .pbSuiteCallout {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+    align-items: center;
+    margin: 44px 0;
+    padding: clamp(24px, 3vw, 38px);
+    background: #191917;
+    color: #f4f1ea;
+    border: 1px solid rgba(196, 168, 119, 0.4);
+  }
+  .pbSuiteCallout .eyebrow {
+    color: #c4a877;
+    display: block;
+    margin-bottom: 8px;
+  }
+  .pbSuiteCallout h3 {
+    font-size: clamp(22px, 2vw, 30px);
+    color: #ffffff;
+    margin-bottom: 10px;
+  }
+  .pbSuiteCallout p {
+    color: #d6d2c7;
+    margin: 0 0 10px;
+    font-size: 14.5px;
+  }
+  .pbSuiteItems a {
+    color: #dfc391;
+    text-decoration: underline;
+  }
+  .pbSuiteActions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .pbSuiteActions .primary {
+    background: #c4a877;
+    color: #12110f;
+    font-weight: 600;
+    justify-content: center;
+  }
+  .pbSuiteActions .primary:hover {
+    background: #dfc391;
+    color: #12110f;
+  }
+  .pbSuiteActions .light {
+    border-color: rgba(196, 168, 119, 0.45);
+    color: #f4f1ea;
+  }
+
+  /* Symmetrical 2x2 Visible Sector FAQ Grid */
+  .pbFaqSection {
+    margin: 52px 0 44px;
+    padding-top: 36px;
+    border-top: 1px solid var(--line);
+  }
+  .pbFaqGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .pbFaqCard {
+    background: #faf9f6;
+    border: 1px solid #dfdfd9;
+    border-left: 3px solid #8c643d;
+    padding: 20px 22px;
+    min-width: 0;
+  }
+  .pbFaqCard h3 {
+    font-size: 17px;
+    line-height: 1.35;
+    letter-spacing: -0.02em;
+    color: #191917;
+    margin-bottom: 10px;
+  }
+  .pbFaqCard p {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.64;
+    color: #3d3c37;
+  }
+
+  /* Founder E-E-A-T Verification & Direct Corporate Project Desk Guarantee Bar */
+  .pbGuaranteeBar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    align-items: center;
+    padding: clamp(22px, 2.8vw, 34px);
+    background: #f6f5f1;
+    border: 1px solid #d5d2c8;
+    margin-top: 36px;
+  }
+  .pbGuaranteeMeta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+  .pbGuaranteeMeta strong {
+    font-size: 17px;
+    color: #191917;
+  }
+  .pbGuaranteeMeta p {
+    margin: 0;
+    font-size: 13.5px;
+    color: #4f4e48;
+  }
+  .pbGuaranteeMeta a {
+    color: #8c643d;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .pbGuaranteeActions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .pbGuaranteeActions a {
+    min-height: 48px;
+    text-align: center;
+    justify-content: center;
+  }
+
+  /* Responsive Breakpoints (1120px / 960px / 760px / 390px — Zero Overflow, Zero Orphans) */
+  @media (max-width: 1120px) {
+    .pbTrustGrid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .pbSectorRibbon {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 960px) {
+    .pbSectorHero,
+    .pbChapter,
+    .pbSuiteCallout,
+    .pbGuaranteeBar {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+    }
+    .pbSectorDirCard:last-child:nth-child(odd) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 760px) {
+    .pbRoomDualGrid,
+    .pbStaticProdGrid,
+    .pbSectorDirGrid,
+    .pbFaqGrid,
+    .pbTrustGrid,
+    .pbQualityChips,
+    .pbSuiteActions,
+    .pbGuaranteeActions {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .pbRoomActions,
+    .pbStaticProdLinks {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .pbSectorRibbon {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      padding: 10px;
+      gap: 6px;
+    }
+    .pbSecPill {
+      font-size: 11.8px;
+      padding: 7px 9px;
+      min-height: 44px;
+    }
+  }
+}
+@media print {
+  .pbMenuBar,
+  .pbSectorRibbon {
+    display: none !important;
+  }
+}

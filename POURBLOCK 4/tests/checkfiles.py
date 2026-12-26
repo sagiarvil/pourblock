@@ -45,9 +45,9 @@ child_sitemaps=[el.text for el in sm_index.findall('.//sm:sitemap/sm:loc',NS)]
 assert child_sitemaps==['https://pourblock.com/sitemap-en.xml','https://pourblock.com/sitemap-tr.xml'],child_sitemaps
 en_urls=[el.text for el in XML.parse(root/'sitemap-en.xml').findall('.//sm:url/sm:loc',NS)]
 tr_urls=[el.text for el in XML.parse(root/'sitemap-tr.xml').findall('.//sm:url/sm:loc',NS)]
-assert len(en_urls)==57 and len(tr_urls)==57
+assert len(en_urls)==58 and len(tr_urls)==58
 urls=en_urls+tr_urls
-assert len(set(urls))==len(urls)==114
+assert len(set(urls))==len(urls)==116
 for url in urls:
     check(urlsplit(url).path)
 
@@ -92,9 +92,9 @@ for kv in range(4):
     check(f'media/kiosk/PB-KS-03-{kv}.webp')
     check(f'media/kiosk/PB-KS-03-thumb-{kv}.webp')
 indexnow_key = hashlib.sha256(b'pourblock.com:indexnow:v1').hexdigest()[:32]
-for file in ['media/logo.svg','js/print-assets.js','js/concierge-qa-tr.js','js/concierge-qa-en.js','robots.txt','sitemap.css','sitemap.xml','sitemap-en.xml','sitemap-tr.xml','llms.txt','llms-en.txt','llms-tr.txt','technical/index.html',f'{indexnow_key}.txt']:
+for file in ['media/logo.svg','js/print-assets.js','js/sectors-data.js','css/sectors.css','js/concierge-qa-tr.js','js/concierge-qa-en.js','robots.txt','sitemap.css','sitemap.xml','sitemap-en.xml','sitemap-tr.xml','llms.txt','llms-en.txt','llms-tr.txt','technical/index.html',f'{indexnow_key}.txt']:
     check(file)
 missing=[f for f in root.rglob('*') if f.is_file() and f not in refs]
 assert not missing,missing
-assert len(pages)==979 and svg==324
-print('Static audit:',len(pages),'HTML documents,',len(urls),'sitemap entries (57 EN + 57 TR),',svg,'SVG sizes,',links,'references,',len(refs),'distinct files. No missing files.')
+assert len(pages)==981 and svg==324
+print('Static audit:',len(pages),'HTML documents,',len(urls),'sitemap entries (58 EN + 58 TR),',svg,'SVG sizes,',links,'references,',len(refs),'distinct files. No missing files.')

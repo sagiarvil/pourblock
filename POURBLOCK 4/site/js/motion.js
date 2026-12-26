@@ -1,20 +1,45 @@
 const reduced=matchMedia('(prefers-reduced-motion: reduce)'),compact=matchMedia('(max-width:1024px)');
-let activeMenu=0,fade,hoverDelay,observer,lastScroll=0,frame=0;
+let activeMenu=0,fade,hoverDelay,secDropTimer,observer,lastScroll=0,frame=0;
+const pageHref=(enFile,trFile)=>en?BASE+enFile:(BASE==='../'?trFile:'tr/'+trFile);
 const sectorItems=()=>[
- ['self-servis-servanti',t('Cafeler için Self Servis Servantı','Condiment & Waste Stations'),'condiment'],
- ['garson-servanti',t('Restaurantlar için Garson Servantı','Waiter & Service Stations'),'waiter'],
- ['kahve-servis-bankosu',t('Cafeler için Kahve Servis Bankosu','Coffee Bar & Service Counters'),'bar'],
- ['ilac-kongre',t('İlaç, Medikal & Kongre/Fuar','Pharma, Medical & Congress'),'pharma'],
- ['saglik-turizmi',t('Sağlık Turizmi Klinikleri','Health Tourism Clinics'),'clinic-vip'],
- ['gayrimenkul-satis',t('Gayrimenkul & Satış Ofisleri','Real Estate & Sales Galleries'),'realestate'],
- ['otomotiv-havacilik',t('Otomotiv, Yat & Havacılık','Automotive, Yacht & Aviation'),'automotive'],
- ['otel-kongre',t('5 Yıldızlı Oteller & Kongre','5-Star Hotels & Congress'),'hotel'],
- ['finans-plaza',t('Finans, Hukuk, Teknoloji & Plaza','Finance, Law, Tech & Plaza'),'finance'],
- ['otomat-distrib',t('Kahve Makinesi & Otomat','Coffee Machine & Vending'),'vending-pro'],
- ['fabrika-osb',t('Büyük Fabrikalar (OSB) & Ar-Ge','Factories (OSB) & R&D Campuses'),'campus']
+ ['self-servis-servanti',t('Cafeler için Self Servis Servantı','Condiment & Waste Stations'),'condiment','condiment-and-waste-stations.html','cafeler-icin-self-servis-servanti.html',14],
+ ['garson-servanti',t('Restaurantlar için Garson Servantı','Waiter & Service Stations'),'waiter','waiter-and-service-stations.html','restaurantlar-icin-garson-servanti.html',16],
+ ['kahve-servis-bankosu',t('Cafeler için Kahve Servis Bankosu','Coffee Bar & Service Counters'),'bar','coffee-bar-and-service-counters.html','cafeler-icin-kahve-servis-bankosu.html',18],
+ ['ilac-kongre',t('İlaç, Medikal & Kongre/Fuar','Pharma, Medical & Congress'),'pharma','pharma-medical-and-congress-bars.html','ilac-medikal-ve-kongre-stantlari.html',20],
+ ['saglik-turizmi',t('Sağlık Turizmi Klinikleri','Health Tourism Clinics'),'clinic-vip','health-tourism-clinic-furniture.html','saglik-turizmi-klinik-mobilyalari.html',22],
+ ['gayrimenkul-satis',t('Gayrimenkul & Satış Ofisleri','Real Estate & Sales Galleries'),'realestate','real-estate-sales-office-furniture.html','gayrimenkul-ve-satis-ofisi-mobilyalari.html',24],
+ ['otomotiv-havacilik',t('Otomotiv, Yat & Havacılık','Automotive, Yacht & Aviation'),'automotive','automotive-yacht-and-aviation-lounges.html','otomotiv-showroom-yat-ve-havacilik.html',26],
+ ['otel-kongre',t('5 Yıldızlı Oteller & Kongre','5-Star Hotels & Congress'),'hotel','five-star-hotels-and-congress-centers.html','bes-yildizli-oteller-ve-kongre-merkezleri.html',28],
+ ['finans-plaza',t('Finans, Hukuk, Teknoloji & Plaza','Finance, Law, Tech & Plaza'),'finance','finance-law-tech-and-plaza-offices.html','finans-hukuk-teknoloji-ve-plaza-ofisleri.html',30],
+ ['otomat-distrib',t('Kahve Makinesi & Otomat','Coffee Machine & Vending'),'vending-pro','coffee-machine-and-vending-kiosks.html','kahve-makinesi-ve-otomat-kabinleri.html',32],
+ ['fabrika-osb',t('Büyük Fabrikalar (OSB) & Ar-Ge','Factories (OSB) & R&D Campuses'),'campus','factory-osb-and-rd-campus-counters.html','fabrika-osb-ve-arge-kampus-bankolari.html',34]
 ];
 const parts=()=>[['kahve',t('Kahve Köşesi','Coffee stations')],['bankolar',cat('reception')],['sektorler',t('Sektörler','Sectors')],['katalog',t('Tüm modeller','All models')],['malzemeler',t('Yüzeyler','Finishes')],['paketler',t('Proje paketleri','Project suites')],['bayi-portali',t('Mimar ve bayi','Trade library')]];
 const footDocs=()=>each(en?[['sitemap.xml','Sitemap'],['sitemap-en.xml','Sitemap (EN)'],['sitemap-tr.xml','Sitemap (TR)'],['llms.txt','LLMs.txt'],['llms-en.txt','LLMs (EN)'],['llms-tr.txt','LLMs (TR)']]:[['sitemap.xml','Site Haritası'],['sitemap-tr.xml','Site Haritası (TR)'],['sitemap-en.xml','Site Haritası (EN)'],['llms.txt','LLMs.txt'],['llms-tr.txt','LLM Külliyatı (TR)'],['llms-en.txt','LLM Külliyatı (EN)']],([f,label])=>`<a href="${BASE}${f}">${label}</a>`);
+function openSecMenu(){clearTimeout(secDropTimer);const m=$('#pbSecMenu');if(!m)return;m.classList.add('is-open');m.querySelector('.pbSecTriggerBtn')?.setAttribute('aria-expanded','true')}
+function closeSecMenu(immediate=false){clearTimeout(secDropTimer);const act=()=>{const m=$('#pbSecMenu');if(!m||m.dataset.pinned==='1')return;m.classList.remove('is-open');m.querySelector('.pbSecTriggerBtn')?.setAttribute('aria-expanded','false')};if(immediate)act();else secDropTimer=setTimeout(act,280)}
+function toggleSecMenu(ev){if(ev){ev.preventDefault();ev.stopPropagation()}const m=$('#pbSecMenu');if(!m)return;const next=!m.classList.contains('is-open')||m.dataset.pinned!=='1';if(next){m.dataset.pinned='1';openSecMenu()}else{delete m.dataset.pinned;closeSecMenu(true)}}
+function topMenuBarHtml(pageMenuUrl){
+ const sectors=sectorItems();
+ const isSecActive=pageMenuUrl==='sektorler';
+ const secHref=pageHref('sectors.html','sektorler.html');
+ const secAllCard=`<a class="pbSecCardLink pbSecCardLinkAll${page==='sektorler'?' is-active':''}" href="${secHref}"><span class="pbSecAllBadge" aria-hidden="true">11</span><span class="pbSecCardText"><small>${t('GENEL BAKIŞ','OVERVIEW')}</small><strong>${t('Tüm Sektörler Sayfası (11)','All 11 Commercial Sectors')}</strong></span>${ico('next')}</a>`;
+ const secCards=secAllCard+each(sectors,([sKey,sLabel,,sEn,sTr,rIdx],k)=>`<a class="pbSecCardLink${page===sKey?' is-active':''}" href="${pageHref(sEn,sTr)}"><img src="${room(rIdx)}" width="58" height="36" loading="lazy" alt="${esc(sLabel)}"><span class="pbSecCardText"><small>${t('SEKTÖR','SECTOR')} ${String(k+1).padStart(2,'0')}</small><strong>${sLabel}</strong></span>${ico('next')}</a>`);
+ return `<div class="pbMenuBar" role="navigation" aria-label="${t('Ana menü dizisi','Primary navigation bar')}"><div class="pbMenuInner"><div class="pbMenuTrack">`
+  +`<a class="pbMenuLink${pageMenuUrl==='kahve'?' is-active':''}" href="${pageHref('office-coffee-stations.html','kahve-koseleri.html')}">${t('Kahve Köşeleri','Coffee Stations')}</a>`
+  +`<a class="pbMenuLink${pageMenuUrl==='bankolar'?' is-active':''}" href="${pageHref('reception-desks.html','karsilama-bankolari.html')}">${t('Karşılama Bankoları','Reception Desks')}</a>`
+  +`<div id="pbSecMenu" class="pbSecMenu${isSecActive?' is-current':''}" onpointerenter="if(event.pointerType==='mouse')openSecMenu()" onpointerleave="if(event.pointerType==='mouse')closeSecMenu(false)"><div class="pbSecTriggerWrap"><a class="pbSecTriggerLink" href="${secHref}">${t('Sektörler','Sectors')}<span class="pbSecCount">11</span></a><button type="button" class="pbSecTriggerBtn" aria-label="${t('11 Sektör menüsünü aç','Toggle 11 Sectors menu')}" aria-expanded="false" aria-controls="pbSecDropPanel" onclick="toggleSecMenu(event)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button></div><div class="pbSecBridge" id="pbSecDropPanel"><div class="pbSecPanel"><div class="pbSecPanelHead"><span>${t('11 Ticari Sektör · Her Sektör Ayrı Şartname Sayfası','11 Commercial Sectors · Dedicated Specification Pages')}</span><span>${t('22 Sektörel Model · 1:1 DXF','22 Sector Models · 1:1 DXF')}</span></div><div class="pbSecGrid">${secCards}</div></div></div></div>`
+  +`<a class="pbMenuLink${pageMenuUrl==='malzemeler'?' is-active':''}" href="${pageHref('architectural-finishes.html','mimari-yuzeyler.html')}">${t('Yüzeyler','Finishes')}</a>`
+  +`<a class="pbMenuLink${pageMenuUrl==='paketler'?' is-active':''}" href="${pageHref('project-suites.html','proje-paketleri.html')}">${t('Proje Paketleri','Project Suites')}</a>`
+  +`<a class="pbMenuLink" href="${pageHref('cafe-concepts.html','kafe-konseptleri.html')}">${t('Kafe Konseptleri','Cafe Concepts')}</a>`
+  +`<a class="pbMenuLink${pageMenuUrl==='bayi-portali'?' is-active':''}" href="${pageHref('trade-and-cad-library.html','mimar-ve-bayi-kutuphanesi.html')}">${t('Mimar & CAD','Trade & CAD')}</a>`
+  +`<a class="pbMenuLink" href="${pageHref('contact.html','iletisim.html')}">${t('İletişim','Contact')}</a>`
+  +`</div></div></div>`;
+}
+if(typeof document!=='undefined'){
+ document.addEventListener('click',e=>{const m=$('#pbSecMenu');if(m&&!m.contains(e.target)){delete m.dataset.pinned;closeSecMenu(true)}});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){const m=$('#pbSecMenu');if(m?.classList.contains('is-open')){delete m.dataset.pinned;closeSecMenu(true)}}});
+}
 function topbar(){
  clearTimeout(fade);clearTimeout(hoverDelay);
  document.documentElement.lang=t('tr','en');
@@ -29,6 +54,7 @@ function topbar(){
  <button class="menukey" aria-label="${name}" aria-expanded="false" aria-controls="directory" aria-haspopup="dialog" onclick="menuToggle(true)"><i class="hamburger" aria-hidden="true"><b></b><b></b><b></b></i><span>${name}</span></button>
  ${homeLogo()}<div class="tools"><button class="language" aria-label="${t('English','Türkçe')}" onclick="switchLocale(${!en})">${t('EN','TR')}</button>
  <a class="cart" aria-label="${t('Teklif listesi','Quote list')}" href="#/${semanticRoute('teklif-sepeti')}">${ico('list')}<span class="quoteName">${t('Teklif','Quote')}</span><span id="cnt">${total()}</span></a></div></div>
+ ${topMenuBarHtml(pageMenuUrl)}
  <dialog id="directory" aria-label="${name}" oncancel="event.preventDefault();menuToggle(false)">
  <div class="drawer"><div class="leftPane">
  ${homeLogo()}
@@ -38,10 +64,11 @@ function topbar(){
  <div class="settings"><div>${each(['TR','EN'],(l,n)=>button('setLang('+n+')',l,'',+en===n))}</div>
  <label class="units">${t('Ölçü','Units')}<select aria-label="${t('Ölçü birimi','Units')}" onchange="unit=+this.value;refresh()">${each(['CM','MM','IN'],(u,j)=>`<option value="${j}" ${j===unit?'selected':''}>${u}</option>`)}</select></label></div>
  </div></div><div id="rightPane"></div><button class="drawerClose" autofocus aria-label="${t('Kapat','Close')}" onclick="menuToggle(false)">${ico('close')}</button></div></dialog>`;
- const d=$('#directory'),nodes=d.querySelectorAll('nav button');
+ const d=$('#directory'),nodes=d.querySelectorAll('nav button'),rp=$('#rightPane');
  d.onclick=e=>{if(e.target===d)menuToggle(false)};
+ if(rp)rp.onpointerenter=()=>clearTimeout(hoverDelay);
  nodes.forEach((el,n)=>{
-  el.onpointerenter=e=>{if(e.pointerType==='mouse'&&!compact.matches)hoverDelay=setTimeout(()=>panel(n),100)};
+  el.onpointerenter=e=>{if(e.pointerType==='mouse'&&!compact.matches){clearTimeout(hoverDelay);hoverDelay=setTimeout(()=>panel(n),220)}};
   el.onpointerleave=()=>clearTimeout(hoverDelay);
   el.onkeydown=e=>{if(e.key==='ArrowRight'){e.preventDefault();panel(n,true)}
   if(['ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();let k=(n+(e.key==='ArrowDown'?1:nodes.length-1))%nodes.length;nodes[k].focus();if(!compact.matches)panel(k)}};
@@ -93,8 +120,7 @@ function panel(n,enter=false){
    const sMap=Object.fromEntries(sectorItems().map(([u,,c])=>[u,c]));
    const sCats=sectorItems().map(x=>x[2]);
    const curSector=(['urun','sartname'].includes(page)&&sCats.includes(P[idx]?.category))?P[idx].category:(sMap[page]||'condiment');
-   const prefix=(typeof document!=='undefined'&&document.body?.dataset?.staticPage==='1')?'index.html':'';
-   out=`<div class="menuSectors" role="list">${each(sectorItems(),([sUrl,sLabel,sCat])=>`<a class="menuSectorItem${sCat===curSector?' is-active':''}" role="listitem" data-sector-cat="${sCat}" href="${prefix}#/${semanticRoute(sUrl)}" onpointerenter="if(event.pointerType==='mouse')previewSector('${sCat}')" onfocus="previewSector('${sCat}')"><span>${sLabel}</span>${ico('chevron')}</a>`)}</div><div id="sectorTiles" class="tiles" data-cat="${curSector}">${sectorTilesHtml(curSector)}</div>`
+   out=`<div class="menuSectors" role="list">${each(sectorItems(),([sUrl,sLabel,sCat,sEn,sTr])=>`<a class="menuSectorItem${sCat===curSector?' is-active':''}" role="listitem" data-sector-cat="${sCat}" href="${pageHref(sEn,sTr)}" onpointerenter="if(event.pointerType==='mouse')previewSector('${sCat}')" onfocus="previewSector('${sCat}')"><span>${sLabel}</span>${ico('chevron')}</a>`)}</div><div id="sectorTiles" class="tiles" data-cat="${curSector}">${sectorTilesHtml(curSector)}</div>`
   }else if(url==='malzemeler'){
    out=`<div class="menuFin">${each(F,(m,i)=>`<button onclick="applyFinish(${i})">${img(material(i),'')}<span>${loc(m)}</span>${ico('next')}</button>`)}</div><p>${t('Seçtiğiniz yüzey tüm modellere uygulanır.','Your chosen finish will apply to all models.')}</p>`
   }else if(url==='paketler'){
@@ -105,7 +131,8 @@ function panel(n,enter=false){
    out=`<div class="menuTrade">${img(room(6),'')}${link('arsiv',t('Teknik arşiv','Technical archive')+ico('next'))}${link('bayi-portali',t('Katalog ve iş birliği','Catalogue & enquiries')+ico('next'))}<a href="${en?BASE+'self-service-coffee-kiosk-180.html':(BASE==='../'?'self-servis-kahve-kiosku-180.html':'tr/self-servis-kahve-kiosku-180.html')}">${t('Self Servis Kahve Kiosku 180','Self-Service Coffee Kiosk 180')}${ico('next')}</a>${link('teklif-sepeti',t('Teklif listesi','Quote list')+ico('next'))}</div>`
   }
   const isCollection=['kahve','bankolar','sektorler','katalog'].includes(url);
-  r.innerHTML=`<div class="rightInner"><button class="menuBack" onclick="menuBack()">${ico('prev')}${t('Menü','Menu')}</button><h2>${heading}</h2>${link(url,(isCollection?t('Tümünü gör','View all'):t('Bölümü aç','Explore'))+ico('next'),'navAll')}${out}</div>`;
+  const viewAllEl=url==='sektorler'?`<a class="navAll" href="${pageHref('sectors.html','sektorler.html')}">${t('Tüm sektörleri gör','View all sectors')}${ico('next')}</a>`:link(url,(isCollection?t('Tümünü gör','View all'):t('Bölümü aç','Explore'))+ico('next'),'navAll');
+  r.innerHTML=`<div class="rightInner"><button class="menuBack" onclick="menuBack()">${ico('prev')}${t('Menü','Menu')}</button><h2>${heading}</h2>${viewAllEl}${out}</div>`;
   r.dataset.n=n;r.scrollTop=0;
  }
  if(enter)d.classList.add('drill');
@@ -160,7 +187,7 @@ function revealCards(root){
    target.style.setProperty('--delay',Math.min(j,3)*105+'ms');target.classList.add('arrived');source.unobserve(target)
   })
  },{rootMargin:'0px 0px -4% 0px'});
- root.querySelectorAll('.featureTile,.series,.seriesHead,.matgrid article,.suite,.card,.shortcuts a,.wideRoom,.detailsGrid figure,.materialBand,.tradeitem,.brandBloc,.storyPart').forEach(node=>{
+ root.querySelectorAll('.featureTile,.series,.seriesHead,.matgrid article,.suite,.card,.shortcuts a,.wideRoom,.detailsGrid figure,.materialBand,.tradeitem,.brandBloc,.storyPart,.pbTrustCard,.pbChapter,.pbSectorDirCard,.pbRoomCard,.pbFaqCard,.pbSuiteCallout,.pbGuaranteeBar').forEach(node=>{
   if(!node.classList.contains('arrived')){node.classList.add('enter');observer.observe(node)}
  })
 }

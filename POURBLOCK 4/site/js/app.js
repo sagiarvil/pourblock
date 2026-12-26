@@ -155,7 +155,15 @@ function changeCategory(c){
  if(c!=='all'&&!P.some(p=>inCat(p)&&p.sector===filter))filter='all';
  renderCatalog()
 }
-function allViews(v){globalMode=v;cfg.forEach(o=>o.v=v);renderCatalog();if($('#model'+idx))replace(idx)}
+function allViews(v){
+ globalMode=v;cfg.forEach(o=>o.v=v);
+ if(page==='sektorler'||SECTOR_CATS.includes(catFilter)){
+  document.querySelectorAll('.pbSectorPage .card').forEach(el=>replace(+el.id.slice(4)));
+  const gm=$('#globalmode');if(gm)gm.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===v)));
+  return;
+ }
+ renderCatalog();if($('#model'+idx))replace(idx)
+}
 function renderCatalog(){$('#catalog').outerHTML=catalog();grids()}
 function groupTitle(c,n){const repRoom={coffee:6,reception:0,condiment:14,waiter:16,bar:18,pharma:20,'clinic-vip':22,realestate:24,automotive:26,hotel:28,finance:30,'vending-pro':32,campus:34}[c]??6;return `<div class="group"><div>${img(room(repRoom),cat(c))}</div><h2>${cat(c)} <sup>${n}</sup></h2></div>`}
 function matchesQuery(i,p,c,norm){
@@ -307,7 +315,91 @@ function rfq(){
 }
 function summary(){saveFile('POURBLOCK-Catalogue.html',printable('POURBLOCK',`<div class="document">${mark()}<h2>${t('Koleksiyon','Collection')}</h2>${grouped(cfg.map(({f,s},i)=>({f,s,i,q:1})))}</div>`))}
 function trade(){return `<section class="start"><div class="titlebar"><h2>${t('Mimar & bayi','Trade library')}</h2><a class="light" href="#/${semanticRoute('arsiv')}">${t('Teknik arşivi aç','Open technical library')} ↗</a>${button('summary()',t('Katalog özeti','Catalogue summary')+' ↓','dark')}</div><div class="columns"><div><p class="fine">${note()}</p>${each(cats,c=>groupTitle(c,P.filter(p=>p.category===c).length)+each(P,(p,i)=>p.category!==c?'':`<div class="tradeitem">${productLink(i,img(src(i),title(i))+'<span>'+title(i)+'<small>'+dim(i)+'</small></span>','mini')}${link('sartname/'+sku(i),'A4 <svg class="ne" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M3 3h10v10" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>')}${button('downloadCAD('+i+')','DXF ↓')}</div>`))}</div>${form(true)}</div></section>`}
-const HUB_PATHS={kahve:['/tr/kahve-koseleri.html','/office-coffee-stations.html'],bankolar:['/tr/karsilama-bankolari.html','/reception-desks.html'],'self-servis-servanti':['/tr/cafeler-icin-self-servis-servanti.html','/condiment-and-waste-stations.html'],'garson-servanti':['/tr/restaurantlar-icin-garson-servanti.html','/waiter-and-service-stations.html'],'kahve-servis-bankosu':['/tr/cafeler-icin-kahve-servis-bankosu.html','/coffee-bar-and-service-counters.html'],'ilac-kongre':['/tr/ilac-medikal-ve-kongre-stantlari.html','/pharma-medical-and-congress-bars.html'],'saglik-turizmi':['/tr/saglik-turizmi-klinik-mobilyalari.html','/health-tourism-clinic-furniture.html'],'gayrimenkul-satis':['/tr/gayrimenkul-ve-satis-ofisi-mobilyalari.html','/real-estate-sales-office-furniture.html'],'otomotiv-havacilik':['/tr/otomotiv-showroom-yat-ve-havacilik.html','/automotive-yacht-and-aviation-lounges.html'],'otel-kongre':['/tr/bes-yildizli-oteller-ve-kongre-merkezleri.html','/five-star-hotels-and-congress-centers.html'],'finans-plaza':['/tr/finans-hukuk-teknoloji-ve-plaza-ofisleri.html','/finance-law-tech-and-plaza-offices.html'],'otomat-distrib':['/tr/kahve-makinesi-ve-otomat-kabinleri.html','/coffee-machine-and-vending-kiosks.html'],'fabrika-osb':['/tr/fabrika-osb-ve-arge-kampus-bankolari.html','/factory-osb-and-rd-campus-counters.html'],malzemeler:['/tr/mimari-yuzeyler.html','/architectural-finishes.html'],paketler:['/tr/proje-paketleri.html','/project-suites.html'],'bayi-portali':['/tr/mimar-ve-bayi-kutuphanesi.html','/trade-and-cad-library.html']};
+const HUB_PATHS={kahve:['/tr/kahve-koseleri.html','/office-coffee-stations.html'],bankolar:['/tr/karsilama-bankolari.html','/reception-desks.html'],sektorler:['/tr/sektorler.html','/sectors.html'],'self-servis-servanti':['/tr/cafeler-icin-self-servis-servanti.html','/condiment-and-waste-stations.html'],'garson-servanti':['/tr/restaurantlar-icin-garson-servanti.html','/waiter-and-service-stations.html'],'kahve-servis-bankosu':['/tr/cafeler-icin-kahve-servis-bankosu.html','/coffee-bar-and-service-counters.html'],'ilac-kongre':['/tr/ilac-medikal-ve-kongre-stantlari.html','/pharma-medical-and-congress-bars.html'],'saglik-turizmi':['/tr/saglik-turizmi-klinik-mobilyalari.html','/health-tourism-clinic-furniture.html'],'gayrimenkul-satis':['/tr/gayrimenkul-ve-satis-ofisi-mobilyalari.html','/real-estate-sales-office-furniture.html'],'otomotiv-havacilik':['/tr/otomotiv-showroom-yat-ve-havacilik.html','/automotive-yacht-and-aviation-lounges.html'],'otel-kongre':['/tr/bes-yildizli-oteller-ve-kongre-merkezleri.html','/five-star-hotels-and-congress-centers.html'],'finans-plaza':['/tr/finans-hukuk-teknoloji-ve-plaza-ofisleri.html','/finance-law-tech-and-plaza-offices.html'],'otomat-distrib':['/tr/kahve-makinesi-ve-otomat-kabinleri.html','/coffee-machine-and-vending-kiosks.html'],'fabrika-osb':['/tr/fabrika-osb-ve-arge-kampus-bankolari.html','/factory-osb-and-rd-campus-counters.html'],malzemeler:['/tr/mimari-yuzeyler.html','/architectural-finishes.html'],paketler:['/tr/proje-paketleri.html','/project-suites.html'],'bayi-portali':['/tr/mimar-ve-bayi-kutuphanesi.html','/trade-and-cad-library.html']};
+function sectorRibbonHtml(activeKey){
+ const secs=sectorItems();
+ const allHref=pageHref('sectors.html','sektorler.html');
+ const allAct=activeKey==='sektorler';
+ return `<div class="pbSectorRibbon" role="navigation" aria-label="${t('Ticari Sektörler','Commercial Sectors')}"><a class="pbSecPill pbSecPillAll${allAct?' is-active':''}" href="${allHref}"${allAct?' aria-current="page"':''}>${t('Tüm Sektörler (11)','All 11 Sectors')}</a>`
+  +each(secs,([sKey,sLabel,,sEn,sTr],k)=>`<a class="pbSecPill${activeKey===sKey?' is-active':''}" href="${pageHref(sEn,sTr)}"${activeKey===sKey?' aria-current="page"':''}><span>${String(k+1).padStart(2,'0')}</span>${esc(sLabel)}</a>`)
+  +`</div>`;
+}
+function sectorAuthorityTail(key,catName,faqs){
+ const sd=typeof window!=='undefined'&&window.PB_SECTORS_DATA;
+ if(!sd||!sd.editorial[key])return '';
+ const ed=sd.editorial[key],pillars=en?sd.trust.en:sd.trust.tr,chapters=en?ed.chaptersEn:ed.chaptersTr;
+ const suiteIdx=catName?B.findIndex(b=>b.category===catName):-1;
+ const suite=suiteIdx>=0?B[suiteIdx]:null;
+ const trustHtml=`<section class="pbTrustBand"><div class="pbSecHead"><span class="eyebrow">POURBLOCK · ${t('ÜRETİM GÜVENCESİ VE KALİTE STANDARTLARI','MANUFACTURING & QUALITY ASSURANCE')}</span><h2>${t('Kurumsal Güven Veren Malzeme ve Mühendislik Disiplini','Architectural Engineering Built for Commercial Longevity')}</h2></div><div class="pbTrustGrid">${each(pillars,pl=>`<article class="pbTrustCard"><span class="code">${esc(pl.num+' · '+pl.tag)}</span><h3>${esc(pl.title)}</h3><p>${esc(pl.desc)}</p></article>`)}</div></section>`;
+ const chapHtml=`<section class="pbEditorialWrap"><div class="pbSecHead"><span class="eyebrow">${esc(en?ed.badgeEn:ed.badgeTr)}</span><h2>${t('Sektörel Mimari Planlama, Malzeme Kalitesi ve Kurumsal Satın Alma Rehberi','Sector Architecture, Material Specification & Procurement Guide')}</h2><p class="pbEditorialLead">${esc(en?ed.leadEn:ed.leadTr)}</p></div><div class="pbChapterList">${each(chapters,ch=>`<article class="pbChapter"><div class="pbChapterMeta"><span class="eyebrow">${esc(ch.eyebrow)}</span><h3>${esc(ch.title)}</h3></div><div class="pbChapterBody">${each(ch.paras,pr=>`<p>${esc(pr)}</p>`)}</div></article>`)}</div></section>`;
+ let suiteHtml='';
+ if(suite){
+  const sItems=suite.items.map(it=>{const mI=find(it.sku);return `${it.qty} × <a href="${pageHref(P[mI].enSlug+'.html',P[mI].trSlug+'.html')}">${esc(title(mI))} (${it.sku})</a>`}).join(' + ');
+  suiteHtml=`<section class="pbSuiteCallout"><div><span class="eyebrow">${esc(suite.code)} · ${suite.finish}</span><h3>${esc(en?suite.enTitle:suite.trTitle)}</h3><p>${esc(en?suite.enDesc:suite.trDesc)}</p><p class="pbSuiteItems">${sItems}</p></div><div class="pbSuiteActions">${button('addSuite('+suiteIdx+')',t('Paketi teklife ekle','Add suite to quote')+' +','primary')}<a class="light" href="${pageHref('project-suites.html','proje-paketleri.html')}">${t('Tüm Proje Paketleri','All Project Suites')} →</a></div></section>`;
+ }
+ const faqHtml=faqs?.length?`<section class="pbFaqSection"><div class="pbSecHead"><span class="eyebrow">FAQ · E-E-A-T</span><h2>${t('Teknik ve Satın Alma Sıkça Sorulan Sorular','Technical & Procurement FAQ')}</h2></div><div class="pbFaqGrid">${each(faqs,([q,a])=>`<article class="pbFaqCard"><h3>${esc(q)}</h3><p>${esc(a)}</p></article>`)}</div></section>`:'';
+ const secLabel=sd.hubs[key]?(en?sd.hubs[key].enNav:sd.hubs[key].trNav):'POURBLOCK';
+ const waMsg=t(`Merhaba POURBLOCK Proje Ekibi, ${secLabel} sektörel mimari mobilya çözümleriniz ve kurumsal proje teklifi hakkında görüşmek istiyorum.`,`Hello POURBLOCK Project Desk, I would like to discuss your ${secLabel} architectural millwork solutions and request a project quotation.`);
+ const guaranteeHtml=`<section class="pbGuaranteeBar"><div class="pbGuaranteeMeta"><span class="eyebrow">POURBLOCK · ${t('İZMİR ÜRETİM MERKEZİ & E-E-A-T DOĞRULAMASI','IZMIR MANUFACTURING BASE & E-E-A-T REVIEW')}</span><strong>${t('Doğrudan Üretici Güvencesi ve 1:1 Mimari Teknik Onay','Direct Manufacturer Accountability & 1:1 CAD Verification')}</strong><p>${t('Mühendislik ve şartname incelemesi:','Engineering & specification review:')} <a href="https://www.linkedin.com/in/barisbagirlar" rel="me noopener noreferrer" target="_blank">Barış Bağırlar (${t('Kurucu · LinkedIn ↗','Founder · LinkedIn ↗')})</a> · ${PB_EMAIL}</p></div><div class="pbGuaranteeActions"><a class="corpWaInline" href="${waUrl(waMsg)}" target="_blank" rel="noopener noreferrer">${corpWaIcon()}<span>${t('WhatsApp Proje Masası','WhatsApp Project Desk')}</span></a><a class="light" href="${pageHref('contact.html','iletisim.html')}">${t('İletişim & Özel Ölçü','Contact & Bespoke Quote')} →</a></div></section>`;
+ return trustHtml+chapHtml+suiteHtml+faqHtml+guaranteeHtml;
+}
+function sectorDedicatedPage(sKey){
+ const sd=typeof window!=='undefined'&&window.PB_SECTORS_DATA;
+ const secs=sectorItems(),found=secs.find(x=>x[0]===sKey);
+ if(!found)return catalog();
+ const [,sLabel,catName]=found,hub=sd?.hubs?.[sKey],ed=sd?.editorial?.[sKey];
+ const list=modelOrder.filter(i=>P[i].category===catName);
+ const h1Txt=hub?(en?hub.enH1:hub.trH1):sLabel;
+ const introTxt=hub?(en?hub.enIntro:hub.trIntro):(ed?(en?ed.leadEn:ed.leadTr):'');
+ const badgeTxt=ed?(en?ed.badgeEn:ed.badgeTr):'POURBLOCK';
+ const chips=en?['100% 18/36 mm Grade-1 MDFLAM','Zero Particleboard Mandate','38 mm HPL & 2 mm PUR ABS','Free 1:1 mm AutoCAD DXF']:['%100 18/36 mm 1. Sınıf MDFLAM','Sıfır Suntalam Garantisi','38 mm HPL & 2 mm PUR ABS','Ücretsiz 1:1 mm AutoCAD DXF'];
+ const roomCards=each(list,i=>{
+  const p=P[i],mW=width(i);
+  return `<article class="pbRoomCard"><div class="pbRoomMeta"><span class="code">${sku(i)} · ${F[cfg[i].f].code}</span><span>${p.sizes.map(len).join(' / ')} × ${len(p.d)} × ${len(p.h)} ${unitText()}</span></div><a class="pbRoomFrame" href="${pageHref(p.enSlug+'.html',p.trSlug+'.html')}">${img(room(i),title(i)+' · '+txt(i,1))}</a><h3><a href="${pageHref(p.enSlug+'.html',p.trSlug+'.html')}">${title(i)} — ${txt(i,1)}</a></h3><p>${esc(en?p.enDesc:p.trDesc)}</p><div class="pbRoomActions"><a class="dark" href="${pageHref(p.enSlug+'.html',p.trSlug+'.html')}">${t('Ürün Sayfası','Model Page')} →</a>${button('downloadCAD('+i+')','1:1 DXF ↓','light')}<a class="light" href="${BASE}technical/sheets/${t('tr','en')}-${sku(i)}-${p.sizes[1]}cm-${p.defaultFinish}.html" target="_blank" rel="noopener">A4 ${t('Şartname','Spec')} ↗</a></div></article>`;
+ });
+ const rows=each(list,i=>{
+  const p=P[i];
+  return `<tr><td><a href="${pageHref(p.enSlug+'.html',p.trSlug+'.html')}"><strong>${esc(title(i))}</strong></a></td><td>${sku(i)}</td><td>${esc(txt(i,1))}</td><td>${p.sizes.join(' / ')} cm (${p.sizes.map(w=>w*10).join('/')} mm)</td><td>${p.d} × ${p.h} cm</td><td>${esc(en?p.carcassEN:p.carcassTR)}</td><td>${p.defaultFinish}</td></tr>`;
+ });
+ const matrixHtml=`<section class="pbMatrixSection"><h2>${t('Karşılaştırmalı Teknik Ölçü, Karkas ve CAD Şartname Tablosu','Comparative Engineering & CAD Specification Matrix')}</h2><div class="table-wrap" style="overflow-x:auto"><table><thead><tr><th>Model</th><th>SKU</th><th>${t('Mimari Kurgusu','Architectural Role')}</th><th>${t('Genişlik S/M/L','Widths S/M/L')}</th><th>${t('D × Y','D × H')}</th><th>${t('Karkas ve Gövde Standardı','Carcass & Structure')}</th><th>${t('Yüzey','Finish')}</th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
+ const faqs=hub?(en?hub.faqsEn:hub.faqsTr):[];
+ return `<section class="pbSectorPage">${sectorRibbonHtml(sKey)}`
+  +`<div class="pbSectorHero"><div><div class="pbBreadcrumb"><a href="${pageHref('index.html','index.html')}">POURBLOCK</a><span>/</span><a href="${pageHref('sectors.html','sektorler.html')}">${t('Sektörler','Sectors')}</a><span>/</span><span>${esc(sLabel)}</span></div><span class="eyebrow">${esc(badgeTxt)}</span><h1>${esc(h1Txt)}</h1></div><div class="pbSectorHeroRight"><p>${esc(introTxt)}</p><div class="pbQualityChips">${each(chips,c=>`<div class="pbQualityChip">✓ ${esc(c)}</div>`)}</div></div></div>`
+  +`<div class="pbSectorProductsHead"><div><span class="eyebrow">POURBLOCK · ${t('SEKTÖREL ÜRÜN STÜDYOSU','SECTOR PRODUCT STUDIO')}</span><h2>${esc(sLabel)} — ${list.length} ${t('Özel Mimari Model','Dedicated Models')}</h2></div><div id="globalmode">${pill([0,1,2].map(gallery),'allViews',globalMode)}</div></div>`
+  +cardList(list)
+  +`<div class="pbRoomDualGrid">${roomCards}</div>`
+  +matrixHtml
+  +sectorAuthorityTail(sKey,catName,faqs)
+  +`</section>`;
+}
+function sectorsHubPage(){
+ const sd=typeof window!=='undefined'&&window.PB_SECTORS_DATA;
+ const secs=sectorItems(),hub=sd?.hubs?.sektorler,ed=sd?.editorial?.sektorler;
+ const h1Txt=hub?(en?hub.enH1:hub.trH1):t('11 Ticari Sektöre Özel Mimari Mobilya, Banko ve İkram Çözümleri','11 Commercial Sector Architectural Millwork & Hospitality Programs');
+ const introTxt=hub?(en?hub.enIntro:hub.trIntro):'';
+ const chips=en?['11 Dedicated Sector Pages','100% 18/36 mm Grade-1 MDFLAM','Zero Particleboard Mandate','Open 1:1 mm AutoCAD DXF']:['11 Ayrı Sektör Sayfası','%100 18/36 mm 1. Sınıf MDFLAM','Sıfır Suntalam Garantisi','Ücretsiz 1:1 mm AutoCAD DXF'];
+ const cards=each(secs,([sKey,sLabel,catName,sEn,sTr,rIdx],k)=>{
+  const sHub=sd?.hubs?.[sKey],mList=modelOrder.filter(i=>P[i].category===catName),sHref=pageHref(sEn,sTr);
+  const descTxt=sHub?(en?sHub.enIntro:sHub.trIntro):'';
+  const mLinks=mList.map(i=>`<a href="${pageHref(P[i].enSlug+'.html',P[i].trSlug+'.html')}">${esc(title(i))} (${sku(i)} · ${P[i].sizes.join('/')} cm)</a>`).join(' · ');
+  return `<article class="pbSectorDirCard"><a class="pbSectorDirMedia" href="${sHref}">${img(room(rIdx),sLabel)}</a><div class="pbSectorDirBody"><span class="code">${t('SEKTÖR','SECTOR')} ${String(k+1).padStart(2,'0')} / 11</span><h3><a href="${sHref}">${esc(sLabel)}</a></h3><p>${esc(descTxt)}</p><div class="pbSectorDirModels">${mLinks}</div><a class="dark pbSectorDirBtn" href="${sHref}">${t('Sektör Sayfasını ve Ürünleri İncele','Open Dedicated Sector Page')} →</a></div></article>`;
+ });
+ const masterRows=each(secs,([,sLabel,catName,sEn,sTr])=>{
+  const sHref=pageHref(sEn,sTr);
+  return each(modelOrder.filter(i=>P[i].category===catName),i=>{
+   const p=P[i];
+   return `<tr><td><a href="${sHref}">${esc(sLabel)}</a></td><td><a href="${pageHref(p.enSlug+'.html',p.trSlug+'.html')}"><strong>${esc(title(i))}</strong></a></td><td>${sku(i)}</td><td>${p.sizes.join(' / ')} cm</td><td>${p.d} × ${p.h} cm</td><td>${p.defaultFinish}</td></tr>`;
+  });
+ });
+ const matrixHtml=`<section class="pbMatrixSection"><h2>${t('11 Sektör ve 22 Model — Karşılaştırmalı Teknik Ölçü Cetveli','11 Sectors & 22 Models — Master Dimensional Matrix')}</h2><div class="table-wrap" style="overflow-x:auto"><table><thead><tr><th>${t('Sektör Sayfası','Sector Page')}</th><th>Model</th><th>SKU</th><th>${t('Genişlik (S / M / L)','Widths (S / M / L)')}</th><th>${t('D × Y','D × H')}</th><th>${t('Yüzey','Finish')}</th></tr></thead><tbody>${masterRows}</tbody></table></div></section>`;
+ const faqs=hub?(en?hub.faqsEn:hub.faqsTr):[];
+ return `<section class="pbSectorPage">${sectorRibbonHtml('sektorler')}`
+  +`<div class="pbSectorHero"><div><div class="pbBreadcrumb"><a href="${pageHref('index.html','index.html')}">POURBLOCK</a><span>/</span><span>${t('Sektörler','Sectors')}</span></div><span class="eyebrow">${esc(ed?(en?ed.badgeEn:ed.badgeTr):'POURBLOCK')}</span><h1>${esc(h1Txt)}</h1></div><div class="pbSectorHeroRight"><p>${esc(introTxt)}</p><div class="pbQualityChips">${each(chips,c=>`<div class="pbQualityChip">✓ ${esc(c)}</div>`)}</div></div></div>`
+  +`<div class="pbSectorDirGrid">${cards}</div>`
+  +matrixHtml
+  +sectorAuthorityTail('sektorler',null,faqs)
+  +`</section>`;
+}
 function currentSemanticHash(isEn=en,withVariant=false){
  if(!page)return '#/';
  if(page==='urun'&&P[idx])return '#/'+semanticRoute('urun/'+sku(idx)+(withVariant?'/'+F[cfg[idx].f].code+'/'+'SML'[cfg[idx].s]:''),isEn);
@@ -342,7 +434,8 @@ function draw(){
  if(document.body?.dataset?.staticPage==='1'){setupScene();return}
  const label=parts().find(([r])=>r===page)?.[1]||({'self-servis-servanti':cat('condiment'),'garson-servanti':cat('waiter'),'kahve-servis-bankosu':cat('bar'),'ilac-kongre':cat('pharma'),'saglik-turizmi':cat('clinic-vip'),'gayrimenkul-satis':cat('realestate'),'otomotiv-havacilik':cat('automotive'),'otel-kongre':cat('hotel'),'finans-plaza':cat('finance'),'otomat-distrib':cat('vending-pro'),'fabrika-osb':cat('campus')})[page];
  if(location.hash||en!==(document.body?.dataset?.lang==='en'))document.title=(['urun','sartname'].includes(page)?title(idx)+' · '+txt(idx,1):label||({arsiv:t('Teknik arşiv','Technical archive'),'teklif-sepeti':t('Teklif listesi','Quote list')})[page]||t('Mimari Kahve Köşeleri ve Karşılama Bankoları','Architectural Coffee Stations & Reception Desks'))+' | POURBLOCK';
- $('#app').innerHTML=page==='arsiv'?archive():page==='urun'?detail(idx):page==='sartname'?sheetPage(idx):page==='teklif-sepeti'?rfq():page==='bayi-portali'?trade():page==='paketler'?suites():page==='malzemeler'?materials():page?catalog():landing();
+ const secRouteSet=['self-servis-servanti','garson-servanti','kahve-servis-bankosu','ilac-kongre','saglik-turizmi','gayrimenkul-satis','otomotiv-havacilik','otel-kongre','finans-plaza','otomat-distrib','fabrika-osb'];
+ $('#app').innerHTML=page==='arsiv'?archive():page==='urun'?detail(idx):page==='sartname'?sheetPage(idx):page==='teklif-sepeti'?rfq():page==='bayi-portali'?trade():page==='paketler'?suites():page==='malzemeler'?materials():page==='sektorler'?sectorsHubPage():secRouteSet.includes(page)?sectorDedicatedPage(page):page?catalog():landing();
  if(!page)runFilm();
  if($('#grids'))grids(true);
  setupScene();

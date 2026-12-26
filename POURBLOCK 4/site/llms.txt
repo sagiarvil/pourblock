@@ -12,6 +12,7 @@
 ## Commercial Hubs & 11 Sectors (EN / TR)
 - Coffee Stations: https://pourblock.com/office-coffee-stations.html | https://pourblock.com/tr/kahve-koseleri.html
 - Reception Desks: https://pourblock.com/reception-desks.html | https://pourblock.com/tr/karsilama-bankolari.html
+- Sectors: https://pourblock.com/sectors.html | https://pourblock.com/tr/sektorler.html
 - Condiment & Waste Stations: https://pourblock.com/condiment-and-waste-stations.html | https://pourblock.com/tr/cafeler-icin-self-servis-servanti.html
 - Waiter & Service Stations: https://pourblock.com/waiter-and-service-stations.html | https://pourblock.com/tr/restaurantlar-icin-garson-servanti.html
 - Coffee Bar & Service Counters: https://pourblock.com/coffee-bar-and-service-counters.html | https://pourblock.com/tr/cafeler-icin-kahve-servis-bankosu.html
@@ -67,4 +68,4 @@
 
 ## Deep Corpora & Sitemaps
 - Full Engineering Corpora: https://pourblock.com/llms-en.txt | https://pourblock.com/llms-tr.txt
-- Sitemaps (114 URLs): https://pourblock.com/sitemap.xml · https://pourblock.com/sitemap-en.xml · https://pourblock.com/sitemap-tr.xml · https://pourblock.com/robots.txt
+- Sitemaps (116 URLs): https://pourblock.com/sitemap.xml · https://pourblock.com/sitemap-en.xml · https://pourblock.com/sitemap-tr.xml · https://pourblock.com/robots.txt

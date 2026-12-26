@@ -1,5 +1,7 @@
-// Generates 5 English + 5 Turkish static canonical commercial hub pages (< 14KB first-packet HTML)
-// with answer-first specification tables, 100% visible B2B FAQ + FAQPage JSON-LD, and CollectionPage schema.
+// Generates English + Turkish static canonical commercial & sector hub pages
+// with product visuals, 5,000+ character corporate SEO & trust monographs, specification tables, 100% visible B2B FAQ + FAQPage JSON-LD, and CollectionPage schema.
+
+const { SECTOR_EDITORIAL, SECTOR_KEYS, TRUST_PILLARS } = require('./sector-editorial.cjs');
 
 const HUBS = [
   {
@@ -70,6 +72,41 @@ const HUBS = [
       ['Monitör, POS cihazı ve zemin elektrik kabloları nasıl gizlenir?', 'Tüm karşılama bankolarında ekran ve evrak karmaşasını ziyaretçi gözünden saklayan 108–112 cm ön siperlik, masaüstü buat geçişleri ve zemin priz kutusuna inen gizli yatay kablo tavası yer alır.'],
       ['Bankolarda aynı anda kaç danışma personeli çalışabilir?', 'Strata (PB-RX-04) 1 personel; Clinica Pure (PB-RX-02) ve Monolith (PB-RX-05) 1–2 personel; Cantilever (PB-RX-01) ve Dual Plaza (PB-RX-06) 2 tam operatör; L-formlu Kinetic L (PB-RX-03) ise 2–3 danışma görevlisi için planlanmıştır.'],
       ['Banko ön cephesine kurumsal firma logosu uygulanabiliyor mu?', 'Evet. Tüm karşılama bankolarında fırçalı metal/akrilik kabartma harf, alınlık isimliği veya arkadan aydınlatmalı logo hazırlığı ürün sayfasındaki teklif oluşturucudan seçilerek projeye eklenebilir.']
+    ]
+  },
+  {
+    key: 'sektorler',
+    route: 'sektorler',
+    enRoute: 'sectors',
+    trRoute: 'sektorler',
+    enSlug: 'sectors.html',
+    trSlug: 'tr/sektorler.html',
+    visual: 'media/rooms/PB-HC-01_2.webp',
+    imgW: 1920,
+    imgH: 1080,
+    enNav: 'Sectors',
+    trNav: 'Sektörler',
+    enTitle: 'Commercial Sector Millwork & Joinery Solutions',
+    trTitle: 'Sektörel Mimari Mobilya ve Kurumsal Banko Çözümleri',
+    enDesc: 'Explore 11 B2B commercial furniture sectors by POURBLOCK: clinics, hotels, cafes, restaurants, congresses, plazas, showrooms and factories with 1:1 CAD DXF.',
+    trDesc: '11 ticari sektöre özel POURBLOCK mimari mobilya çözümleri: klinik, otel, kafe, restoran, ilaç kongresi, plaza, satış ofisi ve fabrika bankoları; 1:1 CAD DXF.',
+    enH1: '11 Commercial Sector Architectural Millwork & Hospitality Programs',
+    trH1: '11 Ticari Sektöre Özel Mimari Mobilya, Banko ve İkram Çözümleri',
+    enAlt: 'POURBLOCK B2B commercial sector reception desks and hospitality stations',
+    trAlt: 'POURBLOCK 11 ticari sektöre özel kurumsal banko ve kahve istasyonu koleksiyonu',
+    enIntro: 'POURBLOCK engineers dedicated architectural furniture across 11 commercial industries—uniting 100% 18/36 mm Grade-1 MDFLAM carcasses (zero particleboard), 38 mm HPL worktops, 2 mm PUR-sealed ABS edging, and registration-free 1:1 mm AutoCAD DXF documentation from our Izmir factory.',
+    trIntro: 'POURBLOCK; 11 farklı ticari sektörün trafik, hijyen, akustik ve prestij gereksinimlerine göre özelleştirilmiş mimari mobilyalar üretir. Tüm modeller İzmir üretim merkezimizde sıfır suntalam ilkesiyle %100 18/36 mm 1. sınıf MDFLAM, 38 mm HPL tezgâh, 2 mm PUR ABS kenar mühürü ve ücretsiz 1:1 mm AutoCAD DXF çizimleriyle sunulur.',
+    faqsEn: [
+      ['Does each commercial sector have its own dedicated specification page and models?', 'Yes. Each of the 11 POURBLOCK commercial sectors has a standalone specification page featuring live finish/width configurators, studio and interior visuals, comparative engineering tables, and tailored MEP planning guides.'],
+      ['Why does POURBLOCK enforce a zero-particleboard 18/36 mm Grade-1 MDFLAM standard across all sectors?', 'High-density Grade-1 MDF cores hold hinge screws, steel cantilever brackets, heavy porcelain stacks, and commercial espresso machines without sag or moisture swelling, sealed with 2 mm PUR-bonded ABS edging.'],
+      ['Can one finish code unify multiple sectors or floors within the same corporate building?', 'Yes. All 36 models share locked FIN-01 to FIN-04 finish batches so lobby reception desks, open-plan acoustic pods, clinic lounges, and cafeteria counters match in grain and tone.'],
+      ['How are multi-branch and European export orders packaged and documented?', 'Every shipment undergoes pre-dispatch QC in Izmir and ships across Turkey or Europe in ISPM-15 protective timber crating accompanied by A.TR / EUR.1 customs circulation documents.']
+    ],
+    faqsTr: [
+      ['Her ticari sektör için ayrı bir teknik şartname sayfası ve özel model grubu bulunuyor mu?', 'Evet. 11 ticari sektörün her biri kendi bağımsız sayfasında sektöre özel geliştirilmiş ürün görsellerini, canlı yüzey/ölçü seçicisini, karşılaştırmalı teknik tabloları ve uygulama rehberini barındırır.'],
+      ['POURBLOCK tüm sektörlerde neden suntalam yerine %100 1. sınıf MDFLAM kullanıyor?', 'Yüksek yoğunluklu 18 ve 36 mm 1. sınıf MDF çekirdek; yoğun ticari kullanımda menteşe vidalarını, çelik konsol yüklerini ve ağır ekipmanları sarkma yapmadan taşır, 2 mm PUR ABS bant ise neme karşı tam sızdırmazlık sağlar.'],
+      ['Aynı binadaki farklı alanlarda (lobi bankosu, kat kahve podu, toplantı odası) tek yüzey uyumu sağlanabilir mi?', 'Evet. 36 modelin tamamı kilitli FIN-01–FIN-04 kartela sistemini paylaştığı için giriş lobisinden yönetim katına ve yemekhaneye kadar %100 ton ve doku bütünlüğü kurulur.'],
+      ['Çok şubeli Türkiye projeleri ve Avrupa ihracat sevkiyatları nasıl teslim ediliyor?', 'İzmir üretim merkezimizde kalite kontrolden geçen tüm modüller Türkiye’nin 81 iline korumalı kurumsal lojistikle, Avrupa ülkelerine ise A.TR / EUR.1 belgeleri ve ISPM-15 sertifikalı ihracat sandıklamasıyla sevk edilir.']
     ]
   },
   {
@@ -201,11 +238,15 @@ const HUBS = [
     trIntro: 'İlaç firmalarının yıllık kongre, lansman ve fuar bütçelerinde hız, görsel etki ve marka uyumu için geliştirilen seri: Event Block 240 gizli tekerlekli ve 3 parçalı sandıklanabilir kaset gövde sunarken, Accredit 360 120 cm standart modüllerle 240, 360 veya 480 cm’ye uzayan mıknatıslı logolu akreditasyon bankosu sağlar.',
     faqsEn: [
       ['Can Event Block 240 be disassembled and crated between medical congresses?', 'Yes. Its 3-cassette flat-cut chassis unlocks with concealed cam latches for flight-case crating and reassembles on site within minutes without tools damaging the finish.'],
-      ['How are sponsor or pharmaceutical brand logos swapped on site?', 'Both Event Block 240 and Accredit 360 incorporate flush front magnetic/rail branding channels so agencies swap printed or raised sponsor panels between every event.']
+      ['How are sponsor or pharmaceutical brand logos swapped on site?', 'Both Event Block 240 and Accredit 360 incorporate flush front magnetic/rail branding channels so agencies swap printed or raised sponsor panels between every event.'],
+      ['Does Event Block 240 require fixed exhibition hall water plumbing?', 'No. Ventilated lower compartments house dual 19 L fresh-water pump and waste tanks alongside a quick-plug 230V/380V power box for off-grid ballroom and hall operation.'],
+      ['How wide can Accredit 360 scale for large international delegate check-in?', 'Standard 120 cm flat-cut modules lock seamlessly into 240 cm (2 bays), 360 cm (3 bays), or 480 cm (4 bays) spans, each carrying its own keyed badge drawer and printer cable spine.']
     ],
     faqsTr: [
       ['Event Block 240 fuar ve ilaç kongresi bitince sökülüp sandıklanabiliyor mu?', 'Evet. Üç parçalı 90° düz kesim kaset şasi gizli eksantrik kilitlerle ayrılıp taşıma sandığına girer ve bir sonraki kongrede dakikalarda yeniden kurulur.'],
-      ['Her kongrede farklı ilaç veya sponsor logosu nasıl uygulanıyor?', 'Her iki modelin ön cephesindeki mıknatıslı/raylı logo çerçevesi sayesinde gövdeye zarar vermeden her etkinlikte yeni marka paneli takılabilir.']
+      ['Her kongrede farklı ilaç veya sponsor logosu nasıl uygulanıyor?', 'Her iki modelin ön cephesindeki mıknatıslı/raylı logo çerçevesi sayesinde gövdeye zarar vermeden her etkinlikte yeni marka paneli takılabilir.'],
+      ['Fuar ve otel balo salonlarında sabit su tesisatı olmadan çalışabilir mi?', 'Evet. Alt kilitli servis kapakları arkasındaki çift 19 L temiz su/atık su tankı ve hızlı soketli elektrik kutusu sayesinde şebeke bağlantısı olmadan tam kapasite çalışır.'],
+      ['Accredit 360 kayıt bankosu katılımcı sayısına göre kaç santimetreye kadar büyüyebilir?', '120 cm’lik standart modüler kasetler gizli kilitlerle birleşerek 240 cm, 360 cm veya 480 cm kesintisiz akreditasyon ve yaka kartı basım hattı oluşturur.']
     ]
   },
   {
@@ -232,11 +273,15 @@ const HUBS = [
     trIntro: 'Döviz bazlı çalışan diş, estetik ve saç ekim kliniklerinde yabancı hastanın kapıdan girdiği ilk 5 saniyedeki güven algısı doğrudan dönüşümü belirler. Louvera 280 heykelsi karşılama bankosu ile birebir aynı yüzey kodundaki Aesthetic Pod 180 ikili paket hâlinde kliniğe tam mimari bütünlük kazandırır.',
     faqsEn: [
       ['Can Louvera 280 and Aesthetic Pod 180 be ordered as one matched clinic suite?', 'Yes. Both units share identical FIN-01 to FIN-04 batch specifications and are available together as the HC-SUITE-01 turnkey clinic package.'],
-      ['Are the surfaces suitable for daily clinical disinfectant wiping?', 'Yes. Grade-1 18 mm MDFLAM sealed with 2 mm PUR ABS edging and 38 mm HPL tops resist alcohol-free clinical surface sanitizers with zero open dust shelves.']
+      ['Are the surfaces suitable for daily clinical disinfectant wiping?', 'Yes. Grade-1 18 mm MDFLAM sealed with 2 mm PUR ABS edging and 38 mm HPL tops resist alcohol-free clinical surface sanitizers with zero open dust shelves.'],
+      ['How does Louvera 280 protect international patient data and payment privacy?', 'A 110 cm front privacy riser shields dual monitors, passport scanners, POS terminals, and consent folders from waiting guests while routing cables through an internal trough.'],
+      ['Does Aesthetic Pod 180 require floor plumbing inside VIP waiting lounges?', 'No. It operates from a single 230V outlet using an internal 19 L fresh-water pump bay, a ventilated 50 cm beverage chiller bay, and a flush stainless waste chute.']
     ],
     faqsTr: [
       ['Louvera 280 banko ile Aesthetic Pod 180 ikram istasyonu ikili paket olarak alınabilir mi?', 'Evet. Her iki model aynı kartela koduyla (HC-SUITE-01) tek faturada eşleştirilmiş klinik giriş + VIP bekleme paketi olarak sunulur.'],
-      ['Yüzeyler klinik hijyen ve günlük dezenfektan silimine uygun mu?', 'Evet. Açık toz rafı barındırmayan kulpsuz bas-aç tasarım, 2 mm PUR ABS kenar bandı ve 38 mm HPL tezgâh günlük hijyen protokollerine tam uyumludur.']
+      ['Yüzeyler klinik hijyen ve günlük dezenfektan silimine uygun mu?', 'Evet. Açık toz rafı barındırmayan kulpsuz bas-aç tasarım, 2 mm PUR ABS kenar bandı ve 38 mm HPL tezgâh günlük hijyen protokollerine tam uyumludur.'],
+      ['Louvera 280 yabancı hasta pasaport, ekran ve evrak mahremiyetini nasıl korur?', '110 cm yüksekliğindeki ön siperlik; çift monitörü, pasaport okuyucuyu, POS cihazını ve hasta dosyalarını bekleme alanından tamamen gizler ve kabloları zemine kapalı tavadan indirir.'],
+      ['Aesthetic Pod 180 VIP bekleme salonunda sabit su tesisatına ihtiyaç duyar mı?', 'Hayır. 19 L gizli damacana/pompa bölmesi, 50 cm menfezli soğutucu yuvası ve gömme paslanmaz atık halkasıyla kırım gerektirmeden tek bir 230V prizle çalışır.']
     ]
   },
   {
@@ -263,11 +308,15 @@ const HUBS = [
     trIntro: 'Lüks konut ve villa projelerini satan gayrimenkul geliştiricileri için kısa tadilat takviminde hazır mimari prestij kritik önemdedir. Monument 340 (300–380 cm) traverten karşılama bankosu ile proje katalogları ve VIP ikramı birleştiren Galleria 260 servis konsolu satış ofisine anında kurumsal ağırlık katar.',
     faqsEn: [
       ['How many sales advisors can work behind Monument 340?', 'Monument 340 accommodates 2–3 advisors simultaneously with three keyed brochure/contract pedestals and concealed floor-box power routing.'],
-      ['What fits inside the left illuminated library bay of Galleria 260?', 'The 400 mm wide backlit shelving bay holds large architectural monographs, stone/timber finish boards and scale-model presentation materials beside the espresso counter.']
+      ['What fits inside the left illuminated library bay of Galleria 260?', 'The 400 mm wide backlit shelving bay holds large architectural monographs, stone/timber finish boards and scale-model presentation materials beside the espresso counter.'],
+      ['Can Monument 340 and Galleria 260 be ordered together as a turnkey sales office suite?', 'Yes. Suite RE-SUITE-01 pairs Monument 340 and Galleria 260 in matched FIN-04 Roman Travertine & Smoked Oak (or FIN-01..03) for rapid pre-launch fit-outs.'],
+      ['Can these units be relocated to a future phase sales pavilion after sell-out?', 'Yes. 100% 18/36 mm Grade-1 MDFLAM modular construction allows clean disassembly and reinstallation at your next development site without structural loosening.']
     ],
     faqsTr: [
       ['Monument 340 banko arkasında kaç satış danışmanı çalışabilir?', '300, 340 ve 380 cm genişlik seçenekleriyle 2–3 satış danışmanı için ayrı kilitli sözleşme/broşür çekmeceleri ve gizli kablo kanalları sunar.'],
-      ['Galleria 260 sol kitaplık bölümüne proje katalogları ve numuneler sığar mı?', 'Evet. 400 mm genişliğindeki LED aydınlatmalı kitaplık büyük boy proje katalogları, malzeme kartelaları ve maket sunum dosyaları için tasarlanmıştır.']
+      ['Galleria 260 sol kitaplık bölümüne proje katalogları ve numuneler sığar mı?', 'Evet. 400 mm genişliğindeki LED aydınlatmalı kitaplık büyük boy proje katalogları, malzeme kartelaları ve maket sunum dosyaları için tasarlanmıştır.'],
+      ['Monument 340 ve Galleria 260 tek satış ofisi paketi olarak sipariş edilebilir mi?', 'Evet. RE-SUITE-01 paketi her iki modeli aynı FIN-04 Traverten Dokulu & Füme Meşe (veya diğer FIN kodları) üretim partisinde birleştirerek lansman takvimini hızlandırır.'],
+      ['Proje satışı tamamlandığında mobilyalar yeni bir satış ofisine taşınabilir mi?', 'Evet. %100 18 ve 36 mm 1. sınıf MDFLAM modüler karkas yapısı sayesinde sökülerek bir sonraki konut projesinin satış galerisinde ilk günkü sağlamlığıyla yeniden kurulabilir.']
     ]
   },
   {
@@ -294,11 +343,15 @@ const HUBS = [
     trIntro: 'Global marka standartları ve yoğun müşteri bekleme trafiğine sahip otomotiv showroomları, yat galerileri ve özel havacılık terminalleri için çok şubeli (roll-out) üretime hazır çözümler: Veloce 180 bardak dispenserli self-servis bekleme istasyonu ve Hangar 280 servis kabul / VIP teslimat kahve barı.',
     faqsEn: [
       ['Can Veloce 180 be manufactured consistently for multi-branch dealership roll-outs?', 'Yes. CNC-cut 18 mm MDFLAM components and locked FIN-01..04 finish codes ensure identical dimensions and brand alignment across 5 to 50+ dealership locations.'],
-      ['Does Hangar 280 house both a commercial espresso machine and a beverage chiller?', 'Yes. Hangar 280 includes a 600 mm smoked-glass chiller bay, espresso MEP utility chase and a dedicated service-acceptance workstation.']
+      ['Does Hangar 280 house both a commercial espresso machine and a beverage chiller?', 'Yes. Hangar 280 includes a 600 mm smoked-glass chiller bay, espresso MEP utility chase and a dedicated service-acceptance workstation.'],
+      ['Does Veloce 180 require floor water plumbing in automotive service waiting lounges?', 'No. Keyed lower service doors conceal dual 19 L fresh and waste water tanks alongside high-volume waste storage for clean unattended operation.'],
+      ['Can per-branch dealership titles and OEM-aligned logos be specified in one schedule?', 'Yes. Add AM-SUITE-01 or individual units to the quote builder and assign distinct dealership branch titles per line item for coordinated multi-city delivery.']
     ],
     faqsTr: [
       ['Veloce 180 çok şubeli otomotiv bayileri için aynı standartta seri üretilebiliyor mu?', 'Evet. CNC kesim 18 mm MDFLAM standardı ve kilitli kartela kodlarıyla 5’ten 50+ şubeye kadar tüm bayilerde birebir aynı ölçü ve renk tutarlılığı korunur.'],
-      ['Hangar 280 üzerinde hem espresso makinesi hem içecek soğutucu yer alıyor mu?', 'Evet. 600 mm füme camlı soğutucu yuvası, espresso tesisat şaftı ve VIP teslimat/servis kabul çalışma alanı tek gövdede birleşir.']
+      ['Hangar 280 üzerinde hem espresso makinesi hem içecek soğutucu yer alıyor mu?', 'Evet. 600 mm füme camlı soğutucu yuvası, espresso tesisat şaftı ve VIP teslimat/servis kabul çalışma alanı tek gövdede birleşir.'],
+      ['Servis bekleme salonlarında Veloce 180 için sabit su tesisatı kırmak gerekir mi?', 'Hayır. Kilitli çift servis kapağı arkasındaki çift 19 L temiz/atık su tankı ve gömme atık şaftı sayesinde epoksi veya seramik showroom zeminini kırmadan çalışır.'],
+      ['Farklı şehirlerdeki bayiler için şube bazlı isimlik ve paket siparişi verilebilir mi?', 'Evet. AM-SUITE-01 paketi veya tekil modeller üzerinde her bayi lokasyonu için ayrı kurumsal isimlik tanımlanarak tek merkezden toplu sevkiyat planlanır.']
     ]
   },
   {
@@ -325,11 +378,15 @@ const HUBS = [
     trIntro: 'Yıl boyu toplantı, seminer ve coffee break organizasyonu yürüten 5 yıldızlı oteller ve kongre merkezleri için geliştirilen seri: Banquet Roll 180 gizli frenli tekerleklerle salonlar arası sessizce taşınır; Concierge 240 ise traverten ve pirinç derzli yapısıyla VIP check-in alanına beş yıldızlı prestij kazandırır.',
     faqsEn: [
       ['Are the casters on Banquet Roll 180 hidden during banquet service?', 'Yes. Four heavy-duty lockable polyurethane casters sit completely behind the recessed 3000K LED plinth so the station reads as permanent millwork in the foyer.'],
-      ['Does Concierge 240 conceal hotel PMS terminals and room-card encoders?', 'Yes. Its 112 cm privacy riser, keyed keycard/cash drawers and floor cable spine hide all check-in hardware from arriving guests.']
+      ['Does Concierge 240 conceal hotel PMS terminals and room-card encoders?', 'Yes. Its 112 cm privacy riser, keyed keycard/cash drawers and floor cable spine hide all check-in hardware from arriving guests.'],
+      ['Does Banquet Roll 180 fit through hotel service corridors and freight elevators?', 'Yes. Its 75 cm depth and 95 cm counter height pass smoothly through standard back-of-house double doors and hotel service lifts while operating from a single 230V plug.'],
+      ['How many Banquet Roll 180 units are recommended for convention foyers?', 'Hospitality F&B teams typically deploy one Banquet Roll 180 per 80–120 delegates; Suite HL-SUITE-01 pairs one Concierge 240 lobby desk with two Banquet Roll 180 units.']
     ],
     faqsTr: [
       ['Banquet Roll 180 üzerindeki tekerlekler servis sırasında dışarıdan görünür mü?', 'Hayır. 4 adet ağır hizmet frenli tekerlek 3000K LED’li içerlek baza arkasında tamamen gizlenir; fuayede sabit mimari mobilya görünümü verir.'],
-      ['Concierge 240 otel PMS terminali ve oda kartı okuyucularını gizliyor mu?', 'Evet. 112 cm ön siperlik, kilitli kart/kasa çekmeceleri ve zemin data geçişi tüm resepsiyon ekipmanını misafir gözünden saklar.']
+      ['Concierge 240 otel PMS terminali ve oda kartı okuyucularını gizliyor mu?', 'Evet. 112 cm ön siperlik, kilitli kart/kasa çekmeceleri ve zemin data geçişi tüm resepsiyon ekipmanını misafir gözünden saklar.'],
+      ['Banquet Roll 180 otel servis koridorlarından ve yük asansörlerinden rahat geçer mi?', 'Evet. 75 cm derinliği ve 95 cm yüksekliği standart servis kapıları ve banket yük asansörlerine tam uyumludur; tek bir 230V fişle anında devreye alınır.'],
+      ['Kongre fuayelerinde kaç katılımcı için bir adet Banquet Roll 180 planlanmalıdır?', '15 dakikalık oturum aralarında kuyruk oluşmaması için her 80–120 davetliye 1 ünite önerilir; HL-SUITE-01 paketi 1 Concierge 240 ile 2 adet Banquet Roll 180’i birleştirir.']
     ]
   },
   {
@@ -356,11 +413,15 @@ const HUBS = [
     trIntro: 'Yönetici katı prestiji ve çalışan bağlılığı (office perk) bütçeleri yüksek finans, hukuk ve teknoloji plazaları için: Acoustic Pod 220 açık ofislerde öğütücü sesini akustik keçe ve dikey ahşap çıtalarla yutan bağımsız bir kahve hücresi, Totem 240 ise keskin 90° mimarili yönetim katı resepsiyon bankosudur.',
     faqsEn: [
       ['How does Acoustic Pod 220 reduce coffee grinder noise in open-plan offices?', 'Its 95 cm deep enclosed shell lines side and rear walls with acoustic PET felt behind vertical walnut timber slats plus an anti-vibration counter pad.'],
-      ['Can Acoustic Pod 220 and Totem 240 be ordered in the same finish for one floor?', 'Yes. Suite FN-SUITE-01 pairs both models in identical FIN-01..04 finishes for turnkey executive floor fit-outs.']
+      ['Can Acoustic Pod 220 and Totem 240 be ordered in the same finish for one floor?', 'Yes. Suite FN-SUITE-01 pairs both models in identical FIN-01..04 finishes for turnkey executive floor fit-outs.'],
+      ['Can Acoustic Pod 220 be installed on raised access floors without wet plumbing?', 'Yes. Internal 19 L pump-water tanks, a ventilated 500 mm smoked-glass chiller bay, and under-plinth cable routing allow installation anywhere on raised office floors.'],
+      ['Do these units fit Class-A office tower freight elevators for after-hours delivery?', 'Yes. Knock-down modular sub-assemblies are sized for commercial plaza freight lifts and assemble cleanly on site without sawdust or paint odors.']
     ],
     faqsTr: [
       ['Acoustic Pod 220 açık ofislerde kahve makinesi ve öğütücü sesini nasıl azaltır?', '95 cm derinliğindeki kabuk içi yan ve arka duvarlarda akustik PET keçe + dikey ceviz çıta ve tezgâhta titreşim önleyici ped ile ses yansımasını emer.'],
-      ['Acoustic Pod 220 ile Totem 240 aynı katta ikili paket olarak kurulabilir mi?', 'Evet. FN-SUITE-01 paketi her iki ürünü tek yüzey kodunda yönetim katı + açık ofis kurulumu için birleştirir.']
+      ['Acoustic Pod 220 ile Totem 240 aynı katta ikili paket olarak kurulabilir mi?', 'Evet. FN-SUITE-01 paketi her iki ürünü tek yüzey kodunda yönetim katı + açık ofis kurulumu için birleştirir.'],
+      ['Plaza katlarında ıslak hacim kırımı yapmadan yükseltilmiş döşeme üzerine kurulabilir mi?', 'Evet. Gizli 19 L su tankı, 500 mm menfezli soğutucu yuvası ve zemin buat uyumlu kablo kanalıyla yükseltilmiş döşeme üzerinde herhangi bir noktaya tesisatsız kurulur.'],
+      ['Yüksek katlı plazalarda yük asansörü ve mesai dışı montaj kurallarına uyumlu mu?', 'Evet. Modüler alt bileşenler plaza yük asansörlerinden rahatça geçer ve şantiyede toz veya koku yaratmadan birkaç saat içinde temiz montajla teslim edilir.']
     ]
   },
   {
@@ -387,11 +448,15 @@ const HUBS = [
     trIntro: 'Ticari kahve makinesi ve otomat satıcıları için makineyi satılabilir kılan en güçlü unsur şık ve dayanıklı mobilyadır. Monolith C-160 duvarsız kurulabilen 360° bitmiş serbest gövdesiyle, Vendpro 180 ise POS ve 4 bardak dispenserli yapısıyla 5–20+ adetlik seri siparişlere hazırdır.',
     faqsEn: [
       ['Do Monolith C-160 and Vendpro 180 support custom CNC cutouts for our machine brand?', 'Yes. Submit your Franke, WMF, Jura, Necta or Evoca machine footprint and POS reader dimensions for precision CNC cutouts across batch orders.'],
-      ['Can Monolith C-160 be installed in the center of a mall corridor without a back wall?', 'Yes. Its rear elevation is fully finished in matching 18 mm MDFLAM with concealed ventilation and lockable maintenance access.']
+      ['Can Monolith C-160 be installed in the center of a mall corridor without a back wall?', 'Yes. Its rear elevation is fully finished in matching 18 mm MDFLAM with concealed ventilation and lockable maintenance access.'],
+      ['How are boiler heat, water supply and coffee grounds managed in unattended sites?', 'Concealed louvers exhaust appliance heat while master-keyed lower bays separate dual 19 L fresh/waste water tanks from a 40–60 L dry grounds and cup waste bin.'],
+      ['What batch quantities and branding options are available for OCS distributors?', 'POURBLOCK produces 5, 10, and 20+ unit repeatable batches in locked FIN-01..04 palettes with custom roaster or host-client branding on the upper fascia.']
     ],
     faqsTr: [
       ['Seri siparişlerde kendi kahve makinesi ve POS ölçümüze göre CNC kesim yapılıyor mu?', 'Evet. Distribütörlüğünü yaptığınız makine ve temassız POS okuyucu şablonuna göre 5–20+ adetlik partilerde milimetrik CNC kesim uygulanır.'],
-      ['Monolith C-160 arkasında duvar olmayan AVM veya plaza ortasına kurulabilir mi?', 'Evet. Dört cephesi de bitmiş kendi kendini taşıyan gövde sayesinde duvar desteği olmadan bağımsız konumlanır.']
+      ['Monolith C-160 arkasında duvar olmayan AVM veya plaza ortasına kurulabilir mi?', 'Evet. Dört cephesi de bitmiş kendi kendini taşıyan gövde sayesinde duvar desteği olmadan bağımsız konumlanır.'],
+      ['7/24 personelsiz noktalarda cihaz ısısı, su beslemesi ve posa atığı nasıl yönetilir?', 'Gizli havalandırma menfezleri kazan ısısını tahliye ederken master kilitli alt dolap çift 19 L su/atık bidonunu ve 40–60 L posa/çöp haznesini güvenle ayırır.'],
+      ['OCS ve otomat distribütörleri için kaç adetlik seri üretim ve logo uygulaması yapılır?', '5, 10 ve 20+ adetlik partilerde kilitli FIN-01..04 yüzey tutarlılığıyla seri üretim yapılır; üst alınlığa kendi kahve markanız veya müşteri logonuz işlenir.']
     ]
   },
   {
@@ -418,11 +483,15 @@ const HUBS = [
     trIntro: 'Mola saatlerinde yüzlerce çalışanın kuyruk olmadan hızlı çay-kahve alması gereken büyük OSB fabrikaları ve Ar-Ge kampüsleri için: Campus 340 çift yönlü 38 mm granit kompakt tezgâh ve 120 mm yıkama ayaklarıyla ağır kullanıma dayanır; Gateway 260 ise fabrika girişinde güvenlik ve misafir karşılamasını prestijle birleştirir.',
     faqsEn: [
       ['How does Campus 340 eliminate shift-change queuing in large factories?', 'Its 300–380 cm dual-sided counter and central overhead steel LED gantry let staff draw tea and coffee simultaneously from both sides with end waste chutes.'],
-      ['Is Gateway 260 ready for turnstile, CCTV and visitor-pass wiring?', 'Yes. Its heavy-duty steel plinth and internal cable chase route turnstile controls, dual security monitors and visitor badge printers cleanly.']
+      ['Is Gateway 260 ready for turnstile, CCTV and visitor-pass wiring?', 'Yes. Its heavy-duty steel plinth and internal cable chase route turnstile controls, dual security monitors and visitor badge printers cleanly.'],
+      ['How does Campus 340 withstand daily industrial floor-scrubber washdowns and steam?', 'Elevated 120 mm metal washdown legs keep the 100% Grade-1 MDFLAM carcass clear of wet floor scrubbers while the 38 mm granite compact top resists boiling tea urns.'],
+      ['Can Gateway 260 and Campus 340 be ordered together as a plant-wide furniture package?', 'Yes. Suite IN-SUITE-01 unites Gateway 260 entrance security reception with Campus 340 dual-sided breakroom islands in matched FIN-02 or FIN-04 finishes.']
     ],
     faqsTr: [
       ['Campus 340 vardiya molalarındaki çay-kahve kuyruğunu nasıl önler?', '300–380 cm çift yönlü erişimli tezgâh, merkezi çelik LED köprü ve iki uçtaki atık şaftlarıyla personelin aynı anda iki taraftan servis almasını sağlar.'],
-      ['Gateway 260 turnike, CCTV ve ziyaretçi kart sistemlerine uyumlu mu?', 'Evet. Darbe dayanımlı çelik baza ve gizli kablo şaftı üzerinden turnike, CCTV monitörleri ve ziyaretçi kayıt yazıcıları düzenli biçimde bağlanır.']
+      ['Gateway 260 turnike, CCTV ve ziyaretçi kart sistemlerine uyumlu mu?', 'Evet. Darbe dayanımlı çelik baza ve gizli kablo şaftı üzerinden turnike, CCTV monitörleri ve ziyaretçi kayıt yazıcıları düzenli biçimde bağlanır.'],
+      ['Campus 340 endüstriyel zemin yıkama makinelerine ve çay kazanı buharına dayanıklı mı?', 'Evet. 120 mm yüksekliğindeki metal yıkama ayakları gövdeyi ıslak zemin temizliğinden korurken 38 mm granit kompakt tezgâh kaynar su ve ağır kazan yüküne tam direnç gösterir.'],
+      ['Fabrika girişi ve üretim mola alanı tek kampüs paketi olarak sipariş edilebilir mi?', 'Evet. IN-SUITE-01 paketiyle Gateway 260 giriş/güvenlik bankosu ve Campus 340 çift yönlü mola bankosu aynı yüzey kodunda anahtar teslim fabrika seti olarak sunulur.']
     ]
   },
   {
@@ -545,7 +614,16 @@ function buildHubStatic(hub, { en, domain, base, DATA, STUDIO, ASSETS, names, mo
 
   let bodyHtml = '';
   let listItems = [];
-  let extraImages = [{ loc: domain + hub.visual, title: (en ? hub.enTitle : hub.trTitle) + ' — POURBLOCK' }];
+  const imgSeen = new Set();
+  let extraImages = [];
+  const pushImg = (rel, titleTxt) => {
+    const loc = domain + rel;
+    if (!imgSeen.has(loc)) {
+      imgSeen.add(loc);
+      extraImages.push({ loc, title: titleTxt });
+    }
+  };
+  pushImg(hub.visual, (en ? hub.enTitle : hub.trTitle) + ' — POURBLOCK');
 
   const pFile = p => (en ? p.enSlug : p.trSlug) + '.html';
   const catHubMap = {
@@ -563,7 +641,88 @@ function buildHubStatic(hub, { en, domain, base, DATA, STUDIO, ASSETS, names, mo
     'otomat-distrib': ['vending-pro', 'Coffee Machine & Vending Kiosk Models', 'Kahve Makinesi & Otomat Kabini Modelleri'],
     'fabrika-osb': ['campus', 'Factory (OSB) & R&D Campus Models', 'Büyük Fabrika (OSB) & Ar-Ge Modelleri']
   };
-  if (catHubMap[hub.key]) {
+
+  const ed = SECTOR_EDITORIAL[hub.key];
+  const renderTrustAndEditorial = (edObj, suiteBundle) => {
+    const pillars = en ? TRUST_PILLARS.en : TRUST_PILLARS.tr;
+    const chapters = en ? edObj.chaptersEn : edObj.chaptersTr;
+    const trustHtml = `<section class="pbTrustBand" aria-label="${en ? 'Institutional Manufacturing Standards' : 'Kurumsal Üretim ve Güven Standartları'}">`
+      + `<div class="pbSecHead"><span class="eyebrow">POURBLOCK · ${en ? 'MANUFACTURING & QUALITY ASSURANCE' : 'ÜRETİM GÜVENCESİ VE KALİTE STANDARTLARI'}</span>`
+      + `<h2>${en ? 'Architectural Engineering Built for Commercial Longevity' : 'Kurumsal Güven Veren Malzeme ve Mühendislik Disiplini'}</h2></div>`
+      + `<div class="pbTrustGrid">${pillars.map(pl => `<article class="pbTrustCard"><span class="code">${escXml(pl.num + ' · ' + pl.tag)}</span><h3>${escXml(pl.title)}</h3><p>${escXml(pl.desc)}</p></article>`).join('')}</div></section>`;
+    const chapHtml = `<section class="pbEditorialWrap"><div class="pbSecHead"><span class="eyebrow">${escXml(en ? edObj.badgeEn : edObj.badgeTr)}</span>`
+      + `<h2>${en ? 'Sector Architecture, Material Specification & Procurement Guide' : 'Sektörel Mimari Planlama, Malzeme Kalitesi ve Kurumsal Satın Alma Rehberi'}</h2>`
+      + `<p class="pbEditorialLead">${escXml(en ? edObj.leadEn : edObj.leadTr)}</p></div>`
+      + `<div class="pbChapterList">${chapters.map(ch => `<article class="pbChapter"><div class="pbChapterMeta"><span class="eyebrow">${escXml(ch.eyebrow)}</span><h3>${escXml(ch.title)}</h3></div><div class="pbChapterBody">${ch.paras.map(pr => `<p>${escXml(pr)}</p>`).join('')}</div></article>`).join('')}</div></section>`;
+    let suiteHtml = '';
+    if (suiteBundle) {
+      const sLinks = suiteBundle.items.map(it => {
+        const idx = P.findIndex(x => x.sku === it.sku);
+        return `${it.qty} × <a href="${pFile(P[idx])}">${escXml(modelName(idx, en))} (${it.sku})</a>`;
+      }).join(' + ');
+      suiteHtml = `<section class="pbSuiteCallout"><div><span class="eyebrow">${escXml(suiteBundle.code)} · ${suiteBundle.finish}</span>`
+        + `<h3>${escXml(en ? suiteBundle.enTitle : suiteBundle.trTitle)}</h3>`
+        + `<p>${escXml(en ? suiteBundle.enDesc : suiteBundle.trDesc)}</p>`
+        + `<p class="pbSuiteItems">${sLinks}</p></div>`
+        + `<a class="primary" href="${en ? 'project-suites.html' : 'proje-paketleri.html'}">${en ? 'Explore Project Suites' : 'Proje Paketini İncele'} →</a></section>`;
+    }
+    return trustHtml + chapHtml + suiteHtml;
+  };
+
+  const renderSectorRibbon = activeKey => {
+    const secMaster = HUBS.find(h => h.key === 'sektorler');
+    const allHref = en ? secMaster.enSlug : secMaster.trSlug.slice(3);
+    const allActive = activeKey === 'sektorler';
+    const items = SECTOR_KEYS.map((sk, idx) => {
+      const sh = HUBS.find(h => h.key === sk);
+      const shHref = en ? sh.enSlug : sh.trSlug.slice(3);
+      const isAct = activeKey === sk;
+      return `<a class="pbSecPill${isAct ? ' is-active' : ''}" href="${shHref}"${isAct ? ' aria-current="page"' : ''}><span>${String(idx + 1).padStart(2, '0')}</span>${escXml(en ? sh.enNav : sh.trNav)}</a>`;
+    }).join('');
+    return `<div class="pbSectorRibbon" role="navigation" aria-label="${en ? 'Commercial Sectors' : 'Ticari Sektörler'}">`
+      + `<a class="pbSecPill pbSecPillAll${allActive ? ' is-active' : ''}" href="${allHref}"${allActive ? ' aria-current="page"' : ''}>${en ? 'All 11 Sectors' : 'Tüm Sektörler (11)'}</a>${items}</div>`;
+  };
+
+  if (hub.key === 'sektorler') {
+    const sectorHubs = SECTOR_KEYS.map(sk => HUBS.find(h => h.key === sk));
+    listItems = sectorHubs.map((sh, pos) => ({
+      '@type': 'ListItem',
+      position: pos + 1,
+      name: en ? sh.enTitle : sh.trTitle,
+      url: domain + (en ? sh.enSlug : sh.trSlug),
+      image: domain + sh.visual
+    }));
+    const secCards = sectorHubs.map((sh, idx) => {
+      const [cName] = catHubMap[sh.key];
+      const mIndices = displayOrder.filter(i => P[i].category === cName);
+      const shHref = en ? sh.enSlug : sh.trSlug.slice(3);
+      pushImg(sh.visual, `${en ? sh.enTitle : sh.trTitle} | POURBLOCK`);
+      const modelChips = mIndices.map(i => {
+        const p = P[i];
+        return `<a href="${pFile(p)}">${escXml(modelName(i, en))} (${p.sku} · ${p.sizes.join('/')} cm)</a>`;
+      }).join(' · ');
+      return `<article class="pbSectorDirCard"><a class="pbSectorDirMedia" href="${shHref}"><img src="${base}${sh.visual}" width="1920" height="1080" loading="${idx < 2 ? 'eager' : 'lazy'}" alt="${escXml(en ? sh.enAlt : sh.trAlt)}"></a>`
+        + `<div class="pbSectorDirBody"><span class="code">${en ? 'SECTOR' : 'SEKTÖR'} ${String(idx + 1).padStart(2, '0')} / 11</span>`
+        + `<h3><a href="${shHref}">${escXml(en ? sh.enNav : sh.trNav)}</a></h3>`
+        + `<p>${escXml(en ? sh.enDesc : sh.trDesc)}</p>`
+        + `<div class="pbSectorDirModels">${modelChips}</div>`
+        + `<a class="dark pbSectorDirBtn" href="${shHref}">${en ? 'Open Dedicated Sector Page' : 'Sektör Sayfasını İncele'} →</a></div></article>`;
+    }).join('');
+    const masterRows = sectorHubs.flatMap(sh => {
+      const [cName] = catHubMap[sh.key];
+      const shHref = en ? sh.enSlug : sh.trSlug.slice(3);
+      return displayOrder.filter(i => P[i].category === cName).map(i => {
+        const p = P[i], mW = p.sizes[1];
+        return `<tr><td><a href="${shHref}">${escXml(en ? sh.enNav : sh.trNav)}</a></td><td><a href="${pFile(p)}"><strong>${escXml(modelName(i, en))}</strong></a></td><td>${p.sku}</td><td>${p.sizes.join(' / ')} cm</td><td>${p.d} × ${p.h} cm</td><td>${p.defaultFinish}</td><td><a href="${base}technical/dxf/${p.sku}-${mW}cm.dxf">1:1 DXF</a></td></tr>`;
+      });
+    }).join('');
+    bodyHtml = renderSectorRibbon('sektorler')
+      + `<h2>${en ? '11 Dedicated Commercial Sector Pages & Product Visuals' : '11 Ayrı Ticari Sektör Sayfası ve Ürün Çözümleri'}</h2>`
+      + `<div class="pbSectorDirGrid">${secCards}</div>`
+      + renderTrustAndEditorial(ed, null)
+      + `<h2>${en ? '22 Sector-Engineered Models — Master Dimensional Matrix' : '11 Sektör ve 22 Model — Karşılaştırmalı Teknik Ölçü Cetveli'}</h2>`
+      + `<div class="table-wrap" style="overflow-x:auto"><table><thead><tr><th>${en ? 'Sector Page' : 'Sektör Sayfası'}</th><th>Model</th><th>SKU</th><th>${en ? 'Widths (S / M / L)' : 'Genişlik (S / M / L)'}</th><th>${en ? 'D × H' : 'D × Y'}</th><th>${en ? 'Finish' : 'Yüzey'}</th><th>CAD</th></tr></thead><tbody>${masterRows}</tbody></table></div>`;
+  } else if (catHubMap[hub.key]) {
     const [catName, enHeading, trHeading] = catHubMap[hub.key];
     const indices = displayOrder.filter(i => P[i].category === catName);
     listItems = indices.map((i, pos) => {
@@ -572,11 +731,41 @@ function buildHubStatic(hub, { en, domain, base, DATA, STUDIO, ASSETS, names, mo
       return { '@type': 'ListItem', position: pos + 1, name: modelName(i, en) + ' — ' + names[i][en ? 2 : 1], url: homeUrl + fName, image: domain + fImg };
     });
     const rows = indices.map(i => {
-      const p = P[i], u = pFile(p);
-      return `<tr><td><a href="${u}">${escXml(modelName(i, en))}</a></td><td>${p.sku}</td><td>${escXml(names[i][en ? 2 : 1])}</td><td>${p.sizes.join(' / ')} cm</td><td>${p.d} × ${p.h} cm</td><td>${p.defaultFinish}</td></tr>`;
+      const p = P[i], u = pFile(p), mW = p.sizes[1];
+      return `<tr><td><a href="${u}"><strong>${escXml(modelName(i, en))}</strong></a></td><td>${p.sku}</td><td>${escXml(names[i][en ? 2 : 1])}</td><td>${p.sizes.join(' / ')} cm (${p.sizes.map(w => w * 10).join('/')} mm)</td><td>${p.d} × ${p.h} cm</td><td>${escXml(en ? p.carcassEN : p.carcassTR)}</td><td>${p.defaultFinish}</td><td><a href="${base}technical/dxf/${p.sku}-${mW}cm.dxf">1:1 DXF</a></td></tr>`;
     }).join('');
-    bodyHtml = `<h2>${en ? enHeading : trHeading}</h2>`
-      + `<div class="table-wrap" style="overflow-x:auto"><table><thead><tr><th>Model</th><th>SKU</th><th>${en ? 'Configuration & Role' : 'Mimari Kurgusu'}</th><th>${en ? 'Widths (S / M / L)' : 'Genişlik (S / M / L)'}</th><th>${en ? 'D × H' : 'D × Y'}</th><th>${en ? 'Default' : 'Yüzey'}</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    if (ed) {
+      const prodCardsHtml = indices.map((i, k) => {
+        const p = P[i], u = pFile(p), mName = modelName(i, en), sub = names[i][en ? 2 : 1], mW = p.sizes[1];
+        const fIdx = F.findIndex(x => x.code === p.defaultFinish);
+        const studioRel = STUDIO[[i, fIdx, 1].join('-')][0];
+        const roomRel = ASSETS[p.sku + '_2'];
+        pushImg(studioRel, `${mName} (${p.sku}) — ${sub} | POURBLOCK`);
+        pushImg(roomRel, `${mName} (${p.sku}) — ${en ? 'Architectural interior reference' : 'Mimari mekân uygulaması'} | POURBLOCK`);
+        return `<article class="pbStaticProdCard">`
+          + `<div class="pbStaticProdHead"><span class="code">${p.sku} · ${p.defaultFinish}</span><span>${p.sizes.join(' / ')} × ${p.d} × ${p.h} cm</span></div>`
+          + `<a class="pbStaticStudioFrame" href="${u}"><img src="${base}${studioRel}" width="1536" height="864" loading="${k === 0 ? 'eager' : 'lazy'}" alt="${escXml(mName + ' — ' + sub + ' (' + p.sku + ')')}"></a>`
+          + `<h3><a href="${u}">${escXml(mName)} — ${escXml(sub)}</a></h3>`
+          + `<p>${escXml(en ? p.enDesc : p.trDesc)}</p>`
+          + `<figure class="pbStaticRoomFrame"><img src="${base}${roomRel}" width="1920" height="1080" loading="lazy" alt="${escXml(mName + ' — ' + (en ? p.sectorContextEN : p.sectorContextTR))}"><figcaption>${escXml(en ? p.sectorContextEN : p.sectorContextTR)}</figcaption></figure>`
+          + `<div class="pbStaticProdLinks"><a class="dark" href="${u}">${en ? 'Configure & View Model' : 'Ürünü ve Ölçüleri İncele'} →</a><a class="light" href="${base}technical/dxf/${p.sku}-${mW}cm.dxf">1:1 DXF ↓</a><a class="light" href="${base}technical/sheets/${en ? 'en' : 'tr'}-${p.sku}-${mW}cm-${p.defaultFinish}.html">A4 ${en ? 'Spec' : 'Şartname'} ↗</a></div>`
+          + `</article>`;
+      }).join('');
+      const suiteBundle = B.find(b => b.category === catName) || null;
+      bodyHtml = renderSectorRibbon(hub.key)
+        + `<h2>${en ? enHeading : trHeading}</h2>`
+        + `<div class="pbStaticProdGrid">${prodCardsHtml}</div>`
+        + renderTrustAndEditorial(ed, suiteBundle)
+        + `<h2>${en ? 'Comparative Engineering & CAD Specification Matrix' : 'Karşılaştırmalı Teknik Ölçü, Karkas ve CAD Şartname Tablosu'}</h2>`
+        + `<div class="table-wrap" style="overflow-x:auto"><table><thead><tr><th>Model</th><th>SKU</th><th>${en ? 'Architectural Role' : 'Mimari Kurgusu'}</th><th>${en ? 'Widths S/M/L' : 'Genişlik S/M/L'}</th><th>${en ? 'D × H' : 'D × Y'}</th><th>${en ? 'Carcass & Structure' : 'Karkas ve Gövde Standardı'}</th><th>${en ? 'Finish' : 'Yüzey'}</th><th>CAD</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    } else {
+      const simpleRows = indices.map(i => {
+        const p = P[i], u = pFile(p);
+        return `<tr><td><a href="${u}">${escXml(modelName(i, en))}</a></td><td>${p.sku}</td><td>${escXml(names[i][en ? 2 : 1])}</td><td>${p.sizes.join(' / ')} cm</td><td>${p.d} × ${p.h} cm</td><td>${p.defaultFinish}</td></tr>`;
+      }).join('');
+      bodyHtml = `<h2>${en ? enHeading : trHeading}</h2>`
+        + `<div class="table-wrap" style="overflow-x:auto"><table><thead><tr><th>Model</th><th>SKU</th><th>${en ? 'Configuration & Role' : 'Mimari Kurgusu'}</th><th>${en ? 'Widths (S / M / L)' : 'Genişlik (S / M / L)'}</th><th>${en ? 'D × H' : 'D × Y'}</th><th>${en ? 'Default' : 'Yüzey'}</th></tr></thead><tbody>${simpleRows}</tbody></table></div>`;
+    }
   } else if (hub.key === 'malzemeler') {
     extraImages = F.map(f => ({
       loc: domain + ASSETS[f.code],
@@ -606,7 +795,7 @@ function buildHubStatic(hub, { en, domain, base, DATA, STUDIO, ASSETS, names, mo
       }).join(' + ');
       return `<tr><td><strong>${escXml(b.code.split(' ')[0])}</strong></td><td>${escXml(en ? b.enTitle : b.trTitle)}</td><td>${b.finish}</td><td>${itemsHtml}</td><td>${escXml(en ? b.enDesc : b.trDesc)}</td></tr>`;
     }).join('');
-    bodyHtml = `<h2>${en ? '6 Turnkey Commercial Furniture Suites' : '6 Kurumsal Anahtar Teslim Proje Paketi'}</h2>`
+    bodyHtml = `<h2>${en ? 'Turnkey Commercial Furniture Suites' : 'Kurumsal Anahtar Teslim Proje Paketleri'}</h2>`
       + `<div class="table-wrap" style="overflow-x:auto"><table><thead><tr><th>${en ? 'Suite' : 'Paket'}</th><th>${en ? 'Program' : 'Kapsam'}</th><th>${en ? 'Finish' : 'Yüzey'}</th><th>${en ? 'Included Models' : 'Paketteki Modeller'}</th><th>${en ? 'Architectural Focus' : 'Mimari Odak'}</th></tr></thead><tbody>${bRows}</tbody></table></div>`;
   } else {
     listItems = [displayOrder[0], displayOrder[5], displayOrder[8], displayOrder[9]].map((i, pos) => {
@@ -618,13 +807,24 @@ function buildHubStatic(hub, { en, domain, base, DATA, STUDIO, ASSETS, names, mo
       const p = P[i], u = pFile(p), mW = p.sizes[1];
       return `<tr><td><a href="${u}">${escXml(modelName(i, en))}</a></td><td>${p.sku}</td><td>${p.sizes.map(w => w * 10).join('/')}</td><td>${p.d * 10}×${p.h * 10}</td><td><a href="${base}technical/dxf/${p.sku}-${mW}cm.dxf">${mW}cm DXF</a></td></tr>`;
     }).join('');
-    bodyHtml = `<h2>${en ? '1:1 Millimeter AutoCAD DXF & Specification Schedule (20 Models)' : '1:1 Milimetre AutoCAD DXF ve Teknik Şartname Cetveli (20 Model)'}</h2>`
-      + `<p><a href="${base}technical/index.html">${en ? 'Open Complete 720-File Technical Archive (60 DXF + 180 SVG + 480 A4 Sheets) →' : '720 Dosyalık Tam Teknik Arşivi Aç (60 DXF + 180 SVG + 480 A4 Föy) →'}</a></p>`
+    bodyHtml = `<h2>${en ? '1:1 Millimeter AutoCAD DXF & Specification Schedule (36 Models)' : '1:1 Milimetre AutoCAD DXF ve Teknik Şartname Cetveli (36 Model)'}</h2>`
+      + `<p><a href="${base}technical/index.html">${en ? 'Open Complete Technical Archive (108 DXF + 324 SVG + 864 A4 Sheets) →' : 'Tam Teknik Arşivi Aç (108 DXF + 324 SVG + 864 A4 Föy) →'}</a></p>`
       + `<div class="table-wrap" style="overflow-x:auto"><table><thead><tr><th>Model</th><th>SKU</th><th>${en ? 'S/M/L (mm)' : 'S/M/L (mm)'}</th><th>${en ? 'D×H (mm)' : 'D×Y (mm)'}</th><th>CAD DXF</th></tr></thead><tbody>${cadRows}</tbody></table></div>`;
   }
 
   const faqs = en ? hub.faqsEn : hub.faqsTr;
   const faqHtml = `<section class="storyPart"><h2>${en ? 'Technical & Procurement FAQ' : 'Teknik ve Satın Alma Sıkça Sorulan Sorular'}</h2><dl>${faqs.map(([q, a]) => `<div><dt>${escXml(q)}</dt><dd>${escXml(a)}</dd></div>`).join('')}</dl></section>`;
+
+  const bcItems = SECTOR_KEYS.includes(hub.key)
+    ? [
+        { '@type': 'ListItem', position: 1, name: 'POURBLOCK', item: homeUrl },
+        { '@type': 'ListItem', position: 2, name: en ? 'Sectors' : 'Sektörler', item: domain + (en ? 'sectors.html' : 'tr/sektorler.html') },
+        { '@type': 'ListItem', position: 3, name: en ? hub.enNav : hub.trNav, item: url }
+      ]
+    : [
+        { '@type': 'ListItem', position: 1, name: 'POURBLOCK', item: homeUrl },
+        { '@type': 'ListItem', position: 2, name: en ? hub.enNav : hub.trNav, item: url }
+      ];
 
   const schema = {
     '@context': 'https://schema.org',
@@ -648,10 +848,7 @@ function buildHubStatic(hub, { en, domain, base, DATA, STUDIO, ASSETS, names, mo
       },
       {
         '@type': 'BreadcrumbList',
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'POURBLOCK', item: homeUrl },
-          { '@type': 'ListItem', position: 2, name: en ? hub.enNav : hub.trNav, item: url }
-        ]
+        itemListElement: bcItems
       },
       {
         '@type': 'FAQPage',

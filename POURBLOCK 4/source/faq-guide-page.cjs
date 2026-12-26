@@ -333,6 +333,7 @@ function buildFaqGuidePage({ lang, domain, base, assetVer, icon, DATA, names, mo
   };
 
   const sectorSubItems = en ? [
+    ['sectors.html', 'All 11 Commercial Sectors'],
     ['condiment-and-waste-stations.html', 'Condiment & Waste Stations'],
     ['waiter-and-service-stations.html', 'Waiter & Service Stations'],
     ['coffee-bar-and-service-counters.html', 'Coffee Bar & Service Counters'],
@@ -345,6 +346,7 @@ function buildFaqGuidePage({ lang, domain, base, assetVer, icon, DATA, names, mo
     ['coffee-machine-and-vending-kiosks.html', 'Coffee Machine & Vending'],
     ['factory-osb-and-rd-campus-counters.html', 'Factories (OSB) & R&D Campuses']
   ] : [
+    ['sektorler.html', 'Tüm Sektörler (11)'],
     ['cafeler-icin-self-servis-servanti.html', 'Cafeler için Self Servis Servantı'],
     ['restaurantlar-icin-garson-servanti.html', 'Restaurantlar için Garson Servantı'],
     ['cafeler-icin-kahve-servis-bankosu.html', 'Cafeler için Kahve Servis Bankosu'],
@@ -361,7 +363,7 @@ function buildFaqGuidePage({ lang, domain, base, assetVer, icon, DATA, names, mo
   const navItems = en ? [
     ['office-coffee-stations.html', 'Coffee Stations'],
     ['reception-desks.html', 'Reception Desks'],
-    ['#sectors', 'Sectors', sectorSubItems],
+    ['sectors.html', 'Sectors', sectorSubItems],
     ['architectural-finishes.html', 'Finishes'],
     ['project-suites.html', 'Project Suites'],
     ['trade-and-cad-library.html', 'Trade & CAD'],
@@ -369,7 +371,7 @@ function buildFaqGuidePage({ lang, domain, base, assetVer, icon, DATA, names, mo
   ] : [
     ['kahve-koseleri.html', 'Kahve Köşeleri'],
     ['karsilama-bankolari.html', 'Karşılama Bankoları'],
-    ['#sektorler', 'Sektörler', sectorSubItems],
+    ['sektorler.html', 'Sektörler', sectorSubItems],
     ['mimari-yuzeyler.html', 'Yüzeyler'],
     ['proje-paketleri.html', 'Proje Paketleri'],
     ['mimar-ve-bayi-kutuphanesi.html', 'Mimar & CAD'],
@@ -794,6 +796,21 @@ function buildFaqGuidePage({ lang, domain, base, assetVer, icon, DATA, names, mo
     document.querySelectorAll('.nav-drop').forEach(function (drop) {
       const btn = drop.querySelector('.nav-drop-btn');
       if (!btn) return;
+      let timer = null;
+      drop.addEventListener('pointerenter', function (ev) {
+        if (ev.pointerType !== 'mouse') return;
+        clearTimeout(timer);
+        drop.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      });
+      drop.addEventListener('pointerleave', function (ev) {
+        if (ev.pointerType !== 'mouse') return;
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          drop.classList.remove('open');
+          btn.setAttribute('aria-expanded', 'false');
+        }, 260);
+      });
       btn.addEventListener('click', function (ev) {
         ev.stopPropagation();
         const open = drop.classList.toggle('open');

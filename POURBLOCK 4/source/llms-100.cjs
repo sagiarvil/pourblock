@@ -565,7 +565,7 @@ module.exports = function buildAllLlms({ DATA, STUDIO, names, modelName, display
       '',
       '## Deep Corpora & Sitemaps',
       `- Full Engineering Corpora: ${domain}llms-en.txt | ${domain}llms-tr.txt`,
-      `- Sitemaps (114 URLs): ${domain}sitemap.xml · ${domain}sitemap-en.xml · ${domain}sitemap-tr.xml · ${domain}robots.txt`,
+      `- Sitemaps (116 URLs): ${domain}sitemap.xml · ${domain}sitemap-en.xml · ${domain}sitemap-tr.xml · ${domain}robots.txt`,
       ''
     ];
     return lines.join('\n');
